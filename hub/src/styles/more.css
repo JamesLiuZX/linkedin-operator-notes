@@ -283,6 +283,14 @@
   border-radius: 12px;
 }
 
+@media (max-width: 860px), (pointer: coarse) {
+  .sk-jump a,
+  .folder-gh {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .folder-gh:hover {
   background: color-mix(in srgb, var(--c-ink) 14%, transparent);
 }
@@ -1696,7 +1704,7 @@ a.wk-bar-ed:hover svg {
   flex-wrap: wrap;
   align-items: center;
   /* Room for each link's taller touch area, so two rows never overlap. */
-  gap: 1.25rem 1.75rem;
+  gap: 1.75rem 1.75rem;
   margin-top: 1.75rem;
 }
 

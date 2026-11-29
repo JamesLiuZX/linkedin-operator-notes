@@ -141,11 +141,11 @@ function playPage(ctx, p, all) {
   const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(ctx.abs(`/playbook/${p.slug}/`))}`;
   const goTo = [
     hands[0]
-      ? `<a class="pb-take-go is-wf" href="${ctx.url(`/workflows/${hands[0].slug}/`)}" data-wf="${esc(hands[0].slug)}"><span>Hand the result to</span><b>${esc(hands[0].title)}</b>${ICON.arrow}</a>`
+      ? `<a class="pb-take-go is-wf" href="${ctx.url(`/workflows/${hands[0].slug}/`)}" data-wf="${esc(hands[0].slug)}"><span>Hand the result to</span> <b>${esc(hands[0].title)}</b>${ICON.arrow}</a>`
       : "",
     next
-      ? `<a class="pb-take-go" href="${ctx.url(`/playbook/${next.slug}/`)}"><span>Next play</span><b>${esc(next.title)}</b>${ICON.arrow}</a>`
-      : `<a class="pb-take-go" href="${ctx.url("/playbook/")}"><span>Back to</span><b>All ${all.length} plays</b>${ICON.arrow}</a>`,
+      ? `<a class="pb-take-go" href="${ctx.url(`/playbook/${next.slug}/`)}"><span>Next play</span> <b>${esc(next.title)}</b>${ICON.arrow}</a>`
+      : `<a class="pb-take-go" href="${ctx.url("/playbook/")}"><span>Back to</span> <b>All ${all.length} plays</b>${ICON.arrow}</a>`,
   ].join("");
   const take = `
       <div class="pb-take">
@@ -191,7 +191,7 @@ function playPage(ctx, p, all) {
           isAi && hands.length
             ? `<div class="pb-hands">${hands
                 .map(
-                  (w) => `<a class="pb-hand" data-wf="${esc(w.slug)}" href="${ctx.url(`/workflows/${w.slug}/`)}"><span>Next workflow</span><b>${esc(w.title)}</b><small>${esc(w.promise)}</small>${ICON.arrow}</a>`
+                  (w) => `<a class="pb-hand" data-wf="${esc(w.slug)}" href="${ctx.url(`/workflows/${w.slug}/`)}"><span>Next workflow</span> <b>${esc(w.title)}</b> <small>${esc(w.promise)}</small>${ICON.arrow}</a>`
                 )
                 .join("")}</div>`
             : ""
@@ -228,8 +228,8 @@ function playPage(ctx, p, all) {
       <div class="play-main">${sectionHtml}</div>
     </div>
     <nav class="wrap play-pager" aria-label="More plays">
-      ${prev ? `<a href="${ctx.url(`/playbook/${prev.slug}/`)}"><span>Previous play</span><b>${esc(prev.title)}</b></a>` : "<span></span>"}
-      ${next ? `<a class="is-next" href="${ctx.url(`/playbook/${next.slug}/`)}"><span>Next play</span><b>${esc(next.title)}</b></a>` : `<a class="is-next" href="${ctx.url("/workflows/")}"><span>Then</span><b>Hand it to an AI workflow</b></a>`}
+      ${prev ? `<a href="${ctx.url(`/playbook/${prev.slug}/`)}"><span>Previous play</span> <b>${esc(prev.title)}</b></a>` : "<span></span>"}
+      ${next ? `<a class="is-next" href="${ctx.url(`/playbook/${next.slug}/`)}"><span>Next play</span> <b>${esc(next.title)}</b></a>` : `<a class="is-next" href="${ctx.url("/workflows/")}"><span>Then</span> <b>Hand it to an AI workflow</b></a>`}
     </nav>
   </article>
   <section class="section wrap">${subscribe(ctx, { compact: true })}</section>`;
@@ -316,7 +316,11 @@ function toolkitPage(ctx) {
       <div class="tk-copy">
         <span class="label">The PM toolkit · free · ${plays.length} ${plays.length === 1 ? "play" : "plays"} · ${flows.length} AI skills</span>
         <h1 class="tk-h">${hl("Run every play on *your own numbers.*")}</h1>
-        <p class="tk-sub">A one-page checklist for each of the ${plays.length} plays, a blank template for each of the ${withTemplate} tools that read pasted data, the prompt that turns each result into a document, and the ${flows.length} AI skills that draft PRDs, prototypes, synthesis and test readouts. Plain CSV and Markdown, so it opens in a spreadsheet, a doc or an agent.</p>
+        <p class="tk-sub">${
+          withTemplate === plays.length
+            ? `A blank template and a one-page checklist for each of the ${plays.length} plays`
+            : `A one-page checklist for each of the ${plays.length} plays, a blank template for ${withTemplate} of them`
+        }, the prompt that turns each result into a document, and the ${flows.length} AI skills that draft PRDs, prototypes, synthesis and test readouts. Plain CSV and Markdown, so it opens in a spreadsheet, a doc or an agent.</p>
         ${get}
       </div>
       <div class="tk-stack" aria-hidden="true">

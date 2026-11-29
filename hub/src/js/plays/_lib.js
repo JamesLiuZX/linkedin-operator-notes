@@ -297,7 +297,7 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
   const xt = ticks(x0, x1, xTicks).filter((v) => v >= x0 && v <= x1);
   const path = (pts) => pts.filter((p) => Number.isFinite(p[1])).map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
   // A mark's label goes above and to the right of its point, or wherever, of
-  // eight places around it, it stays inside the plot and clears the dots and
+  // twelve places around it, it stays inside the plot and clears the dots and
   // the labels already placed (else wherever it overlaps least). Widths are
   // estimated from the characters, at the size plays.css sets.
   const fs = tight ? 12.5 : 11;
@@ -315,10 +315,13 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
       [px + 9, py - 9, "start"], [px - 9, py - 9, "end"], [px, py - 12, "middle"],
       [px + 9, py - 9 - up, "start"], [px - 9, py - 9 - up, "end"],
       [px + 9, py + 9 + fs, "start"], [px - 9, py + 9 + fs, "end"], [px, py + 14 + fs, "middle"],
+      [px + 9, py - 9 - 2 * up, "start"], [px - 9, py - 9 - 2 * up, "end"],
+      [px + 9, py + 9 + fs + up, "start"], [px - 9, py + 9 + fs + up, "end"],
     ];
     const box = ([x, y, a]) => {
       const l = a === "end" ? x - lw : a === "middle" ? x - lw / 2 : x;
-      return { l, r: l + lw, t: y - fs, b: y + 3 };
+      // The glyphs' own box, with 2 units of air around it.
+      return { l: l - 2, r: l + lw + 2, t: y - fs - 2, b: y + 0.35 * fs + 2 };
     };
     const clash = (b) =>
       // Inside the plot, clear of the tick labels to its left and below it.

@@ -974,38 +974,6 @@
   }
 }
 
-/* -------------------------------------------------------------- install */
-
-.install-band {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: start;
-  padding: clamp(1.25rem, 3.5vw, 3rem);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--r-2xl);
-}
-
-.install-copy {
-  display: grid;
-  gap: 0.8rem;
-  align-content: start;
-}
-
-.install-copy h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-}
-
-.install-copy p {
-  color: var(--ink-2);
-}
-
-@media (max-width: 900px) {
-  .install-band {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* --------------------------------------------------------- the router */
 
 .jobs {

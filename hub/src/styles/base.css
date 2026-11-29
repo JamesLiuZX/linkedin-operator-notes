@@ -1070,6 +1070,10 @@ button.chip:hover {
     min-height: 44px;
   }
 
+  .cx-wf {
+    min-height: 44px;
+  }
+
   .footer ul {
     gap: 0;
   }
@@ -1084,7 +1088,18 @@ button.chip:hover {
   .crumbs a,
   .xp-link,
   .stage-open,
-  .wk-date a {
+  .wk-date a,
+  .cp-how,
+  .folder-how,
+  .folder h3 a,
+  .chg-what a,
+  .runlog a,
+  .iss-src a,
+  .iss-more a,
+  .wk-bar a,
+  .ab-site,
+  .gd-facts a,
+  .prose td a {
     position: relative;
   }
 
@@ -1092,10 +1107,21 @@ button.chip:hover {
   .crumbs a::after,
   .xp-link::after,
   .stage-open::after,
-  .wk-date a::after {
+  .wk-date a::after,
+  .cp-how::after,
+  .folder-how::after,
+  .folder h3 a::after,
+  .chg-what a::after,
+  .runlog a::after,
+  .iss-src a::after,
+  .iss-more a::after,
+  .wk-bar a::after,
+  .ab-site::after,
+  .gd-facts a::after,
+  .prose td a::after {
     content: "";
     position: absolute;
-    inset: -10px -4px;
+    inset: -13px -4px;
   }
 }
 

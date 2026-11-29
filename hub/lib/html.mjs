@@ -32,14 +32,14 @@ export const ICON = {
   linkedin: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM5 13H2.9V6.2H5V13ZM3.9 5.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM13.1 13H11V9.6c0-.9-.3-1.5-1.1-1.5-.6 0-1 .4-1.1.8-.1.2-.1.4-.1.6V13H6.6V6.2h2.1v.9c.3-.5.9-1.1 2-1.1 1.5 0 2.4 1 2.4 3V13Z"/></svg>',
 };
 
+/** "trading and AI product manager": the author's role, to sit after "a". */
+export const authorRole = () => SITE.author.role[0].toLowerCase() + SITE.author.role.slice(1);
+
 /**
  * schema.org structured data, so search engines and answer engines see who
  * wrote a page and what it is. A page passes `schema` (one object or a list)
  * and the shell writes it into the head.
  */
-/** "trading and AI product manager": the author's role, to sit after "a". */
-export const authorRole = () => SITE.author.role[0].toLowerCase() + SITE.author.role.slice(1);
-
 export const person = () => ({
   "@type": "Person",
   name: SITE.author.name,
@@ -87,7 +87,7 @@ const NAV = [
 
 /**
  * @param {object} ctx  build context: { url(path), abs(path), assets: { css, js } }
- * @param {object} p    page: { title, description, path, body, active, ogImage, type, bodyClass, head, noindex }
+ * @param {object} p    page: { title, description, path, body, active, ogImage, type, bodyClass, head, schema, noindex }
  */
 export function page(ctx, p) {
   const homeTitle = `${SITE.name}: ${SITE.tagline[0].toLowerCase()}${SITE.tagline.slice(1)}`;
