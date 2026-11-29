@@ -630,7 +630,8 @@ const OPEN = [
 const PAST_PERFECT = String.raw`(?:\w+ly\s+)?(?:have|had|been|already|just|never|ever|got|gotten|done|gone|seen|taken|given|made|found|bought|paid|sent|left|lost|met|said|told|thought|felt|kept|heard|held|brought|built|spent|sold|known|chosen|written|spoken|forgotten|begun|broken|agree)\b|(?:\w+ly\s+)?\w+[^e]ed\b`;
 const PRODUCT_NOUNS = "app|apps|idea|ideas|feature|features|design|designs|prototype|product|tool|screen|screens|version|recap|recaps|dashboard|button|setting|settings|update|redesign|concept|mock-?ups?|onboarding|interface|layout|demo|flow|page|email|emails|experience|service|platform|website|site|bot|assistant|template|templates|planner|widget|summary|summaries|recordings?";
 const OBJ = String.raw`(?:our|my|this|that|it|these|those|the\s+(?!(?:old|previous|former|last|other)\b)(?:[\w'-]+\s+){0,3}?(?:${PRODUCT_NOUNS}))\b`;
-const NOT_AFTER = String.raw`(?<!\b(?:before|instead of|than|from|about|with|into|to|on)\s)`;
+// "What did you use before this app?" and "How did you hear about this tool?" are not pitches.
+const NOT_AFTER = String.raw`(?<!\b(?:before|instead of|than|from|with|into|to|on|hear about|heard about|find out about|found out about|learn about|learned about)\s)`;
 
 /**
  * The checks, as data: the patterns each looks for, how serious it is, what is
@@ -955,9 +956,15 @@ function readText(r) {
       ? ": leading questions make a weak idea look validated"
       : "";
   const opener = r.total === 1 ? "Your one question" : `${fmt(r.flagged)} of ${fmt(r.total)} questions`;
+  // Which rewrites to make first: the must-fix ones, unless every flagged question is one.
+  const swap = !r.bad
+    ? `Swap in the ${r.flagged === 1 ? "rewrite" : "rewrites"}`
+    : r.bad === r.flagged
+      ? `Swap in ${r.flagged === 1 ? "the rewrite" : `all ${fmt(r.flagged)} rewrites`}${why}`
+      : `Swap in the rewrites, starting with ${r.bad === 1 ? "the one" : `the ${fmt(r.bad)}`} marked must fix${why}`;
   return {
     tone: r.tone,
-    text: `${opener} would get you opinions, guesses or one-word answers. Swap in the ${r.flagged === 1 ? "rewrite" : "rewrites"}${r.bad ? `, starting with ${r.bad === 1 ? "the one" : `the ${fmt(r.bad)}`} marked must fix${why}` : ""}. Then add the switch questions, so each interview follows one real switch from the first thought to the first weeks after it.`,
+    text: `${opener} would get you opinions, guesses or one-word answers. ${swap}. Then add the switch questions, so each interview follows one real switch from the first thought to the first weeks after it.`,
   };
 }
 

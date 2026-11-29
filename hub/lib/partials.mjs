@@ -212,7 +212,8 @@ export function tile(ctx, w, i = 0, { wide = false } = {}) {
 export function subscribe(ctx, { compact = false, id = "subscribe", self = false } = {}) {
   const w = SITE.weekly;
   const kit = ctx.url("/toolkit/");
-  const feed = `<a href="${ctx.url("/feed.xml")}">RSS feed</a>`;
+  // The feed and the calendar are the ways to come back until the Kit form is live; then the email is the one ask.
+  const feed = `<a href="${ctx.url("/feed.xml")}">RSS feed</a>, or <a href="${ctx.url("/weekly.ics")}" download>put Tuesdays in your calendar</a>`;
   const own = self && !w.formAction;
   const form = w.formAction
     ? `<form class="sub-form" action="${esc(w.formAction)}" method="post" target="_blank">

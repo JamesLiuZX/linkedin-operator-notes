@@ -473,7 +473,6 @@
 
 .pb-tool {
   margin-top: clamp(2.5rem, 5vw, 4rem);
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
 .pb-tool-head {
@@ -633,12 +632,10 @@
 .pb-sec h2 {
   margin-bottom: 1.25rem;
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
-.pb-sec {
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
-}
+/* No scroll margin here: the page's own scroll-padding-top (base.css) already
+   lands an anchor under the header, and the two together left a gap of 88 px. */
 
 .play .prose {
   max-width: 44rem;
@@ -851,6 +848,7 @@
 }
 
 .pwb-side {
+  container: pwb-side / inline-size;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -900,6 +898,14 @@
   text-wrap: balance;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+/* A side panel too narrow for four tabs on one line each takes them two by two. */
+@container pwb-side (max-width: 25rem) {
+  .pwb-cases {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .pwb-cases button[aria-selected="true"] {
@@ -1384,11 +1390,16 @@
   stroke: none !important;
 }
 
+/* Labels sit on the lines they name, so each word carries a halo of the page
+   colour and stays readable where it crosses a line, a dot or a band. */
 .pc-band-l,
 .pc-vline-l,
 .pc-mark-l,
 .pc-series-l {
-  stroke: none !important;
+  stroke: var(--paper) !important;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
   font-size: 11px;
   font-weight: 700;
 }

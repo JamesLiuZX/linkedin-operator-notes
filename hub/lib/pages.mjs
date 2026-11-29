@@ -164,7 +164,7 @@ function home(ctx) {
       <div class="section-head">
         <div>
           <span class="label">The quality bar</span>
-          <h2 id="bar-h" class="hl-draw" data-hl><span class="hl">Checked</span>, not just generated.</h2>
+          <h2 id="bar-h" class="hl-draw" data-hl><span class="hl">Checked</span> before it reaches you.</h2>
           <p>Most AI output gets thrown away because nobody can tell if it is right. So every skill here ends with checks it has to pass, and anything that can be computed is computed by a script. These three are from the test runs on this site.</p>
         </div>
         <div class="bar-stat"><b>${scripted}</b><span>checks run by a script, across ${word(flows.length).toLowerCase()} skills</span></div>

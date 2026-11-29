@@ -9,7 +9,7 @@
 // Tools live in hub/src/js/plays/<tool>.js and are bundled one per page.
 
 import { SITE, CASES } from "../site.config.mjs";
-import { esc, hl, ICON } from "./html.mjs";
+import { esc, hl, ICON, articleLd, authorRole } from "./html.mjs";
 import { subscribe } from "./partials.mjs";
 
 /** The three parts of the playbook, in reading order. */
@@ -116,25 +116,6 @@ function playbookIndex(ctx) {
 
 /** The sections of a play page, in order. Missing sections are skipped. */
 const ORDER = ["The idea", "Run it this week", "What good looks like", "The mistakes", "Do it with AI", "Sources"];
-
-/** What a search engine or an answer engine reads about a play: an article, by a person. */
-function playLd(ctx, p, ogImage) {
-  const author = { "@type": "Person", name: SITE.author.name, url: SITE.author.url, sameAs: [SITE.author.linkedin] };
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: p.title,
-    description: p.promise,
-    url: ctx.abs(`/playbook/${p.slug}/`),
-    image: ctx.abs(ogImage),
-    ...(ctx.playLaunched?.[p.slug] ? { datePublished: ctx.playLaunched[p.slug] } : {}),
-    dateModified: ctx.built,
-    isAccessibleForFree: true,
-    author,
-    publisher: author,
-  };
-  return `<script type="application/ld+json">${JSON.stringify(ld).replaceAll("<", "\\u003c")}</script>`;
-}
 
 function playPage(ctx, p, all) {
   const part = partOf(p.part);
@@ -263,7 +244,8 @@ function playPage(ctx, p, all) {
     priority: "0.85",
     type: "article",
     ogImage,
-    head: playLd(ctx, p, ogImage),
+    // What a search engine or an answer engine reads: an article, by a person.
+    schema: articleLd(ctx, { headline: p.title, description: p.promise, path: `/playbook/${p.slug}/`, image: ogImage, published: ctx.playLaunched?.[p.slug] || "" }),
     scripts: [ctx.assets.plays?.[p.tool]],
   };
 }
@@ -287,7 +269,7 @@ function maker(ctx) {
   return `
   <div class="tk-maker">
     ${photo ? `<img class="tk-maker-mark" src="${ctx.url("/hub/author.jpg")}" alt="${esc(SITE.author.name)}" width="96" height="96" loading="lazy">` : `<span class="tk-maker-mark" aria-hidden="true">JL</span>`}
-    <p>Made by <a href="${ctx.url("/about/")}">${esc(SITE.author.name)}</a>, a trading and AI product manager in Singapore. The worked cases are invented companies, so nothing here comes from an employer.</p>
+    <p>Made by <a href="${ctx.url("/about/")}">${esc(SITE.author.name)}</a>, a ${esc(authorRole())} in Singapore. The worked cases are invented companies, so nothing here comes from an employer.</p>
     <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-toolkit-maker">${ICON.linkedin}Follow on LinkedIn</a>
   </div>`;
 }

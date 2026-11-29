@@ -2,14 +2,14 @@
   "order": 3,
   "part": "know",
   "domain": "Discovery",
-  "title": "Ask interview questions that get the truth",
-  "headline": "Ask questions that get *the truth*.",
-  "promise": "An interview guide where every question asks about something that happened, not what people would do or what they think of your idea, plus eight switch questions for your case.",
+  "title": "Ask interview questions about what really happened",
+  "headline": "Ask about *what really happened*.",
+  "promise": "Your interview guide, checked line by line for questions that invite a guess, a compliment or a one-word answer, with a rewrite for each, plus eight switch questions for your case.",
   "minutes": 15,
   "needs": "Your draft interview guide, one question per line",
   "tool": "interview-questions",
   "toolName": "Question checker",
-  "toolLine": "Flags future, leading, pitching and yes-or-no questions with a rewrite for each, then writes eight switch interview questions for your case.",
+  "toolLine": "Flags future, leading, pitching, price and yes-or-no questions with a rewrite for each, then writes eight switch interview questions for your case.",
   "glyph": "interview-questions",
   "color": "interview-synthesis",
   "hands": [
@@ -18,7 +18,7 @@
   "cases": {
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Tangelo's first draft for interviews with weekly shoppers. It has nearly every problem on the list, from a price question to a pitch for a feature that does not exist yet. Read the rewrites: each one asks about the last time something happened.",
+      "brief": "Tangelo's first draft for interviews with weekly shoppers trips all nine checks, from a price question to a pitch for new substitution settings. Read the rewrites: each one asks about a real moment, such as the last time, what it cost or when a habit started, never what someone would do. The switch questions are for shoppers who moved to Tangelo in the last three months, not its long-time customers.",
       "controls": {
         "from": "the weekly supermarket trip",
         "to": "Tangelo"
@@ -26,7 +26,7 @@
     },
     "larkspur": {
       "label": "Larkspur",
-      "brief": "Larkspur's guide for trial admins who stayed alone in the workspace. It is mostly good, with two questions to fix. Then read the switch questions, built for people moving from planning in spreadsheets to Larkspur.",
+      "brief": "Larkspur's guide for its next round of interviews, with trial admins who were still alone in the workspace after a week. It is mostly good, with two questions to fix. Then read the switch questions, built for people moving from planning in spreadsheets to Larkspur.",
       "controls": {
         "from": "planning in spreadsheets",
         "to": "Larkspur"
@@ -45,20 +45,20 @@
   "benchmarks": [
     {
       "n": "16.3%",
-      "text": "Product people in Teresa Torres's 2023 survey who had done a story-based customer interview in the past week; 31.5% never had.",
+      "text": "Respondents to Teresa Torres's first Continuous Discovery Habits benchmark survey, run in autumn 2022 and mostly product managers, who had done a story-based interview in the past week; 31.5% never had.",
       "source": "Product Talk, 2023",
-      "url": "https://www.producttalk.org/adoption-of-discovery-habits.md"
+      "url": "https://www.producttalk.org/adoption-of-discovery-habits/"
     },
     {
       "n": "34 of 36",
-      "text": "High-frequency codes already present after 6 interview transcripts in the study Nielsen Norman Group reports; 35 after 12.",
+      "text": "High-frequency codes already present after 6 transcripts in Guest, Bunce and Johnson's 2006 study, as Nielsen Norman Group reports; 35 after 12.",
       "source": "Nielsen Norman Group, 2021",
       "url": "https://www.nngroup.com/articles/interview-sample-size/"
     },
     {
       "n": "30 to 90 days",
       "text": "How recently people should have switched to be worth a switch interview, with 45 to 90 minutes for each one.",
-      "source": "jobstobedone.org",
+      "source": "jobstobedone.org, 2026",
       "url": "https://jobstobedone.org/switch-interview/"
     }
   ]

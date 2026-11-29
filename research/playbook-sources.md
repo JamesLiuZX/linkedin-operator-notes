@@ -29,7 +29,10 @@ on 24 Mar 2026 (https://miro.com/newsroom/miro-acquires-reforge-to-help-organiza
 
 ## Growth loops and fits
 
-- Loops: closed systems where the output is reinvested; how does one cohort of users lead to another. https://www.reforge.com/blog/growth-loops (31 Jul 2018)
+- Loops: closed systems where the output is reinvested; how does one cohort of users lead to another. Brian Balfour, Casey Winters, Kevin Kwok and Andrew Chen. Printed on the growth loop play: "over 20 growth loops we've identified" (20+), and a one-off push that adds 500 users against work that grows 10% week on week. https://www.reforge.com/blog/growth-loops (31 Jul 2018)
+- David Skok, Lessons Learned: Viral Marketing: the viral coefficient K is invites sent by each user times the conversion rate of those invites, and viral cycle time matters as much as K. His worked model: 10 users who each bring 2 more on a 2-day cycle reach 20,470 users after 20 days, and over 20 million on a 1-day cycle. A worked model, not a measurement. https://www.forentrepreneurs.com/lessons-learnt-viral-marketing/ (6 Dec 2009, from the page metadata)
+- Brian Balfour, Product Channel Fit Will Make or Break Your Growth Strategy: build the product to fit its channel; virality thrives when the viral cycles are short. https://brianbalfour.com/essays/product-channel-fit-for-growth (12 Jul 2017)
+- Andrew Chen, The Cold Start Problem (Harper Business, 7 Dec 2021): network effects, and why growth stalls as it saturates its market. Book; cited for background, no figure printed.
 - Four Fits (market-product, product-channel, channel-model, model-market). https://brianbalfour.com/essays/product-market-fit-isnt-enough (28 Jun 2017) and https://brianbalfour.com/four-fits-growth-framework
 
 ## Monetisation

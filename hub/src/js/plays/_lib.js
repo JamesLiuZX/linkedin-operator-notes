@@ -280,7 +280,9 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
     w = shown;
     xTicks = Math.min(xTicks, Math.max(3, Math.floor((w - 70) / 52)));
   }
-  const pad = { l: 52, r: 18, t: 16, b: 40 };
+  // A chart drawn at its real width on a phone keeps its axis title above the
+  // plot, so the title and a marker's label never sit on the same line.
+  const pad = { l: 52, r: 18, t: tight && yLabel ? 34 : 16, b: 40 };
   const all = series.flatMap((s) => s.points);
   const xs = all.map((p) => p[0]);
   const ys = all.map((p) => p[1]).concat(bands.flatMap((b) => [b.y0, b.y1]));
@@ -310,7 +312,7 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
       .join("")}
     ${marks.map((m) => `<circle class="pc-mark t-${m.tone || "ink"}" cx="${X(m.x).toFixed(1)}" cy="${Y(m.y).toFixed(1)}" r="5"/>${m.label ? `<text class="pc-mark-l t-${m.tone || "ink"}" x="${(X(m.x) + 9).toFixed(1)}" y="${(Y(m.y) - 9).toFixed(1)}">${esc(m.label)}</text>` : ""}`).join("")}
     ${xLabel ? `<text class="pc-label" x="${(pad.l + (w - pad.r)) / 2}" y="${h - 6}" text-anchor="middle">${esc(xLabel)}</text>` : ""}
-    ${yLabel ? `<text class="pc-label" x="12" y="${pad.t + 2}" text-anchor="start">${esc(yLabel)}</text>` : ""}
+    ${yLabel ? `<text class="pc-label" x="12" y="${tight ? 14 : pad.t + 2}" text-anchor="start">${esc(yLabel)}</text>` : ""}
   </svg>`;
 }
 
@@ -724,7 +726,7 @@ export function mountWorkbench(root, spec) {
   }
   // It waits for the fonts, which can still move the tool down the page.
   if (shared && arrived === "navigate") {
-    const go = () => requestAnimationFrame(() => (root.closest("[id]") || root).scrollIntoView({ block: "start" }));
+    const go = () => requestAnimationFrame(() => (root.closest("[id]") || root).scrollIntoView({ block: "start", behavior: "instant" }));
     Promise.resolve(document.fonts?.ready).then(go, go);
   }
   return { run, pick, get result() { return last; } };
