@@ -30,7 +30,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { SITE } from "../hub/site.config.mjs";
-import { loadWorkflows } from "../hub/lib/content.mjs";
+import { loadWorkflows, loadPlays } from "../hub/lib/content.mjs";
 import { emailHtml, issueText } from "../hub/lib/email.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,8 +77,10 @@ async function kit(path, init = {}) {
 async function main() {
   const issue = await loadIssue();
   const workflows = await loadWorkflows(ROOT);
+  const plays = await loadPlays(ROOT);
   const origin = (process.env.SITE_URL || SITE.defaultOrigin).replace(/\/+$/, "");
   const ctx = {
+    plays,
     workflow: (slug) => workflows.find((w) => w.slug === slug),
     abs: (path) => origin + (path.startsWith("/") ? path : `/${path}`),
     exists: (rel) => existsSync(join(ROOT, rel)),

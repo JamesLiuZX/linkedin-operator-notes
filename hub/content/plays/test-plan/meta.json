@@ -1,0 +1,103 @@
+{
+  "order": 9,
+  "part": "prove",
+  "domain": "Experimentation",
+  "title": "Size the test before you run it",
+  "headline": "Size the test *before you run it*.",
+  "promise": "Find out how many people a test needs, how many weeks that takes, and whether the split you got can be trusted, before anyone reads a result.",
+  "minutes": 10,
+  "needs": "A baseline rate, the smallest lift worth shipping, weekly traffic",
+  "tool": "test-plan",
+  "toolName": "Test planner",
+  "toolLine": "Sample size, runtime, what a shorter test can see, and a split check for a finished test.",
+  "glyph": "test-plan",
+  "color": "experiment-readout",
+  "hands": [
+    "experiment-readout"
+  ],
+  "cases": {
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo's reorder card test. About a third of returning customers order within 7 days, about 21,000 enter a week, and the team agreed the smallest lift worth shipping is 1 point. They planned 14 days.",
+      "controls": {
+        "baseline": 0.334,
+        "mde": 0.01,
+        "mdeKind": "abs",
+        "weekly": 21000,
+        "share": 1,
+        "arms": 2,
+        "alpha": 0.05,
+        "power": 0.8,
+        "plannedDays": 14,
+        "observed": [
+          20912,
+          20958
+        ]
+      }
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur's share by link test. 22% of new trial workspaces get a second active person within 7 days, about 6,600 trials start a week, and the smallest lift worth shipping is 2 points. They planned 21 days.",
+      "controls": {
+        "baseline": 0.22,
+        "mde": 0.02,
+        "mdeKind": "abs",
+        "weekly": 6600,
+        "share": 1,
+        "arms": 2,
+        "alpha": 0.05,
+        "power": 0.8,
+        "plannedDays": 21,
+        "observed": [
+          9836,
+          9902
+        ]
+      }
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo's draft-first recap test. 19% of meeting hosts share a recap within 24 hours, about 30,000 hosts a week, smallest lift worth shipping 2 points, planned 14 days. Open the split check: the arms came back 31,204 and 28,975.",
+      "controls": {
+        "baseline": 0.19,
+        "mde": 0.02,
+        "mdeKind": "abs",
+        "weekly": 30000,
+        "share": 1,
+        "arms": 2,
+        "alpha": 0.05,
+        "power": 0.8,
+        "plannedDays": 14,
+        "observed": [
+          31204,
+          28975
+        ]
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "n": "1 in 3",
+      "text": "Only about a third of the ideas Microsoft tested improved the metric they were designed to improve. Most changes do less than their authors expect, which is why the lift worth shipping has to be agreed before the test.",
+      "source": "Kohavi and others, KDD 2012",
+      "url": "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf"
+    },
+    {
+      "n": "About 6%",
+      "text": "Share of A/B tests at Microsoft found to have a sample ratio mismatch in a recent analysis. Microsoft flags a mismatch when the split check's p-value is under 0.0005.",
+      "source": "Microsoft Research, 2020",
+      "url": "https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/"
+    },
+    {
+      "n": "26.1%",
+      "text": "False positive rate in Evan Miller's example when a test is checked after every observation and stopped at the first 5% significant result. Fixed in advance, it would be 5%.",
+      "source": "Evan Miller, 2010",
+      "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+    },
+    {
+      "n": "About 50%",
+      "text": "Variance cut on Bing by using each user's pre-test behaviour (CUPED), which gives the same power with about half the users or half the time.",
+      "source": "Deng and others, WSDM 2013",
+      "url": "https://exp-platform.com/cuped/"
+    }
+  ]
+}

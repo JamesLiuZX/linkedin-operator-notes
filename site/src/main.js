@@ -145,10 +145,10 @@ function route(path = currentPath()) {
 // yet) is deliberately treated as a draft here too.
 const isDraftItem = (i) => !VISIBLE.has(i.status);
 
-/** The gate's own verdict on a piece, set in mono so the digits line up. */
+/** The gate's own verdict on a piece, set in mono so the digits line up. Backstage: dev builds only. */
 function scoreBadge(item) {
   const g = item.gate;
-  if (!g) return "";
+  if (!g || !import.meta.env.DEV) return "";
   return `<div class="score${g.score < 90 ? " low" : ""}">${g.score} <em>/100</em></div>`;
 }
 
@@ -176,9 +176,7 @@ function indexRow(item, n, sectionLabel) {
       </div>
       <div class="side">
         ${scoreBadge(item)}
-        <span class="chip${isDraftItem(item) ? " draft" : ""}">${
-          isDraftItem(item) ? "draft" : "ready"
-        }</span>
+        ${import.meta.env.DEV ? `<span class="chip${isDraftItem(item) ? " draft" : ""}">${isDraftItem(item) ? "draft" : "ready"}</span>` : ""}
       </div>
     </a>`;
 }
@@ -399,7 +397,6 @@ function siteNav(active = "") {
     ["/digest", "AI digest"],
     ["/courses", "Courses"],
     ["/demos", "Demos"],
-    ["/dashboard", "Dashboard"],
   ];
   return `<nav class="site-nav">
     <a class="brand" href="${base}/archive">Market Ops Notes</a>

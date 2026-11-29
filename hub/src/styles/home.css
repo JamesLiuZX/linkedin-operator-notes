@@ -972,3 +972,147 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* --------------------------------------------------------- the router */
+
+.jobs {
+  margin-top: clamp(0.5rem, 1.5vw, 1rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.jobs-h {
+  margin-bottom: 1rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  letter-spacing: -0.025em;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.6rem;
+}
+
+.job {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.95rem 2.6rem 0.95rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.25s var(--ease-out), background-color 0.2s;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--c);
+}
+
+.job:hover {
+  border-color: var(--c);
+  background: var(--c-soft);
+  transform: translateY(-2px);
+}
+
+.job-t {
+  font-weight: 650;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.job-k {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.job svg {
+  position: absolute;
+  top: 50%;
+  right: 0.95rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--c-deep);
+  transform: translateY(-50%);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.job:hover svg {
+  transform: translate(3px, -50%);
+}
+
+.hero-fine a {
+  color: var(--ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.hero-cta .btn svg {
+  transform: none;
+}
+
+/* ------------------------------------------------------ who makes this */
+
+.who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border-radius: var(--r-xl);
+  background: var(--paper-2);
+}
+
+.who-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(6rem, 13vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 34%;
+  background: var(--ink);
+  color: var(--hi);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  box-shadow: var(--shadow-2);
+}
+
+.who-copy h2 {
+  max-width: 20ch;
+  margin-top: 0.7rem;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+}
+
+.who-copy p {
+  max-width: 44rem;
+  margin-top: 1rem;
+  color: var(--ink-2);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.who-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.who-cta .btn svg {
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

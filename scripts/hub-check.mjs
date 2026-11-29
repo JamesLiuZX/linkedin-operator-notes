@@ -67,7 +67,7 @@ const TEXT = new Set([".md", ".json", ".mjs", ".js", ".py", ".css", ".txt", ".ht
 const DASH = /[\u2013\u2014]/;
 
 async function style() {
-  const roots = ["hub/content", "hub/lib", "hub/src", "hub/site.config.mjs", "skills", ".claude-plugin", "NEWSLETTER.md", "scripts/hub-build.mjs", "scripts/hub-templates.mjs", "scripts/hub-media.mjs", "scripts/weekly-send.mjs"];
+  const roots = ["hub/content", "hub/lib", "hub/src", "hub/site.config.mjs", "skills", ".claude-plugin", "NEWSLETTER.md", "scripts/hub-build.mjs", "scripts/hub-templates.mjs", "scripts/hub-media.mjs", "scripts/weekly-send.mjs", "scripts/plays-check.mjs"];
   const hits = [];
   for (const r of roots) {
     const full = join(ROOT, r);
@@ -230,6 +230,7 @@ async function issues() {
     });
     if (!i.tip?.title || !i.tip?.body) at("the tip is missing");
     if (i.number && (!i.number.value || !i.number.label || !/^https:\/\//.test(i.number.source?.url || ""))) at("the number needs a value, a label and an https source");
+    if (i.play && !existsSync(join(ROOT, "hub", "content", "plays", String(i.play.slug || ""), "meta.json"))) at(`play.slug "${i.play.slug}" is not a play`);
   }
   if (bad.length) fail("Newsletter issues are well formed", bad);
   else ok(`Newsletter issues are well formed (${names.length})`);
@@ -246,6 +247,14 @@ function templates() {
   else fail("Skill page templates are current", r.out.trim().split("\n"));
 }
 
+/* --------------------------------------------------------- 8. playbook */
+
+function playbook() {
+  const r = run("node", [join(ROOT, "scripts", "plays-check.mjs")]);
+  if (r.code === 0) ok(`The playbook: ${(/(\d+) passed/.exec(r.out) || [])[1] || "all"} checks on its plays and tools`);
+  else fail("The playbook", r.out.trim().split("\n").filter((l) => /FAIL|^\s{8}/.test(l)));
+}
+
 console.log("hub-check: the AI Workflow Handbook");
 await style();
 const scripted = await skills();
@@ -254,6 +263,7 @@ statistics();
 await versions();
 await issues();
 templates();
+playbook();
 
 if (failures.length) {
   console.log(`\nhub-check: ${failures.length} failed, ${passed} passed.`);

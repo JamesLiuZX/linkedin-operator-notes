@@ -33,7 +33,7 @@ import { createServer } from "node:http";
 
 import { SITE, STAGES, ROLES, CASES } from "../hub/site.config.mjs";
 import { page } from "../hub/lib/html.mjs";
-import { loadWorkflows, loadGuides, loadIssues, loadSkills, loadDigests } from "../hub/lib/content.mjs";
+import { loadWorkflows, loadGuides, loadIssues, loadSkills, loadDigests, loadPlays } from "../hub/lib/content.mjs";
 import { zip } from "../hub/lib/zip.mjs";
 import * as pages from "../hub/lib/pages.mjs";
 import { examples } from "./hub-templates.mjs";
@@ -124,15 +124,21 @@ async function bundle() {
     absWorkingDir: ROOT,
     target: ["es2022"],
   };
+  // Each play's tool is its own entry, loaded only on that play's page. They
+  // share the engine in plays/_lib.js through a split chunk.
+  const playDir = join(ROOT, "hub", "src", "js", "plays");
+  const playTools = existsSync(playDir)
+    ? (await readdir(playDir)).filter((f) => f.endsWith(".js") && !f.startsWith("_") && !f.endsWith(".test.js")).map((f) => f.replace(/\.js$/, ""))
+    : [];
   const js = await esbuild.build({
     ...common,
-    entryPoints: { app: "hub/src/js/app.js" },
+    entryPoints: { app: "hub/src/js/app.js", ...Object.fromEntries(playTools.map((t) => [`play-${t}`, `hub/src/js/plays/${t}.entry.js`])) },
     format: "esm",
     splitting: true,
     entryNames: "[name].[hash]",
     chunkNames: "chunks/[name].[hash]",
     loader: { ".json": "json", ".md": "text", ".svg": "text" },
-    plugins: [examplesPlugin()],
+    plugins: [examplesPlugin(), playEntryPlugin(playTools)],
   });
   const css = await esbuild.build({
     ...common,
@@ -148,6 +154,30 @@ async function bundle() {
   return {
     js: outFile(js.metafile, "hub/src/js/app.js"),
     css: outFile(css.metafile, "hub/src/styles/hub.css"),
+    plays: Object.fromEntries(playTools.map((t) => [t, outFile(js.metafile, `hub-play:${t}`)])),
+  };
+}
+
+/**
+ * "hub/src/js/plays/<tool>.entry.js": a virtual entry per play tool that
+ * mounts the tool on its page. Writing these by hand for every play would be
+ * nine copies of the same four lines.
+ */
+function playEntryPlugin(tools) {
+  return {
+    name: "hub-play-entries",
+    setup(build) {
+      build.onResolve({ filter: /plays\/[a-z0-9-]+\.entry\.js$/ }, (args) => {
+        const tool = /([a-z0-9-]+)\.entry\.js$/.exec(args.path)[1];
+        return tools.includes(tool) ? { path: tool, namespace: "hub-play" } : undefined;
+      });
+      build.onLoad({ filter: /.*/, namespace: "hub-play" }, (args) => ({
+        contents: `import { mount } from ${JSON.stringify(join(ROOT, "hub", "src", "js", "plays", `${args.path}.js`))};\n` +
+          `for (const el of document.querySelectorAll('[data-play-tool="${args.path}"]')) { try { mount(el); el.classList.add("is-ready"); } catch (e) { el.innerHTML = '<p class="pb-noscript">The tool could not start: ' + String(e && e.message || e).replace(/[<>&]/g, "") + '</p>'; } }\n`,
+        loader: "js",
+        resolveDir: ROOT,
+      }));
+    },
   };
 }
 
@@ -179,10 +209,125 @@ async function writeSitemap(routes, legacy) {
   return urls.size;
 }
 
+/** An example output as served on the site: its own preview card, and a badge back to the handbook. */
+function framed(ctx, e) {
+  const w = ctx.workflow(e.skill);
+  const c = CASES.find((x) => x.id === e.case);
+  if (!w || !c) return e.contents;
+  const title = `${w.title}: ${c.company}, ${c.what}`;
+  const desc = `A finished ${String(w.outputName || "output")} from the ${SITE.name}: ${w.promise} The company and its numbers are invented.`;
+  const a = (s) => String(s).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+  const head = [
+    `<meta name="description" content="${a(desc)}">`,
+    `<meta property="og:type" content="article">`,
+    `<meta property="og:title" content="${a(title)}">`,
+    `<meta property="og:description" content="${a(desc)}">`,
+    `<meta property="og:image" content="${a(ctx.abs(`/hub/og/${w.slug}.png`))}">`,
+    `<meta property="og:url" content="${a(ctx.abs(e.path))}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ].join("");
+  const badge = `<a href="${a(ctx.url(`/workflows/${w.slug}/`))}" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:#0c0c0b;color:#fff;font:600 12.5px/1.2 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)" aria-label="Made with the ${a(SITE.name)}. See how this was made."><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#d8ff3f;color:#141a00;font-weight:800">&#10003;</span><span>Made with the ${a(SITE.name)} <span style="opacity:.65;font-weight:500">· see how</span></span></a>`;
+  let html = e.contents;
+  // The templates carry a generic title ("PRD", "Prototype"); the served page names its case.
+  html = /<title>[\s\S]*?<\/title>/.test(html)
+    ? html.replace(/<title>[\s\S]*?<\/title>/, `<title>${a(title)}</title>`)
+    : html.replace("</head>", `<title>${a(title)}</title></head>`);
+  html = html.replace("</head>", `${head}</head>`);
+  return html.includes("</body>") ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${badge}</body>`) : html + badge;
+}
+
+/** The paths the old app's own sitemap lists (written by build-seo.mjs before this script runs). */
+async function legacyLocs() {
+  const file = join(DIST, "sitemap.xml");
+  if (!existsSync(file)) return [];
+  const xml = await readFile(file, "utf8");
+  return [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
+    .map((m) => m[1].replace(/^https?:\/\/[^/]+/, "").replace(BASE.replace(/\/$/, ""), "") || "/")
+    .map((loc) => (loc.startsWith("/") ? loc : `/${loc}`))
+    .filter((loc) => !/\.[a-z0-9]+$/i.test(loc));
+}
+
+/** Titles and descriptions for old-app routes, from the content they render. */
+async function legacyTitles(digests) {
+  const out = new Map();
+  for (const d of digests) out.set(`/digest/${d.slug}`, { title: `${d.title} · AI digest`, description: d.summary || "" });
+  const dir = join(ROOT, "articles");
+  if (existsSync(dir)) {
+    const { parseFrontmatter } = await import("./lib/frontmatter.mjs");
+    for (const name of await readdir(dir)) {
+      if (!name.endsWith(".md") || /readme/i.test(name)) continue;
+      const { data } = parseFrontmatter(await readFile(join(dir, name), "utf8"));
+      const loc = `/${data.section || "notes"}/${data.slug || name.replace(/\.md$/, "")}`;
+      if (data.title) out.set(loc, { title: String(data.title), description: String(data.summary || data.description || "") });
+    }
+  }
+  return out;
+}
+
+const escAttr = (s) => String(s).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+/** The old app's shell with one route's title, description and canonical address in its head. */
+function retitle(shell, t, url) {
+  let html = shell.replace(/<title>[\s\S]*?<\/title>/, `<title>${escAttr(t.title)}</title>`);
+  const tags = [
+    t.description ? `<meta name="description" content="${escAttr(t.description)}">` : "",
+    `<meta property="og:title" content="${escAttr(t.title)}">`,
+    t.description ? `<meta property="og:description" content="${escAttr(t.description)}">` : "",
+    `<link rel="canonical" href="${escAttr(url)}">`,
+  ].join("");
+  html = html.replace(/<meta name="description"[^>]*>/, "").replace(/<link rel="canonical"[^>]*>/, "");
+  return html.replace("</head>", `${tags}</head>`);
+}
+
 /** hub/static is copied as is; it holds rendered images, clips and example outputs. */
 async function copyStatic() {
   const from = join(ROOT, "hub", "static");
   if (existsSync(from)) await cp(from, DIST, { recursive: true });
+}
+
+/** A play as a one-page Markdown checklist, for the toolkit download. */
+function playReadme(p, ctx) {
+  const pick = (t) => p.sections.find((s) => s.title === t)?.body || "";
+  return [
+    `# Play ${String(p.order).padStart(2, "0")}: ${p.title}`,
+    "",
+    p.promise,
+    "",
+    `Tool: ${ctx.abs(`/playbook/${p.slug}/`)}`,
+    p.template ? `Template: ${p.template.name}, in this folder.` : "",
+    "",
+    "## Run it this week",
+    "",
+    pick("Run it this week"),
+    "",
+    "## The mistakes",
+    "",
+    pick("The mistakes"),
+    "",
+    "## Do it with AI",
+    "",
+    pick("Do it with AI"),
+    "",
+  ].filter((l) => l !== null).join("\n");
+}
+
+function kitReadme(plays, ctx) {
+  return [
+    `# The PM toolkit, from the ${SITE.name}`,
+    "",
+    `Every play in the playbook, as a folder: a blank template where the tool takes data, and a one-page checklist with the steps, the mistakes and the prompt to hand the result to an AI agent.`,
+    "",
+    `The tools themselves run free in the browser: ${ctx.abs("/playbook/")}`,
+    "",
+    ...plays.map((p) => `- Play ${String(p.order).padStart(2, "0")}, ${p.domain}: ${p.title}`),
+    "",
+    "The `skills/` folder holds the six agent skills. In Claude Code you can also install them in one line:",
+    "",
+    `    /plugin install ${SITE.plugin} --marketplace ${SITE.repo.owner}/${SITE.repo.name}`,
+    "",
+    `Made by ${SITE.author.name}. The weekly issue: ${ctx.abs("/weekly/")}`,
+    "",
+  ].join("\n");
 }
 
 async function main() {
@@ -191,12 +336,13 @@ async function main() {
   const assets = await bundle();
   await copyStatic();
 
-  const [workflows, guides, issues, skills, digests] = await Promise.all([
+  const [workflows, guides, issues, skills, digests, plays] = await Promise.all([
     loadWorkflows(ROOT, CASES.map((c) => c.id)),
     loadGuides(ROOT),
     loadIssues(ROOT),
     loadSkills(ROOT, SITE.repo.skillsDir),
     loadDigests(ROOT),
+    loadPlays(ROOT),
   ]);
 
   const ctx = {
@@ -215,6 +361,7 @@ async function main() {
     issues,
     skills,
     digests,
+    plays,
     built: new Date().toISOString().slice(0, 10),
     exists: (rel) => existsSync(join(ROOT, rel)),
     read: (rel) => readFile(join(ROOT, rel), "utf8"),
@@ -234,8 +381,10 @@ async function main() {
   for (const f of await pages.files(ctx)) await write(f.path, f.contents);
 
   // Every worked example as a finished page, built from the skill's own template.
+  // On the site each one also gets link-preview tags and a small way back, since
+  // these are the pages people share. The files in the skill pack stay as they are.
   const built = await examples(ROOT);
-  for (const e of built) await write(e.path, e.contents);
+  for (const e of built) await write(e.path, framed(ctx, e));
 
   for (const s of skills) {
     const files = await Promise.all(
@@ -244,11 +393,40 @@ async function main() {
     await write(`/skills/${s.name}.zip`, zip(files));
   }
 
+  // The playbook toolkit: every play's template, prompt and checklist in one download.
+  if (plays.length) {
+    const kit = [];
+    for (const p of plays) {
+      const dir = `pm-toolkit/${String(p.order).padStart(2, "0")}-${p.slug}`;
+      if (p.template) kit.push({ name: `${dir}/${p.template.name}`, data: Buffer.from(p.template.text + "\n") });
+      kit.push({ name: `${dir}/README.md`, data: Buffer.from(playReadme(p, ctx)) });
+    }
+    kit.push({ name: "pm-toolkit/README.md", data: Buffer.from(kitReadme(plays, ctx)) });
+    // The six agent skills, as their own folders, so the toolkit is the whole handbook.
+    for (const sk of skills) {
+      for (const f of sk.files) kit.push({ name: `pm-toolkit/skills/${sk.name}/${f.path}`, data: await readFile(f.full) });
+    }
+    await write("/playbook/pm-toolkit.zip", zip(kit));
+  }
+
   await write("/hub/routes.json", JSON.stringify(routes, null, 1));
 
   if (legacy) {
     const shell = await readFile(join(DIST, "spa.html"), "utf8");
     for (const r of LEGACY_SECTIONS) await write(r, shell);
+    // Every route the old app lists in its sitemap gets a real file, so it
+    // answers 200 to crawlers and link previews instead of the 404 fallback.
+    // Each copy carries its own title and description where the content says them.
+    const titles = await legacyTitles(digests);
+    let n = 0;
+    for (const loc of await legacyLocs()) {
+      const file = join(DIST, loc, "index.html");
+      if (loc === "/" || existsSync(file)) continue;
+      const t = titles.get(loc);
+      await write(`${loc}/`, t ? retitle(shell, t, SITE_ROOT + loc) : shell);
+      n++;
+    }
+    if (n) console.log(`hub: wrote ${n} old-app routes as real files`);
   }
   const listed = await writeSitemap(routes, legacy);
 

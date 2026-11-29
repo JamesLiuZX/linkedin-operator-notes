@@ -110,11 +110,23 @@ export function emailHtml(ctx, issue, { fragment = false } = {}) {
     );
   }
 
+  const play = issue.play ? (ctx.plays || []).find((x) => x.slug === issue.play.slug) : null;
+  if (play) {
+    rows.push(rule);
+    rows.push(
+      block(`
+      ${label("06", "From the playbook")}
+      ${h(play.title)}
+      ${p(esc(issue.play.line || play.promise))}
+      <p style="margin:0">${a(ctx.abs(`/playbook/${play.slug}/`), "Open the free tool")}</p>`)
+    );
+  }
+
   if ((issue.changelog || []).length) {
     rows.push(rule);
     rows.push(
       block(`
-      ${label("06", "Changelog")}
+      ${label(play ? "07" : "06", "Changelog")}
       <ul style="margin:0;padding:0 0 0 18px;font:400 15px/1.6 ${FONT};color:#262927">${issue.changelog
         .map((c) => `<li><span style="font-family:${MONO};font-size:13.5px">${esc(c.skill)}</span> ${esc(c.version || "")}: ${esc(c.note)}</li>`)
         .join("")}</ul>`)
@@ -164,8 +176,10 @@ export function issueText(ctx, issue) {
   }
   if (issue.tip) L.push("04 ONE TIP", issue.tip.title, issue.tip.body, "");
   if (issue.number) L.push("05 ONE NUMBER", `${issue.number.value}: ${issue.number.label}`, issue.number.source?.url ? `Source: ${issue.number.source.url}` : "", "");
+  const playT = issue.play ? (ctx.plays || []).find((x) => x.slug === issue.play.slug) : null;
+  if (playT) L.push("06 FROM THE PLAYBOOK", playT.title, issue.play.line || playT.promise, `Open the free tool: ${ctx.abs(`/playbook/${playT.slug}/`)}`, "");
   if ((issue.changelog || []).length) {
-    L.push("06 CHANGELOG");
+    L.push(playT ? "07 CHANGELOG" : "06 CHANGELOG");
     for (const c of issue.changelog) L.push(`- ${c.skill} ${c.version || ""}: ${c.note}`);
     L.push("");
   }

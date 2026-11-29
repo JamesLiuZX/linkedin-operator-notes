@@ -1,0 +1,516 @@
+// hub/src/js/plays/_lib.js
+//
+// The shared engine behind every play's tool. A play is one piece of product
+// management craft (reading a retention curve, sizing a test, pricing a plan)
+// with a tool that does its arithmetic in the browser. Every tool has the same
+// shape, so a reader learns it once:
+//
+//   inputs on the left: a case to start from, or their own data pasted in
+//   outputs on the right: a chart, the numbers that matter and one verdict
+//
+// Nothing here calls a server or a model. The same input always gives the same
+// answer, and scripts/plays-check.mjs tests the arithmetic in every tool.
+//
+// A play module exports `compute(model)` (pure, tested in Node) and
+// `mount(root, ctx)` (the page). mountWorkbench() below does the wiring that
+// every tool shares: case tabs, the data box, recompute on edit, errors,
+// downloads and "copy the result".
+
+export const esc = (s) =>
+  String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+/* ------------------------------------------------------------ numbers */
+
+export const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+export const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+export const mean = (xs) => (xs.length ? sum(xs) / xs.length : NaN);
+export const round = (x, d = 0) => {
+  const k = 10 ** d;
+  return Math.round(x * k) / k;
+};
+
+/** Thousands separators, a fixed number of decimals, and a real minus sign never used. */
+export function fmt(x, d = 0) {
+  if (x == null || Number.isNaN(x)) return "n/a";
+  if (!Number.isFinite(x)) return x > 0 ? "no limit" : "n/a";
+  return Number(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+/** A share as a percentage: pct(0.234) is "23.4%". */
+export const pct = (x, d = 1) => (x == null || Number.isNaN(x) ? "n/a" : `${fmt(x * 100, d)}%`);
+/** A difference in percentage points, signed: pp(0.031) is "+3.1 pts". */
+export const pp = (x, d = 1) => (x == null || Number.isNaN(x) ? "n/a" : `${x >= 0 ? "+" : "-"}${fmt(Math.abs(x) * 100, d)} pts`);
+export const money = (x, d = 0, cur = "$") => (x == null || Number.isNaN(x) ? "n/a" : `${x < 0 ? "-" : ""}${cur}${fmt(Math.abs(x), d)}`);
+export const signed = (x, d = 1, unit = "%") => (x == null || Number.isNaN(x) ? "n/a" : `${x >= 0 ? "+" : "-"}${fmt(Math.abs(x), d)}${unit}`);
+
+/** Reads "12%", "0.12", "1,200", "$4.50" or "4.5k" as a number. Percent signs become shares. */
+export function num(v) {
+  if (typeof v === "number") return v;
+  let s = String(v ?? "").trim().replace(/[$£€,\s]/g, "");
+  if (!s) return NaN;
+  let k = 1;
+  if (/%$/.test(s)) {
+    k = 0.01;
+    s = s.slice(0, -1);
+  } else if (/k$/i.test(s)) {
+    k = 1e3;
+    s = s.slice(0, -1);
+  } else if (/m$/i.test(s)) {
+    k = 1e6;
+    s = s.slice(0, -1);
+  }
+  const x = Number(s);
+  return Number.isFinite(x) ? x * k : NaN;
+}
+
+/* ------------------------------------------------------------- stats */
+
+/** Standard normal CDF (Abramowitz and Stegun 26.2.17, error under 7.5e-8). */
+export function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp((-z * z) / 2);
+  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - p : p;
+}
+
+/** Inverse standard normal CDF (Acklam's rational approximation, relative error under 1.15e-9). */
+export function normPpf(p) {
+  if (p <= 0) return -Infinity;
+  if (p >= 1) return Infinity;
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const lo = 0.02425;
+  let q, r;
+  if (p < lo) {
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  if (p > 1 - lo) {
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  q = p - 0.5;
+  r = q * q;
+  return ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+
+/** Wilson score interval for a proportion: [low, high] at confidence 1 - alpha. */
+export function wilson(k, n, alpha = 0.05) {
+  if (!n) return [NaN, NaN];
+  const z = normPpf(1 - alpha / 2);
+  const p = k / n;
+  const den = 1 + (z * z) / n;
+  const mid = (p + (z * z) / (2 * n)) / den;
+  const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / den;
+  return [Math.max(0, mid - half), Math.min(1, mid + half)];
+}
+
+/** Upper tail of a chi-square with k degrees of freedom (series and continued fraction for the incomplete gamma). */
+export function chi2Sf(x, k) {
+  if (x <= 0) return 1;
+  const a = k / 2;
+  const xx = x / 2;
+  const lnG = lnGamma(a);
+  if (xx < a + 1) {
+    let sumv = 1 / a;
+    let term = sumv;
+    for (let n = 1; n < 500; n++) {
+      term *= xx / (a + n);
+      sumv += term;
+      if (Math.abs(term) < Math.abs(sumv) * 1e-14) break;
+    }
+    return 1 - sumv * Math.exp(-xx + a * Math.log(xx) - lnG);
+  }
+  let b = xx + 1 - a;
+  let c = 1 / 1e-300;
+  let d = 1 / b;
+  let h = d;
+  for (let i = 1; i < 500; i++) {
+    const an = -i * (i - a);
+    b += 2;
+    d = an * d + b;
+    if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = b + an / c;
+    if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < 1e-14) break;
+  }
+  return Math.exp(-xx + a * Math.log(xx) - lnG) * h;
+}
+
+function lnGamma(z) {
+  const g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let x = z;
+  let y = z;
+  let tmp = x + 5.5;
+  tmp -= (x + 0.5) * Math.log(tmp);
+  let ser = 1.000000000190015;
+  for (const c of g) ser += c / ++y;
+  return -tmp + Math.log((2.5066282746310005 * ser) / x);
+}
+
+/** A small seeded random generator (mulberry32), so simulations give the same answer every time. */
+export function rng(seed = 1) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* -------------------------------------------------------------- tables */
+
+/**
+ * Reads pasted CSV or TSV (or a spreadsheet copy, which arrives as tabs).
+ * Returns { headers, rows } with rows as arrays of trimmed strings.
+ */
+export function parseTable(text) {
+  const src = String(text ?? "").replace(/\r\n?/g, "\n").trim();
+  if (!src) return { headers: [], rows: [] };
+  const first = src.split("\n")[0];
+  const sep = first.includes("\t") ? "\t" : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ";" : ",";
+  const out = [];
+  let row = [];
+  let cell = "";
+  let q = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (q) {
+      if (ch === '"' && src[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') q = false;
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === sep) {
+      row.push(cell.trim());
+      cell = "";
+    } else if (ch === "\n") {
+      row.push(cell.trim());
+      out.push(row);
+      row = [];
+      cell = "";
+    } else cell += ch;
+  }
+  row.push(cell.trim());
+  out.push(row);
+  const rows = out.filter((r) => r.some((c) => c !== ""));
+  const headers = rows.shift() || [];
+  return { headers, rows };
+}
+
+export function toCSV(headers, rows) {
+  const q = (v) => {
+    const s = String(v ?? "");
+    return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  };
+  return [headers, ...rows].map((r) => r.map(q).join(",")).join("\n");
+}
+
+/** A small HTML table from headers and rows of already-formatted strings. */
+export function table(headers, rows, { cls = "", align = [] } = {}) {
+  const a = (i) => (align[i] ? ` class="${align[i]}"` : "");
+  return `<div class="pt-wrap"><table class="pt ${cls}"><thead><tr>${headers.map((h, i) => `<th${a(i)}>${h}</th>`).join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr${r.cls ? ` class="${r.cls}"` : ""}>${(r.cells || r).map((c, i) => `<td${a(i)}>${c}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table></div>`;
+}
+
+/* -------------------------------------------------------------- charts */
+
+const niceStep = (span, ticks) => {
+  const raw = span / Math.max(1, ticks);
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const norm = raw / mag;
+  return (norm >= 5 ? 10 : norm >= 2 ? 5 : norm >= 1 ? 2 : 1) * mag;
+};
+
+/** Evenly spaced round numbers covering [lo, hi]. */
+export function ticks(lo, hi, n = 5) {
+  if (!(hi > lo)) return [lo];
+  const step = niceStep(hi - lo, n);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(round(v, 10));
+  return out;
+}
+
+/**
+ * A line chart as an SVG string. Series are drawn in order, so put the one
+ * that matters last. Styling lives in plays.css: .pc-* classes and the
+ * page's --c colour.
+ *
+ *   series: [{ name, points: [[x, y], ...], tone: "c"|"ink"|"muted"|"ok"|"bad"|"warn", dash, width, dots, label }]
+ *   bands:  [{ y0, y1, label, tone }]   horizontal ranges, for benchmarks
+ *   vlines: [{ x, label, tone }]        vertical markers
+ *   marks:  [{ x, y, label, tone }]     labelled points
+ */
+export function lineChart({ series = [], bands = [], vlines = [], marks = [], xLabel = "", yLabel = "", xFmt = (v) => fmt(v), yFmt = (v) => fmt(v), xDomain, yDomain, w = 640, h = 320, xTicks = 6, yTicks = 5, title = "" }) {
+  const pad = { l: 52, r: 18, t: 16, b: 40 };
+  const all = series.flatMap((s) => s.points);
+  const xs = all.map((p) => p[0]);
+  const ys = all.map((p) => p[1]).concat(bands.flatMap((b) => [b.y0, b.y1]));
+  const [x0, x1] = xDomain || [Math.min(...xs), Math.max(...xs)];
+  let [y0, y1] = yDomain || [Math.min(0, ...ys), Math.max(...ys)];
+  if (!yDomain) {
+    const yt = ticks(y0, y1, yTicks);
+    y1 = Math.max(y1, yt[yt.length - 1]);
+  }
+  const X = (v) => pad.l + ((v - x0) / (x1 - x0 || 1)) * (w - pad.l - pad.r);
+  const Y = (v) => h - pad.b - ((v - y0) / (y1 - y0 || 1)) * (h - pad.t - pad.b);
+  const yt = ticks(y0, y1, yTicks);
+  const xt = ticks(x0, x1, xTicks).filter((v) => v >= x0 && v <= x1);
+  const path = (pts) => pts.filter((p) => Number.isFinite(p[1])).map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  return `<svg class="pc" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title || yLabel)}" preserveAspectRatio="xMidYMid meet">
+    ${bands.map((b) => `<rect class="pc-band t-${b.tone || "muted"}" x="${pad.l}" y="${Y(b.y1).toFixed(1)}" width="${w - pad.l - pad.r}" height="${Math.max(1, Y(b.y0) - Y(b.y1)).toFixed(1)}"/>${b.label ? `<text class="pc-band-l t-${b.tone || "muted"}" x="${w - pad.r - 6}" y="${(Y(b.y1) + 13).toFixed(1)}" text-anchor="end">${esc(b.label)}</text>` : ""}`).join("")}
+    ${yt.map((v) => `<line class="pc-grid" x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="pc-tick" x="${pad.l - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${esc(yFmt(v))}</text>`).join("")}
+    ${xt.map((v) => `<text class="pc-tick" x="${X(v).toFixed(1)}" y="${h - pad.b + 18}" text-anchor="middle">${esc(xFmt(v))}</text>`).join("")}
+    <line class="pc-axis" x1="${pad.l}" x2="${w - pad.r}" y1="${Y(y0).toFixed(1)}" y2="${Y(y0).toFixed(1)}"/>
+    ${vlines.map((v) => `<line class="pc-vline t-${v.tone || "ink"}" x1="${X(v.x).toFixed(1)}" x2="${X(v.x).toFixed(1)}" y1="${pad.t}" y2="${h - pad.b}"/>${v.label ? `<text class="pc-vline-l t-${v.tone || "ink"}" x="${(X(v.x) + 5).toFixed(1)}" y="${pad.t + 11}">${esc(v.label)}</text>` : ""}`).join("")}
+    ${series
+      .map(
+        (s) => `<path class="pc-line t-${s.tone || "c"}${s.dash ? " dash" : ""}" d="${path(s.points)}" style="stroke-width:${s.width || 2.5}"/>
+      ${s.dots ? s.points.filter((p) => Number.isFinite(p[1])).map((p) => `<circle class="pc-dot t-${s.tone || "c"}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.2"/>`).join("") : ""}
+      ${s.label ? (() => { const last = s.points.filter((p) => Number.isFinite(p[1])).at(-1); return last ? `<text class="pc-series-l t-${s.tone || "c"}" x="${(X(last[0]) - 4).toFixed(1)}" y="${(Y(last[1]) - 8).toFixed(1)}" text-anchor="end">${esc(s.label)}</text>` : ""; })() : ""}`
+      )
+      .join("")}
+    ${marks.map((m) => `<circle class="pc-mark t-${m.tone || "ink"}" cx="${X(m.x).toFixed(1)}" cy="${Y(m.y).toFixed(1)}" r="5"/>${m.label ? `<text class="pc-mark-l t-${m.tone || "ink"}" x="${(X(m.x) + 9).toFixed(1)}" y="${(Y(m.y) - 9).toFixed(1)}">${esc(m.label)}</text>` : ""}`).join("")}
+    ${xLabel ? `<text class="pc-label" x="${(pad.l + (w - pad.r)) / 2}" y="${h - 6}" text-anchor="middle">${esc(xLabel)}</text>` : ""}
+    ${yLabel ? `<text class="pc-label" x="12" y="${pad.t + 2}" text-anchor="start">${esc(yLabel)}</text>` : ""}
+  </svg>`;
+}
+
+/**
+ * Horizontal bars, one row per item, with an optional range per bar.
+ *   rows: [{ label, value, lo, hi, tone, note }]
+ */
+export function barRows(rows, { max, fmtV = (v) => fmt(v, 1), zero = 0 } = {}) {
+  const vals = rows.flatMap((r) => [r.value, r.hi ?? r.value, r.lo ?? r.value]).filter(Number.isFinite);
+  const hi = max ?? Math.max(...vals.map(Math.abs), 1e-9);
+  const lo = Math.min(zero, ...vals);
+  const span = Math.max(hi, ...vals) - lo || 1;
+  const at = (v) => ((v - lo) / span) * 100;
+  return `<div class="pbars">${rows
+    .map((r) => {
+      const a = at(Math.min(zero, r.value));
+      const b = at(Math.max(zero, r.value));
+      return `<div class="pbar t-${r.tone || "c"}">
+        <span class="pbar-l">${r.label}</span>
+        <span class="pbar-track"><i style="left:${a.toFixed(2)}%;width:${Math.max(0.6, b - a).toFixed(2)}%"></i>${
+          Number.isFinite(r.lo) && Number.isFinite(r.hi) ? `<em style="left:${at(r.lo).toFixed(2)}%;width:${Math.max(0.4, at(r.hi) - at(r.lo)).toFixed(2)}%"></em>` : ""
+        }${lo < zero ? `<b style="left:${at(zero).toFixed(2)}%"></b>` : ""}</span>
+        <span class="pbar-v">${fmtV(r.value)}${r.note ? `<small>${r.note}</small>` : ""}</span>
+      </div>`;
+    })
+    .join("")}</div>`;
+}
+
+/** The big numbers at the top of a result. stats: [{ k, v, sub, tone }] */
+export function statRow(stats) {
+  return `<div class="pstats">${stats
+    .map((s) => `<div class="pstat${s.tone ? ` t-${s.tone}` : ""}"><span>${s.k}</span><b>${s.v}</b>${s.sub ? `<small>${s.sub}</small>` : ""}</div>`)
+    .join("")}</div>`;
+}
+
+/** The one sentence a tool ends on. tone: ok, warn, bad or c. */
+export const verdict = (text, tone = "c", label = "The read") => `<div class="pverdict t-${tone}"><span>${esc(label)}</span><p>${text}</p></div>`;
+
+/** A short list of things to watch, each a line of HTML. */
+export const notes = (items, label = "Watch for") =>
+  items.length ? `<div class="pnotes"><span>${esc(label)}</span><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></div>` : "";
+
+/* ------------------------------------------------------------- browser */
+
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }
+}
+
+export function download(name, text, type = "text/csv") {
+  const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const debounce = (fn, ms = 180) => {
+  let t = 0;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), ms);
+  };
+};
+
+/** The example data a play page carries, keyed by case id. */
+export function pageData(root) {
+  const el = root.querySelector("[data-play-data]") || document.querySelector("[data-play-data]");
+  try {
+    return el ? JSON.parse(el.textContent) : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * The workbench every play uses.
+ *
+ *   mountWorkbench(root, {
+ *     data,                 { [caseId]: { label, text, ...extra } }  examples, from the page
+ *     cases,                [{ id, label }]  the order of the tabs
+ *     inputLabel,           what the box holds ("Cohort table, as CSV")
+ *     inputHelp,            one line under the box
+ *     template,             { name, text }  the blank file a reader downloads
+ *     controls(state),      optional HTML for extra inputs (sliders, selects) above the box
+ *     readControls(form),   reads those inputs into an object
+ *     parse(text, extra),   text to a model; throw an Error with a plain message on bad input
+ *     compute(model, opts), the pure arithmetic
+ *     render(result, opts), HTML for the output side
+ *     summary(result),      plain text for "Copy the result"
+ *   })
+ */
+export function mountWorkbench(root, spec) {
+  const data = spec.data || {};
+  const cases = (spec.cases || Object.keys(data).map((id) => ({ id, label: data[id].label || id }))).filter((c) => data[c.id]);
+  const first = cases[0]?.id || "";
+  let current = first;
+  let last = null;
+
+  root.classList.add("pwb");
+  root.innerHTML = `
+    <div class="pwb-in">
+      <div class="pwb-side">
+        <div class="pwb-cases" role="tablist" aria-label="Start from a case">
+          ${cases.map((c) => `<button type="button" role="tab" data-pcase="${esc(c.id)}" aria-selected="${c.id === first}">${esc(c.label)}</button>`).join("")}
+          <button type="button" role="tab" data-pcase="own" aria-selected="false">Your data</button>
+        </div>
+        <p class="pwb-brief" data-pbrief></p>
+        <form class="pwb-controls" data-pcontrols onsubmit="return false"></form>
+        <label class="pwb-box"${spec.box === false ? " hidden" : ""}>
+          <span>${esc(spec.inputLabel || "Data")}</span>
+          <textarea data-pinput spellcheck="false" rows="${spec.rows || 9}"></textarea>
+        </label>
+        ${spec.inputHelp ? `<p class="pwb-help">${spec.inputHelp}</p>` : ""}
+        <div class="pwb-actions">
+          ${spec.template ? `<button type="button" class="pbtn ghost" data-ptemplate>Download the template</button>` : ""}
+          <button type="button" class="pbtn ghost" data-preset-data>Reset the example</button>
+        </div>
+        <p class="pwb-error" data-perror role="alert" hidden></p>
+      </div>
+      <div class="pwb-out" aria-live="polite">
+        <div data-pout></div>
+        <div class="pwb-out-foot">
+          <button type="button" class="pbtn" data-pcopy><span>Copy the result</span></button>
+          <span class="pwb-fine">Runs in your browser. Nothing you paste leaves this page.</span>
+        </div>
+      </div>
+    </div>`;
+
+  const $ = (s) => root.querySelector(s);
+  const input = $("[data-pinput]");
+  const out = $("[data-pout]");
+  const err = $("[data-perror]");
+  const brief = $("[data-pbrief]");
+  const controls = $("[data-pcontrols]");
+
+  const extra = () => (spec.readControls ? spec.readControls(controls) : {});
+
+  function setControls(values) {
+    if (!spec.controls) {
+      controls.hidden = true;
+      return;
+    }
+    controls.innerHTML = spec.controls(values || {});
+    controls.hidden = false;
+  }
+
+  function run() {
+    try {
+      const opts = extra();
+      const model = spec.parse(input.value, opts);
+      const result = spec.compute(model, opts);
+      last = result;
+      out.innerHTML = spec.render(result, opts);
+      err.hidden = true;
+      root.classList.remove("has-error");
+      spec.after?.(out, result, opts);
+    } catch (e) {
+      err.textContent = e?.message || String(e);
+      err.hidden = false;
+      root.classList.add("has-error");
+    }
+  }
+  const later = debounce(run);
+
+  function pick(id) {
+    current = id;
+    root.querySelectorAll("[data-pcase]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pcase === id)));
+    if (id === "own") {
+      brief.textContent = spec.ownBrief || "Paste your own data in the same shape as the template. Spreadsheet copies work too.";
+      input.value = spec.template ? spec.template.text : "";
+      setControls(spec.ownControls || data[first]?.controls);
+    } else {
+      const d = data[id];
+      brief.innerHTML = d?.brief ? esc(d.brief) : "";
+      input.value = d?.text || "";
+      setControls(d?.controls);
+    }
+    run();
+  }
+
+  root.addEventListener("click", async (ev) => {
+    const c = ev.target.closest("[data-pcase]");
+    if (c) return pick(c.dataset.pcase);
+    if (ev.target.closest("[data-ptemplate]") && spec.template) return download(spec.template.name, spec.template.text);
+    if (ev.target.closest("[data-preset-data]")) return pick(current === "own" ? first : current);
+    const cp = ev.target.closest("[data-pcopy]");
+    if (cp && last) {
+      const ok = await copyText(spec.summary ? spec.summary(last, extra()) : out.innerText);
+      const label = cp.querySelector("span");
+      label.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(() => (label.textContent = "Copy the result"), 1400);
+    }
+  });
+  input.addEventListener("input", later);
+  controls.addEventListener("input", later);
+  controls.addEventListener("change", run);
+
+  pick(first || "own");
+  return { run, pick, get result() { return last; } };
+}
+
+/** A labelled number input for a workbench's controls. */
+export const field = (name, label, value, { step = "any", min = "", max = "", suffix = "", hint = "" } = {}) =>
+  `<label class="pf"><span>${esc(label)}</span><span class="pf-in"><input type="number" name="${esc(name)}" value="${esc(value)}" step="${step}"${min !== "" ? ` min="${min}"` : ""}${max !== "" ? ` max="${max}"` : ""}>${suffix ? `<em>${esc(suffix)}</em>` : ""}</span>${hint ? `<small>${esc(hint)}</small>` : ""}</label>`;
+
+/** A labelled select for a workbench's controls. options: [[value, label]] */
+export const select = (name, label, value, options) =>
+  `<label class="pf"><span>${esc(label)}</span><span class="pf-in"><select name="${esc(name)}">${options.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(value) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></span></label>`;
+
+/** Reads every named input in a form into numbers where they parse, strings otherwise. */
+export function formValues(form) {
+  const out = {};
+  for (const el of form.querySelectorAll("[name]")) {
+    const v = el.value;
+    out[el.name] = el.type === "number" ? num(v) : v;
+  }
+  return out;
+}

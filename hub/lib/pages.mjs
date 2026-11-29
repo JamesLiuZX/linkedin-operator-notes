@@ -13,6 +13,7 @@ import {
 import { catches } from "./catches.mjs";
 import * as more from "./pages-more.mjs";
 import * as casePages from "./pages-cases.mjs";
+import * as playPages from "./pages-plays.mjs";
 
 const live = (ctx) => ctx.workflows.filter((w) => w.status !== "planned");
 const planned = (ctx) => ctx.workflows.filter((w) => w.status === "planned");
@@ -31,19 +32,49 @@ function home(ctx) {
   const latest = ctx.issues[0];
   const caught = catches(ctx, ctx.root);
 
+  const plays = ctx.plays || [];
+  const playOf = (slug) => plays.find((p) => p.slug === slug);
+  // The router: what a visitor needs to get done, and the page that does it.
+  const jobs = [
+    ["Find out why users leave", "retention-curve", "play"],
+    ["Find the action that makes people stay", "aha-moment", "play"],
+    ["Decide what to build next", "backlog-ranking", "play"],
+    ["Write a PRD that gets a decision", "decision-prd", "wf"],
+    ["Show the change before it is built", "flagged-prototype", "wf"],
+    ["Plan an A/B test", "test-plan", "play"],
+    ["Read an A/B test result", "experiment-readout", "wf"],
+    ["Set a price", "price-range", "play"],
+    ["Turn interviews into findings", "interview-synthesis", "wf"],
+    ["Write a strategy that makes choices", "strategy-page", "play"],
+  ].filter(([, slug, kind]) => (kind === "play" ? playOf(slug) : ctx.workflow(slug)));
+
   const body = `
   <section class="hero wrap">
-    <p class="hero-kicker rise"><i></i>Free. ${word(flows.length)} skills, ${word(ctx.cases.length).toLowerCase()} worked cases, ${outputs} finished outputs you can open.</p>
-    <h1 class="hero-h rise" style="--i:1">AI workflows that <span class="hl-draw" data-hl><span class="hl">show their work.</span></span></h1>
+    <p class="hero-kicker rise"><i></i>Free for product managers. ${plays.length ? `${word(plays.length)} ${plays.length === 1 ? "play" : "plays"} with working tools, ` : ""}${word(flows.length).toLowerCase()} AI workflows, ${word(ctx.cases.length).toLowerCase()} worked cases.</p>
+    <h1 class="hero-h rise" style="--i:1">Make product calls <span class="hl-draw" data-hl><span class="hl">you can defend.</span></span></h1>
     <div class="hero-row rise" style="--i:2">
-      <p class="hero-sub">${word(flows.length)} agent skills for product, research, data and strategy people. Each one runs in front of you, hands you the finished output to open, and has to pass its own checks before it calls the job done.</p>
+      <p class="hero-sub">The product manager's craft as plays you can run: retention, activation, pricing, prioritisation and test design, each with a tool that does the maths. Then AI workflows that draft the documents and check their own work before you see them.</p>
       <div class="hero-side">
         <div class="hero-cta">
-          <a class="btn" href="${u("/skills/")}">Install the skills ${ICON.arrow}</a>
-          <a class="btn ghost" href="#workflows">See all ${word(flows.length).toLowerCase()}</a>
+          <a class="btn" href="${u("/toolkit/")}">${ICON.download}Get the free toolkit</a>
+          <a class="btn ghost" href="#jobs">Start with a problem</a>
         </div>
-        <p class="hero-fine">Works in Claude Code, the Claude app, Cursor, Codex and Gemini CLI.</p>
+        <p class="hero-fine">By <a href="${u("/about/")}">James Liu</a>, a trading and AI product manager who ships with agents every day.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap jobs rise" style="--i:3" id="jobs" aria-labelledby="jobs-h">
+    <h2 id="jobs-h" class="jobs-h">What do you need to get done this week?</h2>
+    <div class="jobs-grid">
+      ${jobs
+        .map(([label, slug, kind]) => {
+          const item = kind === "play" ? playOf(slug) : ctx.workflow(slug);
+          const href = kind === "play" ? u(`/playbook/${slug}/`) : u(`/workflows/${slug}/`);
+          const tag = kind === "play" ? `Play ${nn(item.order)} · ${item.toolName || "tool"}` : `AI workflow · ${item.short || item.title}`;
+          return `<a class="job" href="${href}" data-wf="${esc(kind === "play" ? item.color || "" : slug)}"><span class="job-t">${esc(label)}</span><span class="job-k">${esc(tag)}</span>${ICON.arrow}</a>`;
+        })
+        .join("")}
     </div>
   </section>
 
@@ -77,6 +108,22 @@ function home(ctx) {
       </div>
     </div>
   </section>
+
+  ${
+    plays.length
+      ? `<section class="section wrap home-plays" id="playbook" aria-labelledby="pb-h">
+    <div class="section-head">
+      <div>
+        <span class="label">The playbook</span>
+        <h2 id="pb-h">${word(plays.length)} plays from the craft. <span class="hl-draw" data-hl><span class="hl">Each one does the maths.</span></span></h2>
+        <p>The things a senior product manager knows how to do, written as steps you can run this week, with the mistakes people make and a free tool that works on a worked case or on your own spreadsheet.</p>
+      </div>
+      <a class="btn ghost" href="${u("/playbook/")}">See the playbook ${ICON.arrow}</a>
+    </div>
+    <div class="playcards">${plays.map((p, i) => playPages.playCard(ctx, p, i)).join("")}</div>
+  </section>`
+      : ""
+  }
 
   <section class="section wrap" id="workflows" aria-labelledby="wf-h">
     <div class="section-head">
@@ -136,6 +183,21 @@ function home(ctx) {
       </a>`
         )
         .join("")}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="who-h">
+    <div class="who">
+      <div class="who-mark" aria-hidden="true">JL</div>
+      <div class="who-copy">
+        <span class="label">Who makes this</span>
+        <h2 id="who-h">A product manager, writing down what works.</h2>
+        <p>I am James Liu. I build trading and AI products, and I use AI agents for real product work every day. This handbook is the part I can share: the plays I reach for, the workflows I trust, and the checks that caught the mistakes. Every company in the examples is invented, so nothing here comes from an employer.</p>
+        <div class="who-cta">
+          <a class="btn" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}Follow on LinkedIn</a>
+          <a class="btn ghost" href="${repoUrl()}" target="_blank" rel="noopener">${ICON.github}Star the skills on GitHub</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -438,6 +500,7 @@ function workflowPage(ctx, w) {
 
 export async function all(ctx) {
   const out = [home(ctx), workflowsIndex(ctx)];
+  out.push(...playPages.pages(ctx));
   for (const w of live(ctx)) out.push(workflowPage(ctx, w));
   out.push(...(await casePages.all(ctx)));
   out.push(...(await more.all(ctx)));
@@ -445,7 +508,7 @@ export async function all(ctx) {
 }
 
 export async function files(ctx) {
-  return more.files(ctx);
+  return [...(await more.files(ctx)), ...playPages.files(ctx)];
 }
 
 export { repoSlug };

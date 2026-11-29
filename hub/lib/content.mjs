@@ -89,6 +89,36 @@ export async function loadWorkflows(root, caseOrder = []) {
   return out.sort((a, b) => (a.order || 99) - (b.order || 99));
 }
 
+/**
+ * The playbook: hub/content/plays/<slug>/meta.json + page.md, and the example
+ * data each tool starts from. A case's data is either `text` in meta.json or a
+ * file, data/<case>.csv (or .txt), beside it.
+ */
+export async function loadPlays(root) {
+  const dir = join(root, "hub", "content", "plays");
+  const out = [];
+  for (const slug of await ls(dir)) {
+    const metaFile = join(dir, slug, "meta.json");
+    if (!existsSync(metaFile)) continue;
+    const meta = JSON.parse(await readFile(metaFile, "utf8"));
+    const pageFile = join(dir, slug, "page.md");
+    const md = existsSync(pageFile) ? await readFile(pageFile, "utf8") : "";
+    const data = {};
+    for (const [id, c] of Object.entries(meta.cases || {})) {
+      let text = c.text || "";
+      for (const ext of [".csv", ".txt", ".md"]) {
+        const f = join(dir, slug, "data", `${id}${ext}`);
+        if (!text && existsSync(f)) text = (await readFile(f, "utf8")).trim();
+      }
+      data[id] = { ...c, text };
+    }
+    const tplFile = meta.template ? join(dir, slug, "data", meta.template) : null;
+    const template = tplFile && existsSync(tplFile) ? { name: meta.template, text: (await readFile(tplFile, "utf8")).trim() } : null;
+    out.push({ ...meta, slug, md, sections: sections(md), data, template });
+  }
+  return out.sort((a, b) => (a.order || 99) - (b.order || 99));
+}
+
 export async function loadGuides(root) {
   const dir = join(root, "hub", "content", "guides");
   const out = [];

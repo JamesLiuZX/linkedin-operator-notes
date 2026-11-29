@@ -33,7 +33,8 @@ affects them. Four minutes. No hype.
 | 03 | Three things | `things` | Exactly three. Each has what happened, why it matters, the catch and a source |
 | 04 | One tip | `tip` | A habit that makes agent output easier to trust. Under 60 words |
 | 05 | One number | `number` | One sourced figure, with what it is a share of |
-| 06 | Changelog | `changelog` | What changed in the skills since the last issue. Omit when nothing did |
+| 06 | From the playbook | `play` | One play: `{ "slug": "<play>", "line": "one sentence on why this week" }`. Rotate through `hub/content/plays/` so each play is featured before any repeats; prefer a play added since the last issue |
+| 07 | Changelog | `changelog` | What changed in the skills or the playbook since the last issue. Omit when nothing did |
 
 ## 1. Choose the workflow
 
@@ -72,6 +73,14 @@ Take them from the AI digest editions published since the last issue
   workflow of the week. Add a row to "AI Workflow Handbook receipts" in
   `research/SOURCES.md`. If you cannot find one you can source, leave
   `number` out. Never estimate.
+
+## 3b. Pick the play
+
+Every issue carries one play from the playbook (`hub/content/plays/`).
+
+1. If a play was added since the last issue (its folder is newer than the last issue's date in `git log`), feature it.
+2. Otherwise feature the play that has gone longest without one. Read the earlier issues' `play.slug`.
+3. `line` is one sentence on why a product team would run it this week. No number unless it is on the play's own page.
 
 ## 4. Title, preheader, hook
 
@@ -161,7 +170,11 @@ anything other than `live`.
 1. Create a free account at kit.com (the Newsletter plan) and verify the
    sender address.
 2. Create a form. Keep the confirmation email on: that is the double opt-in.
-3. In the form's Embed tab choose HTML and copy the address inside
+3. Turn on the form's incentive email and set its download to the toolkit,
+   `https://jamesliuzx.github.io/linkedin-operator-notes/playbook/pm-toolkit.zip`.
+   The site's capture blocks promise "the toolkit arrives by email" once the
+   form is live. Turn on Free Recommendations too (Grow, Creator Network).
+   In the form's Embed tab choose HTML and copy the address inside
    `<form action="...">`. Put it in a new file, `hub/subscribe.json`:
 
    ```json
@@ -176,8 +189,8 @@ anything other than `live`.
 6. When it looks right, add the repository variable `KIT_SEND` with the value
    `live`.
 
-Until step 3 is done the subscribe blocks offer the feed and a LinkedIn
-follow, and say that email delivery opens soon.
+Until step 3 is done the capture blocks offer the toolkit as a straight
+download and a LinkedIn follow, and the toolkit page says no sign-up is needed.
 
 ## Hard rules
 

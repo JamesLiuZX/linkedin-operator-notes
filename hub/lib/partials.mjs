@@ -196,27 +196,32 @@ export function tile(ctx, w, i = 0, { wide = false } = {}) {
   </a>`;
 }
 
-export function subscribe(ctx, { compact = false } = {}) {
+/**
+ * The one capture block. With a Kit form address in hub/subscribe.json it is
+ * an email field (the form's incentive email delivers the toolkit). Without
+ * one it offers the toolkit as a straight download and a LinkedIn follow, so
+ * no page ever points at a form that does not exist.
+ */
+export function subscribe(ctx, { compact = false, id = "subscribe" } = {}) {
   const w = SITE.weekly;
+  const kit = ctx.url("/toolkit/");
   const form = w.formAction
     ? `<form class="sub-form" action="${esc(w.formAction)}" method="post" target="_blank">
-         <label class="sr" for="sub-email">Email address</label>
-         <input id="sub-email" type="email" name="${esc(w.formEmailField)}" placeholder="you@work.com" autocomplete="email" required>
-         <button class="btn hi" type="submit">Subscribe</button>
+         <label class="sr" for="${id}-email">Email address</label>
+         <input id="${id}-email" type="email" name="${esc(w.formEmailField)}" placeholder="you@work.com" autocomplete="email" required>
+         <button class="btn hi" type="submit">Send me the toolkit</button>
        </form>
-       <p class="sub-fine">One email a week. Unsubscribe in one click.</p>`
-    : w.subscribeUrl
-      ? `<a class="btn hi" href="${esc(w.subscribeUrl)}" target="_blank" rel="noopener">Subscribe by email</a>`
-      : `<div class="sub-alt">
-           <a class="btn hi" href="${ctx.url("/feed.xml")}">${ICON.rss}Follow the feed</a>
-           <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}Follow on LinkedIn</a>
-         </div>
-         <p class="sub-fine">Email delivery opens soon. Until then each issue is published here, in the feed and on LinkedIn.</p>`;
+       <p class="sub-fine">The toolkit arrives by email, then one new play or workflow every Tuesday. Unsubscribe in one click.</p>`
+    : `<div class="sub-alt">
+         <a class="btn hi" href="${kit}">${ICON.download}Get the free toolkit</a>
+         <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}Follow on LinkedIn</a>
+       </div>
+       <p class="sub-fine">Every template, checklist, prompt and skill, free. New issues go up here and on LinkedIn every Tuesday, and there is a <a href="${ctx.url("/feed.xml")}">feed</a> for readers.</p>`;
   return `
-  <section class="sub${compact ? " compact" : ""}" id="subscribe" aria-labelledby="sub-h">
+  <section class="sub${compact ? " compact" : ""}" id="${id}" aria-labelledby="${id}-h">
     <div class="sub-copy">
       <span class="label">${esc(w.name)}</span>
-      <h2 id="sub-h">${hl("One working workflow, *every Tuesday*.")}</h2>
+      <h2 id="${id}-h">${hl("Get the toolkit. Then *one new play a week*.")}</h2>
       <p>${esc(w.promise)}</p>
     </div>
     <div class="sub-action">${form}</div>

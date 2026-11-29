@@ -44,7 +44,7 @@ export const SITE = {
 
   weekly: {
     name: "The Weekly Run",
-    promise: "One working AI workflow, one demo and the three changes that matter to people who ship products. Every Tuesday, about four minutes.",
+    promise: "One play or AI workflow you can run that week, the three AI changes that matter to people who ship products, and one tip. Every Tuesday, about four minutes.",
     // Filled from hub/subscribe.json once a sending account exists (see
     // NEWSLETTER.md). Until then the subscribe block offers the feed and a
     // LinkedIn follow.

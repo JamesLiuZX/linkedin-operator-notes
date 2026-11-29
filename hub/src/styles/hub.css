@@ -16,3 +16,13 @@
 @import "./artifacts/premortem.css";
 @import "./demos.css";
 @import "./media.css";
+@import "./plays.css";
+@import "./plays/strategy-page.css";
+@import "./plays/metric-tree.css";
+@import "./plays/interview-questions.css";
+@import "./plays/aha-moment.css";
+@import "./plays/retention-curve.css";
+@import "./plays/growth-loop.css";
+@import "./plays/price-range.css";
+@import "./plays/backlog-ranking.css";
+@import "./plays/test-plan.css";

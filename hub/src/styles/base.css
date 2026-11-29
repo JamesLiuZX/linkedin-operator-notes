@@ -555,9 +555,16 @@ button.chip:hover {
   }
 
   .kbd-btn span,
-  .kbd-btn kbd,
-  .nav-end .btn {
+  .kbd-btn kbd {
     display: none;
+  }
+
+  /* The one action stays in reach on a phone. */
+  .nav-end .btn.sm {
+    min-height: 38px;
+    padding: 0 0.85rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
   }
 
   .kbd-btn {
@@ -994,4 +1001,11 @@ button.chip:hover {
 /* Hidden means hidden, whatever display a class sets. */
 [hidden] {
   display: none !important;
+}
+
+/* On the narrowest phones the mark stands in for the name, so the menu and the one action both fit. */
+@media (max-width: 430px) {
+  .nav .brand span {
+    display: none;
+  }
 }

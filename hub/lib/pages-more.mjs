@@ -264,8 +264,10 @@ function issuePage(ctx, issue) {
     (issue.things || []).length > 0 && ["things", "Three things"],
     issue.tip && ["tip", "One tip"],
     issue.number && ["number", "One number"],
+    issue.play && ["play", "From the playbook"],
     (issue.changelog || []).length > 0 && ["changelog", "Changelog"],
   ].filter(Boolean);
+  const play = issue.play ? (ctx.plays || []).find((p) => p.slug === issue.play.slug) : null;
 
   const body = `
   <article class="iss"${w ? ` data-wf="${esc(w.slug)}"` : ""}>
@@ -361,6 +363,15 @@ function issuePage(ctx, issue) {
         }
 
         ${
+          play
+            ? `<section id="play" class="iss-sec">
+          <p class="label">From the playbook</p>
+          <a class="pb-hand" data-wf="${esc(play.color || "")}" href="${u(`/playbook/${play.slug}/`)}"><span>Play ${String(play.order).padStart(2, "0")} · ${esc(play.domain)}</span><b>${esc(play.title)}</b><small>${esc(issue.play.line || play.promise)}</small>${ICON.arrow}</a>
+        </section>`
+            : ""
+        }
+
+        ${
           (issue.changelog || []).length
             ? `<section id="changelog" class="iss-sec">
           <p class="label">Changelog</p>
@@ -414,11 +425,13 @@ function guidePage(ctx, g) {
   const others = ctx.guides.filter((x) => x.slug !== g.slug && x !== next);
   const toc = [];
   const seen = new Set(["main", "subscribe"]);
-  const html = ctx
-    .md(g.body)
+  // Fill the slots before Markdown runs, so a slot inside a link's address is filled too.
+  const filled = String(g.body)
     .replaceAll("{{repo}}", repoSlug())
     .replaceAll("{{plugin}}", SITE.plugin)
-    .replaceAll("{{marketplace}}", SITE.marketplace)
+    .replaceAll("{{marketplace}}", SITE.marketplace);
+  const html = ctx
+    .md(filled)
     .replace(/href="\/(?!\/)/g, `href="${u("/")}`)
     // Give every section heading an anchor, and lift a leading "1." into a badge.
     .replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
@@ -798,17 +811,21 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
 - Source: ${repoUrl(SITE.repo.skillsDir)}
 
 ## More
-- [The running case](${ctx.abs("/case/")}): one fictional company followed through every workflow.
+- [The playbook](${ctx.abs("/playbook/")}): plays from the product manager's craft, each with a free tool that does the arithmetic.
+- [The three cases](${ctx.abs("/cases/")}): three fictional companies, each followed through every workflow.
 - [${SITE.weekly.name}](${ctx.abs("/weekly/")}): the weekly issue. Feed: ${ctx.abs("/feed.xml")}
 `,
   });
 
   const search = [
+    ...(ctx.plays || []).map((p) => ({ t: p.title, p: `/playbook/${p.slug}/`, k: `Play ${String(p.order).padStart(2, "0")}`, d: p.promise, x: [p.domain, p.toolName || ""].join(" ") })),
     ...flows.map((w) => ({ t: w.title, p: `/workflows/${w.slug}/`, k: "Workflow", d: w.promise, x: [w.skill, ...(w.roles || []), stageOf(w.stage).title].join(" ") })),
     ...ctx.guides.map((g) => ({ t: g.title, p: `/guides/${g.slug}/`, k: "Guide", d: g.summary || "" })),
     ...ctx.issues.map((i) => ({ t: i.title, p: `/weekly/${i.slug}/`, k: `Issue ${i.n}`, d: i.hook || "" })),
+    { t: "The playbook", p: "/playbook/", k: "Page", d: "Plays from the product manager's craft, each with a tool that does the math." },
     { t: "Install the skills", p: "/skills/", k: "Page", d: "Every way to install the pack." },
-    { t: "The running case", p: "/case/", k: "Page", d: "One fictional company, six workflows." },
+    { t: "The three cases", p: "/cases/", k: "Page", d: "Three fictional companies, each followed through all six workflows." },
+    { t: "The PM toolkit", p: "/toolkit/", k: "Page", d: "Every template, checklist, prompt and skill in one free download." },
     { t: SITE.weekly.name, p: "/weekly/", k: "Page", d: SITE.weekly.promise },
     { t: "About", p: "/about/", k: "Page", d: "Why this exists and who makes it." },
     { t: "Changelog", p: "/changelog/", k: "Page", d: "What changed, and when." },
@@ -830,6 +847,7 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
   out.push({
     path: "/feed.xml",
     contents: `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="${ctx.url("/feed.xsl")}"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${esc(SITE.weekly.name)} · ${esc(SITE.name)}</title>
@@ -840,6 +858,41 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
 ${items}
   </channel>
 </rss>
+`,
+  });
+
+  // A browser that opens the feed gets a readable page instead of raw XML.
+  out.push({
+    path: "/feed.xsl",
+    contents: `<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="html" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/">
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title><xsl:value-of select="rss/channel/title"/></title>
+<style>
+body{margin:0;background:#fff;color:#0c0c0b;font:17px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:3rem 1.25rem}
+.note{padding:1rem 1.2rem;border-radius:16px;background:#f1ffb8;color:#141a00}
+.note code{font:600 .9em ui-monospace,Menlo,monospace}
+h1{font-size:2.4rem;line-height:1;letter-spacing:-.04em;margin:2rem 0 .5rem}
+.item{padding:1.25rem 0;border-top:1px solid #e3e3db}
+.item a{color:#0c0c0b;font-weight:700;font-size:1.25rem;text-decoration:none}
+.item a:hover{text-decoration:underline}
+.date{color:#77776f;font-size:.9rem}
+a.back{color:#0c0c0b}
+</style></head>
+<body><main>
+<p class="note">This is a feed. Paste <code>${ctx.abs("/feed.xml")}</code> into a feed reader to get every issue, or <a class="back" href="${ctx.url("/weekly/")}">read them on the site</a>.</p>
+<h1><xsl:value-of select="rss/channel/title"/></h1>
+<p><xsl:value-of select="rss/channel/description"/></p>
+<xsl:for-each select="rss/channel/item">
+<div class="item"><a><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute><xsl:value-of select="title"/></a>
+<div class="date"><xsl:value-of select="pubDate"/></div><p><xsl:value-of select="description"/></p></div>
+</xsl:for-each>
+</main></body></html>
+</xsl:template>
+</xsl:stylesheet>
 `,
   });
 

@@ -40,6 +40,7 @@ export const MARK = `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true">${
 const FAVICON = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${MARK_BODY}</svg>`);
 
 const NAV = [
+  ["/playbook/", "Playbook"],
   ["/workflows/", "Workflows"],
   ["/cases/", "Cases"],
   ["/skills/", "Skills"],
@@ -98,7 +99,7 @@ ${p.head || ""}
     <div class="nav-end">
       <button class="kbd-btn" type="button" data-cmdk-open aria-label="Search the handbook">${ICON.search}<span>Search</span><kbd>⌘K</kbd></button>
       <a class="icon-btn" href="${repoUrl()}" target="_blank" rel="noopener" aria-label="The skills on GitHub">${ICON.github}</a>
-      <a class="btn sm" href="${ctx.url("/weekly/")}#subscribe">Subscribe</a>
+      <a class="btn sm" href="${ctx.url("/toolkit/")}">Free toolkit</a>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false">${ICON.menu}</button>
     </div>
   </div>
@@ -152,6 +153,7 @@ ${p.body}
 </footer>
 <div data-cmdk hidden></div>
 <script type="module" src="${ctx.url(ctx.assets.js)}"></script>
+${(p.scripts || []).filter(Boolean).map((src) => `<script type="module" src="${ctx.url(src)}"></script>`).join("\n")}
 </body>
 </html>
 `;
