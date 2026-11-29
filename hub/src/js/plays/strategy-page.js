@@ -580,7 +580,7 @@ function listOf(items, last = "and") {
 const cap1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 const titleOf = (key) => SECTIONS.find((s) => s.key === key)?.title || "";
-const quoteName = (s) => `“${s}”`;
+const quoteName = (s) => `"${s}"`;
 /** A label as the start of a sentence: a full stop, unless it already ends in one or a question mark. */
 const stop = (s) => (/[.?!]$/.test(s) ? s : `${s}.`);
 
@@ -621,8 +621,8 @@ function verdictText(r) {
     tone = "warn";
     const labels = [...new Set(r.findings.filter((f) => f.severity === "bad").map((f) => f.label.toLowerCase()))];
     text = r.bad
-      ? `Close. Fix the ${plural(r.bad, "must-fix finding", "must-fix findings")} first (${listOf(labels)}), then read each action against the policy: one that would make sense under any policy is a project, not part of the strategy.`
-      : `Close. Work through the ${plural(r.warn, "finding", "findings")} worth a look, then read each action against the policy: one that would make sense under any policy is a project, not part of the strategy.`;
+      ? `Close. Fix ${r.bad === 1 ? "the must-fix finding" : `the ${fmt(r.bad)} must-fix findings`} first (${listOf(labels)}), then read each action against the policy: one that would make sense under any policy is a project, not part of the strategy.`
+      : `Close. Work through ${r.warn === 1 ? "the finding" : `the ${fmt(r.warn)} findings`} worth a look, then read each action against the policy: one that would make sense under any policy is a project, not part of the strategy.`;
   } else {
     tone = "bad";
     const reasons = [...new Set(r.findings.filter((f) => f.severity === "bad" && f.reason).map((f) => f.reason))].slice(0, 3);

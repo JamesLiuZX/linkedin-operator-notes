@@ -131,7 +131,7 @@ export default [
       const l = run({ text: data("larkspur.txt"), controls: { from: "planning in spreadsheets", to: "Larkspur" } });
       eq([l.clean, l.total], [7, 9], "larkspur clean");
       eq(l.items.filter((x) => x.ids.length).map((x) => [x.i, x.ids[0]]), [[8, "future"], [9, "why"]], "larkspur's two problems");
-      eq(l.forces[0].qs[0], "Take me back to when you first thought planning in spreadsheets was not working. What had just happened?", "larkspur push");
+      eq(l.forces[0].qs[0], "Take me back to the day you first thought planning in spreadsheets had stopped working. What had just happened?", "larkspur push");
     },
   },
   {

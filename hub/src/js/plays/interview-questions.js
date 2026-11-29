@@ -450,7 +450,7 @@ export function rewrite(q, ids = check(q)) {
 
 /** Bob Moesta's four forces: two push people to change, two hold them back. Two questions each. */
 export const FORCES = [
-  { id: "push", title: "Push", blurb: "What went wrong with the old way", qs: ["Take me back to when you first thought {from} was not working. What had just happened?", "Before you looked for something else, what did you try, to make {from} work?"] },
+  { id: "push", title: "Push", blurb: "What went wrong with the old way", qs: ["Take me back to the day you first thought {from} had stopped working. What had just happened?", "Before you looked for something else, what did you try, to make {from} work?"] },
   { id: "pull", title: "Pull", blurb: "What drew them to the new way", qs: ["Where did you first hear about {to}? What did you picture it doing for you?", "What did {to} promise that {from} could not?"] },
   { id: "anxiety", title: "Anxiety", blurb: "What worried them about the new way", qs: ["What nearly stopped you from trying {to}?", "What did you worry would go wrong in your first week with {to}?"] },
   { id: "habit", title: "Habit", blurb: "What kept them in the old way", qs: ["What did you like about {from} that you did not want to give up?", "What do you still do the old way, even now?"] },
@@ -527,7 +527,7 @@ function readText(r) {
       : "";
   return {
     tone,
-    text: `${fmt(r.flagged)} of ${fmt(r.total)} questions would get you opinions, guesses or one-word answers. Swap in the rewrites${r.bad ? `, starting with the ${fmt(r.bad)} marked must fix${why}` : ""}. Then add the switch questions, so each interview follows one real decision from the first thought to the purchase.`,
+    text: `${fmt(r.flagged)} of ${fmt(r.total)} questions would get you opinions, guesses or one-word answers. Swap in the rewrites${r.bad ? `, starting with ${r.bad === 1 ? "the one" : `the ${fmt(r.bad)}`} marked must fix${why}` : ""}. Then add the switch questions, so each interview follows one real decision from the first thought to the purchase.`,
   };
 }
 

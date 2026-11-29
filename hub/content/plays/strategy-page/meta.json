@@ -12,7 +12,10 @@
   "toolLine": "Reads your page against Rumelt's kernel, flags fluff, goals posing as policies and actions that do not follow, and ranks your bets by DHM.",
   "glyph": "strategy-page",
   "color": "premortem",
-  "hands": ["premortem", "decision-prd"],
+  "hands": [
+    "premortem",
+    "decision-prd"
+  ],
   "cases": {
     "tangelo": {
       "label": "Tangelo",
@@ -28,5 +31,24 @@
     }
   },
   "template": "strategy-template.md",
-  "benchmarks": []
+  "benchmarks": [
+    {
+      "n": "Under half",
+      "text": "How often even world-class product organisations get it right, in Gibson Biddle's words, which is why he treats a strategy as a set of hypotheses with proxy metrics.",
+      "source": "Ask Gib, 2025",
+      "url": "https://askgib.substack.com/p/ask-gib-a-summary-of-my-product-strategy"
+    },
+    {
+      "n": "20 to 25%",
+      "text": "The share of investment Reforge suggests capping for defensive work on the core product, so the strategy funds offence too. A heuristic.",
+      "source": "Reforge, 2022",
+      "url": "https://www.reforge.com/blog/product-strategy-framework-offense-vs-defense"
+    },
+    {
+      "n": "Goals last",
+      "text": "In Reforge's product strategy stack, goals sit below mission, strategy and roadmap: the strategy is the plan to reach the goal, not the goal.",
+      "source": "Reforge, 2021",
+      "url": "https://www.reforge.com/blog/the-product-strategy-stack"
+    }
+  ]
 }

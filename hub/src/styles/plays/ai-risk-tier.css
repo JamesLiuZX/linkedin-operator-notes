@@ -1,1 +1,417 @@
 /* hub/src/styles/plays/ai-risk-tier.css: styles only the ai-risk-tier tool needs. Scope every rule under [data-play-tool="ai-risk-tier"]. */
+
+/* ------------------------------------------------------------ inputs */
+
+[data-play-tool="ai-risk-tier"] .ark-use input {
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-dim {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-dim,
+[data-play-tool="ai-risk-tier"] .ark-use {
+  margin-top: 1.1rem;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-dim + .ark-dim {
+  padding-top: 1.1rem;
+  border-top: 1.5px dashed var(--line);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-use {
+  margin-top: 0;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-dim legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.15rem;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-dim-p {
+  clear: both;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-q > span:first-child {
+  line-height: 1.35;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-q > span:first-child b {
+  display: inline-block;
+  min-width: 1.85rem;
+  margin-right: 0.3rem;
+  padding: 0.08rem 0.3rem;
+  border-radius: 6px;
+  background: var(--c-soft);
+  color: var(--c-deep);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-q select,
+[data-play-tool="ai-risk-tier"] .ark-annex select {
+  font-size: 0.86rem;
+  text-overflow: ellipsis;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-check {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.12rem 0 0;
+  accent-color: var(--c-deep);
+  cursor: pointer;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-check input:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-eu {
+  display: grid;
+  gap: 0.55rem;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-annex {
+  margin-left: 1.75rem;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-eu:has(input[name="eu"]:not(:checked)) .ark-annex {
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------------------ result */
+
+[data-play-tool="ai-risk-tier"] .ark-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: -0.35rem;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-fchip {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--c-soft);
+  color: var(--c-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-fchip.t-bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-fchip.t-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-stop {
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--bad);
+  color: #fff;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-proposal {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-proposal b {
+  color: var(--ink);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-trace {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-trace li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-trace li.is-off {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  color: var(--muted);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-trace b {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-trace li.is-off b {
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-trace p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-chip {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: var(--paper-3);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-chip.t-ok,
+[data-play-tool="ai-risk-tier"] .ark-result .t-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-chip.t-warn,
+[data-play-tool="ai-risk-tier"] .ark-result .t-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-chip.t-bad,
+[data-play-tool="ai-risk-tier"] .ark-result .t-bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-result {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-result b {
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+}
+
+/* The controls checklist. */
+[data-play-tool="ai-risk-tier"] .ark-controls th,
+[data-play-tool="ai-risk-tier"] .ark-controls td {
+  white-space: normal;
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-controls td:first-child {
+  white-space: nowrap;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-controls td:nth-child(2) {
+  min-width: 13rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-controls td:nth-child(3) {
+  min-width: 11rem;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-box {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.1rem;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 3px;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-cn {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-src {
+  display: inline-block;
+  min-width: 8rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-controls tr.is-eu td {
+  background: color-mix(in srgb, var(--warn-soft) 60%, var(--paper));
+}
+
+/* Flags and open items. */
+[data-play-tool="ai-risk-tier"] .ark-flag {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--c);
+  border-radius: 6px var(--r-sm) var(--r-sm) 6px;
+  background: var(--c-soft);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-flag b {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-flag p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-flag small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-flag.t-bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-flag.t-bad b {
+  color: var(--bad);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-flag.t-warn {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-none {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-open {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+[data-play-tool="ai-risk-tier"] .ark-open li.is-check {
+  color: var(--warn);
+}
+
+/* ------------------------------------------------------------ narrow */
+
+@media (max-width: 560px) {
+  [data-play-tool="ai-risk-tier"] .ark-trace li {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-trace .ark-chip {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-annex {
+    margin-left: 0;
+  }
+
+  /* The checklist becomes one card per control. */
+  [data-play-tool="ai-risk-tier"] .ark-controls thead {
+    display: none;
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-controls,
+  [data-play-tool="ai-risk-tier"] .ark-controls tbody,
+  [data-play-tool="ai-risk-tier"] .ark-controls tr,
+  [data-play-tool="ai-risk-tier"] .ark-controls td {
+    display: block;
+    width: 100%;
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-controls tr {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-controls tr:last-child {
+    border-bottom: 0;
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-controls td,
+  [data-play-tool="ai-risk-tier"] .ark-controls tr:last-child td {
+    min-width: 0;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-controls tr.is-eu td {
+    background: none;
+  }
+
+  [data-play-tool="ai-risk-tier"] .ark-controls tr.is-eu {
+    background: color-mix(in srgb, var(--warn-soft) 60%, var(--paper));
+  }
+}

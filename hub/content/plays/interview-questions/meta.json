@@ -12,24 +12,54 @@
   "toolLine": "Flags future, leading, pitching and yes-or-no questions with a rewrite for each, then writes eight switch interview questions for your case.",
   "glyph": "interview-questions",
   "color": "interview-synthesis",
-  "hands": ["interview-synthesis"],
+  "hands": [
+    "interview-synthesis"
+  ],
   "cases": {
     "tangelo": {
       "label": "Tangelo",
       "brief": "Tangelo's first draft for interviews with weekly shoppers. It has nearly every problem on the list, from a price question to a pitch for a feature that does not exist yet. Read the rewrites: each one asks about the last time something happened.",
-      "controls": { "from": "the weekly supermarket trip", "to": "Tangelo" }
+      "controls": {
+        "from": "the weekly supermarket trip",
+        "to": "Tangelo"
+      }
     },
     "larkspur": {
       "label": "Larkspur",
       "brief": "Larkspur's guide for trial admins who stayed alone in the workspace. It is mostly good, with two questions to fix. Then read the switch questions, built for people moving from planning in spreadsheets to Larkspur.",
-      "controls": { "from": "planning in spreadsheets", "to": "Larkspur" }
+      "controls": {
+        "from": "planning in spreadsheets",
+        "to": "Larkspur"
+      }
     },
     "vireo": {
       "label": "Vireo",
       "brief": "Vireo's second draft for interviews with meeting hosts. About half of it works. Compare the clean questions with the flagged ones: every clean question points at one real meeting.",
-      "controls": { "from": "writing up meeting notes by hand", "to": "Vireo's recaps" }
+      "controls": {
+        "from": "writing up meeting notes by hand",
+        "to": "Vireo's recaps"
+      }
     }
   },
   "template": "interview-guide-template.txt",
-  "benchmarks": []
+  "benchmarks": [
+    {
+      "n": "16.3%",
+      "text": "Product people in Teresa Torres's 2023 survey who had done a story-based customer interview in the past week; 31.5% never had.",
+      "source": "Product Talk, 2023",
+      "url": "https://www.producttalk.org/adoption-of-discovery-habits.md"
+    },
+    {
+      "n": "34 of 36",
+      "text": "High-frequency codes already present after 6 interview transcripts in the study Nielsen Norman Group reports; 35 after 12.",
+      "source": "Nielsen Norman Group, 2021",
+      "url": "https://www.nngroup.com/articles/interview-sample-size/"
+    },
+    {
+      "n": "30 to 90 days",
+      "text": "How recently people should have switched to be worth a switch interview, with 45 to 90 minutes for each one.",
+      "source": "jobstobedone.org",
+      "url": "https://jobstobedone.org/switch-interview/"
+    }
+  ]
 }

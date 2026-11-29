@@ -12,24 +12,54 @@
   "toolLine": "Works the tree out from the bottom up, raises each input by 10% to rank the levers, and runs any what-if you like.",
   "glyph": "metric-tree",
   "color": "decision-prd",
-  "hands": ["decision-prd"],
+  "hands": [
+    "decision-prd"
+  ],
   "cases": {
     "tangelo": {
       "label": "Tangelo",
       "brief": "Tangelo counts orders delivered on time each week: active customers, times orders per customer, times the on-time rate. See why the on-time rate cannot win the 10% test, and how little a 50% jump in first orders adds.",
-      "controls": { "wiLeaf": "First order rate", "wiChange": 50 }
+      "controls": {
+        "wiLeaf": "First order rate",
+        "wiChange": 50
+      }
     },
     "larkspur": {
       "label": "Larkspur",
       "brief": "Larkspur counts weekly active teams: paying workspaces with a second active person, plus trials that got one. The trial work sits in the smaller branch, so the what-if asks what the second person rate has to reach to matter: from 22% to about 30%.",
-      "controls": { "wiLeaf": "Second person rate", "wiChange": 36 }
+      "controls": {
+        "wiLeaf": "Second person rate",
+        "wiChange": 36
+      }
     },
     "vireo": {
       "label": "Vireo",
       "brief": "Vireo counts recaps shared each week. Every input multiplies, so all four tie in the 10% test and the choice comes down to room. The what-if asks for 20% more opened recaps, which an 88% open rate cannot give.",
-      "controls": { "wiLeaf": "Recap opened rate", "wiChange": 20 }
+      "controls": {
+        "wiLeaf": "Recap opened rate",
+        "wiChange": 20
+      }
     }
   },
   "template": "metric-tree-template.txt",
-  "benchmarks": []
+  "benchmarks": [
+    {
+      "n": "~50%",
+      "text": "Share of 40+ growth-stage companies whose north star was a revenue metric. Customer growth ~35%, consumption ~30%, engagement ~30%.",
+      "source": "Lenny Rachitsky for a16z, 2021",
+      "url": "https://future.com/north-star-metrics/"
+    },
+    {
+      "n": "3 to 5",
+      "text": "Input metrics Amplitude's North Star playbook puts under one north star, often split by breadth, depth, frequency and efficiency.",
+      "source": "Amplitude, 2024",
+      "url": "https://amplitude.com/blog/product-north-star-metric"
+    },
+    {
+      "n": "7 in 10 days",
+      "text": "Facebook's early north star as Amplitude tells it: users adding seven friends in their first ten days.",
+      "source": "Amplitude, 2024",
+      "url": "https://amplitude.com/blog/product-north-star-metric"
+    }
+  ]
 }
