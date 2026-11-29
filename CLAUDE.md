@@ -120,6 +120,20 @@ Rules for every session:
     adding one back.
   - The older notes app is still served. Its home moved to `/archive`.
   - Launch posts are `posts/hb-*.md`, with rows on the schedule.
+- The playbook (James, 2026-11-29: "the PM content", "automated for me"):
+  `/playbook/` on the site, one page per play, each with a browser tool that
+  does the arithmetic on the three cases or the reader's own data.
+  - Content: `hub/content/plays/<slug>/` (meta.json, page.md, data/). Tools:
+    `hub/src/js/plays/<slug>.js` on the shared engine `_lib.js`, with tests in
+    `<slug>.test.mjs`. Pages: `hub/lib/pages-plays.mjs`.
+  - Gate: `scripts/plays-check.mjs`, run inside `npm run check`.
+  - Share cards: `node scripts/plays-media.mjs` after a build.
+  - `/toolkit/` is the lead magnet: every template, checklist, prompt and skill
+    as `/playbook/pm-toolkit.zip`. With `hub/subscribe.json` (NEWSLETTER.md,
+    one-time setup) every capture block becomes a Kit form whose incentive
+    email delivers it.
+  - `PLAYBOOK.md` is the weekly runbook that adds one play from
+    `ideas/play-bank.md`. Sources: `research/playbook-sources.md`.
 
 ## Daily commands
 

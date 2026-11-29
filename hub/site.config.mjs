@@ -42,6 +42,14 @@ export const SITE = {
   // Used for absolute URLs (feed, Open Graph, sitemap) when SITE_URL is unset.
   defaultOrigin: "https://jamesliuzx.github.io/linkedin-operator-notes",
 
+  // A cookie-free page counter, off until James creates a free GoatCounter
+  // account and puts its code ("jamesliuzx" for jamesliuzx.goatcounter.com) in
+  // hub/subscribe.json as "goatcounter". Clicks on [data-goatcounter-click]
+  // (the toolkit download, the LinkedIn follow) are counted as events.
+  analytics: {
+    goatcounter: process.env.HUB_GOATCOUNTER || sub.goatcounter || "",
+  },
+
   weekly: {
     name: "The Weekly Run",
     promise: "One play or AI workflow you can run that week, the three AI changes that matter to people who ship products, and one tip. Every Tuesday, about four minutes.",

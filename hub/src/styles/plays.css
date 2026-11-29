@@ -1631,3 +1631,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A case's own page, listing the plays its numbers are loaded in. */
+.cp-plays {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.cp-plays h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+}
+
+.cp-plays > p {
+  max-width: 40rem;
+  margin: 0.8rem 0 1.5rem;
+  color: var(--ink-2);
+  font-size: 1.08rem;
+}
+
+.wf-plays .pb-hands {
+  margin-top: 0.75rem;
+}

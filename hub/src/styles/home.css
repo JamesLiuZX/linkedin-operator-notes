@@ -1116,3 +1116,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.who-photo {
+  object-fit: cover;
+  background: var(--paper-3);
+}

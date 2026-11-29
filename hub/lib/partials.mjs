@@ -176,7 +176,10 @@ export function clientData(ctx) {
 
 /** A sheet of real output, tipped back: the picture on tiles and example cards. */
 export function sheet(ctx, w, caseId, { alt = "", eager = false } = {}) {
-  return `<span class="sheet"><img src="${ctx.url(artSrc(w, caseId))}" alt="${esc(alt)}" width="1200" height="900" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`;
+  const full = artSrc(w, caseId);
+  const half = full.replace(/\.webp$/, "-900.webp");
+  const hasHalf = ctx.exists(`hub/static${half}`);
+  return `<span class="sheet"><img src="${ctx.url(hasHalf ? half : full)}"${hasHalf ? ` srcset="${ctx.url(half)} 900w, ${ctx.url(full)} 1800w" sizes="(max-width: 700px) 92vw, 460px"` : ""} alt="${esc(alt)}" width="1200" height="900" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`;
 }
 
 /** One workflow as a block of its own colour. */
@@ -213,8 +216,8 @@ export function subscribe(ctx, { compact = false, id = "subscribe" } = {}) {
        </form>
        <p class="sub-fine">The toolkit arrives by email, then one new play or workflow every Tuesday. Unsubscribe in one click.</p>`
     : `<div class="sub-alt">
-         <a class="btn hi" href="${kit}">${ICON.download}Get the free toolkit</a>
-         <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}Follow on LinkedIn</a>
+         <a class="btn hi" href="${kit}" data-goatcounter-click="toolkit-from-${id}">${ICON.download}Get the free toolkit</a>
+         <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-${id}">${ICON.linkedin}Follow on LinkedIn</a>
        </div>
        <p class="sub-fine">Every template, checklist, prompt and skill, free. New issues go up here and on LinkedIn every Tuesday, and there is a <a href="${ctx.url("/feed.xml")}">feed</a> for readers.</p>`;
   return `

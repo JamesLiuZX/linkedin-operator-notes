@@ -5,7 +5,7 @@ pillar: growth
 section: growth
 status: ready
 derivedFrom: hub/content/plays/test-plan/page.md
-publishAt: 2026-12-02T01:00:00Z
+publishAt: 2026-12-09T01:00:00Z
 platforms: linkedin
 tags: experimentation, product-management, ab-testing
 media: /hub/og/play-test-plan.png

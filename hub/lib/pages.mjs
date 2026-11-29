@@ -188,7 +188,11 @@ function home(ctx) {
 
   <section class="section wrap" aria-labelledby="who-h">
     <div class="who">
-      <div class="who-mark" aria-hidden="true">JL</div>
+      ${
+        ctx.exists("hub/static/hub/author.jpg")
+          ? `<img class="who-mark who-photo" src="${u("/hub/author.jpg")}" alt="${esc(SITE.author.name)}" width="320" height="320" loading="lazy">`
+          : `<div class="who-mark" aria-hidden="true">JL</div>`
+      }
       <div class="who-copy">
         <span class="label">Who makes this</span>
         <h2 id="who-h">A product manager, writing down what works.</h2>
@@ -332,7 +336,7 @@ function workflowPage(ctx, w) {
   <article class="wf" data-wf="${esc(w.slug)}">
     <header class="wf-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="${u("/workflows/")}">Workflows</a><span>/</span><a href="${u(`/workflows/#${st.id}`)}">${st.n} ${esc(st.title)}</a></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${u("/workflows/")}">Workflows</a><span>/</span><a href="${u(`/workflows/#${st.id}`)}">${esc(st.title)}</a></nav>
         <div class="wf-hero-grid">
           <div>
             <span class="wf-num" aria-hidden="true">${nn(at + 1)}</span>
@@ -363,7 +367,7 @@ function workflowPage(ctx, w) {
             .join("")}
         </div>
       </div>
-      ${stage(ctx, w)}
+      ${stage(ctx, w, { start: 2.6 })}
     </div>
 
     <div class="wrap wf-body">
@@ -457,6 +461,15 @@ function workflowPage(ctx, w) {
                 .join("")}</ul></section>`
             : ""
         }
+
+        ${(() => {
+          const feeds = (ctx.plays || []).filter((p) => (p.hands || []).includes(w.slug));
+          return feeds.length
+            ? `<section class="wf-sec wf-plays" aria-label="Plays that feed this workflow"><p class="label">From the playbook: plays that feed this workflow</p><div class="pb-hands">${feeds
+                .map((p) => `<a class="pb-hand" data-wf="${esc(p.color || "")}" href="${u(`/playbook/${p.slug}/`)}"><span>Play ${String(p.order).padStart(2, "0")} · ${esc(p.domain)}</span><b>${esc(p.title)}</b><small>${esc(p.promise)}</small>${ICON.arrow}</a>`)
+                .join("")}</div></section>`
+            : "";
+        })()}
 
         ${
           next

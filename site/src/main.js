@@ -580,15 +580,20 @@ function renderDash() {
 
 function subscribeBlock(where = "") {
   const cls = `subscribe${where ? ` ${where}` : ""}`;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  // The handbook's free toolkit is the one offer across both sites.
+  const kit = `<a class="subscribe-btn" href="${base}/toolkit/" data-reload>Get the free PM toolkit</a>`;
   if (SUBSCRIBE_URL)
     return `<aside class="${cls}">
     <p>A new digest lands every two days. Get it by email instead of hoping the feed shows it to you.</p>
     <a class="subscribe-btn" href="${escapeHtml(SUBSCRIBE_URL)}" target="_blank" rel="noreferrer">Get it by email</a>
+    ${kit}
   </aside>`;
   if (!FOLLOW_URL) return "";
   return `<aside class="${cls}">
     <p>A new digest lands every two days, posted on LinkedIn as a carousel. Follow to see each one.</p>
     <a class="subscribe-btn" href="${escapeHtml(FOLLOW_URL)}" target="_blank" rel="noreferrer">Follow on LinkedIn</a>
+    ${kit}
   </aside>`;
 }
 
@@ -732,7 +737,9 @@ function renderCourses() {
           ? `<a class="kit-link" href="${escapeHtml(c.url)}" target="_blank" rel="noreferrer">Open on ${escapeHtml(c.platform)}</a>`
           : SUBSCRIBE_URL
             ? `<a class="kit-link" href="${escapeHtml(SUBSCRIBE_URL)}" target="_blank" rel="noreferrer">Get the launch email</a>`
-            : ""
+            : FOLLOW_URL
+              ? `<a class="kit-link" href="${escapeHtml(FOLLOW_URL)}" target="_blank" rel="noreferrer">Follow to hear when it opens</a>`
+              : ""
       }
     </article>`
     )

@@ -189,6 +189,11 @@ anything other than `live`.
 6. When it looks right, add the repository variable `KIT_SEND` with the value
    `live`.
 
+Optional, two minutes: create a free account at goatcounter.com (no cookies,
+no banner needed) and add its code to the same file, for example
+`{ "formAction": "...", "emailField": "email_address", "goatcounter": "jamesliuzx" }`.
+Page views and the toolkit and follow clicks are then counted.
+
 Until step 3 is done the capture blocks offer the toolkit as a straight
 download and a LinkedIn follow, and the toolkit page says no sign-up is needed.
 

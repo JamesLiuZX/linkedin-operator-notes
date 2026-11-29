@@ -410,6 +410,21 @@ function casePage(ctx, { c, kase }, all) {
     </ol>
     ${ending(ctx, c, kase)}
 
+    ${(() => {
+      const plays = (ctx.plays || []).filter((p) => (p.data || {})[c.id]);
+      return plays.length
+        ? `<section class="wrap cp-plays" aria-labelledby="cp-plays-h">
+      <h2 id="cp-plays-h">${esc(c.company)} in the playbook</h2>
+      <p>The same company, run through the playbook's tools: its numbers are loaded in each one.</p>
+      <div class="playcards">${plays
+        .map(
+          (p) => `<a class="playcard" href="${u(`/playbook/${p.slug}/?case=${c.id}`)}" data-wf="${esc(p.color || "")}"><span class="playcard-top"><span class="playcard-n">Play ${String(p.order).padStart(2, "0")}</span><span class="playcard-d">${esc(p.domain)}</span></span><span class="playcard-t">${esc(p.title)}</span><span class="playcard-p">${esc((p.data[c.id] || {}).brief || p.promise)}</span></a>`
+        )
+        .join("")}</div>
+    </section>`
+        : "";
+    })()}
+
     <nav class="cp-others wrap" aria-label="The other cases">
       <h2>The same six workflows, somewhere else</h2>
       <div>

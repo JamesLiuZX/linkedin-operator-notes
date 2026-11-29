@@ -82,7 +82,7 @@ function playbookIndex(ctx) {
         <h2>Every template and prompt in one download.</h2>
         <p>A blank template for each tool, the prompt that turns its result into a document, and a one-page checklist per play. Plain CSV and Markdown, so it opens in a spreadsheet, a doc or an agent.</p>
       </div>
-      <a class="btn hi" href="${ctx.url("/playbook/pm-toolkit.zip")}" download>${ICON.download}Download the toolkit</a>
+      <a class="btn hi" href="${ctx.url("/playbook/pm-toolkit.zip")}" download data-goatcounter-click="toolkit-download-playbook">${ICON.download}Download the toolkit</a>
     </div>
   </section>
   <section class="section wrap">${subscribe(ctx, { compact: true })}</section>`;
@@ -220,15 +220,15 @@ function toolkitPage(ctx) {
       </form>
       <p class="tk-fine">It arrives in your inbox in a minute, with one new play every Tuesday after it. Unsubscribe in one click.</p>`
     : `<div class="tk-get">
-        <a class="btn hi" href="${zip}" download>${ICON.download}Download the toolkit</a>
-        <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}Follow for the next play</a>
+        <a class="btn hi" href="${zip}" download data-goatcounter-click="toolkit-download">${ICON.download}Download the toolkit</a>
+        <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-toolkit">${ICON.linkedin}Follow for the next play</a>
       </div>
       <p class="tk-fine">A .zip of plain CSV and Markdown files. No sign-up. New plays go up every week.</p>`;
   const body = `
   <section class="tk wrap">
     <div class="tk-in">
       <div class="tk-copy">
-        <span class="label">Free · ${plays.length} plays · ${flows.length} AI skills</span>
+        <span class="label">Free · ${plays.length} ${plays.length === 1 ? "play" : "plays"} · ${flows.length} AI skills</span>
         <h1 class="tk-h">${hl("The product manager's toolkit. *Free.*")}</h1>
         <p class="tk-sub">Everything in the handbook in one download: a template and a one-page checklist for each play, the prompt that turns each result into a document, and the ${flows.length} agent skills that draft PRDs, prototypes, synthesis and test readouts and check their own work.</p>
         ${get}

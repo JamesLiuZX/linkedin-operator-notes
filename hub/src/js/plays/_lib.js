@@ -390,7 +390,15 @@ export function pageData(root) {
 export function mountWorkbench(root, spec) {
   const data = spec.data || {};
   const cases = (spec.cases || Object.keys(data).map((id) => ({ id, label: data[id].label || id }))).filter((c) => data[c.id]);
-  const first = cases[0]?.id || "";
+  // Open on the case in the address (?case=vireo), else the one the reader last
+  // picked anywhere on the site, else the first.
+  let wanted = "";
+  try {
+    wanted = new URLSearchParams(location.search).get("case") || localStorage.getItem("hub-case") || "";
+  } catch {
+    wanted = "";
+  }
+  const first = cases.some((c) => c.id === wanted) ? wanted : cases[0]?.id || "";
   let current = first;
   let last = null;
 
@@ -462,6 +470,13 @@ export function mountWorkbench(root, spec) {
 
   function pick(id) {
     current = id;
+    if (id !== "own") {
+      try {
+        localStorage.setItem("hub-case", id);
+      } catch {
+        /* private mode */
+      }
+    }
     root.querySelectorAll("[data-pcase]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pcase === id)));
     if (id === "own") {
       brief.textContent = spec.ownBrief || "Paste your own data in the same shape as the template. Spreadsheet copies work too.";

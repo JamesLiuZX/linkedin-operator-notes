@@ -130,11 +130,14 @@ async function art(browser, w) {
       const png = join(dir, `${w.slug}.png`);
       await page.screenshot({ path: png });
       const out = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", png, "-c:v", "libwebp", "-quality", "82", join(dir, `${w.slug}.webp`)]);
+      // A half-size copy for cards and tiles, which show the picture at about 400 px wide.
+      spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", png, "-vf", "scale=900:-1", "-c:v", "libwebp", "-quality", "80", join(dir, `${w.slug}-900.webp`)]);
       await rm(png, { force: true });
       if (out.status === 0) {
         made.push(caseId);
         await mkdir(join(DIST, "hub", "art", caseId), { recursive: true });
         await copyFile(join(dir, `${w.slug}.webp`), join(DIST, "hub", "art", caseId, `${w.slug}.webp`));
+        if (existsSync(join(dir, `${w.slug}-900.webp`))) await copyFile(join(dir, `${w.slug}-900.webp`), join(DIST, "hub", "art", caseId, `${w.slug}-900.webp`));
       }
     }
     await page.close();

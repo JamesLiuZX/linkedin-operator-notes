@@ -685,9 +685,9 @@ button.chip:hover {
 .cmd code {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  white-space: pre;
-  scrollbar-width: none;
+  /* Wrap rather than hide the end of a long command; Copy still copies it exactly. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font: inherit;
 }
 

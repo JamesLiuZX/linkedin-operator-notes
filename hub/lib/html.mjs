@@ -153,6 +153,7 @@ ${p.body}
 </footer>
 <div data-cmdk hidden></div>
 <script type="module" src="${ctx.url(ctx.assets.js)}"></script>
+${SITE.analytics?.goatcounter ? `<script data-goatcounter="https://${esc(SITE.analytics.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : ""}
 ${(p.scripts || []).filter(Boolean).map((src) => `<script type="module" src="${ctx.url(src)}"></script>`).join("\n")}
 </body>
 </html>
