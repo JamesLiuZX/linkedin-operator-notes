@@ -1,0 +1,32 @@
+{
+  "order": 8,
+  "part": "prove",
+  "domain": "Prioritisation",
+  "title": "Rank the backlog with honest confidence",
+  "headline": "Rank the backlog with *honest* confidence.",
+  "promise": "Rank the backlog by RICE with confidence set by the evidence you hold, then see which places in the order survive your estimates being wrong.",
+  "minutes": 20,
+  "needs": "A list of items with rough reach, impact, evidence and effort",
+  "tool": "backlog-ranking",
+  "toolName": "Backlog ranker",
+  "toolLine": "RICE with an evidence ladder for confidence, and 2,000 runs with every estimate redrawn to show which ranks hold.",
+  "glyph": "backlog-ranking",
+  "color": "premortem",
+  "hands": ["premortem", "decision-prd"],
+  "cases": {
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo's backlog after the reorder card test, which won. Reach is returning customers a quarter. Look at the live driver map: third on paper, with the biggest reach and a massive impact, all of it opinion."
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur's backlog for the next quarter. Reach is trial and paying workspaces a quarter. Usage analytics tops the list on opinion alone: compare how often it is really first with share by link, a smaller item that has already been tested."
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo's backlog after the draft-first recap test. That test's split was broken, so the recap counts as interviews, not a test. Watch the mobile app, third on paper on opinion, against Slack share, small but already launched for Teams users and measured."
+    }
+  },
+  "template": "backlog-ranking-template.csv",
+  "benchmarks": []
+}

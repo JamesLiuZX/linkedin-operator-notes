@@ -1215,6 +1215,15 @@
 
 /* ------------------------------------------------- tabs, state and panes */
 
+/* A panel with tabs carries tables of estimates and events: give it a little more room. */
+.proto.is-tabbed:not([data-layout="strip"]) {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 392px);
+}
+
+.proto.is-tabbed.is-desktop:not([data-layout="strip"]) {
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 356px);
+}
+
 .proto-tabs {
   display: flex;
   gap: 2px;
@@ -1363,6 +1372,7 @@
 
 .proto-scope {
   display: inline-flex;
+  align-self: flex-start;
   justify-self: start;
   gap: 2px;
   padding: 3px;
@@ -1488,11 +1498,31 @@
   color: var(--a-ink2);
 }
 
-/* Tracking */
+/* Tracking: the plan scrolls, the copy buttons and the live log stay in view under it. */
+
+.proto-pane[data-kind="tracking"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.proto-pane[data-kind="tracking"] > * {
+  flex: none;
+}
+
+.proto-pane[data-kind="tracking"] > .proto-track-plan {
+  flex: 1 1 auto;
+  min-height: 84px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
 
 .proto-track-plan {
   display: grid;
   gap: 2px;
+  align-content: start;
 }
 
 .proto-ev {

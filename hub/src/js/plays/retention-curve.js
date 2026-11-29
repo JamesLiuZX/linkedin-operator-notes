@@ -359,6 +359,11 @@ function readLine(r) {
       tone: "ok",
       text: `Retention flattens at ${u} ${r.flat}, at about ${pct(r.floor, 0)} of each cohort. The people still here after ${u} ${r.flat} keep coming back: that floor is the base your growth compounds on. The work is before ${u} ${r.flat}. Find out why people leave in the first ${us}: interview some who left and some who stayed, then run the interview synthesis workflow on the transcripts.`,
     };
+  if (r.shape === "flattening" && r.lastDrop < STEP)
+    return {
+      tone: "warn",
+      text: `The curve may be flattening: its last ${u} lost only ${fmt(r.lastDrop * 100, 1)} points, but one ${u} is too few to call it. If it keeps the shape it has so far, it settles near ${pct(r.floor, 0)}. Check again in a ${u} or two, and meanwhile find out why people leave early: interview some who left and some who stayed.`,
+    };
   if (r.shape === "flattening")
     return {
       tone: "warn",
@@ -380,7 +385,7 @@ function trendLine(r) {
   const [, u] = unitWords(r);
   if (!t || Math.abs(t.diff) < TREND - 1e-9) return "";
   return t.diff > 0
-    ? ` The newest cohorts keep ${pp(t.diff, 1)} more at ${u} ${t.at} than the oldest, so something changed for them. Find out what (a feature, a channel, a season) before you credit it.`
+    ? ` The newest cohorts keep ${fmt(t.diff * 100, 1)} points more at ${u} ${t.at} than the oldest, so something changed for them. Find out what (a feature, a channel, a season) before you credit it.`
     : ` The newest cohorts keep ${fmt(Math.abs(t.diff) * 100, 1)} points less at ${u} ${t.at} than the oldest. Check where the newest people came from: a new channel or a promotion often brings people who leave sooner.`;
 }
 
@@ -409,7 +414,12 @@ export function render(r) {
     floorStat,
     r.flat != null
       ? { k: "Flattens at", v: `${U} ${r.flat}`, sub: "no later drop of 1.5 pts or more" }
-      : { k: "Flattens at", v: "Not yet", sub: Number.isFinite(r.lastDrop) ? `still losing ${fmt(r.lastDrop * 100, 1)} pts a ${u}` : "", tone: "warn" },
+      : {
+          k: "Flattens at",
+          v: "Not yet",
+          sub: !Number.isFinite(r.lastDrop) ? "" : r.lastDrop < STEP ? `last ${u} lost ${fmt(r.lastDrop * 100, 1)} pts, too soon to call` : `still losing ${fmt(r.lastDrop * 100, 1)} pts a ${u}`,
+          tone: "warn",
+        },
     t
       ? { k: "Newest vs oldest", v: pp(t.diff, 1), sub: `at ${u} ${t.at}, newest ${t.k} cohorts against the oldest ${t.k}`, tone: t.diff >= TREND ? "ok" : t.diff <= -TREND ? "bad" : "" }
       : { k: "Newest vs oldest", v: "n/a", sub: "needs two cohorts past period 0" },
@@ -441,7 +451,8 @@ export function render(r) {
   const rd = readLine(r);
   const watch = [
     `Flattens here means: from that ${u} on, no ${u} loses 1.5 points or more of the cohort.`,
-    r.thinTail > 0 ? `The last ${fmt(r.thinTail)} ${plural(r.thinTail, u, us)} of the average rest on a single cohort, so ${plural(r.thinTail, "it is", "they are")} drawn dashed and not used to judge the shape.` : "",
+    r.thinTail === 1 ? `The last ${u} of the average rests on a single cohort, so it is drawn dashed and not used to judge the shape.` : "",
+    r.thinTail > 1 ? `The last ${fmt(r.thinTail)} ${us} of the average rest on a single cohort, so they are drawn dashed and not used to judge the shape.` : "",
     `Late ${us} average only the oldest cohorts, so the average curve mixes old behaviour with new. Read the newest-against-oldest number before you trust the average.`,
     `Count someone as active when they get the product's value (a plan edited, an order placed), not when they log in. A login curve flattens higher than a value curve.`,
     r.shape === "smiling" ? "A smile can also come from win-back emails, a season or a price change. Check what the returning people do before you celebrate." : "",
@@ -469,7 +480,7 @@ export function summary(r) {
     t ? `Newest ${t.k} cohorts against the oldest ${t.k}, at ${u} ${t.at}: ${pct(t.newest, 1)} against ${pct(t.oldest, 1)} (${pp(t.diff, 1)}). Newest: ${t.newestLabels.join(", ")}. Oldest: ${t.oldestLabels.join(", ")}.` : "Cohort trend: not enough cohorts past period 0.",
   ];
   if (r.bench?.matches && r.bench.where) lines.push(`Benchmark (${r.bench.label}, ${r.bench.source}): ${pct(r.bench.low, 0)} to ${pct(r.bench.high, 0)}; this curve is ${r.bench.where} it.`);
-  lines.push(`The read: ${readLine(r).text.replace(/<[^>]+>/g, "")}`);
+  lines.push(`The read: ${(readLine(r).text + trendLine(r) + benchLine(r)).replace(/<[^>]+>/g, "")}`);
   lines.push("Made with the retention curve play, AI Workflow Handbook.");
   return lines.join("\n");
 }

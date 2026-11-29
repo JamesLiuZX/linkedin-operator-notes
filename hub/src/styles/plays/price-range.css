@@ -49,16 +49,16 @@
   color: var(--muted);
 }
 
-/* On a phone the chart is drawn at half size, so its text is set larger to stay readable. */
-@media (max-width: 560px) {
+/* On a phone the chart is drawn at about three quarters size, so its text is set larger to stay readable. */
+@media (max-width: 640px) {
   [data-play-tool="price-range"] .pc-tick,
   [data-play-tool="price-range"] .pc-label {
-    font-size: 17px;
+    font-size: 13.5px;
   }
 
   [data-play-tool="price-range"] .pc-mark-l,
   [data-play-tool="price-range"] .pc-vline-l {
-    font-size: 16px;
+    font-size: 13px;
   }
 
   [data-play-tool="price-range"] .pr-key svg {

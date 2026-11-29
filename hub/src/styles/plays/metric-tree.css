@@ -1,1 +1,212 @@
 /* hub/src/styles/plays/metric-tree.css: styles only the metric-tree tool needs. Scope every rule under [data-play-tool="metric-tree"]. */
+
+/* The tool keeps its what-if beside the chart, so the side form stays empty. */
+[data-play-tool="metric-tree"] .pwb-controls:empty {
+  display: none;
+}
+
+[data-play-tool="metric-tree"] .mt-h {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+[data-play-tool="metric-tree"] .mt-lever {
+  display: block;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+/* The tree: nested lists, with an elbow from the parent's line to each box. */
+[data-play-tool="metric-tree"] .mt-tree {
+  --mt-x: 1.1rem;
+  --mt-top: 0.45rem;
+  --mt-y: 1.25rem;
+  font-size: 0.92rem;
+}
+
+[data-play-tool="metric-tree"] .mt-tree ul {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  list-style: none;
+}
+
+[data-play-tool="metric-tree"] .mt-tree li {
+  position: relative;
+  padding: var(--mt-top) 0 0 calc(var(--mt-x) + 0.3rem);
+}
+
+[data-play-tool="metric-tree"] .mt-tree li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1.5px solid var(--line);
+}
+
+[data-play-tool="metric-tree"] .mt-tree li:last-child::before {
+  bottom: auto;
+  height: calc(var(--mt-top) + var(--mt-y));
+}
+
+[data-play-tool="metric-tree"] .mt-tree li::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--mt-top) + var(--mt-y));
+  left: 0;
+  width: var(--mt-x);
+  border-top: 1.5px solid var(--line);
+}
+
+[data-play-tool="metric-tree"] .mt-op {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--mt-top) + var(--mt-y));
+  left: calc(var(--mt-x) / 2);
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--ink-2);
+  font: 700 0.74rem/1 var(--font-sans);
+  transform: translate(-50%, -50%);
+}
+
+[data-play-tool="metric-tree"] .mt-box {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  min-width: min(100%, 13rem);
+  max-width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  line-height: 1.3;
+}
+
+[data-play-tool="metric-tree"] .mt-name {
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+[data-play-tool="metric-tree"] .mt-val {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+[data-play-tool="metric-tree"] .mt-f {
+  flex-basis: 100%;
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+[data-play-tool="metric-tree"] .mt-box.is-root {
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+  background: var(--c-soft);
+}
+
+[data-play-tool="metric-tree"] .mt-box.is-root .mt-name {
+  color: var(--ink);
+}
+
+[data-play-tool="metric-tree"] .mt-box.is-root .mt-val {
+  font-size: 1.12rem;
+  color: var(--c-deep);
+}
+
+[data-play-tool="metric-tree"] .mt-box.is-leaf {
+  background: var(--paper-2);
+  border-color: var(--line-2);
+}
+
+[data-play-tool="metric-tree"] .mt-box.is-top {
+  border-color: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 24%, transparent);
+}
+
+/* The what-if. */
+[data-play-tool="metric-tree"] .mt-wi {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+}
+
+[data-play-tool="metric-tree"] .mt-wi .mt-h {
+  margin: 0;
+}
+
+[data-play-tool="metric-tree"] .mt-wi-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+[data-play-tool="metric-tree"] .mt-wi-out {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Counter-metrics: shown apart, dashed, because they are watched and not added up. */
+[data-play-tool="metric-tree"] .mt-counters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-play-tool="metric-tree"] .mt-counters li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  max-width: 100%;
+  padding: 0.45rem 0.8rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+[data-play-tool="metric-tree"] .mt-counters b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  [data-play-tool="metric-tree"] .mt-wi-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-play-tool="metric-tree"] .mt-tree ul {
+    padding-left: 0.6rem;
+  }
+
+  [data-play-tool="metric-tree"] .mt-box {
+    min-width: 0;
+  }
+}

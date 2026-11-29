@@ -1,0 +1,35 @@
+{
+  "order": 3,
+  "part": "know",
+  "domain": "Discovery",
+  "title": "Ask interview questions that get the truth",
+  "headline": "Ask questions that get *the truth*.",
+  "promise": "An interview guide where every question asks about something that happened, not what people would do or what they think of your idea, plus eight switch questions for your case.",
+  "minutes": 15,
+  "needs": "Your draft interview guide, one question per line",
+  "tool": "interview-questions",
+  "toolName": "Question checker",
+  "toolLine": "Flags future, leading, pitching and yes-or-no questions with a rewrite for each, then writes eight switch interview questions for your case.",
+  "glyph": "interview-questions",
+  "color": "interview-synthesis",
+  "hands": ["interview-synthesis"],
+  "cases": {
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo's first draft for interviews with weekly shoppers. It has nearly every problem on the list, from a price question to a pitch for a feature that does not exist yet. Read the rewrites: each one asks about the last time something happened.",
+      "controls": { "from": "the weekly supermarket trip", "to": "Tangelo" }
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur's guide for trial admins who stayed alone in the workspace. It is mostly good, with two questions to fix. Then read the switch questions, built for people moving from planning in spreadsheets to Larkspur.",
+      "controls": { "from": "planning in spreadsheets", "to": "Larkspur" }
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo's second draft for interviews with meeting hosts. About half of it works. Compare the clean questions with the flagged ones: every clean question points at one real meeting.",
+      "controls": { "from": "writing up meeting notes by hand", "to": "Vireo's recaps" }
+    }
+  },
+  "template": "interview-guide-template.txt",
+  "benchmarks": []
+}

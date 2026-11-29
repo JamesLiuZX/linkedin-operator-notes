@@ -1,0 +1,6 @@
+# One question per line. Lines that start with # are skipped.
+Tell me about the last time you <did the thing>.
+What happened just before that?
+What did you try first?
+Would you use a tool that did it for you?
+What do you think of our idea?

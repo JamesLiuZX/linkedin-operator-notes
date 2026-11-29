@@ -1,0 +1,32 @@
+{
+  "order": 4,
+  "part": "grow",
+  "domain": "Activation",
+  "title": "Find the action that predicts retention",
+  "headline": "Find the *aha moment* in your data.",
+  "promise": "Find the early action that best separates the users who stay from the ones who leave, and the threshold where it starts to count, so onboarding has one clear job and the next test has a target.",
+  "minutes": 20,
+  "needs": "One row per new user: early actions and whether they stayed",
+  "tool": "aha-moment",
+  "toolName": "Aha moment finder",
+  "toolLine": "Every early action at every threshold, scored against who stayed, with the small-group trap flagged.",
+  "glyph": "aha-moment",
+  "color": "journey-teardown",
+  "hands": ["journey-teardown", "experiment-readout"],
+  "cases": {
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "1,240 trial workspaces, their first 7 days, and whether they were still active in week 4. A second active person comes out on top, with the view-only link that usually brings one in close behind. Then look at plans created, which looks impressive at 6 or more."
+    },
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "1,400 new customers, their first 14 days, and whether they ordered again in weeks 6 to 8. A second order in the first 14 days wins. App opens come second, and they are a sign of keen customers, not something to push."
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "1,320 new meeting hosts, their first 7 days, and whether they were active in week 4. Sharing a first recap beats everything else, including connecting a calendar, the setup step many teams would have picked."
+    }
+  },
+  "template": "aha-moment-template.csv",
+  "benchmarks": []
+}

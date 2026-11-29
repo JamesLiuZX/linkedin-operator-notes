@@ -62,6 +62,11 @@ function basket() {
 }
 
 const REST = { n: 13, total: 28.35 }; // the part of the shop below the fold, unchanged from last week
+const ORDERS = [
+  ["Sunday 15 Nov", 23, "$59.80"],
+  ["Sunday 8 Nov", 26, "$64.10"],
+  ["Sunday 1 Nov", 21, "$55.90"],
+];
 const kept = (d) => d.items.filter((i) => !i.removed);
 const count = (d) => d.rest.n + kept(d).reduce((n, i) => n + i.qty, 0);
 const swapDiff = (i) => (i.swapped && SWAP[i.id] ? SWAP[i.id].diff : 0);
@@ -354,13 +359,88 @@ export default {
     { n: 2, title: "Basket" },
     { n: 3, title: "Checkout" },
   ],
+  // The one number every estimate below moves. Baseline and weekly count: the control group of the case's test.
+  metric: {
+    name: "Ordered within 7 days",
+    baseline: 0.334,
+    unit: "returning customers",
+    weekly: 21000,
+    source: "From the control group in the case's test results: 6,984 of 20,912 returning customers ordered within 7 days. Both groups held 41,870 customers over 14 days.",
+  },
   flags: [
-    { id: "1.1", section: 1, label: "Reorder card on Home", screens: ["home"], note: "Last week's shop becomes one tap from Home. Today it is three taps away, under Orders." },
-    { id: "1.2", section: 1, label: "Running low row", screens: ["home"], note: "Staples appear when they are due, from how often this customer buys each one." },
-    { id: "2.1", section: 2, label: "Stock check when the basket opens", screens: ["basket", "checkout"], note: "Missing items are flagged in the basket with one suggested swap each. Today the customer finds out at checkout." },
-    { id: "2.2", section: 2, label: "A substitution rule per item", screens: ["basket"], note: "Each item carries a rule: similar item, a named swap, or do not swap. No more surprises at the door." },
-    { id: "3.1", section: 3, label: "Slot first, and held", screens: ["home", "basket", "checkout"], note: "The next three slots show on Home. Picking one holds it for 20 minutes, so it cannot fill while the basket is being checked." },
-    { id: "3.2", section: 3, label: "Price changes shown early", screens: ["basket", "checkout"], note: "Items that cost more than last week are marked in the basket, with the total difference." },
+    {
+      id: "1.1",
+      section: 1,
+      label: "Reorder card on Home",
+      screens: ["home"],
+      note: "Last week's shop becomes one tap from Home. Today it is three taps away, under Orders.",
+      impact: { low: 0.005, high: 0.025, evidence: "Six of eight shoppers rebuild last week's basket by hand and five never found Reorder (interviews, themes 1 and 6), and Pippin puts last week's shop first (teardown); the PRD expects more orders within 7 days but gives no size, so the range is a judgement." },
+      events: [
+        { name: "reorder_card_shown", when: "The card is drawn on Home for a customer with a past order", props: ["items", "basket_total", "days_since_last_order"] },
+        { name: "reorder_card_tapped", when: "Reorder is tapped on the card", props: ["items", "basket_total"] },
+      ],
+    },
+    {
+      id: "1.2",
+      section: 1,
+      label: "Running low row",
+      screens: ["home"],
+      note: "Staples appear when they are due, from how often this customer buys each one.",
+      impact: { low: 0, high: 0.005, evidence: "Four of eight shoppers place a small top-up order midweek (interviews, theme 4); the PRD aims this at fewer top-ups and larger baskets, which should move ordering within 7 days very little." },
+      events: [
+        { name: "running_low_shown", when: "The row is drawn with at least one staple that is due", props: ["items_shown"] },
+        { name: "running_low_added", when: "+ is tapped on a staple in the row", props: ["item", "buy_every_days"] },
+      ],
+    },
+    {
+      id: "2.1",
+      section: 2,
+      label: "Stock check when the basket opens",
+      screens: ["basket", "checkout"],
+      note: "Missing items are flagged in the basket with one suggested swap each. Today the customer finds out at checkout.",
+      impact: { low: 0.002, high: 0.01, evidence: "The one shopper who had used Reorder hit an out-of-stock error at Place order (interviews, theme 6), and Pippin checks stock when the basket opens (teardown); the PRD sizes the fall in checkout errors, not orders, so the lift here is small and uncertain." },
+      events: [
+        { name: "stock_check_shown", when: "The basket opens with items out of stock", props: ["missing_items"] },
+        { name: "swap_accepted", when: "Swap is tapped on a missing item", props: ["item", "swap_item", "price_difference"] },
+        { name: "missing_item_removed", when: "Remove is tapped on a missing item", props: ["item"] },
+      ],
+    },
+    {
+      id: "2.2",
+      section: 2,
+      label: "A substitution rule per item",
+      screens: ["basket"],
+      note: "Each item carries a rule: similar item, a named swap, or do not swap. No more surprises at the door.",
+      impact: { low: 0, high: 0.005, evidence: "Five of eight shoppers had received a swap they did not want (interviews, theme 2); the PRD aims this at complaints and refunds, so any effect on ordering within 7 days comes later, through trust." },
+      events: [
+        { name: "swap_rule_opened", when: "The rule under a basket line is tapped", props: ["item", "rule"] },
+        { name: "swap_rule_changed", when: "A rule is picked in the sheet", props: ["item", "old_rule", "new_rule"] },
+      ],
+    },
+    {
+      id: "3.1",
+      section: 3,
+      label: "Slot first, and held",
+      screens: ["home", "basket", "checkout"],
+      note: "The next three slots show on Home. Picking one holds it for 20 minutes, so it cannot fill while the basket is being checked.",
+      impact: { low: 0.003, high: 0.015, evidence: "Four of eight shoppers finished a basket and found their slot full (interviews, theme 3), and Marrow asks for the slot first (teardown); the PRD expects fewer checkouts abandoned at the slot step but gives no size." },
+      events: [
+        { name: "slot_held", when: "A slot is picked on Home and held", props: ["slot", "hold_minutes"] },
+        { name: "held_slot_changed", when: "Change is tapped on the held slot at checkout", props: ["slot", "minutes_left"] },
+      ],
+    },
+    {
+      id: "3.2",
+      section: 3,
+      label: "Price changes shown early",
+      screens: ["basket", "checkout"],
+      note: "Items that cost more than last week are marked in the basket, with the total difference.",
+      impact: { low: -0.005, high: 0.003, evidence: "Three of eight shoppers notice a higher total and cannot tell why (interviews, theme 5); the PRD expects no change in checkout completion and stops if it falls by more than 1 point, so the range runs both ways." },
+      events: [
+        { name: "price_rise_shown", when: "The basket shows items that cost more than last week", props: ["items_up", "added_total"] },
+        { name: "order_placed_after_price_rise", when: "Place order is tapped after the price note was shown", props: ["items_up", "added_total", "order_total"] },
+      ],
+    },
   ],
   presets: [
     { id: "today", label: "Today", on: [] },
@@ -378,7 +458,39 @@ export default {
     { flag: "2.2", say: "Every item carries its own rule for what to do if it is missing." },
     { flag: "3.2", say: "Anything that costs more than last week is marked before checkout." },
   ],
-  state: () => ({ items: basket(), slot: "today-6", added: 0 }),
+  // A usability test with one person at a time. Each task starts on Home and ends on the screen it names.
+  tasks: [
+    { id: "T1", ask: "Find what you bought on Sunday 8 November.", done: { screen: "orders" } },
+    { id: "T2", ask: "You want the same groceries as last week. Get them into your basket.", done: { screen: "basket" } },
+    { id: "T3", ask: "Buy the same groceries as last week and have them delivered.", done: { screen: "done" } },
+  ],
+  // The same screens away from the happy path.
+  states: [
+    {
+      id: "first-order",
+      label: "Empty: a first order",
+      apply(d) {
+        d.items = [];
+        d.rest = { n: 0, total: 0 };
+        d.orders = [];
+      },
+    },
+    {
+      id: "stock-down",
+      label: "Error: the stock check fails",
+      apply(d) {
+        d.stockError = true;
+      },
+    },
+    {
+      id: "five-out",
+      label: "Extreme: five items out of stock",
+      apply(d) {
+        for (const i of d.items) if (["milk", "oat", "sourdough", "coffee", "cheddar"].includes(i.id)) i.oos = true;
+      },
+    },
+  ],
+  state: () => ({ items: basket(), rest: { ...REST }, orders: ORDERS.map((o) => [...o]), slot: "today-6", added: 0, stockError: false }),
   screens: {
     home: { name: "Home", render: home },
     orders: { name: "Orders", render: orders },
@@ -396,7 +508,7 @@ export default {
           ["named", "Swap for a named item", SWAP[k] ? SWAP[k].name : "Choose the exact replacement"],
           ["none", "Do not swap", "Leave it out and refund it"],
         ]
-          .map(([v, t, s]) => `<button class="p-opt${item.rule === v ? " on" : ""}" data-act="rule" data-k="${k}:${v}"><span>${t}<small>${s}</small></span></button>`)
+          .map(([v, t, s]) => `<button class="p-opt${item.rule === v ? " on" : ""}" data-act="rule" data-k="${k}:${v}" data-event="swap_rule_changed"><span>${t}<small>${s}</small></span></button>`)
           .join("")}`;
     },
   },
@@ -415,7 +527,8 @@ export default {
     },
     swap(ctx, k) {
       const item = ctx.data.items.find((i) => i.id === k);
-      if (item) item.swapped = true;
+      if (!item || !SWAP[k]) return {};
+      item.swapped = true;
       return { toast: `Swapped for ${SWAP[k].name}.` };
     },
     remove(ctx, k) {

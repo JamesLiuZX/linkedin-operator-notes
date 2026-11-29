@@ -1,1 +1,54 @@
 /* hub/src/styles/plays/retention-curve.css: styles only the retention-curve tool needs. Scope every rule under [data-play-tool="retention-curve"]. */
+
+/* The cohort triangle: each cell shaded by its share, the cohort name kept in view while it scrolls. */
+[data-play-tool="retention-curve"] .rc-heat .pt {
+  font-size: 0.8rem;
+}
+
+[data-play-tool="retention-curve"] .rc-heat caption {
+  padding: 0.6rem 0.7rem 0.5rem;
+  caption-side: top;
+  text-align: left;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+[data-play-tool="retention-curve"] .rc-heat th,
+[data-play-tool="retention-curve"] .rc-heat td {
+  padding: 0.38rem 0.5rem;
+}
+
+[data-play-tool="retention-curve"] .rc-heat tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  box-shadow: inset -1px 0 0 var(--line-2);
+}
+
+[data-play-tool="retention-curve"] .rc-heat thead tr > :first-child {
+  background: var(--paper-2);
+}
+
+[data-play-tool="retention-curve"] .rc-heat .rc-x {
+  background: var(--paper);
+}
+
+[data-play-tool="retention-curve"] .rc-heat .rc-avg td {
+  border-top: 1.5px solid var(--line);
+  font-weight: 700;
+}
+
+/* Chart words are SVG units, so they shrink with the chart on a phone. Bring them back up. */
+@media (max-width: 560px) {
+  [data-play-tool="retention-curve"] .pc-tick {
+    font-size: 17px;
+  }
+
+  [data-play-tool="retention-curve"] .pc-label,
+  [data-play-tool="retention-curve"] .pc-band-l,
+  [data-play-tool="retention-curve"] .pc-vline-l,
+  [data-play-tool="retention-curve"] .pc-series-l {
+    font-size: 17px;
+  }
+}

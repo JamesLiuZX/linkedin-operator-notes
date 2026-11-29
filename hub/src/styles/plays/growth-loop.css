@@ -1,1 +1,33 @@
 /* hub/src/styles/plays/growth-loop.css: styles only the growth-loop tool needs. Scope every rule under [data-play-tool="growth-loop"]. */
+
+/* The 10% tests have long labels: give them room on wide screens. */
+@media (min-width: 561px) {
+  [data-play-tool="growth-loop"] .gl-levers .pbar {
+    grid-template-columns: minmax(12.5rem, 1.15fr) minmax(0, 1.4fr) minmax(4.5rem, auto);
+  }
+}
+
+[data-play-tool="growth-loop"] .gl-cap {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+[data-play-tool="growth-loop"] .gl-math ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* Chart words are SVG units, so they shrink with the chart on a phone. Bring them back up. */
+@media (max-width: 560px) {
+  [data-play-tool="growth-loop"] .pc-tick,
+  [data-play-tool="growth-loop"] .pc-label,
+  [data-play-tool="growth-loop"] .pc-series-l {
+    font-size: 17px;
+  }
+}

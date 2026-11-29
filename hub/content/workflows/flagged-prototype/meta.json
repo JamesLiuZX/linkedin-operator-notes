@@ -4,7 +4,7 @@
   "short": "Flagged prototype",
   "tab": "Prototype",
   "promise": "A clickable prototype where every PRD point is a switch, so a reviewer can turn each change on and off and see exactly what it does.",
-  "gives": "One HTML file: a phone, a panel of switches numbered like the PRD, and a pin on every change.",
+  "gives": "One HTML file: the app on a phone or in a browser window, a switch per PRD point with a pin on every change, and tabs for what each change is worth, what to track and a test with real people.",
   "stage": "specify",
   "roles": [
     "product",
@@ -58,6 +58,18 @@
     {
       "name": "A link per state",
       "note": "The address carries the screen and the switches, so you can send someone the exact comparison."
+    },
+    {
+      "name": "Impact estimates",
+      "note": "For each change, a lift range on one metric, the evidence behind it, and how many people and weeks a test needs to prove the low end."
+    },
+    {
+      "name": "A tracking plan",
+      "note": "The events each change adds, copied as CSV or Markdown, with a live log of the events you fire by clicking."
+    },
+    {
+      "name": "Usability test results",
+      "note": "Tasks run with one person at a time, timed, with taps counted. Success rate and median time per task, copied as Markdown."
     }
   ],
   "steps": [
@@ -80,6 +92,22 @@
     {
       "title": "Add presets",
       "body": "Today, the first release, and everything on, so a room can compare in one tap."
+    },
+    {
+      "title": "Size what each change is worth",
+      "body": "Each switch gets a low and a high lift on one metric, from the PRD's evidence, with a sentence saying where the estimate comes from. The prototype works out how long a test would take to prove it."
+    },
+    {
+      "title": "Write the tracking plan",
+      "body": "Two or three events per switch, with when each fires and what it carries. Clicking a tracked control in the prototype logs the event."
+    },
+    {
+      "title": "Write the test tasks",
+      "body": "Three tasks in the words you would read to a person. Each ends by itself when its screen is reached."
+    },
+    {
+      "title": "Draw the edge states",
+      "body": "The same screens empty, failing and at their extreme, chosen from what the PRD worries about."
     },
     {
       "title": "Label what is made up",
@@ -118,6 +146,26 @@
       "note": "A disclosure has to appear in the panel."
     },
     {
+      "name": "Impact estimates are in range and sourced",
+      "how": "script",
+      "note": "Low is not above high, both are shares between -1 and 1, the metric has a baseline and a weekly count, and every estimate says where it comes from. Skipped when the spec has no estimates."
+    },
+    {
+      "name": "Every tracked event is declared",
+      "how": "script",
+      "note": "Every `data-event` on any screen, under any preset and any edge state, is listed in a switch's events, in snake_case. Skipped when the spec tracks nothing."
+    },
+    {
+      "name": "Every test task ends on the journey",
+      "how": "script",
+      "note": "Each task ends on a screen that exists and is on the journey, so any preset can finish it. Skipped when the spec has no tasks."
+    },
+    {
+      "name": "Every edge state draws every screen",
+      "how": "script",
+      "note": "Each state is drawn on every screen and dialog under every preset, and none may throw. Skipped when the spec has no states."
+    },
+    {
       "name": "All switches off is the product today",
       "how": "review",
       "note": "Compare the off state with your real screens before the review."
@@ -138,11 +186,21 @@
       "title": "Today drifts from the real product",
       "body": "The off state is drawn from what you gave it. If your screenshots were old, so is the baseline.",
       "catch": "Check the off state against the live app before anyone else sees it."
+    },
+    {
+      "title": "An estimate turns into a promise",
+      "body": "A range on a screen gets quoted later as a forecast, without the evidence that made it wide.",
+      "catch": "Every estimate carries its evidence sentence, and the Impact tab says the numbers come from the PRD, not from a test. Read the sentences aloud in the review."
     }
   ],
-  "version": "1.1.0",
-  "verified": "2026-11-22",
+  "version": "1.2.0",
+  "verified": "2026-11-29",
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-11-29",
+      "note": "Four optional parts, each in the spec and each checked. Impact: a lift range per change on one metric, with its evidence and the people and weeks a test needs to prove it. Tracking: the events each change adds, copied as CSV or Markdown, with a live log. Test: tasks for one person at a time, timed, with results added up across people. State: the same screens empty, failing and at their extreme. The checker runs four more checks, skipped when a spec has no use for them. The three worked examples carry all four."
+    },
     {
       "version": "1.1.0",
       "date": "2026-11-22",
@@ -216,10 +274,10 @@
       "ask": "Build the prototype for this PRD. One switch per point, and show both sides: the admin's and the guest's.",
       "demoNote": "The agent reads the PRD, draws the app as it is today and wires one switch per point. Then the tour walks two browsers: Dana's, and the guest's. At the end a divider compares today with the proposal. When the replay ends, the switches are yours.",
       "run": {
-        "date": "2026-11-21",
+        "date": "2026-11-29",
         "by": "Built by hand as a reference example, then checked by the skill's script against the Larkspur PRD.",
-        "passed": 6,
-        "total": 6,
+        "passed": 10,
+        "total": 10,
         "note": "Building it found a gap in the checker: a change that lives only inside a dialog was not counted as a change. The script now reads dialogs as well as screens."
       },
       "kind": "reference"
@@ -233,10 +291,10 @@
       "ask": "Build the prototype for this PRD. One switch per point. I want to click a line and hear where it came from.",
       "demoNote": "The agent reads the PRD, draws the recap as it is today and wires one switch per point. Then the tour clicks a time on a line and the recording plays from that moment. At the end a divider compares today with the proposal. When the replay ends, the switches are yours.",
       "run": {
-        "date": "2026-11-21",
+        "date": "2026-11-29",
         "by": "Built by hand as a reference example, then checked by the skill's script against the Vireo PRD.",
-        "passed": 6,
-        "total": 6,
+        "passed": 10,
+        "total": 10,
         "note": "The words of the meeting are invented to match the recap. The prototype shows the idea of a source on every line, not a working transcript."
       },
       "kind": "reference"

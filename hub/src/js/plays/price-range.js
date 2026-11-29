@@ -285,7 +285,7 @@ const swatch = (tone, dash, width) =>
 
 const span = (lo, hi, M) => `${M(lo)} to ${M(hi)}`;
 
-function chart(r, M) {
+function chart(r, M, compact = false) {
   const [x0, x1] = domain(r);
   const steps = 240;
   const pts = [];
@@ -320,7 +320,13 @@ function chart(r, M) {
     vlines,
     marks,
     xDomain: [x0, x1],
-    yDomain: [0, 1],
+    // Headroom above 100% keeps the axis title clear of the top tick and leaves room for a label.
+    yDomain: [0, 1.1],
+    yTicks: 10,
+    xTicks: compact ? 6 : 10,
+    // A narrow tool gets a taller drawing, so the curves and their labels are not squeezed flat.
+    w: compact ? 420 : 640,
+    h: compact ? 400 : 330,
     xFmt: (v) => money(v, v % 1 ? 2 : 0, r.cur),
     yFmt: (v) => pct(v, 0),
     xLabel: "Price",
@@ -379,7 +385,7 @@ function rejects(c) {
   return `${lo} and ${hi}`;
 }
 
-export function render(r) {
+export function render(r, opts = {}) {
   const M = moneyFor(r);
   const hasRange = r.pme > r.pmc;
   const at = (x) => curvesAt(r.sorted, x);
@@ -461,7 +467,7 @@ export function render(r) {
 
   return `
     ${stats}
-    ${chart(r, M)}
+    ${chart(r, M, opts.compact)}
     ${segTable}
     ${verdict(say.join(" "), tone, "The price")}
     ${notes(watch)}`;
@@ -520,7 +526,8 @@ export function mount(root) {
   };
   const readControls = (form) => {
     const v = formValues(form);
-    return { segment: v.segment || "all", check: v.check };
+    // compact: the tool is phone-narrow, so render() draws a taller chart.
+    return { segment: v.segment || "all", check: v.check, compact: root.getBoundingClientRect().width < 640 };
   };
   return mountWorkbench(root, {
     data,

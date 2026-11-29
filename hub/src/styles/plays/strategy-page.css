@@ -1,1 +1,65 @@
 /* hub/src/styles/plays/strategy-page.css: styles only the strategy-page tool needs. Scope every rule under [data-play-tool="strategy-page"]. */
+
+[data-play-tool="strategy-page"] .sp-h {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+[data-play-tool="strategy-page"] .sp-where {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-play-tool="strategy-page"] .plint-row q {
+  overflow-wrap: anywhere;
+}
+
+[data-play-tool="strategy-page"] .plint-row mark {
+  padding: 0 0.15em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--warn) 24%, transparent);
+  color: inherit;
+}
+
+[data-play-tool="strategy-page"] .plint-row.is-bad mark {
+  background: color-mix(in srgb, var(--bad) 20%, transparent);
+}
+
+[data-play-tool="strategy-page"] .plint-row li + li {
+  margin-top: 0.3rem;
+}
+
+[data-play-tool="strategy-page"] .plint-row .fix {
+  line-height: 1.45;
+}
+
+[data-play-tool="strategy-page"] .sp-dhm .pt td:first-child {
+  min-width: 9rem;
+  white-space: normal;
+}
+
+[data-play-tool="strategy-page"] .sp-how {
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+[data-play-tool="strategy-page"] .sp-how summary {
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-play-tool="strategy-page"] .sp-how p {
+  margin: 0.6rem 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}

@@ -326,7 +326,7 @@ export function render(r) {
   const more = r.behaviours.length > shown.length ? `<p class="am-more">And ${fmt(r.behaviours.length - shown.length)} more in the table below.</p>` : "";
 
   const tableHtml = table(
-    ["Action", "At least", `Share of ${many}`, "Stayed if did", "Stayed if not", "Lift", "Score"],
+    ["Action", "At least", "Do it", "Stayed if did", "Stayed if not", "Lift", "Score"],
     r.behaviours.map((b) => ({
       cls: b === top ? "is-top" : b.best.score < 0.05 ? "is-muted" : "",
       cells: [esc(b.label), b.binary ? "yes" : fmt(b.best.t), pct(b.best.coverage, 0), pct(b.best.pd, 0), pct(b.best.pn, 0), pp(b.best.lift, 0), fmt(b.best.score, 2)],
@@ -336,7 +336,7 @@ export function render(r) {
 
   const every = top && !top.binary && top.rows.length > 1
     ? `<details class="pf-more am-every"><summary>Every threshold tried for ${esc(top.label.toLowerCase())}</summary>${table(
-        ["At least", `Share of ${many}`, "Stayed if did", "Stayed if not", "Score"],
+        ["At least", "Do it", "Stayed if did", "Stayed if not", "Score"],
         top.rows.map((x) => ({
           cls: x === t ? "is-top" : "",
           cells: [fmt(x.t), pct(x.coverage, 0), Number.isFinite(x.pd) ? pct(x.pd, 0) : "n/a", Number.isFinite(x.pn) ? pct(x.pn, 0) : "n/a", Number.isFinite(x.score) ? fmt(x.score, 2) : "n/a"],

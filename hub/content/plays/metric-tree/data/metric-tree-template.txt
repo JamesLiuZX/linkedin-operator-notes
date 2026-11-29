@@ -1,0 +1,10 @@
+# A metric tree: the north star on the first line, then what it is made of.
+# Indent each part two spaces under the line it belongs to.
+# A formula: Name = A x B (or + - /). A value: Name: 1,200 (or 12%, $4.50, 3.5k).
+# Lines that start with ! are counter-metrics: watched, never in the maths.
+Weekly active customers = Customers x Weekly active rate
+  Customers = Returning customers + New customers
+    Returning customers: 8,000
+    New customers: 2,000
+  Weekly active rate: 40%
+! Support contacts per 100 customers: 3

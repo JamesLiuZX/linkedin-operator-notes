@@ -99,14 +99,21 @@ export function fillJson(template, t, data) {
   return template.slice(0, a + open.length) + "\n" + safeJson(data) + "\n" + template.slice(b);
 }
 
-/** Put a spec module (`export default { ... }`) into the prototype template. */
-export function fillSpec(template, source) {
+/**
+ * Put a spec module (`export default { ... }`) into the prototype template.
+ * `title`, the spec's own title, replaces the template's <title>, so the page
+ * is named before its script runs: in a tab, a link preview or a search result.
+ */
+export function fillSpec(template, source, title = "") {
   const a = template.indexOf("/* SPEC START");
   const b = template.indexOf("/* SPEC END */");
   if (a === -1 || b === -1) throw new Error("prototype template has no spec slot");
   const start = template.indexOf("*/", a) + 2;
   const body = source.replace(/^\s*export\s+default\s+/m, "const spec = ").replace(/<\/(script)/gi, "<\\/$1");
-  return template.slice(0, start) + "\n" + body.trim() + "\n" + template.slice(b);
+  const page = template.slice(0, start) + "\n" + body.trim() + "\n" + template.slice(b);
+  if (!title) return page;
+  const safe = String(title).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return page.replace(/<title>[^<]*<\/title>/, () => `<title>${safe}</title>`);
 }
 
 export async function readExample(root, t, file = t.example, caseName = "tangelo") {

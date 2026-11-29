@@ -1,0 +1,46 @@
+{
+  "order": 7,
+  "part": "grow",
+  "domain": "Pricing",
+  "title": "Find the price range people will accept",
+  "headline": "Find the price range people *accept*.",
+  "promise": "Get the range of prices your customers will accept, where your own price sits in it, and the two prices to test first, from four survey questions.",
+  "minutes": 20,
+  "needs": "Survey answers to four price questions",
+  "tool": "price-range",
+  "toolName": "Price range finder",
+  "toolLine": "Van Westendorp's four curves from your survey answers: the acceptable range, the optimal and indifference points, and each segment's range.",
+  "glyph": "price-range",
+  "color": "decision-prd",
+  "hands": [
+    "decision-prd"
+  ],
+  "cases": {
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo asked 200 weekly shoppers the four questions about a monthly delivery pass, and the team's working price is $12.99. Look at where $12.99 lands, and at the seven rows the tool leaves out: six with the answers out of order and one with a blank.",
+      "controls": {
+        "segment": "all",
+        "check": 12.99
+      }
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur asked 120 workspace admins what a seat is worth. A seat costs $12 a month today, and in the trial interviews five of eight could not tell what an invite costs or when billing starts. Check whether the $12 itself is a problem.",
+      "controls": {
+        "segment": "all",
+        "check": 12
+      }
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo asked 150 hosts about the Pro plan, which is $15 a month today: 91 use it alone and 59 share recaps with a team. Switch the segment between solo and team, and compare both with the pooled range.",
+      "controls": {
+        "segment": "all",
+        "check": 15
+      }
+    }
+  },
+  "template": "price-range-template.csv",
+  "benchmarks": []
+}

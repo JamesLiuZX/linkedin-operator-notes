@@ -1,1 +1,55 @@
 /* hub/src/styles/plays/aha-moment.css: styles only the aha-moment tool needs. Scope every rule under [data-play-tool="aha-moment"]. */
+
+/* One block per action: who stayed among those who did it, and among those who did not. */
+[data-play-tool="aha-moment"] .am-pairs {
+  display: grid;
+  gap: 0.7rem;
+}
+
+[data-play-tool="aha-moment"] .am-pair {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem 0.8rem;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+[data-play-tool="aha-moment"] .am-pair.is-top {
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+  background: var(--c-soft);
+}
+
+[data-play-tool="aha-moment"] .am-pair.is-top .pbar-track {
+  background: var(--paper);
+}
+
+[data-play-tool="aha-moment"] .am-pair-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  font-size: 0.93rem;
+}
+
+[data-play-tool="aha-moment"] .am-pair-h span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-play-tool="aha-moment"] .am-more {
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+[data-play-tool="aha-moment"] .am-every {
+  margin-top: 0;
+}
+
+[data-play-tool="aha-moment"] .am-every .pt-wrap {
+  margin-top: 0.2rem;
+}

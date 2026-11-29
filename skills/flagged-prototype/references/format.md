@@ -11,6 +11,10 @@ The runtime draws one of two frames: a phone (the default) or a browser window. 
 - [Making controls work](#making-controls-work)
 - [Sheets and dialogs](#sheets-and-dialogs)
 - [The tour](#the-tour)
+- [Impact: what each change is worth](#impact-what-each-change-is-worth)
+- [Tracking: the events each change adds](#tracking-the-events-each-change-adds)
+- [Tasks: a test with one person at a time](#tasks-a-test-with-one-person-at-a-time)
+- [Edge states: empty, error and extreme](#edge-states-empty-error-and-extreme)
 - [What the reviewer gets](#what-the-reviewer-gets)
 - [The phone kit](#the-phone-kit)
 - [The browser-window kit](#the-browser-window-kit)
@@ -73,6 +77,11 @@ export default {
 | `screens` | yes | For each screen: `name` and `render(ctx)` are needed. `url` (a string or `(ctx) => string`) and `who` are optional and desktop only |
 | `sheets` | no | `name: (ctx, key) => html`. A sheet on a phone, a dialog in a window. See below |
 | `actions` | no | Named handlers: `name: (ctx, key, api) => result` |
+| `metric` | no | The one metric the changes are meant to move, with its rate today. Turns on the Impact tab with `impact` on the flags. See [Impact](#impact-what-each-change-is-worth) |
+| `tasks` | no | Tasks for a usability test. Turns on the Test tab. See [Tasks](#tasks-a-test-with-one-person-at-a-time) |
+| `states` | no | Other data for the same screens: empty, error, extreme. Adds a State select. See [Edge states](#edge-states-empty-error-and-extreme) |
+
+A flag can also carry `impact` (see [Impact](#impact-what-each-change-is-worth)) and `events` (see [Tracking](#tracking-the-events-each-change-adds)). The four optional parts are independent: use any of them, or none. A spec without them works exactly as before, and the checker skips the checks it has nothing to check.
 
 ## The context a screen receives
 
@@ -138,14 +147,118 @@ Every field is optional, so a step can be only a `say`. The checker (check 4) fa
 
 Write the tour so that the first step shows today, and so that a reviewer who has not read the PRD can follow it.
 
+## Impact: what each change is worth
+
+One metric for the whole spec, and on each flag the lift it is expected to add to that metric.
+
+```js
+metric: {
+  name: "Ordered within 7 days",
+  baseline: 0.334,            // the rate today, as a share: 33.4% is 0.334
+  unit: "returning customers", // who the rate counts
+  weekly: 21000,               // how many of them arrive in a week
+  source: "From the control group of the reorder test: 6,984 of 20,912.", // optional, and worth writing
+},
+flags: [
+  { id: "1.1", /* ... */
+    impact: {
+      low: 0.005,  // +0.5 points
+      high: 0.025, // +2.5 points
+      evidence: "Six of eight shoppers rebuild last week's basket by hand (interviews, theme 1); the PRD expects more orders but gives no size, so the range is a judgement.",
+    } },
+],
+```
+
+| Field | What it is |
+|---|---|
+| `metric.name` | The metric every estimate moves, named as the team names it |
+| `metric.baseline` | Its rate today, as a share between 0 and 1 |
+| `metric.unit` | Who the rate counts: "returning customers", "new trial workspaces" |
+| `metric.weekly` | How many of them arrive in a week. It sets how long a test takes |
+| `metric.source` | Optional. Where the baseline and the weekly count come from |
+| `impact.low`, `impact.high` | The expected absolute lift on the metric, as shares: half a point is 0.005. `low` is 0 when the change may do nothing for this metric, and below 0 when it may cost some |
+| `impact.evidence` | One sentence: where the estimate comes from |
+
+**Where the numbers come from.** Read each point's evidence and its "how you would know" in the PRD. Interview counts, a competitor that already does it, a decision threshold the PRD states: name them in `evidence`. When the PRD gives no size, say so, and keep the range wide. Use half points, not decimals the evidence cannot carry. A threshold such as "the smallest lift worth shipping is 2 points" is not a forecast: say which it is. Take the baseline and the weekly count from the team's own numbers and write where they came from in `source`. Never present a guess as a measurement.
+
+**What the Impact tab shows.** Each point's range, its evidence, and the cost of proving its low end: people per arm for a two-sided two-proportion test at 5% with 80% power, and whole weeks to fill two arms at `weekly`. The sample size is the normal approximation, pooled under the null:
+
+```
+n = (z_a * sqrt(2 * pbar * (1 - pbar)) + z_b * sqrt(p1 * (1 - p1) + p2 * (1 - p2)))^2 / (p2 - p1)^2
+z_a = 1.96, z_b = 0.84, p1 = baseline, p2 = baseline + low, pbar = (p1 + p2) / 2
+weeks = ceil(2 * n / weekly), at least 1
+```
+
+When the low end is no lift or a loss, no test can prove it, and the tab sizes the high end instead. Under the list: the switched-on points added up ("if the effects simply added up, which they rarely do"), and which of them is fastest and which slowest to prove. A footnote says the estimates come from the PRD's evidence, not from a test.
+
+## Tracking: the events each change adds
+
+Each flag can list the analytics events it needs, and screens mark the controls that fire them.
+
+```js
+events: [
+  { name: "reorder_card_shown", when: "The card is drawn on Home", props: ["items", "basket_total"] },
+  { name: "reorder_card_tapped", when: "Reorder is tapped on the card", props: ["items", "basket_total"] },
+],
+```
+
+```html
+<button class="p-btn light" data-act="reorder" data-event="reorder_card_tapped">Reorder</button>
+```
+
+| Field | What it is |
+|---|---|
+| `name` | snake_case, unique across the spec |
+| `when` | When it fires, in plain words |
+| `props` | The properties it carries, snake_case |
+
+Two or three events per flag. An event that fires without a click, such as "the card is shown", needs no `data-event`. Put `data-event` on the controls a switch adds, and only while the switch is on, so the log credits the right point. The checker fails any `data-event` that no flag declares, under any preset and any edge state.
+
+**What the Tracking tab shows.** The tracking plan for the switched-on points (event, when it fires, properties, point), Copy as CSV, Copy as Markdown, and a live log: every click on a `data-event` control inside the device lands at the top of the log with the time and the point, and its row in the plan flashes.
+
+## Tasks: a test with one person at a time
+
+```js
+tasks: [
+  { id: "T1", ask: "Find what you bought on Sunday 8 November.", done: { screen: "orders" } },
+  { id: "T2", ask: "Kemal needs to see the plan, but not change it. Show it to him.", done: { screen: "project", sheet: "share" } },
+],
+```
+
+| Field | What it is |
+|---|---|
+| `id` | Short and unique: T1, T2 |
+| `ask` | The words read to the person. Say what they want to do, never where to tap |
+| `done.screen` | The screen that ends the task. It must be on the journey, so every preset can reach it |
+| `done.sheet` | Optional. The task also needs this sheet or dialog open on that screen |
+
+Write three to five tasks. Every task starts on `start` with fresh data. A test runs with the switches that are on when it starts; with none on, with the preset whose id is `first`, or else with every switch.
+
+**What the Test tab shows.** "Run a test with one person" hides the panel and the pins and puts a card under the device: the task, Start, a timer and "I'm stuck". A task ends by itself when its screen is reached, and every tap on the device is counted. After the last task the tab shows that person's results. "Add another person" runs the tasks again and adds up: success rate and median time per task across people, and "Copy the results" as Markdown. Results stay in the tab until it closes.
+
+## Edge states: empty, error and extreme
+
+```js
+states: [
+  { id: "first-order", label: "Empty: a first order", apply(d) { d.items = []; d.orders = []; } },
+  { id: "stock-down", label: "Error: the stock check fails", apply(d) { d.stockError = true; } },
+  { id: "five-out", label: "Extreme: five items out of stock", apply(d) { for (const i of d.items.slice(0, 5)) i.oos = true; } },
+],
+```
+
+`apply` receives a fresh copy of `state()` and changes it, or returns a new object. Write one empty case, one error and one extreme. Draw them in the screens: an empty list says so, an error says what happened and what the person can do next, and a count reads as English, "1 item" and "2 items". The id goes in the address, so use letters, digits, `-` and `_`. The checker draws every screen, and every sheet a screen opens, in every state under every preset, and fails any that throws.
+
+**What the reviewer gets.** A State select in the tools row. The tour always runs on the usual data.
+
 ## What the reviewer gets
 
 Nothing here needs anything from the spec except where noted.
 
 - **Compare.** A divider across the screen: today (everything off) on the left, the current switches on the right. It is only honest if a screen with everything off is the real product today.
 - **Review.** Each switch row has Approve, Hold and Cut, a tally, and "Copy the review" as plain text.
-- **State in the address.** `#screen?on=1.1,2.1&yes=1.1&hold=2.1&no=3.1&compare=1`.
-- **Keys.** `1` to `9` toggle switches in panel order. `0` turns all off. `C` compare. `T` tour. `P` pins. Arrow keys step the tour, or move the divider in compare. `Escape` closes.
+- **Tabs.** Switches, and Impact, Tracking and Test when the spec has what each needs. In the handbook's demos only the switches show.
+- **State in the address.** `#screen?on=1.1,2.1&yes=1.1&hold=2.1&no=3.1&compare=1&state=five-out`.
+- **Keys.** `1` to `9` toggle switches in panel order. `0` turns all off. `C` compare. `T` tour. `P` pins. Arrow keys step the tour, or move the divider in compare. `Escape` closes. During a test the keys do nothing.
 
 ## The phone kit
 
@@ -333,4 +446,4 @@ export default {
 };
 ```
 
-Worked examples: `examples/tangelo/` (a phone), `examples/larkspur/` (a browser window with two people, dialogs, a tour and a `css` string).
+Worked examples: `examples/tangelo/` (a phone), `examples/larkspur/` (a browser window with two people, dialogs, a tour and a `css` string) and `examples/vireo/` (a browser window). All three carry a metric, impact on every switch, events, three tasks and three edge states.

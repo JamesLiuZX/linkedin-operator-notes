@@ -1,0 +1,10 @@
+Weekly orders delivered on time = Active customers x Orders per active customer x On-time rate
+  Active customers = Returning customers + New customers
+    Returning customers: 41,800
+    New customers = Installs x First order rate
+      Installs: 31,000
+      First order rate: 20%
+  Orders per active customer: 1.18
+  On-time rate: 91%
+! Substitution complaints per 100 orders: 4.2
+! Orders cancelled before delivery: 2.1%

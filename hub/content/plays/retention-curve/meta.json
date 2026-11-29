@@ -1,0 +1,35 @@
+{
+  "order": 5,
+  "part": "grow",
+  "domain": "Retention",
+  "title": "Find out if your retention curve flattens",
+  "headline": "Find out if your retention *flattens*.",
+  "promise": "Find out whether people stop leaving, when and at what level, and whether your newer cohorts are doing better than the old ones, from one cohort table.",
+  "minutes": 15,
+  "needs": "A cohort table: sign-ups by period and how many were still active",
+  "tool": "retention-curve",
+  "toolName": "Retention curve reader",
+  "toolLine": "Each cohort's curve, the size-weighted average, where it flattens, the floor, and the newest cohorts against the oldest.",
+  "glyph": "retention-curve",
+  "color": "interview-synthesis",
+  "hands": ["interview-synthesis"],
+  "cases": {
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo's new hosts by month through 2026, as counts. The curve flattens at month 5 at about 27%, and hosts who joined from October keep about 4.5 more points at month 1. October is when Vireo tested draft-first recaps, the obvious suspect, but that test's split was broken: treat the gap as a reason to rerun it, not as proof.",
+      "controls": { "unit": "month", "benchmark": "consumer-saas" }
+    },
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo's new customers by week, twelve weeks from 31 August 2026, as percentages. The curve flattens at week 5 at about 39%, and most of the loss happens in the first two weeks. The newest cohorts match the oldest, so nothing has changed yet.",
+      "controls": { "unit": "week", "benchmark": "none" }
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur's new workspaces by month, December 2025 to November 2026. The curve falls to about 17% at month 6, then climbs back to about 19% by month 10 as teams that went quiet come back. Find out who returns and why before you call the low point a floor.",
+      "controls": { "unit": "month", "benchmark": "smb-saas" }
+    }
+  },
+  "template": "retention-curve-template.csv",
+  "benchmarks": []
+}

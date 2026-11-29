@@ -9,7 +9,7 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const [specFile, outFile = "prototype.html"] = process.argv.slice(2);
 if (!specFile) {
@@ -37,5 +37,16 @@ const start = template.indexOf("*/", a) + 2;
 // named spec, and a closing script tag inside a string is escaped.
 const body = source.replace(/^\s*export\s+default\s+/m, "const spec = ").replace(/<\/(script)/gi, "<\\/$1");
 
-await writeFile(resolve(outFile), `${template.slice(0, start)}\n${body.trim()}\n${template.slice(b)}`);
-console.log(`build.mjs: wrote ${outFile} (${Math.round((start + body.length + template.length - b) / 1024)} KB)`);
+// The page is named after the spec before any script runs: in a tab, a link preview, a search result.
+let title = "";
+try {
+  title = String((await import(pathToFileURL(resolve(specFile)).href)).default?.title || "");
+} catch {
+  /* the page still sets its title when it opens */
+}
+const safe = title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+let page = `${template.slice(0, start)}\n${body.trim()}\n${template.slice(b)}`;
+if (safe) page = page.replace(/<title>[^<]*<\/title>/, () => `<title>${safe}</title>`);
+
+await writeFile(resolve(outFile), page);
+console.log(`build.mjs: wrote ${outFile} (${Math.round(page.length / 1024)} KB)`);

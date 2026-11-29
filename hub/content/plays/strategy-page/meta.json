@@ -1,0 +1,32 @@
+{
+  "order": 1,
+  "part": "know",
+  "domain": "Strategy",
+  "title": "Write a strategy that makes choices",
+  "headline": "Write a strategy that *makes choices*.",
+  "promise": "A one-page strategy that names what is in the way, picks an approach and says what you will give up, with every vague line flagged and a fix for each.",
+  "minutes": 25,
+  "needs": "A draft strategy, even a rough one",
+  "tool": "strategy-page",
+  "toolName": "Strategy checker",
+  "toolLine": "Reads your page against Rumelt's kernel, flags fluff, goals posing as policies and actions that do not follow, and ranks your bets by DHM.",
+  "glyph": "strategy-page",
+  "color": "premortem",
+  "hands": ["premortem", "decision-prd"],
+  "cases": {
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo's first draft, written the week before planning. It sounds like strategy, and almost every line is flagged: a target where the diagnosis should be, a sales number as the policy and nothing ruled out. Find the one action the checker leaves alone, and ask why."
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur's draft after a week of work. The diagnosis has a cause and the trade-offs are real, but one line of the guiding policy is a target, and one action has nothing to do with the policy. Find both, and see what each costs the score."
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo's recap strategy, written after the interviews and the pre-mortem. It passes every check, so look at the bets: the DHM table shows which two a rival could copy within a release."
+    }
+  },
+  "template": "strategy-template.md",
+  "benchmarks": []
+}

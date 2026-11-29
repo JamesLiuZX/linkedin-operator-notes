@@ -1,0 +1,9 @@
+too_cheap,cheap,expensive,too_expensive,segment
+5,9,15,22,new
+6,10,16,25,new
+4,8,14,20,new
+7,11,18,28,new
+8,12,20,30,existing
+6,12,19,27,existing
+9,14,22,32,existing
+7,13,21,29,existing

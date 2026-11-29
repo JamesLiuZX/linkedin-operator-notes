@@ -10,7 +10,7 @@ The handbook, with a live demo of every workflow: https://jamesliuzx.github.io/l
 | [interview-synthesis](interview-synthesis/) | Themes counted by person, with every quote matched to its line in the transcript | `verify_quotes.py`, 5 checks |
 | [premortem](premortem/) | A ranked risk list where the top risks each carry a tripwire: a metric, a line, a date and an owner | `check.py`, 5 checks |
 | [decision-prd](decision-prd/) | A PRD of numbered points, each with its problem, change, evidence and how you would know | `check.py`, 6 checks |
-| [flagged-prototype](flagged-prototype/) | A clickable prototype with one switch per PRD point. Everything off is the product today | `check.mjs`, 6 checks |
+| [flagged-prototype](flagged-prototype/) | A clickable prototype with one switch per PRD point. Everything off is the product today. Optional tabs for impact estimates, a tracking plan and a usability test | `check.mjs`, 10 checks, 4 of them for the optional parts |
 | [experiment-readout](experiment-readout/) | One decision on an A/B test: ship, extend, stop or do not trust. A script does the arithmetic | `check.py`, 6 checks, and 42 tests on the statistics |
 
 They chain. The teardown, the synthesis and the pre-mortem are evidence for the PRD. The PRD's point numbers become the prototype's switches. The readout closes the loop.

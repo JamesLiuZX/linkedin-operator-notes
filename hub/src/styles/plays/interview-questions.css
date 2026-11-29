@@ -1,1 +1,120 @@
 /* hub/src/styles/plays/interview-questions.css: styles only the interview-questions tool needs. Scope every rule under [data-play-tool="interview-questions"]. */
+
+[data-play-tool="interview-questions"] .iq-switch {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-play-tool="interview-questions"] .iq-switch legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+[data-play-tool="interview-questions"] .pf input[type="text"] {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+[data-play-tool="interview-questions"] .iq-h {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+[data-play-tool="interview-questions"] .iq-n {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-play-tool="interview-questions"] .plint-row q {
+  overflow-wrap: anywhere;
+}
+
+[data-play-tool="interview-questions"] .plint-row li + li {
+  margin-top: 0.3rem;
+}
+
+[data-play-tool="interview-questions"] .plint-row .fix {
+  line-height: 1.45;
+}
+
+[data-play-tool="interview-questions"] .iq-keep {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+/* The switch interview: four forces, two that move people and two that hold them. */
+[data-play-tool="interview-questions"] .iq-forces {
+  display: grid;
+  gap: 0.6rem;
+}
+
+[data-play-tool="interview-questions"] .iq-forces .iq-h {
+  margin: 0;
+}
+
+[data-play-tool="interview-questions"] .iq-sub {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+[data-play-tool="interview-questions"] .iq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+[data-play-tool="interview-questions"] .iq-force {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem 0.95rem;
+  border-top: 4px solid var(--c);
+  border-radius: 6px 6px var(--r-md) var(--r-md);
+  background: var(--paper-2);
+}
+
+[data-play-tool="interview-questions"] .iq-force.is-anxiety,
+[data-play-tool="interview-questions"] .iq-force.is-habit {
+  border-top-color: var(--faint);
+}
+
+[data-play-tool="interview-questions"] .iq-force b {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+[data-play-tool="interview-questions"] .iq-force small {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+[data-play-tool="interview-questions"] .iq-force ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  [data-play-tool="interview-questions"] .iq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

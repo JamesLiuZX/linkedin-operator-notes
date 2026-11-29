@@ -1,0 +1,35 @@
+{
+  "order": 2,
+  "part": "know",
+  "domain": "Metrics",
+  "title": "Build the metric tree under your north star",
+  "headline": "Build the tree under your *north star*.",
+  "promise": "Know which input moves your north star most, and by how much, before you pick the quarter's work: write the metric as the numbers that multiply or add up to it, and test each one.",
+  "minutes": 20,
+  "needs": "Your north star metric and the numbers that multiply or add up to it",
+  "tool": "metric-tree",
+  "toolName": "Metric tree",
+  "toolLine": "Works the tree out from the bottom up, raises each input by 10% to rank the levers, and runs any what-if you like.",
+  "glyph": "metric-tree",
+  "color": "decision-prd",
+  "hands": ["decision-prd"],
+  "cases": {
+    "tangelo": {
+      "label": "Tangelo",
+      "brief": "Tangelo counts orders delivered on time each week: active customers, times orders per customer, times the on-time rate. See why the on-time rate cannot win the 10% test, and how little a 50% jump in first orders adds.",
+      "controls": { "wiLeaf": "First order rate", "wiChange": 50 }
+    },
+    "larkspur": {
+      "label": "Larkspur",
+      "brief": "Larkspur counts weekly active teams: paying workspaces with a second active person, plus trials that got one. The trial work sits in the smaller branch, so the what-if asks what the second person rate has to reach to matter: from 22% to about 30%.",
+      "controls": { "wiLeaf": "Second person rate", "wiChange": 36 }
+    },
+    "vireo": {
+      "label": "Vireo",
+      "brief": "Vireo counts recaps shared each week. Every input multiplies, so all four tie in the 10% test and the choice comes down to room. The what-if asks for 20% more opened recaps, which an 88% open rate cannot give.",
+      "controls": { "wiLeaf": "Recap opened rate", "wiChange": 20 }
+    }
+  },
+  "template": "metric-tree-template.txt",
+  "benchmarks": []
+}

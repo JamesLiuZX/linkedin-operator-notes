@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-11-29",
+    "version": "1.2.0",
+    "note": "The flagged prototype goes past the first review. Each change can carry what it is estimated to be worth on one metric, with the evidence for the estimate and how many people and weeks a test needs to prove it. Each change can list the events to track, copied as CSV or Markdown, and clicking a tracked control logs the event. A test mode runs tasks with one person at a time and adds up success rate and median time across people. A State select shows the same screens empty, failing and at their extreme. The checker has four more checks for these parts, and all three worked examples use them. Smaller fixes: counts on the examples read as English, the Today and Proposed labels in Compare no longer cover the top of the screen, and each example page is named after its prototype."
+  },
+  {
     "date": "2026-11-22",
     "version": "1.1.0",
     "note": "Three worked cases, one per domain: a consumer marketplace, a B2B SaaS tool and an AI product. Every workflow now has an example from each, and each new example has the record of its test run. The flagged prototype skill draws an app in a browser window as well as on a phone. It adds a divider that compares today with the proposal, a guided tour, and approve, hold or cut for each point. Its checker now reads dialogs as well as screens. The ten new test runs each listed what they found wrong with a skill, and the five other checkers are stricter as a result: each skill's own changelog says how. The site has a new design."

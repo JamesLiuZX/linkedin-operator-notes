@@ -8,6 +8,11 @@
 // Two people use this prototype. Priya Raman hosted the meeting. Sam Ortiz was
 // in it, and the recap names Sam as the owner of an action item. The "owner"
 // screen is Sam's inbox.
+//
+// The impact estimates are judgements for the review, read from the PRD's
+// evidence. The PRD sizes no impact: its 2 points is the smallest lift worth
+// shipping, a plan setting. The metric's baseline and weekly count come from
+// the control group in ../../../experiment-readout/examples/vireo/input/results.json.
 
 /* ---------- data (illustrative) ---------- */
 
@@ -25,6 +30,37 @@ const PEOPLE = {
   ines: { name: "Ines Duarte", short: "Ines", initials: "ID", role: "Northgate", tint: "#ececE6", ink: "#3b3b36", external: true },
 };
 const INVITEES = Object.keys(PEOPLE);
+
+// The extreme state: a meeting of 24. Fifteen more invented people, five of them from outside.
+const EXTRA = [
+  ["Ana Costa", "Product"],
+  ["Ben Okafor", "Engineering"],
+  ["Chloe Martin", "Design"],
+  ["Dev Malhotra", "Finance"],
+  ["Elif Demir", "Sales"],
+  ["Farah Siddiqui", "Support"],
+  ["Gus Lindqvist", "Engineering"],
+  ["Hana Kim", "Marketing"],
+  ["Ivo Petrov", "Legal"],
+  ["Joy Mensah", "Sales"],
+  ["Kai Brandt", "Northgate", true],
+  ["Lucia Romero", "Northgate", true],
+  ["Mateo Silva", "Northgate", true],
+  ["Nora Walsh", "Halden Partners", true],
+  ["Omar Farouk", "Halden Partners", true],
+];
+const TINTS = [["#e6ecff", "#2b50ff"], ["#dff3ec", "#0e7c66"], ["#fdebd3", "#a85a00"], ["#f1e8ff", "#6a3fd6"], ["#ffe6ef", "#c21d68"]];
+for (const [i, [name, role, external]] of EXTRA.entries()) {
+  const [first, last] = name.split(" ");
+  const [tint, ink] = external ? ["#ececE6", "#3b3b36"] : TINTS[i % TINTS.length];
+  PEOPLE[first.toLowerCase()] = { name, short: first, initials: `${first[0]}${last[0]}`, role, tint, ink, external: Boolean(external) };
+}
+const EXTRA_KEYS = EXTRA.map(([name]) => name.split(" ")[0].toLowerCase());
+
+// Counts read as English: "1 moment is", "24 invitees".
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+const WORDS = ["no one", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const word = (n) => WORDS[n] || String(n);
 
 // What was said, at the moments the recap's lines point to.
 const MOMENTS = {
@@ -111,7 +147,7 @@ function topbar(on) {
 }
 
 /** The time a line was said, as a button that plays the recording from there. */
-const cite = (ctx, at) => (ctx.on("1.1") ? `<button class="vr-cite${ctx.data.at === at ? " on" : ""}" data-act="seek" data-k="${at}" data-cite="${at}" aria-label="Play from ${at}">${IC.play}${at}</button>` : "");
+const cite = (ctx, at) => (ctx.on("1.1") ? `<button class="vr-cite${ctx.data.at === at ? " on" : ""}" data-act="seek" data-k="${at}" data-cite="${at}" data-event="line_time_clicked" aria-label="Play from ${at}">${IC.play}${at}</button>` : "");
 
 function line(ctx, l) {
   const d = ctx.data;
@@ -124,7 +160,7 @@ function line(ctx, l) {
       flagged
         ? fixed
           ? `<span class="d-tag ok has-pin" ${ctx.flag("3.2")}>${IC.check} Checked by you</span>`
-          : `<span class="vr-check has-pin" ${ctx.flag("3.2")}>${ctx.pin("3.2")}<b>${IC.flag} Check this</b><span>${l.unsure}</span><button class="d-btn sm ghost" data-sheet-open="editline" data-cta="editline">${IC.pencil} Edit line</button></span>`
+          : `<span class="vr-check has-pin" ${ctx.flag("3.2")}>${ctx.pin("3.2")}<b>${IC.flag} Check this</b><span>${l.unsure}</span><button class="d-btn sm ghost" data-sheet-open="editline" data-cta="editline" data-event="check_line_opened">${IC.pencil} Edit line</button></span>`
         : ""
     }
   </li>`;
@@ -133,6 +169,14 @@ function line(ctx, l) {
 function recording(ctx) {
   const d = ctx.data;
   if (!ctx.on("1.1")) {
+    if (d.recordingFailed) {
+      return `
+    <aside class="vr-rec today">
+      <div class="vr-video still"><span class="vr-len">No recording</span></div>
+      <button class="d-btn ghost wide" data-toast-text="There is no recording to watch. The recap was written from the transcript alone.">${IC.play} Watch recording</button>
+      <p class="d-fine">The recording of this meeting could not be saved. Only the transcript was kept.</p>
+    </aside>`;
+    }
     return `
     <aside class="vr-rec today">
       <div class="vr-video still"><span class="vr-len">${MEETING.length}</span><i>${IC.play}</i></div>
@@ -143,19 +187,23 @@ function recording(ctx) {
   const at = d.at;
   const said = at ? MOMENTS[at] || [] : [];
   const speaking = said.length ? said[said.length - 1][0] : null;
-  const marks = [SUMMARY.at, ...LINES.map((l) => l.at), ...ACTIONS.map((a) => a.at)];
+  const marks = [SUMMARY.at, ...d.lines.map((l) => l.at), ...d.actions.map((a) => a.at)];
   return `
   <aside class="vr-rec has-pin" ${ctx.flag("1.1")}>
     ${ctx.pin("1.1").replace('class="pin"', 'class="pin left"')}
-    <div class="vr-video">
+    ${
+      d.recordingFailed
+        ? `<div class="vr-video still"><span class="vr-now idle">The recording could not be saved. A time opens the transcript instead.</span></div>`
+        : `<div class="vr-video">
       <div class="vr-tiles">${["priya", "sam", "dana", "marcus"].map((k) => `<span class="vr-tile${speaking === k ? " on" : ""}">${avatar(k)}<small>${PEOPLE[k].short}</small></span>`).join("")}</div>
       ${at ? `<span class="vr-now">${IC.play} Playing from ${at}</span>` : `<span class="vr-now idle">Pick a time on the left</span>`}
-    </div>
+    </div>`
+    }
     <div class="vr-track">
       <i style="width:${at ? pct(at) : 0}%"></i>
-      ${marks.map((m) => `<button class="${m === at ? "on" : ""}" style="left:${pct(m)}%" data-act="seek" data-k="${m}" aria-label="Play from ${m}"></button>`).join("")}
+      ${marks.map((m) => `<button class="${m === at ? "on" : ""}" style="left:${pct(m)}%" data-act="seek" data-k="${m}" data-event="track_mark_clicked" aria-label="Play from ${m}"></button>`).join("")}
     </div>
-    <div class="vr-clock"><b>${at || "00:00"}</b><span>/ 42:00</span><span class="d-spacer"></span><span>${marks.length} moments are linked from the recap</span></div>
+    <div class="vr-clock"><b>${at || "00:00"}</b><span>/ 42:00</span><span class="d-spacer"></span><span>${many(marks.length, "moment is", "moments are")} linked from the recap</span></div>
     <div class="vr-script">
       ${
         said.length
@@ -178,18 +226,22 @@ function ownerChip(ctx, a) {
 
 /* ---------- screens ---------- */
 
+/** A list of lines, or one quiet line saying there are none. */
+const lines = (items, draw, none) => (items.length ? items.map(draw).join("") : `<li class="vr-line"><span class="vr-text" style="color:var(--a-muted)">${none}</span></li>`);
+
 function recap(ctx) {
   const d = ctx.data;
   const draft = ctx.on("2.1");
-  const decided = LINES.filter((l) => l.settled);
-  const raised = LINES.filter((l) => !l.settled);
+  const decided = d.lines.filter((l) => l.settled);
+  const raised = d.lines.filter((l) => !l.settled);
+  const n = d.invitees.length;
   return `
   <div class="vr-app">
     ${topbar("recaps")}
     <div class="vr-head">
       <div>
         <h1 class="d-h1">${MEETING.title}</h1>
-        <p class="d-sub">${MEETING.when}, ${MEETING.length}, ${INVITEES.length} invitees</p>
+        <p class="d-sub">${MEETING.when}, ${MEETING.length}, ${many(n, "invitee", "invitees")}</p>
       </div>
       <span class="d-spacer"></span>
       ${
@@ -197,9 +249,9 @@ function recap(ctx) {
           ? d.sent
             ? `<span class="d-tag ok has-pin" ${ctx.flag("2.1")}>${ctx.pin("2.1")}${IC.check} Sent by you at 11:02</span>`
             : `<span class="d-tag brand has-pin" ${ctx.flag("2.1")}>${ctx.pin("2.1")}${IC.lock} Draft. Sent to you only</span>`
-          : `<span class="d-tag warn">${IC.send} Sent to all ${INVITEES.length} invitees at 10:47</span>`
+          : `<span class="d-tag warn">${IC.send} Sent to all ${many(n, "invitee", "invitees")} at 10:47</span>`
       }
-      <button class="d-btn${draft ? "" : " ghost"}" data-go="send" data-cta="send">${draft ? `${IC.send} Review and send` : "Share recap"}</button>
+      <button class="d-btn${draft ? "" : " ghost"}" data-go="send" data-cta="send"${draft ? ' data-event="review_and_send_clicked"' : ""}>${draft ? `${IC.send} Review and send` : "Share recap"}</button>
     </div>
     <div class="vr-body">
       <div class="p-scroll vr-doc">
@@ -212,21 +264,21 @@ function recap(ctx) {
             ? `<section class="has-pin" ${ctx.flag("1.2")}>
             ${ctx.pin("1.2")}
             <h2>Decided</h2>
-            <ul>${decided.map((l) => line(ctx, l)).join("")}</ul>
+            <ul>${lines(decided, (l) => line(ctx, l), "Nothing was decided.")}</ul>
             <h2 class="vr-raised">Discussed, not decided</h2>
-            <ul class="soft">${raised.map((l) => line(ctx, l)).join("")}</ul>
+            <ul class="soft">${lines(raised, (l) => line(ctx, l), "Nothing else was raised.")}</ul>
             <p class="d-fine">A line under Discussed never becomes a task and never goes out as a decision.</p>
           </section>`
             : `<section>
             <h2>Decisions</h2>
-            <ul>${LINES.map((l) => line(ctx, l)).join("")}</ul>
+            <ul>${lines(d.lines, (l) => line(ctx, l), "No decisions were recorded.")}</ul>
           </section>`
         }
         <section>
           <h2>Action items</h2>
           <ul class="vr-todo${ctx.on("2.2") ? " has-pin" : ""}" ${ctx.on("2.2") ? ctx.flag("2.2") : ""}>
             ${ctx.on("2.2") ? ctx.pin("2.2") : ""}
-            ${ACTIONS.map((a) => `<li class="vr-line${d.at === a.at && ctx.on("1.1") ? " playing" : ""}"><span class="vr-box"></span><span class="vr-text">${a.text}</span>${cite(ctx, a.at)}${ownerChip(ctx, a)}</li>`).join("")}
+            ${lines(d.actions, (a) => `<li class="vr-line${d.at === a.at && ctx.on("1.1") ? " playing" : ""}"><span class="vr-box"></span><span class="vr-text">${a.text}</span>${cite(ctx, a.at)}${ownerChip(ctx, a)}</li>`, "No action items came out of this meeting.")}
           </ul>
           ${ctx.on("2.2") ? `<p class="d-fine">A task is created only after its owner confirms. An owner can also say it is not theirs.</p>` : ""}
         </section>
@@ -240,14 +292,18 @@ function send(ctx) {
   const d = ctx.data;
   const draft = ctx.on("2.1");
   const named = ctx.on("3.1");
-  const others = INVITEES.filter((k) => k !== "priya");
+  const all = d.invitees.length;
+  const others = d.invitees.filter((k) => k !== "priya");
   const picked = others.filter((k) => d.to[k]);
   const guests = picked.filter((k) => PEOPLE[k].external);
   const count = named ? picked.length : d.scope === "all" ? others.length : d.scope === "me" ? 0 : 3;
-  const decided = LINES.filter((l) => l.settled);
+  const decided = d.lines.filter((l) => l.settled);
+  const raised = d.lines.filter((l) => !l.settled);
+  // What a guest's trimmed recap leaves out, said only for what there is.
+  const cut = [ctx.on("1.2") && raised.length ? `${many(raised.length, "line", "lines")} under Discussed` : "", d.actions.length ? many(d.actions.length, "action item", "action items") : "", "internal remarks"].filter(Boolean);
 
   const person = (k) => `
-    <button class="vr-person${d.to[k] ? " on" : ""}" data-act="tick" data-k="${k}">
+    <button class="vr-person${d.to[k] ? " on" : ""}" data-act="tick" data-k="${k}" data-event="recipient_ticked">
       <span class="d-check${d.to[k] ? " on" : ""}"><i></i></span>${avatar(k, "sm")}
       <span class="vr-who"><b>${PEOPLE[k].name}</b><small>${PEOPLE[k].role}</small></span>
       ${PEOPLE[k].external ? `<span class="d-tag ink">External</span>${d.to[k] ? '<span class="d-tag brand">Gets the trimmed recap</span>' : ""}` : ""}
@@ -268,7 +324,7 @@ function send(ctx) {
       ${
         draft
           ? `<span class="d-tag brand has-pin" ${ctx.flag("2.1")}>${ctx.pin("2.1")}${IC.lock} ${d.sent ? "Sent at 11:02" : "Nobody else has this yet"}</span>`
-          : `<span class="d-tag warn">${IC.send} Already sent to all ${INVITEES.length} invitees at 10:47</span>`
+          : `<span class="d-tag warn">${IC.send} Already sent to all ${many(all, "invitee", "invitees")} at 10:47</span>`
       }
     </div>
     <div class="vr-body">
@@ -281,15 +337,15 @@ function send(ctx) {
               ? `<div class="vr-people">${others.map(person).join("")}</div>
                  <p class="d-fine">Guests are left unticked. A ticked guest gets the summary and the decisions. Internal remarks and other people's action items stay out unless you turn them on.</p>`
               : `<div class="vr-scopes">
-                  ${scope("all", `All ${INVITEES.length} invitees`, "Everyone who was invited, whoever they are")}
+                  ${scope("all", `All ${many(all, "invitee", "invitees")}`, "Everyone who was invited, whoever they are")}
                   ${scope("pick", "Only the people I pick", "Choose from the invite list")}
                   ${scope("me", "Just me", "Keep it to yourself")}
                 </div>
-                ${draft ? "" : `<p class="d-fine">The choice comes after the recap has gone. It reached all ${INVITEES.length} invitees five minutes after the meeting ended.</p>`}`
+                ${draft ? "" : `<p class="d-fine">The choice comes after the recap has gone. It reached all ${many(all, "invitee", "invitees")} five minutes after the meeting ended.</p>`}`
           }
         </section>
         <div class="vr-sendrow">
-          <button class="d-btn" data-act="send" data-cta="do-send">${IC.send} ${draft ? (count ? `Send to ${count} ${count === 1 ? "person" : "people"}` : "Keep it to myself") : "Share again"}</button>
+          <button class="d-btn" data-act="send" data-cta="do-send"${draft ? ' data-event="recap_sent"' : ""}>${IC.send} ${draft ? (count ? `Send to ${count} ${count === 1 ? "person" : "people"}` : "Keep it to myself") : "Share again"}</button>
           <button class="d-btn quiet" data-go="owner" data-cta="owner">See it from Sam's side</button>
         </div>
       </div>
@@ -299,11 +355,11 @@ function send(ctx) {
           <b>Recap: ${MEETING.title}</b>
           <p>${SUMMARY.text}</p>
           <h3>${ctx.on("1.2") ? "Decided" : "Decisions"}</h3>
-          <ul>${(ctx.on("1.2") ? decided : LINES).map((l) => `<li>${l.text}</li>`).join("")}</ul>
+          <ul>${(ctx.on("1.2") ? decided : d.lines).map((l) => `<li>${l.text}</li>`).join("") || "<li>None</li>"}</ul>
           ${
             named
-              ? `<p class="vr-cut">Left out for guests: ${ctx.on("1.2") ? "2 lines under Discussed, " : ""}${ACTIONS.length} action items and internal remarks.</p>`
-              : `<h3>Action items</h3><ul>${ACTIONS.map((a) => `<li>${a.text}. Owner: ${PEOPLE[a.owner].short}</li>`).join("")}</ul>`
+              ? `<p class="vr-cut">Left out for guests: ${cut.length > 1 ? `${cut.slice(0, -1).join(", ")} and ${cut[cut.length - 1]}` : cut[0]}.</p>`
+              : `<h3>Action items</h3><ul>${d.actions.map((a) => `<li>${a.text}. Owner: ${PEOPLE[a.owner].short}</li>`).join("") || "<li>None</li>"}</ul>`
           }
         </div>
       </aside>
@@ -314,8 +370,11 @@ function send(ctx) {
 function owner(ctx) {
   const d = ctx.data;
   const draft = ctx.on("2.1");
-  const ask = ctx.on("2.2");
-  const stamp = draft ? "Sent by Priya Raman at 11:02" : `Sent to all ${INVITEES.length} invitees at 10:47`;
+  // Sam is asked only about items that are his. With none, the email is the plain recap.
+  const mine = d.actions.filter((a) => a.owner === "sam");
+  const ask = ctx.on("2.2") && mine.length > 0;
+  const named = ask ? `You are named on ${many(mine.length, "action item", "action items")}` : "";
+  const stamp = draft ? "Sent by Priya Raman at 11:02" : `Sent to all ${many(d.invitees.length, "invitee", "invitees")} at 10:47`;
   const mail = (from, subject, when, on) => `<div class="vr-mrow${on ? " on" : ""}"><b>${from}</b><span>${subject}</span><small>${when}</small></div>`;
   return `
   <div class="vr-app vr-inbox">
@@ -326,35 +385,39 @@ function owner(ctx) {
     </header>
     <div class="vr-mailgrid">
       <div class="vr-mlist">
-        ${mail("Vireo Recap", ask ? "You are named on 1 action item" : `Recap: ${MEETING.title}`, draft ? "11:02" : "10:47", true)}
+        ${mail("Vireo Recap", ask ? named : `Recap: ${MEETING.title}`, draft ? "11:02" : "10:47", true)}
         ${mail("Dana Whitlock", "Seat counts for Northgate", "09:58", false)}
         ${mail("Calendar", "Weekly sync moved to 3pm", "Wed", false)}
         <button class="d-btn ghost sm" style="margin:10px" data-go="recap">${IC.back} Back to Priya's side</button>
       </div>
       <div class="p-scroll vr-open">
-        <h1 class="d-h1">${ask ? "You are named on 1 action item" : `Recap: ${MEETING.title}`}</h1>
+        <h1 class="d-h1">${ask ? named : `Recap: ${MEETING.title}`}</h1>
         <p class="d-sub">From Vireo Recap, ${MEETING.when}. <span class="${draft ? "has-pin" : ""}" ${draft ? ctx.flag("2.1") : ""}>${stamp}${draft ? ctx.pin("2.1").replace('class="pin"', 'class="pin inline"') : ""}</span></p>
         ${
           ask
             ? `<div class="d-card vr-ask has-pin" ${ctx.flag("2.2")}>
               ${ctx.pin("2.2")}
               <small>${MEETING.title}</small>
-              <b>${ACTIONS[0].text}</b>
-              <div class="vr-said">${avatar("sam", "sm")}<div><b>Sam, at ${ACTIONS[0].at}</b><p>${MOMENTS[ACTIONS[0].at][0][1]}</p></div></div>
+              <b>${mine[0].text}</b>
+              <div class="vr-said">${avatar("sam", "sm")}<div><b>Sam, at ${mine[0].at}</b><p>${MOMENTS[mine[0].at]?.[0]?.[1] || ""}</p></div></div>
               ${
                 d.sam === "yes"
                   ? `<span class="d-tag ok">${IC.check} Confirmed. A task was added to your list</span>`
                   : d.sam === "no"
                     ? `<span class="d-tag bad">You said this is not yours. Priya has been told</span>`
-                    : `<div class="vr-sendrow"><button class="d-btn" data-act="confirm" data-cta="confirm">${IC.check} Yes, this is mine</button><button class="d-btn ghost" data-act="notmine">This is not mine</button></div>`
+                    : `<div class="vr-sendrow"><button class="d-btn" data-act="confirm" data-cta="confirm" data-event="owner_confirmed">${IC.check} Yes, this is mine</button><button class="d-btn ghost" data-act="notmine" data-event="owner_declined">This is not mine</button></div>`
               }
               <p class="d-fine">Nothing is added to your task list until you confirm.</p>
             </div>`
             : `<div class="vr-plain">
               <p>${SUMMARY.text}</p>
               <h3>Action items</h3>
-              <ul>${ACTIONS.map((a) => `<li>${a.text}. <b>Owner: ${PEOPLE[a.owner].short}</b></li>`).join("")}</ul>
-              <p class="d-fine">There is nothing here for Sam to accept or decline. The recap says he owns it, and everyone has already read that.</p>
+              ${
+                d.actions.length
+                  ? `<ul>${d.actions.map((a) => `<li>${a.text}. <b>Owner: ${PEOPLE[a.owner].short}</b></li>`).join("")}</ul>
+              <p class="d-fine">There is nothing here for Sam to accept or decline. The recap says he owns it, and everyone has already read that.</p>`
+                  : `<p class="d-fine">No action items came out of this meeting.</p>`
+              }
               <button class="d-btn ghost" data-go="recap">Open recap</button>
             </div>`
         }
@@ -381,13 +444,89 @@ export default {
     { n: 2, title: "Who sees it, and who owns it" },
     { n: 3, title: "Outsiders and doubt" },
   ],
+  // The one number every estimate below moves. Baseline and weekly count: the control group of the case's test.
+  metric: {
+    name: "Shared a recap within 24 hours",
+    baseline: 0.19,
+    unit: "meeting hosts",
+    weekly: 30000,
+    source: "From the control group in the case's test results: 5,929 of 31,204 hosts shared a recap within 24 hours. Both groups held 60,179 hosts over 14 days.",
+  },
   flags: [
-    { id: "1.1", section: 1, label: "Every line cites its moment", screens: ["recap"], note: "Each line ends with the time it was said. Click it and the recording plays from there, with the line still in view." },
-    { id: "1.2", section: 1, label: "Decided, apart from only discussed", screens: ["recap", "send"], note: "One Decisions list becomes two. A line under Discussed never becomes a task or goes out as a decision." },
-    { id: "2.1", section: 2, label: "Draft first, to the host alone", screens: ["recap", "send", "owner"], note: "The host gets the recap before anyone else, reviews it, then chooses who gets it. Nothing goes out by itself." },
-    { id: "2.2", section: 2, label: "Owners confirm their action items", screens: ["recap", "owner"], note: "Each item waits for its owner. A task is created only after they confirm, and they can say it is not theirs." },
-    { id: "3.1", section: 3, label: "Guests named, and a trimmed recap", screens: ["send"], note: "Every invitee is listed by name. Outsiders are marked External and left unticked. A ticked guest gets a trimmed recap." },
-    { id: "3.2", section: 3, label: "Doubtful lines say so", screens: ["recap"], note: "A line the model is unsure of is marked Check this, with the reason. The host edits it in place." },
+    {
+      id: "1.1",
+      section: 1,
+      label: "Every line cites its moment",
+      screens: ["recap"],
+      note: "Each line ends with the time it was said. Click it and the recording plays from there, with the line still in view.",
+      impact: { low: 0.005, high: 0.03, evidence: "Six of eight hosts check a recap by hunting through the recording, for 10 minutes to an hour (interviews, theme 1), and Castell links each line to its clip (teardown); the PRD expects more recaps shared within 24 hours but forecasts no size." },
+      events: [
+        { name: "line_time_clicked", when: "The time at the end of a line is clicked", props: ["line_id", "at", "section"] },
+        { name: "track_mark_clicked", when: "A mark on the recording's track is clicked", props: ["at"] },
+      ],
+    },
+    {
+      id: "1.2",
+      section: 1,
+      label: "Decided, apart from only discussed",
+      screens: ["recap", "send"],
+      note: "One Decisions list becomes two. A line under Discussed never becomes a task or goes out as a decision.",
+      impact: { low: 0, high: 0.01, evidence: "Five of eight hosts have seen a passing idea filed under Decisions (interviews, theme 2); the PRD aims this at recaps reported as wrong and gives a direction only, so the low end is no lift on sharing." },
+      events: [
+        { name: "decided_split_shown", when: "The draft shows Decided and Discussed, not decided", props: ["decided_lines", "discussed_lines"] },
+        { name: "discussed_line_sent", when: "A line under Discussed goes out as a decision, which should never happen", props: ["line_id"] },
+      ],
+    },
+    {
+      id: "2.1",
+      section: 2,
+      label: "Draft first, to the host alone",
+      screens: ["recap", "send", "owner"],
+      note: "The host gets the recap before anyone else, reviews it, then chooses who gets it. Nothing goes out by itself.",
+      impact: { low: 0.01, high: 0.05, evidence: "Five of eight hosts have had a recap reach people before they read it (interviews, theme 4), and a draft makes sending a step the host takes on purpose; the PRD's 2 points is the smallest lift worth shipping, a plan setting, not a forecast." },
+      events: [
+        { name: "draft_opened", when: "The host opens the draft from the email", props: ["minutes_after_meeting"] },
+        { name: "review_and_send_clicked", when: "Review and send is clicked on the draft", props: ["lines_edited"] },
+        { name: "recap_sent", when: "Send is clicked on the send page", props: ["recipients", "guests"] },
+      ],
+    },
+    {
+      id: "2.2",
+      section: 2,
+      label: "Owners confirm their action items",
+      screens: ["recap", "owner"],
+      note: "Each item waits for its owner. A task is created only after they confirm, and they can say it is not theirs.",
+      impact: { low: 0, high: 0.005, evidence: "Five of eight hosts have seen an action item go to whoever spoke last (interviews, theme 3); the PRD aims this at tasks completed, so its effect on sharing should be small." },
+      events: [
+        { name: "owner_confirmed", when: "Yes, this is mine is clicked", props: ["item_id"] },
+        { name: "owner_declined", when: "This is not mine is clicked", props: ["item_id"] },
+      ],
+    },
+    {
+      id: "3.1",
+      section: 3,
+      label: "Guests named, and a trimmed recap",
+      screens: ["send"],
+      note: "Every invitee is listed by name. Outsiders are marked External and left unticked. A ticked guest gets a trimmed recap.",
+      impact: { low: -0.005, high: 0.01, evidence: "In three of the five cases where a recap went out before the host read it, it reached people outside the company (interviews, theme 4); naming guests may make hosts share more, or slow them down, so the range runs both ways." },
+      events: [
+        { name: "recipient_ticked", when: "A person is ticked or unticked on the send page", props: ["person", "external", "ticked"] },
+        { name: "guest_recap_sent", when: "A send includes at least one external guest", props: ["guests", "internal_remarks"] },
+      ],
+    },
+    {
+      id: "3.2",
+      section: 3,
+      label: "Doubtful lines say so",
+      screens: ["recap"],
+      note: "A line the model is unsure of is marked Check this, with the reason. The host edits it in place.",
+      impact: { low: 0, high: 0.01, evidence: "Six of eight hosts check lines by hunting through the recording, and nobody measures how often a line is wrong (interviews, theme 1); the PRD expects less time spent checking and gives a direction only." },
+      events: [
+        { name: "check_flag_shown", when: "A line is marked Check this", props: ["line_id", "reason"] },
+        { name: "check_line_opened", when: "Edit line is clicked on a marked line", props: ["line_id"] },
+        { name: "line_checked", when: "Keep this line is clicked in the dialog", props: ["line_id", "changed"] },
+      ],
+    },
   ],
   presets: [
     { id: "today", label: "Today", on: [] },
@@ -408,12 +547,48 @@ export default {
     { flag: "3.1", say: "Guests are named, marked External and left unticked. A ticked guest gets a trimmed recap." },
     { tap: '[data-cta="owner"]', screen: "owner", say: "Sam's side. The item becomes his task only when he says it is his." },
   ],
+  // A usability test with one person at a time, as Priya, the host. Each task starts on the recap.
+  tasks: [
+    { id: "T1", ask: "Get this recap to the people who were in the meeting.", done: { screen: "send" } },
+    { id: "T2", ask: "The recap may have the pilot start date wrong. Put it right if it is.", done: { screen: "recap", sheet: "editline" } },
+    { id: "T3", ask: "Find out what reaches Sam, who owns the first action item.", done: { screen: "owner" } },
+  ],
+  // The same screens away from the happy path.
+  states: [
+    {
+      id: "short-call",
+      label: "Empty: nothing decided, no action items",
+      apply(d) {
+        d.lines = [];
+        d.actions = [];
+      },
+    },
+    {
+      id: "no-recording",
+      label: "Error: the recording was not saved",
+      apply(d) {
+        d.recordingFailed = true;
+      },
+    },
+    {
+      id: "big-meeting",
+      label: "Extreme: 24 invitees, 7 from outside",
+      apply(d) {
+        d.invitees = [...INVITEES, ...EXTRA_KEYS];
+        for (const k of EXTRA_KEYS) d.to[k] = !PEOPLE[k].external;
+      },
+    },
+  ],
   state: () => ({
     at: null,
     pilotChecked: false,
     sam: null,
     sent: false,
     scope: "all",
+    lines: LINES.map((l) => ({ ...l })),
+    actions: ACTIONS.map((a) => ({ ...a })),
+    invitees: [...INVITEES],
+    recordingFailed: false,
     to: Object.fromEntries(INVITEES.map((k) => [k, !PEOPLE[k].external])),
   }),
   screens: {
@@ -423,7 +598,8 @@ export default {
   },
   sheets: {
     editline(ctx) {
-      const l = LINES.find((x) => x.id === "pilot");
+      const l = ctx.data.lines.find((x) => x.id === "pilot");
+      if (!l) return `<div class="d-dlg"><div><h3>Check this line</h3><p>That line is no longer in the recap.</p></div><div class="d-dlg-foot"><button class="d-btn" data-close>Close</button></div></div>`;
       return `
       <div class="d-dlg">
         <div><h3>Check this line</h3><p>${l.unsure}. Play it, then keep the line or change it.</p></div>
@@ -432,7 +608,7 @@ export default {
         <p class="d-fine">Edits are saved in the draft only.</p>
         <div class="d-dlg-foot">
           <button class="d-btn quiet" data-close>Cancel</button>
-          <button class="d-btn" data-act="saveLine" data-cta="save-line">Keep this line</button>
+          <button class="d-btn" data-act="saveLine" data-cta="save-line" data-event="line_checked">Keep this line</button>
         </div>
       </div>`;
     },
@@ -452,7 +628,7 @@ export default {
       ctx.data.scope = k;
     },
     send(ctx) {
-      if (!ctx.on("2.1")) return { toast: "It already went to all nine at 10:47. Sharing again sends a second copy." };
+      if (!ctx.on("2.1")) return { toast: `It already went to all ${word(ctx.data.invitees.length)} at 10:47. Sharing again sends a second copy.` };
       ctx.data.sent = true;
       return { toast: "Sent. Each owner is asked to confirm before a task is made." };
     },

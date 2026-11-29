@@ -1,0 +1,9 @@
+Weekly active teams = Paying teams + Trial teams
+  Paying teams = Paying workspaces x Share with a second active person
+    Paying workspaces: 5,200
+    Share with a second active person: 78%
+  Trial teams = Trials in their first 14 days x Second person rate
+    Trials in their first 14 days: 13,200
+    Second person rate: 22%
+! Unwanted invites reported per 1,000 trials: 3
+! Paying workspaces that removed a seat: 2.5%

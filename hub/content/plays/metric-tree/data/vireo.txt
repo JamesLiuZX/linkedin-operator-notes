@@ -1,0 +1,8 @@
+Recaps shared per week = Meetings recorded x Recap opened rate x Shared rate
+  Meetings recorded = Active hosts x Meetings per host
+    Active hosts: 30,000
+    Meetings per host: 4.2
+  Recap opened rate: 88%
+  Shared rate: 19%
+! Recaps reported as wrong per 1,000: 6
+! Hosts who turn Recap off: 1.8%

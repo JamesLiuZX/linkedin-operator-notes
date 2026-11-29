@@ -7,6 +7,11 @@
 // Two people use this prototype. Dana Whitlock is the trial admin, alone in
 // the workspace. Kemal Aydin is the person Dana wants to show the plan to.
 // The "guest" screen is Kemal's browser.
+//
+// The impact estimates are judgements for the review, read from the PRD's
+// evidence. The PRD sizes no lift: its 2 points is the smallest lift worth
+// shipping, a threshold. The metric's baseline and weekly count come from the
+// control group in ../../../experiment-readout/examples/larkspur/input/results.json.
 
 /* ---------- data (illustrative) ---------- */
 
@@ -18,6 +23,18 @@ const ITEMS = [
   { name: "Scope review", status: "To do", tone: "", due: "19 Jun" },
   { name: "Draft plan", status: "To do", tone: "", due: "26 Jun" },
 ];
+
+// The extreme state: a plan of 40 rows, made from these.
+const MORE = ["Pricing check", "Security questionnaire", "Beta list", "Launch email", "Support notes", "Sales deck", "Partner brief", "Docs update", "Onboarding emails", "Release notes"];
+const bigPlan = () =>
+  Array.from({ length: 40 }, (_, i) => {
+    if (i < ITEMS.length) return { ...ITEMS[i] };
+    const status = ["To do", "In progress", "Done"][i % 3];
+    return { name: `${MORE[i % MORE.length]}, part ${Math.floor(i / MORE.length) + 1}`, status, tone: status === "In progress" ? "brand" : status === "Done" ? "ok" : "", due: `${(i % 28) + 1} ${i < 22 ? "Jul" : "Aug"}` };
+  });
+
+// Counts read as English: "1 item", "3 items".
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
 
 const SETUP = [
   ["Name your workspace", true],
@@ -69,18 +86,20 @@ function sidebar(on) {
 const statusTag = (i) => `<span class="d-tag ${i.tone}">${i.tone ? "<i></i>" : ""}${i.status}</span>`;
 
 /** The plan as a table. Guests get the same rows without the way to add one. */
-function planTable(owner, canEdit) {
+function planTable(items, owner, canEdit) {
   return `
   <div class="d-table" style="--cols: 2.2fr 1fr 1.1fr .8fr">
     <div class="d-tr head"><span>Item</span><span>Owner</span><span>Status</span><span>Due</span></div>
-    ${ITEMS.map((i) => `<div class="d-tr"><b>${i.name}</b><span class="lk-owner"><span class="d-avatar sm">DW</span>${owner}</span><span>${statusTag(i)}</span><span>${i.due}</span></div>`).join("")}
-    ${canEdit ? `<button class="d-tr add" data-toast-text="A new row would open here. The plan in this prototype stays at three items.">${IC.plus} Add item</button>` : ""}
+    ${items.map((i) => `<div class="d-tr"><b>${i.name}</b><span class="lk-owner"><span class="d-avatar sm">DW</span>${owner}</span><span>${statusTag(i)}</span><span>${i.due}</span></div>`).join("")}
+    ${items.length ? "" : `<div class="d-tr"><span class="d-fine">Nothing in this plan yet.</span><span></span><span></span><span></span></div>`}
+    ${canEdit ? `<button class="d-tr add" data-toast-text="A new row would open here. The plan in this prototype does not grow.">${IC.plus} Add item</button>` : ""}
   </div>`;
 }
 
 /** The page a guest sees. Drawn in Kemal's browser and inside Dana's preview. */
 function sharedPage(ctx, { preview = false } = {}) {
   const asked = ctx.data.asked;
+  const n = ctx.data.items.length;
   return `
   <div class="lk-shared">
     <div class="lk-guestline has-pin" ${preview ? "" : ctx.flag("3.2")}>
@@ -93,14 +112,14 @@ function sharedPage(ctx, { preview = false } = {}) {
         ctx.on("3.1") && !preview
           ? asked
             ? `<span class="d-tag ok has-pin" ${ctx.flag("3.1")}>${ctx.pin("3.1")}${IC.check} Request sent to Dana</span>`
-            : `<span class="has-pin" ${ctx.flag("3.1")}>${ctx.pin("3.1")}<button class="d-btn sm" data-sheet-open="ask" data-cta="ask">${IC.pencil} Ask to edit</button></span>`
+            : `<span class="has-pin" ${ctx.flag("3.1")}>${ctx.pin("3.1")}<button class="d-btn sm" data-sheet-open="ask" data-cta="ask" data-event="edit_request_opened">${IC.pencil} Ask to edit</button></span>`
           : ""
       }
     </div>
     <div class="lk-shared-body">
       <h1 class="d-h1">Q3 roadmap</h1>
-      <p class="d-sub">3 items. View only.</p>
-      <div style="margin-top:18px">${planTable("Dana", false)}</div>
+      <p class="d-sub">${many(n, "item", "items")}. View only.</p>
+      <div style="margin-top:18px">${planTable(ctx.data.items, "Dana", false)}</div>
       <p class="d-fine" style="margin-top:14px">This link shows this page only. Nothing else in ${WORKSPACE} is shared.</p>
     </div>
   </div>`;
@@ -118,6 +137,7 @@ const costBlock = (ctx, id) => `
 
 function project(ctx) {
   const d = ctx.data;
+  const n = d.items.length;
   const done = SETUP.filter(([, ok]) => ok).length;
   const guestHere = d.copied && ctx.on("1.1");
   return `
@@ -128,10 +148,10 @@ function project(ctx) {
         <div class="d-crumbs">Projects <span>/</span> <b>Q3 roadmap</b></div>
         <span class="d-spacer"></span>
         <div class="d-avatars">${guestHere ? "1 guest viewing" : "Only you"}<span class="d-avatar">DW</span>${guestHere ? '<span class="d-avatar" style="--tint:#fde9d9;--tint-ink:#b4530a">KA</span>' : ""}</div>
-        ${ctx.on("1.2") ? `<span class="has-pin" ${ctx.flag("1.2")}>${ctx.pin("1.2")}<button class="d-btn ghost" data-go="preview" data-cta="preview-top">${IC.eye} Preview as guest</button></span>` : ""}
+        ${ctx.on("1.2") ? `<span class="has-pin" ${ctx.flag("1.2")}>${ctx.pin("1.2")}<button class="d-btn ghost" data-go="preview" data-cta="preview-top" data-event="guest_preview_opened">${IC.eye} Preview as guest</button></span>` : ""}
         ${
           ctx.on("1.1")
-            ? `<span class="has-pin" ${ctx.flag("1.1")}>${ctx.pin("1.1")}<button class="d-btn" data-sheet-open="share" data-cta="share">${IC.share} Share</button></span>`
+            ? `<span class="has-pin" ${ctx.flag("1.1")}>${ctx.pin("1.1")}<button class="d-btn" data-sheet-open="share" data-cta="share" data-event="share_opened">${IC.share} Share</button></span>`
             : `<button class="d-btn ghost sm" aria-label="Page menu" data-toast-text="The page menu has Rename, Duplicate and Delete. Nothing in it is about other people.">${IC.more}</button>`
         }
       </div>
@@ -142,21 +162,22 @@ function project(ctx) {
             : ""
         }
         <div class="lk-head">
-          <div><h1 class="d-h1">Q3 roadmap</h1><p class="d-sub">3 items. Edited just now.</p></div>
+          <div><h1 class="d-h1">Q3 roadmap</h1><p class="d-sub">${many(n, "item", "items")}. Edited just now.</p></div>
         </div>
         ${
-          ctx.on("2.1") && !d.hideOffer
+          // The offer waits for a plan with something to show: three items or more.
+          ctx.on("2.1") && !d.hideOffer && n >= 3
             ? `<div class="lk-offer has-pin" ${ctx.flag("2.1")}>
             ${ctx.pin("2.1")}
-            <div><b>Ready to show someone?</b><p>${ctx.on("1.1") ? "Share this page as a link. Whoever opens it can look, and looking is free." : "This plan has three items now. It is a good moment to let one person see it."}</p></div>
+            <div><b>Ready to show someone?</b><p>${ctx.on("1.1") ? "Share this page as a link. Whoever opens it can look, and looking is free." : `This plan has ${n === 3 ? "three" : n} items now. It is a good moment to let one person see it.`}</p></div>
             <span class="d-spacer"></span>
-            ${ctx.on("1.1") ? `<button class="d-btn" data-sheet-open="share">${IC.share} Share this page</button>` : `<button class="d-btn" data-go="members">Add someone</button>`}
-            <button class="d-btn quiet" data-act="hideOffer">Not now</button>
+            ${ctx.on("1.1") ? `<button class="d-btn" data-sheet-open="share" data-event="share_offer_clicked">${IC.share} Share this page</button>` : `<button class="d-btn" data-go="members" data-event="share_offer_clicked">Add someone</button>`}
+            <button class="d-btn quiet" data-act="hideOffer" data-event="share_offer_dismissed">Not now</button>
           </div>`
             : ""
         }
         <div class="lk-cols">
-          ${planTable("You", true)}
+          ${planTable(d.items, "You", true)}
           <div class="d-card lk-setup">
             <div class="lk-setup-top"><b>Setup checklist</b><span>${done} of ${SETUP.length}</span></div>
             <i class="lk-bar"><em style="width:${(done / SETUP.length) * 100}%"></em></i>
@@ -188,8 +209,8 @@ function preview(ctx) {
       <span class="d-tag ink">${IC.eye} Preview</span>
       <div><b>This is exactly what a guest sees.</b> The sidebar, your other projects and Settings are not shared.</div>
       <span class="d-spacer"></span>
-      <button class="d-btn ghost sm" data-go="project">${IC.back} Back to editing</button>
-      ${ctx.on("1.1") ? `<button class="d-btn sm" data-act="copy" data-cta="copy-preview">${IC.link} ${ctx.data.copied ? "Link copied" : "Copy the link"}</button>` : ""}
+      <button class="d-btn ghost sm" data-go="project" data-event="guest_preview_left">${IC.back} Back to editing</button>
+      ${ctx.on("1.1") ? `<button class="d-btn sm" data-act="copy" data-cta="copy-preview" data-event="share_link_copied">${IC.link} ${ctx.data.copied ? "Link copied" : "Copy the link"}</button>` : ""}
     </div>
     <div class="p-scroll d-body lk-frame"><div class="lk-framed">${sharedPage(ctx, { preview: true })}</div></div>
   </div>`;
@@ -204,7 +225,7 @@ function members(ctx) {
       <div class="d-top">
         <div class="d-crumbs">Settings <span>/</span> <b>Members</b></div>
         <span class="d-spacer"></span>
-        <button class="d-btn" data-sheet-open="invite" data-cta="add-member">${IC.plus} Add member</button>
+        <button class="d-btn" data-sheet-open="invite" data-cta="add-member"${ctx.on("2.2") ? ' data-event="invite_dialog_opened"' : ""}>${IC.plus} Add member</button>
       </div>
       <div class="p-scroll d-body">
         <h1 class="d-h1">Members</h1>
@@ -254,6 +275,21 @@ function guest(ctx) {
       </div>
     </div>`;
   }
+  if (ctx.data.linkOff) {
+    // The link exists, but the workspace has turned link sharing off since it was sent.
+    return `
+    <div class="d-app solo">
+      <div class="p-scroll d-body lk-center">
+        <div class="d-card lk-wall has-pin" ${ctx.flag("3.2")}>
+          ${ctx.pin("3.2")}
+          <div class="d-brand" style="padding:0 0 14px"><i>L</i>Larkspur</div>
+          <h1 class="d-h1">This link no longer opens</h1>
+          <p class="d-sub">Link sharing was turned off for ${WORKSPACE}, so the page is hidden. Nothing on it was changed.</p>
+          <button class="d-btn wide" style="margin-top:16px" data-toast-text="This would email Dana Whitlock and ask for a new link.">Ask Dana for a new link</button>
+        </div>
+      </div>
+    </div>`;
+  }
   return `<div class="d-app solo"><div class="p-scroll d-body lk-guestbody">${sharedPage(ctx)}</div></div>`;
 }
 
@@ -275,13 +311,89 @@ export default {
     { n: 2, title: "When to ask, and what it costs" },
     { n: 3, title: "The guest's side" },
   ],
+  // The one number every estimate below moves. Baseline and weekly count: the control group of the case's test.
+  metric: {
+    name: "Second active person within 7 days",
+    baseline: 0.22,
+    unit: "new trial workspaces",
+    weekly: 6600,
+    source: "From the control group in the case's test results: 2,164 of 9,836 new trial workspaces had a second active person within 7 days. Both groups held 19,738 workspaces over 21 days.",
+  },
   flags: [
-    { id: "1.1", section: 1, label: "A Share button on every page", screens: ["project"], note: "It makes a link anyone can open to view the page. View only, and free to the guest. The admin sends it to whoever they choose." },
-    { id: "1.2", section: 1, label: "Preview as guest", screens: ["project", "preview"], note: "Before the link goes out, the admin sees the page exactly as a view-only guest gets it." },
-    { id: "2.1", section: 2, label: "Offer sharing at three items", screens: ["project"], note: "A card above the plan once it has three items. Nothing is asked during signup, when there is nothing to show." },
-    { id: "2.2", section: 2, label: "Seat cost in the invite dialog", screens: ["members"], note: "What a seat costs and when billing starts, above the button. The exact words are open slots for the billing owner." },
-    { id: "3.1", section: 3, label: "Ask to edit, and the admin approves", screens: ["guest", "members"], note: "A guest who needs more asks. The admin approves, and the seat is paid for at that moment, with the cost shown." },
-    { id: "3.2", section: 3, label: "The link opens the page", screens: ["guest"], note: "No signup wall. The page opens view only, with one slim line that says you are a guest." },
+    {
+      id: "1.1",
+      section: 1,
+      label: "A Share button on every page",
+      screens: ["project"],
+      note: "It makes a link anyone can open to view the page. View only, and free to the guest. The admin sends it to whoever they choose.",
+      impact: { low: 0.01, high: 0.03, evidence: "Five of eight trial admins wanted someone to look, not edit, and found only Add member (interviews, T2), and Corbel shares a page by link (teardown); the PRD's 2 points is the smallest lift worth shipping, a threshold, not a forecast." },
+      events: [
+        { name: "share_opened", when: "Share is clicked on a page", props: ["page_id", "items"] },
+        { name: "share_link_copied", when: "Copy link is clicked, in the dialog or the preview", props: ["page_id", "source"] },
+      ],
+    },
+    {
+      id: "1.2",
+      section: 1,
+      label: "Preview as guest",
+      screens: ["project", "preview"],
+      note: "Before the link goes out, the admin sees the page exactly as a view-only guest gets it.",
+      impact: { low: -0.005, high: 0.005, evidence: "Four of eight admins could not tell what an invitee would see, a lighter finding because three were asked about it directly (interviews, T4); the PRD aims this at unwanted invites, and one more step can slow sharing as easily as help it." },
+      events: [
+        { name: "guest_preview_opened", when: "Preview as guest is clicked, on the page or in the share dialog", props: ["page_id", "source"] },
+        { name: "guest_preview_left", when: "Back to editing is clicked in the preview", props: ["page_id", "seconds_in_preview"] },
+      ],
+    },
+    {
+      id: "2.1",
+      section: 2,
+      label: "Offer sharing at three items",
+      screens: ["project"],
+      note: "A card above the plan once it has three items. Nothing is asked during signup, when there is nothing to show.",
+      impact: { low: 0, high: 0.015, evidence: "Six of eight admins held the plan back until it looked presentable (interviews, T1), but one said a link would not change that, and the PRD sizes nothing, so the low end is no lift." },
+      events: [
+        { name: "share_offer_shown", when: "The card appears above a plan with three items or more", props: ["items"] },
+        { name: "share_offer_clicked", when: "The card's main button is clicked", props: ["items", "action"] },
+        { name: "share_offer_dismissed", when: "Not now is clicked on the card", props: ["items"] },
+      ],
+    },
+    {
+      id: "2.2",
+      section: 2,
+      label: "Seat cost in the invite dialog",
+      screens: ["members"],
+      note: "What a seat costs and when billing starts, above the button. The exact words are open slots for the billing owner.",
+      impact: { low: -0.005, high: 0.01, evidence: "Five of eight admins could not tell what an invite costs or when billing starts (interviews, T3); the PRD expects more invites accepted, but a clear price can also stop an invite, so the range runs both ways." },
+      events: [
+        { name: "invite_dialog_opened", when: "Add member is clicked on Members", props: ["cost_shown"] },
+        { name: "invite_sent", when: "Add member is clicked in the dialog", props: ["role", "cost_shown"] },
+      ],
+    },
+    {
+      id: "3.1",
+      section: 3,
+      label: "Ask to edit, and the admin approves",
+      screens: ["guest", "members"],
+      note: "A guest who needs more asks. The admin approves, and the seat is paid for at that moment, with the cost shown.",
+      impact: { low: 0, high: 0.005, evidence: "The PRD aims this at paid seats per paying workspace, and in Corbel a guest can look but never join (teardown), so there is little to size from; any effect on a second active person should be small." },
+      events: [
+        { name: "edit_request_opened", when: "Ask to edit is clicked on the shared page", props: ["page_id"] },
+        { name: "edit_request_sent", when: "Send request is clicked in the guest's dialog", props: ["page_id", "has_note"] },
+        { name: "edit_request_approved", when: "Approve and add the seat is clicked", props: ["page_id", "cost_shown"] },
+      ],
+    },
+    {
+      id: "3.2",
+      section: 3,
+      label: "The link opens the page",
+      screens: ["guest"],
+      note: "No signup wall. The page opens view only, with one slim line that says you are a guest.",
+      impact: { low: 0.005, high: 0.025, evidence: "Five of eight wanted a reader who only looks, and one said a VP will not create a login just to read a plan (interviews, T2); Corbel puts a guest on the page in two actions with no typing (teardown)." },
+      events: [
+        { name: "shared_page_viewed", when: "A link opens the shared page, view only", props: ["page_id", "signed_in"] },
+        { name: "shared_page_returned", when: "The same guest opens the link again on a later day", props: ["page_id", "days_since_first_view"] },
+      ],
+    },
   ],
   presets: [
     { id: "today", label: "Today", on: [] },
@@ -302,7 +414,37 @@ export default {
     { flag: "2.2", screen: "members", sheet: { name: "invite" }, say: "The invite dialog says what a seat costs and when billing starts. The exact words wait for the billing owner." },
     { flag: "2.1", screen: "project", say: "And the offer to share arrives when the plan has three items, not during signup." },
   ],
-  state: () => ({ copied: false, asked: false, approved: false, hideOffer: false }),
+  // A usability test with one person at a time, as Dana. Each task starts on the plan.
+  tasks: [
+    { id: "T1", ask: "Find out who else is in this workspace.", done: { screen: "members" } },
+    { id: "T2", ask: "Kemal Aydin needs to see the Q3 roadmap, but not change it. Show it to him.", done: { screen: "project", sheet: "share" } },
+    { id: "T3", ask: "Kemal now needs to change things in the plan too. Get him that access.", done: { screen: "members", sheet: "invite" } },
+  ],
+  // The same screens away from the happy path.
+  states: [
+    {
+      id: "new-plan",
+      label: "Empty: a new plan, no items",
+      apply(d) {
+        d.items = [];
+      },
+    },
+    {
+      id: "link-off",
+      label: "Error: link sharing turned off",
+      apply(d) {
+        d.linkOff = true;
+      },
+    },
+    {
+      id: "big-plan",
+      label: "Extreme: a plan of 40 items",
+      apply(d) {
+        d.items = bigPlan();
+      },
+    },
+  ],
+  state: () => ({ items: ITEMS.map((i) => ({ ...i })), copied: false, asked: false, approved: false, hideOffer: false, linkOff: false }),
   screens: {
     project: { name: "The plan", who: "Dana, the admin", url: "app.larkspur.example/projects/q3-roadmap", render: project },
     preview: { name: "Preview", who: "Dana, the admin", url: "app.larkspur.example/projects/q3-roadmap?preview=guest", render: preview },
@@ -315,9 +457,14 @@ export default {
       return `
       <div class="d-dlg">
         <div><h3>Share this page</h3><p>Q3 roadmap</p></div>
+        ${ctx.data.linkOff ? `<div class="d-banner warn"><b>Link sharing is turned off for ${WORKSPACE}</b><br>The link below no longer opens. An admin can turn sharing back on in Settings.</div>` : ""}
         <div class="lk-linkrow">
           <div class="d-input mono">${IC.link}<span>${LINK}</span>${copied ? '<span class="d-tag ok" style="flex:none">Copied</span>' : ""}</div>
-          <button class="d-btn" data-act="copy" data-cta="copy">${copied ? "Copy again" : "Copy link"}</button>
+          ${
+            ctx.data.linkOff
+              ? `<button class="d-btn off" data-toast-text="Turn link sharing back on in Settings first.">Copy link</button>`
+              : `<button class="d-btn" data-act="copy" data-cta="copy" data-event="share_link_copied">${copied ? "Copy again" : "Copy link"}</button>`
+          }
         </div>
         <ul class="lk-facts">
           <li>${IC.eye}<span><b>Anyone with the link can view this page.</b> They cannot edit it.</span></li>
@@ -325,7 +472,7 @@ export default {
           <li>${IC.check}<span><b>Free to the guest.</b> You pay for a seat only if a guest asks to edit and you approve.</span></li>
         </ul>
         <div class="d-dlg-foot">
-          ${ctx.on("1.2") ? `<span class="has-pin" ${ctx.flag("1.2")}>${ctx.pin("1.2")}<button class="d-btn ghost" data-go="preview" data-cta="preview">${IC.eye} Preview as guest</button></span>` : ""}
+          ${ctx.on("1.2") ? `<span class="has-pin" ${ctx.flag("1.2")}>${ctx.pin("1.2")}<button class="d-btn ghost" data-go="preview" data-cta="preview" data-event="guest_preview_opened">${IC.eye} Preview as guest</button></span>` : ""}
           <button class="d-btn ink" data-close>Done</button>
         </div>
       </div>`;
@@ -341,7 +488,7 @@ export default {
         ${ctx.on("1.1") ? `<p class="d-fine">Only need someone to look? A view-only link is free. Use Share on any page.</p>` : ""}
         <div class="d-dlg-foot">
           <button class="d-btn quiet" data-close>Cancel</button>
-          <button class="d-btn" data-toast-text="An invite would be sent. The prototype stops here.">Add member</button>
+          <button class="d-btn" data-toast-text="An invite would be sent. The prototype stops here."${ctx.on("2.2") ? ' data-event="invite_sent"' : ""}>Add member</button>
         </div>
       </div>`;
     },
@@ -352,7 +499,7 @@ export default {
         <div class="d-field">A note for Dana (optional)<div class="d-input" style="min-height:58px;align-items:flex-start;padding-top:9px"><span style="white-space:normal">I would like to add the launch dates.</span></div></div>
         <div class="d-dlg-foot">
           <button class="d-btn quiet" data-close>Cancel</button>
-          <button class="d-btn" data-act="ask" data-cta="send-request">Send request</button>
+          <button class="d-btn" data-act="ask" data-cta="send-request" data-event="edit_request_sent">Send request</button>
         </div>
       </div>`;
     },
@@ -364,7 +511,7 @@ export default {
         ${costBlock(ctx, "3.1")}
         <div class="d-dlg-foot">
           <button class="d-btn quiet" data-close>Not now</button>
-          <button class="d-btn" data-act="approve" data-cta="approve">Approve and add the seat</button>
+          <button class="d-btn" data-act="approve" data-cta="approve" data-event="edit_request_approved">Approve and add the seat</button>
         </div>
       </div>`;
     },

@@ -261,7 +261,9 @@ export async function examples(root = ROOT) {
     for (const caseName of (await readdir(dir)).sort()) {
       if (!existsSync(join(dir, caseName, t.example))) continue;
       const source = await readExample(root, t, t.example, caseName);
-      const contents = t.kind === "prototype" ? fillSpec(html, source) : fillJson(html, t, JSON.parse(source));
+      // A prototype's page is named after its spec, not after the template.
+      const title = t.kind === "prototype" ? (await import(pathToFileURL(join(dir, caseName, t.example)).href)).default?.title : "";
+      const contents = t.kind === "prototype" ? fillSpec(html, source, title) : fillJson(html, t, JSON.parse(source));
       out.push({ path: `/examples/${caseName}/${t.skill}.html`, contents, skill: t.skill, case: caseName });
     }
   }
