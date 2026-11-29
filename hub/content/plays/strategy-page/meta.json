@@ -4,12 +4,12 @@
   "domain": "Strategy",
   "title": "Write a strategy that makes choices",
   "headline": "Write a strategy that *makes choices*.",
-  "promise": "A one-page strategy that names what is in the way, picks an approach and says what you will give up, with every vague line flagged and a fix for each.",
+  "promise": "A one-page strategy that names what is in the way, picks an approach and says what you will give up, with a checker that flags the vague wording it knows and suggests a fix for each.",
   "minutes": 25,
   "needs": "A draft strategy, even a rough one",
   "tool": "strategy-page",
   "toolName": "Strategy checker",
-  "toolLine": "Reads your page against Rumelt's kernel, flags fluff, goals posing as policies and actions that do not follow, and ranks your bets by DHM.",
+  "toolLine": "Checks your page for Rumelt's kernel and what you will not do, flags fluff and goals posing as policies, asks about actions that share no words with the policy, and ranks the bets you score.",
   "glyph": "strategy-page",
   "color": "premortem",
   "hands": [
@@ -19,7 +19,7 @@
   "cases": {
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Tangelo's first draft, written the week before planning. It sounds like strategy, and almost every line is flagged: a target where the diagnosis should be, a sales number as the policy and nothing ruled out. Find the one action the checker leaves alone, and ask why."
+      "brief": "Tangelo's first draft, written the week before planning. It sounds like strategy, and almost every line is flagged: a target where the diagnosis should be, a sales number as the policy and nothing ruled out. One action is left alone, the basket on Home. It passes Does it follow? only because it shares the word customers with customer-centric in the policy: take that word out and see what the checker says."
     },
     "larkspur": {
       "label": "Larkspur",
@@ -27,20 +27,20 @@
     },
     "vireo": {
       "label": "Vireo",
-      "brief": "Vireo's recap strategy, written after the interviews and the pre-mortem. It passes every check, so look at the bets: the DHM table shows which two a rival could copy within a release."
+      "brief": "Vireo's recap strategy, written after the interviews and the pre-mortem. It passes every check, so look at the bets: Castell and Parley already ship three of the four, so they score low on hard to copy. A page can pass every check and still have no edge."
     }
   },
   "template": "strategy-template.md",
   "benchmarks": [
     {
       "n": "Under half",
-      "text": "How often even world-class product organisations get it right, in Gibson Biddle's words, which is why he treats a strategy as a set of hypotheses with proxy metrics.",
+      "text": "Gibson Biddle's estimate from his years at Netflix: even the best product organisations get a product strategy right less than half the time. It is his judgement, not a survey, and it is why he treats each strategy as a hypothesis with a proxy metric.",
       "source": "Ask Gib, 2025",
       "url": "https://askgib.substack.com/p/ask-gib-a-summary-of-my-product-strategy"
     },
     {
       "n": "20 to 25%",
-      "text": "The share of investment Reforge suggests capping for defensive work on the core product, so the strategy funds offence too. A heuristic.",
+      "text": "The share of total investment a Reforge essay suggests as a cap for ongoing improvements to the core product, when nothing else tells you where the returns run out. The essay calls it a generic heuristic.",
       "source": "Reforge, 2022",
       "url": "https://www.reforge.com/blog/product-strategy-framework-offense-vs-defense"
     },

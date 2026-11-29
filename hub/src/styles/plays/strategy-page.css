@@ -63,3 +63,23 @@
   line-height: 1.45;
   color: var(--ink-2);
 }
+
+/* The output is a grid: let its parts shrink, so a wide table scrolls in its own frame instead of widening the column. */
+[data-play-tool="strategy-page"] .pwb-out > div:first-child > * {
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  [data-play-tool="strategy-page"] .sp-dhm .pt th,
+  [data-play-tool="strategy-page"] .sp-dhm .pt td {
+    padding: 0.45rem 0.35rem;
+  }
+
+  [data-play-tool="strategy-page"] .sp-dhm .pt th {
+    white-space: normal;
+  }
+
+  [data-play-tool="strategy-page"] .sp-dhm .pt td:first-child {
+    min-width: 6rem;
+  }
+}

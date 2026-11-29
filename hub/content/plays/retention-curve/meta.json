@@ -18,7 +18,7 @@
   "cases": {
     "vireo": {
       "label": "Vireo",
-      "brief": "Vireo's new hosts by month through 2026, as counts. The curve flattens at month 5 at about 27%, and hosts who joined from October keep about 4.5 more points at month 1. October is when Vireo tested draft-first recaps, the obvious suspect, but that test's split was broken: treat the gap as a reason to rerun it, not as proof.",
+      "brief": "Vireo's hosts by the month they started paying for Pro, November 2025 to October 2026, counted up to November 2026. The curve flattens from month 5 and settles at about 27%, and month 6, at 29%, is below the 40% the Consumer SaaS benchmark calls good. The newest cohorts keep within a point of the oldest at month 1, so the floor has not moved in a year, and the draft-first recap cannot have moved it: it does not launch until March 2027.",
       "controls": {
         "unit": "month",
         "benchmark": "consumer-saas"
@@ -26,7 +26,7 @@
     },
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Tangelo's new customers by week, twelve weeks from 31 August 2026, as percentages. The curve flattens at week 5 at about 39%, and most of the loss happens in the first two weeks. The newest cohorts match the oldest, so nothing has changed yet.",
+      "brief": "Tangelo's new customers by week, twelve weeks from 31 August 2026, as the share who ordered in each week. Most of the loss comes at once: only just over a third order again the week after they join. The curve flattens from week 5 and settles at about 23%, and the newest cohorts match the oldest, so nothing has changed yet.",
       "controls": {
         "unit": "week",
         "benchmark": "none"
@@ -34,10 +34,10 @@
     },
     "larkspur": {
       "label": "Larkspur",
-      "brief": "Larkspur's new workspaces by month, December 2025 to November 2026. The curve falls to about 17% at month 6, then climbs back to about 19% by month 10 as teams that went quiet come back. Find out who returns and why before you call the low point a floor.",
+      "brief": "Larkspur's new trial workspaces by month, December 2025 to November 2026. The curve falls to about 17% at month 6, then climbs back to about 19% by month 10 as teams that went quiet come back: find out who returns and why before you call the low point a floor. No benchmark is set, because these are trials and the SMB and mid-market SaaS band counts only companies that started paying.",
       "controls": {
         "unit": "month",
-        "benchmark": "smb-saas"
+        "benchmark": "none"
       }
     }
   },
@@ -45,20 +45,20 @@
   "benchmarks": [
     {
       "n": "~40% / ~70%",
-      "text": "Good and great six-month user retention for consumer SaaS, averaged from 20+ experts. Consumer social: ~25% and ~45%. SMB and mid-market SaaS: ~60% and ~80%.",
-      "source": "Lenny Rachitsky and Casey Winters, Jun 2020",
+      "text": "Good and great six-month retention for consumer SaaS, counted from people who started a paid subscription. Lenny Rachitsky and Casey Winters set the bars from the answers of 20 growth practitioners and public data. Consumer social, counted from registered users: ~25% and ~45%. SMB and mid-market SaaS, counted from companies that started paying: ~60% and ~80%.",
+      "source": "Lenny Rachitsky with Casey Winters, Jun 2020",
       "url": "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29"
     },
     {
       "n": "Monthly",
-      "text": "Reforge's line between habit and forgettable products: used more than once a month is the \"Habit Zone\"; less than once a quarter is the \"Forgettable Zone\".",
-      "source": "Reforge, 2022",
+      "text": "Reforge's two lines for a product's natural frequency, how often its use case comes up: more than once a month is the \"Habit Zone\"; less than once a quarter is the \"Forgettable Zone\".",
+      "source": "Vivek Kumar, Reforge, Jan 2022",
       "url": "https://www.reforge.com/blog/iced-theory-growing-infrequent-products"
     },
     {
       "n": "Month 3",
-      "text": "Where a16z suggests starting to measure an AI product's retention, to filter out the \"AI tourists\" who try it and leave.",
-      "source": "a16z, Sep 2025",
+      "text": "Where a16z suggests rebasing an AI product's retention, for example month 12 against month 3, once the \"AI tourists\" who sign up and leave within a couple of months have gone.",
+      "source": "Santiago Rodriguez and Alex Immerman, a16z, Sep 2025",
       "url": "https://a16z.com/ai-retention-benchmarks/"
     }
   ]

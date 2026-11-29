@@ -13,11 +13,11 @@ Make the recap something a host can check and send in two minutes: every line tr
 
 # We will not
 - Send a recap automatically, even when a host asks for speed
-- Add new meeting types or languages this half
+- Add new meeting types or languages in the first half of 2027
 - Compete on the length or style of the writing
 
 # Bets
-- Line-level sources | delight 5 | hard to copy 4 | margin 3
-- Draft-first recap | delight 4 | hard to copy 2 | margin 4
-- Separate decided list | delight 4 | hard to copy 3 | margin 4
-- Trimmed recap for guests | delight 3 | hard to copy 2 | margin 2
+- Line-level sources | delight 5 | hard to copy 2 | margin 3
+- Draft-first recap | delight 4 | hard to copy 1 | margin 4
+- Separate decided list | delight 4 | hard to copy 1 | margin 4
+- Trimmed recap for guests | delight 3 | hard to copy 3 | margin 2

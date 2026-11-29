@@ -74,11 +74,16 @@ fine and labelled; real-world numbers only with a source.
 ## 4. Media and distribution
 
 1. `npm run hub:build`, then `node scripts/plays-media.mjs` writes the share
-   card to `hub/static/hub/og/play-<slug>.png`. Look at it once.
+   card to `hub/static/hub/og/play-<slug>.png`, and the same command writes
+   the play's LinkedIn carousel to `hub/static/hub/plays/<slug>/carousel.pdf`
+   (its cover beside it as `slide-01.png`) and redraws the launch deck. Look at
+   the card and the carousel once.
 2. Write `posts/pb-<slug>.md`, a LinkedIn atom in the shape of
    `posts/pb-test-plan.md`: hook under 12 words with a number or a name, the
    worked case's result, one first-person admission of what went wrong while
-   building, the evidence block filled in, `media:` set to the share card,
+   building, the evidence block filled in, a `media:` line that lists the
+   carousel first, then the share card
+   (`media: /hub/plays/<slug>/carousel.pdf, /hub/og/play-<slug>.png`),
    `## First comment` holding `/playbook/<slug>/`. No "comment KEYWORD" asks.
 3. Append one row to `content/schedule.json` copying the shape of the
    `pb-test-plan-li` row: the next free weekday at 09:00 that has no other

@@ -9,7 +9,7 @@
   "needs": "Your north star metric and the numbers that multiply or add up to it",
   "tool": "metric-tree",
   "toolName": "Metric tree",
-  "toolLine": "Works the tree out from the bottom up, raises each input by 10% to rank the levers, and runs any what-if you like.",
+  "toolLine": "Works the tree out from the bottom up, raises each input by 10% to rank the levers, and lets you try a change of any size in one input.",
   "glyph": "metric-tree",
   "color": "decision-prd",
   "hands": [
@@ -18,7 +18,7 @@
   "cases": {
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Tangelo counts orders delivered on time each week: active customers, times orders per customer, times the on-time rate. See why the on-time rate cannot win the 10% test, and how little a 50% jump in first orders adds.",
+      "brief": "Tangelo counts orders delivered on time each week: active customers, times orders per active customer, times the on-time rate. See why the on-time rate cannot win the 10% test, and how little a 50% jump in first orders adds.",
       "controls": {
         "wiLeaf": "First order rate",
         "wiChange": 50
@@ -26,10 +26,10 @@
     },
     "larkspur": {
       "label": "Larkspur",
-      "brief": "Larkspur counts weekly active teams: paying workspaces with a second active person, plus trials that got one. The trial work sits in the smaller branch, so the what-if asks what the second person rate has to reach to matter: from 22% to about 30%.",
+      "brief": "Larkspur counts weekly active teams: paying workspaces with a second active person, plus trials that got one. The trial work sits in the smaller branch, a 42% share, so a 10% gain there adds only 4.2%. The what-if puts in the result of the share by link test, a second person rate of 22% to 26%, which adds 7.5% to weekly active teams.",
       "controls": {
         "wiLeaf": "Second person rate",
-        "wiChange": 36
+        "wiChange": 18
       }
     },
     "vireo": {
@@ -45,21 +45,21 @@
   "benchmarks": [
     {
       "n": "~50%",
-      "text": "Share of 40+ growth-stage companies whose north star was a revenue metric. Customer growth ~35%, consumption ~30%, engagement ~30%.",
-      "source": "Lenny Rachitsky for a16z, 2021",
+      "text": "Share of 40+ growth-stage companies in Lenny Rachitsky's survey of their staff whose north star was a revenue metric. Customer growth ~35%, consumption ~30%, engagement ~30%; the shares overlap. The same piece gives reasons not to make revenue the only north star.",
+      "source": "Lenny Rachitsky for a16z, Jun 2021",
       "url": "https://future.com/north-star-metrics/"
     },
     {
       "n": "3 to 5",
-      "text": "Input metrics Amplitude's North Star playbook puts under one north star, often split by breadth, depth, frequency and efficiency.",
-      "source": "Amplitude, 2024",
+      "text": "Input metrics Amplitude's guide puts under one north star, often split by breadth, depth, frequency and efficiency. A heuristic, not a survey.",
+      "source": "Julia Sholtz, Amplitude, Aug 2024",
       "url": "https://amplitude.com/blog/product-north-star-metric"
     },
     {
-      "n": "7 in 10 days",
-      "text": "Facebook's early north star as Amplitude tells it: users adding seven friends in their first ten days.",
-      "source": "Amplitude, 2024",
-      "url": "https://amplitude.com/blog/product-north-star-metric"
+      "n": "3",
+      "text": "Qualities Amplitude's North Star Playbook asks of a north star: it represents the value users get from the product, it sits within product and marketing's sphere of influence, and it is a leading indicator of revenue.",
+      "source": "Amplitude, North Star Playbook, 2024",
+      "url": "https://amplitude.com/books/north-star"
     }
   ]
 }

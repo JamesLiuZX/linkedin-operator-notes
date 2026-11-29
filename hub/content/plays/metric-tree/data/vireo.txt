@@ -1,6 +1,7 @@
+# Shared rate is recaps shared per recap opened. The case's 19.0% counts hosts who shared any recap within 24 hours, a different measure.
 Recaps shared per week = Meetings recorded x Recap opened rate x Shared rate
   Meetings recorded = Active hosts x Meetings per host
-    Active hosts: 30,000
+    Active hosts: 60,000
     Meetings per host: 4.2
   Recap opened rate: 88%
   Shared rate: 19%

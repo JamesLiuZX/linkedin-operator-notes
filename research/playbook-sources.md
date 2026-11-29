@@ -20,9 +20,11 @@ on 24 Mar 2026 (https://miro.com/newsroom/miro-acquires-reforge-to-help-organiza
 ## Retention
 
 - Retention is breadth (still here), engagement is depth. https://www.reforge.com/blog/retention-engagement-growth-silent-killer (28 Nov 2017)
-- Curve shapes, including the smile curve. https://www.reforge.com/case-studies/pangea ; a16z on smiling curves in AI products and measuring from month 3. https://a16z.com/ai-retention-benchmarks/ (10 Sep 2025)
+- Curve shapes, including the smile curve. https://www.reforge.com/case-studies/pangea ; a16z (Santiago Rodriguez and Alex Immerman) on smiling curves in AI products and on rebasing retention from month 0 to month 3, M12 against M3. https://a16z.com/ai-retention-benchmarks/ (10 Sep 2025)
 - Natural frequency: more than once a month is the "Habit Zone"; less than quarterly is the "Forgettable Zone". https://www.reforge.com/blog/iced-theory-growing-infrequent-products (21 Jan 2022)
-- Six-month user retention, good / great, averages of 20+ experts: consumer social ~25% / ~45%; consumer transactional ~30% / ~50%; consumer SaaS ~40% / ~70%; SMB and mid-market SaaS ~60% / ~80%; enterprise SaaS ~70% / ~90% (the article's heading says ~75% for good). Expert panel. https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29 (9 Jun 2020)
+- Six-month retention, good / great, set by Lenny Rachitsky with Casey Winters from the answers of 20 growth practitioners and public data (the article does not call them averages): consumer social ~25% / ~45%, counted from registered users; consumer transactional ~30% / ~50%, from users with at least one transaction; consumer SaaS ~40% / ~70%, from users who started a paid subscription; SMB and mid-market SaaS ~60% / ~80%, from companies that started a paid subscription; enterprise SaaS ~70% / ~90%, no base given (the heading says ~75% for good). Expert panel. https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29 (9 Jun 2020)
+- Three archetypal retention curves: declining towards zero (no product-market fit), flattening (the higher it flattens, the healthier the product) and smiling (churned users return). Sequoia Capital's Data Science team, no date on the page. https://articles.sequoiacap.com/retention
+- Alex Schultz, How to Start a Startup lecture 6, Growth (2014): a curve that levels off parallel to the x-axis means a viable business with product-market fit for some part of the market. Wording from the auto-generated captions. https://www.youtube.com/watch?v=n_yHZ_vKjno
 
 ## Growth loops and fits
 

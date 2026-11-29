@@ -4,12 +4,12 @@
   "domain": "Activation",
   "title": "Find the action that predicts retention",
   "headline": "Find the *aha moment* in your data.",
-  "promise": "Find the early action that best separates the users who stay from the ones who leave, and the threshold where it starts to count, so onboarding has one clear job and the next test has a target.",
+  "promise": "Find the early action that best separates the users who stay from the ones who leave, and the threshold that splits them best, so onboarding has one clear job and the next test has a target.",
   "minutes": 20,
   "needs": "One row per new user: early actions and whether they stayed",
   "tool": "aha-moment",
   "toolName": "Aha moment finder",
-  "toolLine": "Every early action at every threshold, scored against who stayed, with the small-group trap flagged.",
+  "toolLine": "Every early action at up to twelve thresholds, scored against who stayed, with the small-group trap flagged.",
   "glyph": "aha-moment",
   "color": "journey-teardown",
   "hands": [
@@ -19,7 +19,7 @@
   "cases": {
     "larkspur": {
       "label": "Larkspur",
-      "brief": "1,240 trial workspaces, their first 7 days, and whether they were still active in week 4. A second active person comes out on top, with the view-only link that usually brings one in close behind. Then look at plans created, which looks impressive at 6 or more."
+      "brief": "1,240 trial workspaces, their first 7 days, and whether they converted to paid within 30 days, so here staying means paying. A second active person comes out on top, and sending an invite, the only way one gets in today, comes second. Then look at plans created, which looks impressive at 6 or more, until you see how few workspaces get there."
     },
     "tangelo": {
       "label": "Tangelo",
@@ -27,14 +27,14 @@
     },
     "vireo": {
       "label": "Vireo",
-      "brief": "1,320 new meeting hosts, their first 7 days, and whether they were active in week 4. Sharing a first recap beats everything else, including connecting a calendar, the setup step many teams would have picked."
+      "brief": "1,320 new meeting hosts, their first 7 days, and whether they were active in week 4. Sharing a first recap beats everything else. Connecting a calendar, the setup step, comes last and barely goes with staying."
     }
   },
   "template": "aha-moment-template.csv",
   "benchmarks": [
     {
       "n": "25%",
-      "text": "Median activation rate across 500+ products in Lenny Rachitsky and Yuriy Timen's survey; the average was 34%. For SaaS alone the median was 30%.",
+      "text": "Median activation rate in Lenny Rachitsky and Yuriy Timen's survey of 500+ products; the average was 34%, and the SaaS median 30%. Self-reported, and each product sets its own milestone.",
       "source": "Lenny's Newsletter, Oct 2022",
       "url": "https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate"
     },
@@ -45,10 +45,10 @@
       "url": "https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy/"
     },
     {
-      "n": "15%",
-      "text": "Rise in activation Pinterest reported after renaming its \"Pin It\" button to \"Save\", as Reforge tells it. Company reported.",
-      "source": "Reforge, 2020",
-      "url": "https://www.reforge.com/blog/product-work-beyond-product-market-fit"
+      "n": "2x",
+      "text": "How much better users who hit the activation milestone should retain than those who do not, in Lenny Rachitsky and Yuriy Timen's guide. A rule of thumb, not a measured figure.",
+      "source": "Lenny's Newsletter, Oct 2022",
+      "url": "https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate"
     }
   ]
 }

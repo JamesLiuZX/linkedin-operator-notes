@@ -14,8 +14,12 @@
 //   # anything            a comment
 //
 // A formula's parts must be the lines indented directly under it, so the text
-// and the tree can never disagree. Everything here is arithmetic on what was
-// typed, and metric-tree.test.mjs pins it to values worked out by hand.
+// and the tree can never disagree. Values are zero or above: a part that is
+// taken away is written as a positive number and subtracted in the formula, so
+// "a 10% rise" always means more of it. A percentage stops at 100% when it is
+// raised only if its name marks it as a share (see isShare). Everything here is
+// arithmetic on what was typed, and metric-tree.test.mjs pins it to values
+// worked out by hand.
 
 import { mountWorkbench, pageData, statRow, barRows, verdict, notes, field, select, fmt, pct, money, signed, num, esc } from "./_lib.js";
 
@@ -24,10 +28,18 @@ const err = (n, text) => `Line ${fmt(n)}: ${text}`;
 
 /* -------------------------------------------------------------- values */
 
+// A number as people write it: commas only between groups of three digits, so
+// a decimal comma (1,18) is refused instead of being read as 118.
+const NUM = String.raw`(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)`;
+const VALUE = new RegExp(String.raw`^[-+]?\s*[$£€]?\s*${NUM}\s*[%kKmM]?$`);
+const DECIMAL_COMMA = /\d,\d{1,2}(?!\d)/;
+const notNumber = (raw, plain) =>
+  DECIMAL_COMMA.test(raw) ? `"${raw}" is not a number. Use a full stop for decimals (1.18) and commas only between groups of three digits (12,400).` : plain;
+
 /** "12,400" or "91%" or "$4.50" or "3.5k" to { v, fmt }, or null when it is not a number. */
 export function readValue(raw) {
   const t = String(raw).trim();
-  if (!/^[-+]?\s*[$£€]?\s*(?:\d[\d,]*(?:\.\d+)?|\.\d+)\s*[%kKmM]?$/.test(t)) return null;
+  if (!VALUE.test(t)) return null;
   const v = num(t);
   if (!Number.isFinite(v)) return null;
   const kind = /%$/.test(t) ? "pct" : /[$£€]/.test(t) ? "money" : "count";
@@ -37,18 +49,33 @@ export function readValue(raw) {
   return { v, fmt: { kind, dp, cur } };
 }
 
+/** Decimals for a percentage: what was typed, at least one, and more for a small one, so 0.04% does not read as 0.0%. */
+const pctDp = (v, typed = 0) => Math.min(4, Math.max(1, typed, v ? 1 - Math.floor(Math.log10(Math.abs(v) * 100)) : 1));
+
 /** A value as the reader would write it: 52,400 or 91.0% or $4.50. */
 export function show(v, f = { kind: "count" }) {
   if (!Number.isFinite(v)) return "n/a";
-  if (f.kind === "pct") return pct(v, 1);
+  if (f.kind === "pct") return pct(v, pctDp(v, f.dp || 0));
   if (f.kind === "money") return money(v, Math.abs(v) >= 1000 ? 0 : 2, f.cur || "$");
   const dp = f.dp != null ? f.dp : Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2;
   return fmt(v, dp);
 }
 
+/** The format for a changed value: a count keeps the decimals it needs, so 4 raised 10% reads 4.40, not 4, and 10 raised 10% reads 11. */
+const toFmt = (f, v) => {
+  if (f.kind !== "count") return f;
+  const whole = Math.abs(v - Math.round(v)) < 1e-9;
+  return { ...f, dp: whole ? f.dp || 0 : Math.max(f.dp || 0, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2) };
+};
+
+/** A typed change as the reader typed it: +10%, +2.5%, -0.25%. */
+const showChange = (c) => signed(c, Number.isInteger(c) ? 0 : Math.abs(c * 10 - Math.round(c * 10)) < 1e-9 ? 1 : 2, "%");
+
 /* ------------------------------------------------------------ formulas */
 
-const NUMBER_TOKEN = /^[$£€]?\d[\d,]*(?:\.\d+)?[%kKmM]?$|^\.\d+$/;
+const NUMBER_TOKEN = new RegExp(String.raw`^[$£€]?${NUM}[%kKmM]?$`);
+// Word processors turn " - " into an en dash, and some keyboards type a real minus sign.
+const MINUS = new Set(["-", "\u2013", "\u2212"]);
 
 /** Splits "Active customers x Orders per customer" into names, numbers, signs and brackets. */
 function tokens(expr) {
@@ -70,9 +97,9 @@ function tokens(expr) {
     } else if (ch === "×" || ch === "*" || ch === "+") {
       flush();
       out.push({ type: "op", v: ch === "+" ? "+" : "*" });
-    } else if ((ch === "x" || ch === "X" || ch === "-" || ch === "/" || ch === "÷") && spaced) {
+    } else if ((ch === "x" || ch === "X" || MINUS.has(ch) || ch === "/" || ch === "÷") && spaced) {
       flush();
-      out.push({ type: "op", v: ch === "-" ? "-" : ch === "/" || ch === "÷" ? "/" : "*" });
+      out.push({ type: "op", v: MINUS.has(ch) ? "-" : ch === "/" || ch === "÷" ? "/" : "*" });
     } else buf += ch;
   }
   flush();
@@ -97,6 +124,8 @@ export function parseFormula(expr, n) {
       return e;
     }
     if (t.type === "ref" || t.type === "num") return t;
+    if (t.type === "op" && i === 1) fail("the formula starts with a sign. Start it with a name, like B - A.");
+    if (t.type === "op" && toks[i - 2]?.type === "(") fail("a bracket starts with a sign. Start it with a name, like (B - A).");
     fail(t.type === ")" ? "a bracket is closed that was never opened." : "two signs sit next to each other, with no name between them.");
   };
   const product = () => {
@@ -159,7 +188,7 @@ export function parse(text) {
       const val = at >= 0 ? b.slice(at + 1).trim() : "";
       const read = val ? readValue(val) : null;
       if (!name) problems.push(err(r.n, "a counter-metric needs a name after the !."));
-      else if (val && !read) problems.push(err(r.n, `"${val}" is not a number. Write it like 4.2, 2.1% or $3, or leave the counter-metric without a value.`));
+      else if (val && !read) problems.push(err(r.n, notNumber(val, `"${val}" is not a number. Write it like 4.2, 2.1% or $3, or leave the counter-metric without a value.`)));
       else counters.push({ n: r.n, name, key: keyOf(name), value: read ? read.v : NaN, fmt: read ? read.fmt : { kind: "count" } });
       continue;
     }
@@ -213,9 +242,9 @@ export function parse(text) {
         if (used.has(ref.key)) continue;
         used.add(ref.key);
         const target = nodes.get(ref.key);
-        const hint = /[x*\/×+-]/.test(ref.name) ? " Put a space either side of each sign, like A x B." : "";
+        const hint = /[x*\/×+\-\u2013\u2212]/.test(ref.name) ? " Put a space either side of each sign, like A x B." : "";
         if (ref.key === node.key) problems.push(err(node.n, `"${node.name}" uses itself in its own formula, so the tree loops. A box can only be made of the boxes under it.`));
-        else if (counterKeys.has(ref.key)) problems.push(err(node.n, `"${node.name}" uses "${ref.name}", which is a counter-metric (a line that starts with !). Counter-metrics are watched, never part of the maths.`));
+        else if (!target && counterKeys.has(ref.key)) problems.push(err(node.n, `"${node.name}" uses "${ref.name}", which is a counter-metric (a line that starts with !). Counter-metrics are watched, never part of the maths.`));
         else if (!target) problems.push(err(node.n, `"${node.name}" uses "${ref.name}", which is not in the tree. Add it on its own line, indented under ${node.name}, with a value or a formula.${hint}`));
         else if (isAbove(target, node)) problems.push(err(node.n, `"${node.name}" uses "${target.name}", which sits above it on line ${fmt(target.n)}, so the tree loops back on itself.`));
         else if (target.parent !== node) problems.push(err(node.n, `"${node.name}" uses "${target.name}", but line ${fmt(target.n)} is not indented directly under it. Move it so it sits one level in from ${node.name}.`));
@@ -238,12 +267,20 @@ export function parse(text) {
       }
       const read = readValue(node.raw);
       if (!read) {
-        problems.push(err(node.n, `"${node.raw}" is not a number. Write the number alone, like 12,400, 12.4k, 91% or $4.50, and put the unit in the name.`));
+        problems.push(err(node.n, notNumber(node.raw, `"${node.raw}" is not a number. Write the number alone, like 12,400, 12.4k, 91% or $4.50, and put the unit in the name.`)));
+        continue;
+      }
+      // A 10% rise on a negative number moves it further down, so every bar would read backwards.
+      if (read.v < 0) {
+        problems.push(err(node.n, `"${node.name}" is below zero. Write it as a positive number and subtract it in the formula above it, like Net = Gross - ${node.name}.`));
         continue;
       }
       node.value = read.v;
       node.fmt = read.fmt;
     }
+  }
+  for (const c of counters) {
+    if (nodes.has(c.key)) problems.push(err(c.n, `"${c.name}" is both a box in the tree and a counter-metric. Give the counter-metric its own name.`));
   }
   if (root && !problems.length && root.kind === "leaf") {
     problems.push(err(root.n, `the north star "${root.name}" has a value but no formula, so there is nothing to break down. Write it as ${root.name} = A x B, with A and B on the lines below it.`));
@@ -261,8 +298,8 @@ function isAbove(target, node) {
 
 /**
  * Works the tree out from the bottom up. `over` replaces leaf values by key,
- * which is how the 10% test and the what-if are run. Throws on a loop or on a
- * division by zero, naming the line.
+ * which is how the 10% test and the what-if are run. Throws on a loop, and on
+ * a division by a part that is zero or below zero, naming the line.
  */
 export function evaluate(model, over = {}) {
   const memo = new Map();
@@ -287,12 +324,27 @@ export function evaluate(model, over = {}) {
       const x = expr(f.node, node);
       if (f.pow > 0) return a * x;
       if (x === 0) throw new Error(err(node.n, `"${node.name}" divides by ${label(f.node)}, which is zero.`));
+      if (x < 0) throw new Error(err(node.n, `"${node.name}" divides by ${label(f.node)}, which works out below zero, so every input under it would read the wrong way round. Check the values, or write the tree so what you divide by stays above zero.`));
       return a / x;
     }, 1);
   };
   const root = val(model.root.key, model.root);
   return { root, values: memo };
 }
+
+/**
+ * Which percentages stop at 100% when they are raised. A value written with %
+ * is a share, and cannot pass 100%, when its name says rate, share, conversion,
+ * percent, percentage, proportion, margin or retention (or holds a % sign), and
+ * does not say growth, expansion, increase, uplift, lift or net retention (net
+ * revenue retention, net dollar retention, NRR, NDR): those can pass 100%, so
+ * they are raised in full. Ratio is left out on purpose, because a ratio such
+ * as LTV to CAC passes 100% too. A percentage that is not a share is raised in
+ * full, and the notes say so whenever that takes it past 100%.
+ */
+const SHARE_WORDS = /\b(?:rates?|shares?|conversions?|percent|percentage|proportions?|margins?|retention)\b|%/i;
+const CAN_PASS_100 = /\b(?:growth|expansion|increase|uplift|lift|net (?:revenue |dollar )?retention|nrr|ndr)\b/i;
+export const isShare = (x) => x?.fmt?.kind === "pct" && SHARE_WORDS.test(x.name) && !CAN_PASS_100.test(x.name);
 
 const RATE_NAME = /\b(?:rate|share|ratio|conversion|percent|percentage)\b|%/i;
 
@@ -316,14 +368,15 @@ function formatOf(node, model, values) {
     if (up.length && up.every((f) => f.kind === "pct") && !down.length) return { kind: "pct" };
     return { kind: "count", ratio: down.length > 0 };
   };
-  let f = exprFmt(node.expr);
+  // A box that is only a number, like Weeks = 52, is a count.
+  let f = exprFmt(node.expr) || { kind: "count" };
   const v = values.get(node.key);
   if (f.kind === "count" && RATE_NAME.test(node.name) && v >= 0 && v <= 1) f = { kind: "pct" };
   node.fmtCalc = f;
   return f;
 }
 
-/** How a box's parent combines it: a factor, a divisor, a term of a sum, or something more tangled. */
+/** How a box's parent combines it, for the sign drawn between boxes: a factor, a divisor, a term of a sum, or something more tangled. */
 function roleIn(parent, child) {
   const e = parent.expr;
   const has = (x) => refsOf(x).some((r) => r.key === child.key);
@@ -341,19 +394,80 @@ function roleIn(parent, child) {
   return { kind: "mixed" };
 }
 
-/** The share a box's branch has of the first sum above it, for explaining its 10% effect. */
-function sumAbove(leaf, model, values) {
+/** The value of one part of a formula, from the boxes already worked out. */
+const valueOf = (e, values) =>
+  e.type === "num"
+    ? e.value
+    : e.type === "ref"
+      ? values.get(e.key)
+      : e.type === "sum"
+        ? e.terms.reduce((a, t) => a + t.sign * valueOf(t.node, values), 0)
+        : e.factors.reduce((a, f) => (f.pow > 0 ? a * valueOf(f.node, values) : a / valueOf(f.node, values)), 1);
+
+/** The steps from a formula down to the one place it uses `key`: each sum it passes (with the term) and each product (with the factor). Null when it uses the key twice. */
+function stepsTo(e, key) {
+  const holds = (x) => refsOf(x).some((r) => r.key === key);
+  if (refsOf(e).filter((r) => r.key === key).length !== 1) return null;
+  const steps = [];
+  for (let cur = e; cur.type !== "ref"; ) {
+    if (cur.type === "sum") {
+      const term = cur.terms.find((t) => holds(t.node));
+      steps.push({ kind: "sum", expr: cur, term });
+      cur = term.node;
+    } else {
+      const factor = cur.factors.find((f) => holds(f.node));
+      steps.push({ kind: "prod", expr: cur, factor });
+      cur = factor.node;
+    }
+  }
+  return steps;
+}
+
+/**
+ * How a leaf reaches the north star, which is what explains its bar.
+ *   weight  the north star's elasticity to it: 1 through a factor, -1 through
+ *           a divisor, and the term's share (minus for a part taken away)
+ *           through a sum, multiplied all the way up. For small changes the
+ *           what-if moves the north star by weight times the change.
+ *   linear  no division on the way up and used once, so the 10% bar is
+ *           exactly 10% times the weight (unless the share stops at 100%).
+ *   pure    it multiplies straight up: no sum and no division on the way.
+ *   divisor it divides straight up: products only, with one division.
+ *   above   the first box above it whose formula is a sum, and the share the
+ *           term holding the leaf has of that sum.
+ */
+function pathOf(leaf, model, values) {
+  const names = new Map([...model.nodes].map(([k, n]) => [k, n.name]));
   let child = leaf;
+  let weight = 1;
+  let sums = 0;
+  let divs = 0;
+  let above = null;
   for (let p = leaf.parent; p; p = p.parent) {
-    const role = roleIn(p, child);
-    if (role.kind === "term" || role.kind === "minus") {
-      const total = values.get(p.key);
-      const part = values.get(child.key);
-      return { sum: p, part: child, share: total ? part / total : NaN };
+    const steps = stepsTo(p.expr, child.key);
+    if (!steps) return { above, weight: NaN, linear: false, pure: false, divisor: false };
+    for (const s of steps.reverse()) {
+      if (s.kind === "prod") {
+        if (s.factor.pow < 0) {
+          weight = -weight;
+          divs++;
+        }
+        continue;
+      }
+      sums++;
+      const total = valueOf(s.expr, values);
+      const part = valueOf(s.term.node, values);
+      const share = total ? part / total : NaN;
+      weight *= s.term.sign * share;
+      if (!above && s.expr === p.expr) {
+        const t = s.term.node;
+        const label = t.type === "ref" ? names.get(t.key) : formulaText(t, names);
+        above = { sum: p, label, termKey: t.type === "ref" ? t.key : label, box: t.type === "ref", own: t.type === "ref" && t.key === leaf.key, share, part, total, minus: s.term.sign < 0 };
+      }
     }
     child = p;
   }
-  return null;
+  return { above, weight, linear: divs === 0, pure: sums === 0 && divs === 0, divisor: sums === 0 && divs === 1 };
 }
 
 /** One what-if: change one input by `change` percent and work the north star out again. */
@@ -364,7 +478,7 @@ export function whatIf(model, base, key, change) {
   let to = leaf.value * (1 + c / 100);
   let capped = false;
   let floored = false;
-  if (leaf.fmt.kind === "pct" && leaf.value <= 1 && to > 1) {
+  if (isShare(leaf) && leaf.value <= 1 && to > 1) {
     to = 1;
     capped = true;
   }
@@ -372,14 +486,18 @@ export function whatIf(model, base, key, change) {
     to = 0;
     floored = true;
   }
-  let rootTo;
+  const over = leaf.fmt.kind === "pct" && !isShare(leaf) && leaf.value <= 1 && to > 1;
+  const w = { key: leaf.key, name: leaf.name, change: c, from: leaf.value, to, capped, floored, over, rootFrom: base };
   try {
-    rootTo = evaluate(model, { [leaf.key]: to }).root;
-  } catch (e) {
-    return { key: leaf.key, name: leaf.name, change: c, from: leaf.value, to, capped, floored, rootFrom: base, rootTo: NaN, delta: NaN, error: e.message };
+    const rootTo = evaluate(model, { [leaf.key]: to }).root;
+    return { ...w, rootTo, delta: (rootTo - base) / Math.abs(base) };
+  } catch {
+    return { ...w, rootTo: NaN, delta: NaN, error: `A ${showChange(c)} change in ${leaf.name} would make a number the tree divides by zero or less, so ${model.root.name} cannot be worked out.` };
   }
-  return { key: leaf.key, name: leaf.name, change: c, from: leaf.value, to, capped, floored, rootFrom: base, rootTo, delta: (rootTo - base) / Math.abs(base) };
 }
+
+/** Two bars tie when they print the same, to 0.1 points. */
+const same = (a, b) => Number.isFinite(a.effect) && Number.isFinite(b.effect) && Math.round(a.effect * 1000) === Math.round(b.effect * 1000);
 
 /**
  * The tree's values, each input's 10% effect on the north star, and one
@@ -389,34 +507,41 @@ export function compute(model, opts = {}) {
   const base = evaluate(model);
   const rootV = base.root;
   if (!Number.isFinite(rootV)) throw new Error(err(model.root.n, `"${model.root.name}" does not work out to a number. Check the values under it.`));
-  if (rootV === 0) throw new Error(err(model.root.n, `"${model.root.name}" works out to zero, so a change in it cannot be read as a percentage. An input at zero in a product makes the whole tree zero.`));
   for (const node of model.order) formatOf(node, model, base.values);
-
+  if (rootV < 0) throw new Error(err(model.root.n, `"${model.root.name}" works out below zero, to ${show(rootV, model.root.fmtCalc)}. A north star counts value delivered, so it should be above zero. Check the signs and values under it.`));
+  if (rootV === 0) throw new Error(err(model.root.n, `"${model.root.name}" works out to zero, so a change in it cannot be read as a percentage. Check for an input at zero, or for parts that cancel each other out.`));
   const leaves = model.order.filter((n) => n.kind === "leaf");
+  if (!leaves.length) throw new Error(err(model.root.n, `"${model.root.name}" has no inputs to test, because its formulas hold only numbers. Put the parts it is made of on the lines under it, with values, like Customers: 1,200.`));
+
   const levers = leaves.map((leaf, i) => {
+    const share = isShare(leaf);
     let raised = leaf.value * 1.1;
     let capped = false;
-    if (leaf.fmt.kind === "pct" && leaf.value <= 1 && raised > 1) {
+    if (share && leaf.value <= 1 && raised > 1) {
       raised = 1;
       capped = true;
     }
+    // A percentage that is not named as a share goes past 100%, and the notes say so.
+    const over = leaf.fmt.kind === "pct" && !share && leaf.value <= 1 && raised > 1;
     let effect = NaN;
     try {
       effect = (evaluate(model, { [leaf.key]: raised }).root - rootV) / Math.abs(rootV);
     } catch {
       effect = NaN;
     }
-    const headroom = leaf.fmt.kind === "pct" && leaf.value > 0 && leaf.value <= 1 ? 1 / leaf.value - 1 : NaN;
-    return { key: leaf.key, name: leaf.name, n: leaf.n, i, value: leaf.value, fmt: leaf.fmt, effect, elasticity: effect / 0.1, capped, headroom, above: sumAbove(leaf, model, base.values) };
+    const headroom = share && leaf.value > 0 && leaf.value <= 1 ? 1 / leaf.value - 1 : NaN;
+    // perTen is the 10% effect per 1% raised: 1 for a factor, 0.909 for a divisor. The true elasticity is `weight`.
+    return { key: leaf.key, name: leaf.name, n: leaf.n, i, value: leaf.value, fmt: leaf.fmt, effect, perTen: effect / 0.1, capped, over, headroom, ...pathOf(leaf, model, base.values) };
   });
-  // Rounded before sorting, so inputs that tie (two factors of one product) keep the order they were written in.
+  // Ranked by size, so a divisor that takes 9.1% off outranks a part that adds 9.0%. Rounded first, so inputs that tie keep the order they were written in.
   const size = (l) => (Number.isFinite(l.effect) ? Math.round(Math.abs(l.effect) * 1e9) : -1);
   const ranked = [...levers].sort((a, b) => size(b) - size(a) || a.i - b.i);
   const lead = ranked[0];
-  const same = (a, b) => Number.isFinite(a.effect) && Number.isFinite(b.effect) && Math.abs(a.effect - b.effect) < 5e-4;
-  const top = ranked.filter((l) => same(l, lead));
-  const last = ranked.at(-1);
-  const bottom = ranked.length > top.length ? ranked.filter((l) => same(l, last) && !top.includes(l)) : [];
+  const top = Number.isFinite(lead.effect) ? ranked.filter((l) => same(l, lead)) : [lead];
+  // The smallest levers are the smallest that can move: an input at zero cannot.
+  const movable = ranked.filter((l) => Number.isFinite(l.effect) && l.value !== 0);
+  const last = movable.at(-1);
+  const bottom = last ? movable.filter((l) => same(l, last) && !top.includes(l)) : [];
 
   const wiKey = opts.wiLeaf && model.nodes.get(keyOf(opts.wiLeaf))?.kind === "leaf" ? keyOf(opts.wiLeaf) : lead.key;
   const wiChange = Number.isFinite(Number(opts.wiChange)) && opts.wiChange !== "" && opts.wiChange != null ? Number(opts.wiChange) : 10;
@@ -429,8 +554,13 @@ export function compute(model, opts = {}) {
 
 const listOf = (items, last = "and") => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} ${last} ${items.at(-1)}`);
 const eff = (x) => signed(x * 100, 1, "%");
+const upper1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 
 function opSign(parent, child) {
+  // A formula that mixes signs on one line, like A x B + C, has no single sign
+  // per box; its box prints the formula instead.
+  if (!simple(parent.expr)) return "";
   const role = roleIn(parent, child);
   const first = parent.children[0] === child;
   if (role.kind === "factor") return first ? "" : "×";
@@ -464,81 +594,167 @@ function branch(node, r, depth) {
   return box(node, r, depth) + kids;
 }
 
-function whatIfText(r) {
+/** The what-if as plain text. */
+export function whatIfLine(r) {
   const w = r.whatIf;
   if (!w) return "Pick an input to try a change.";
+  if (w.error) return w.error;
   const leaf = r.model.nodes.get(w.key);
-  if (w.error) return esc(w.error);
-  let s = `If ${w.name} goes from ${show(w.from, leaf.fmt)} to ${show(w.to, leaf.fmt)} (${signed(w.change, 0, "%")}), ${r.root.name} goes from ${show(w.rootFrom, r.root.fmtCalc)} to ${show(w.rootTo, r.root.fmtCalc)}, ${eff(w.delta)}.`;
-  if (w.capped) s += ` ${w.name} is a share, so it stops at 100%.`;
+  const to = show(w.to, toFmt(leaf.fmt, w.to));
+  const top = `${r.root.name} goes from ${show(w.rootFrom, r.root.fmtCalc)} to ${show(w.rootTo, r.root.fmtCalc)}, ${eff(w.delta)}.`;
+  let s = w.capped
+    ? `${w.name} is a share, so a ${showChange(w.change)} change stops at 100%: it goes from ${show(w.from, leaf.fmt)} to ${to}, a rise of ${pct(w.to / w.from - 1, 1)}. ${top}`
+    : `If ${w.name} goes from ${show(w.from, leaf.fmt)} to ${to} (${showChange(w.change)}), ${top}`;
+  if (w.over) s += CAN_PASS_100.test(w.name) ? ` ${w.name} can pass 100%, so it is not stopped there.` : ` ${w.name} is not named as a rate or share, so it is not stopped at 100%.`;
   if (w.floored) s += ` ${w.name} cannot go below zero.`;
-  return esc(s);
+  if (w.from === 0) s += ` ${w.name} is zero, so a percentage change cannot move it.`;
+  return s;
 }
+
+const whatIfText = (r) => esc(whatIfLine(r));
 
 /** "adds 10.0% to" or "takes 9.1% off", for a change in the north star. */
 const moves = (e) => (e >= 0 ? `adds ${fmt(e * 100, 1)}% to` : `takes ${fmt(-e * 100, 1)}% off`);
 
-/** The verdict, as plain text: which input to work on, and why. */
+/** "13% of Active customers", or "125% the size of Net revenue, and it is taken away" when the part is not a plain share. */
+function sizeOf(a) {
+  const p = pct(a.share, 0);
+  if (a.share <= 1 && !a.minus) return `${p} of ${a.sum.name}`;
+  return `${p} the size of ${a.sum.name}${a.minus ? ", and it is taken away" : ""}`;
+}
+
+/**
+ * Why one lever, or a group of levers with the same bar, moves the north star
+ * by what it does: the share of the sum it sits in, and, when a sum higher up
+ * shrinks it again, what it accounts for at the top. Empty when no share backs
+ * the bar, so the verdict never names a share that does not explain it.
+ */
+function shareOf(ls, root) {
+  const a = ls[0].above;
+  if (!a || !(a.total > 0) || !(a.part > 0) || !Number.isFinite(a.share)) return "";
+  if (!ls.every((l) => l.above && l.above.sum === a.sum)) return "";
+  const many = ls.length > 1;
+  let s;
+  if (ls.every((l) => l.above.own)) {
+    // Each lever is its own part of the sum, so it only reads as one sentence when the parts are the same size.
+    if (!ls.every((l) => pct(l.above.share, 0) === pct(a.share, 0) && l.above.minus === a.minus)) return "";
+    s = `${many ? "each is" : "it is"} ${sizeOf(a)}`;
+  } else if (ls.every((l) => !l.above.own && l.above.termKey === a.termKey)) {
+    const verb = a.box ? (many ? "they feed" : "it feeds") : many ? "they sit in" : "it sits in";
+    s = `${verb} ${a.label}, which is ${sizeOf(a)}`;
+  } else return "";
+  const w = ls[0].weight;
+  if (ls.every((l) => l.linear && pct(l.weight, 0) === pct(w, 0)) && w > 0 && pct(w, 0) !== pct(a.share, 0)) s += `, so ${many ? "each accounts" : "it accounts"} for ${pct(w, 0)} of ${root}`;
+  return s;
+}
+
+/** The verdict, as plain text: which input moves the north star most, why, and what to do. */
 export function readText(r) {
   const root = r.root.name;
   const lead = r.top[0];
   const out = [];
-  if (!Number.isFinite(lead.effect)) return `No input moves ${root} when raised by 10%. Check the formulas.`;
+  if (!Number.isFinite(lead.effect)) return `No input moves ${root} when it is raised by 10%. Check the formulas.`;
   const inTop = (l) => r.top.some((t) => t.key === l.key);
-  if (r.top.length > 1) {
-    out.push(`${listOf(r.top.map((l) => l.name))} move ${root} the most: a 10% rise in ${r.top.length === 2 ? "either" : "any one of them"} ${moves(lead.effect)} it.`);
-    if (r.top.every((l) => Math.abs(l.elasticity - 1) < 1e-6)) out.push("They multiply, so a 10% gain in one is worth exactly the same as a 10% gain in another. Work on the one your team can move by 10% soonest.");
-    else if (lead.above) out.push(`They feed ${lead.above.part.name}, a ${pct(lead.above.share, 0)} share of ${lead.above.sum.name}.`);
-  } else if (lead.effect < 0) {
-    out.push(`${lead.name} moves ${root} the most, in the wrong direction: a 10% rise ${moves(lead.effect)} it, so the work is to bring ${lead.name} down.`);
-  } else {
-    out.push(`Work on ${lead.name}: a 10% rise there ${moves(lead.effect)} ${root}, more than any other input.`);
-    if (lead.capped) out.push(`That is with ${lead.name} capped at 100%.`);
-    else if (Math.abs(lead.elasticity - 1) < 1e-6) out.push("It multiplies straight through to the north star, so every 1% there is 1% at the top.");
-    else if (lead.above) {
-      const a = lead.above;
-      out.push(a.part.key === lead.key ? `It is a ${pct(a.share, 0)} share of ${a.sum.name}.` : `It feeds ${a.part.name}, a ${pct(a.share, 0)} share of ${a.sum.name}.`);
+  const many = r.top.length > 1;
+  const names = listOf(r.top.map((l) => l.name));
+  const either = r.top.length === 2 ? "either" : "any one of them";
+  const capped = r.top.filter((l) => l.capped);
+  const groupOf = (ls) => (ls.length ? ls.filter((l) => same(l, ls[0])) : []);
+  let tightSkip = null;
+  let named = [];
+
+  if (lead.effect < 0) {
+    out.push(`${names} ${many ? "move" : "moves"} ${root} the most, in the wrong direction: a 10% rise${many ? ` in ${either}` : ""} ${moves(lead.effect)} it, so the work is to bring ${many ? "them" : lead.name} down.`);
+    const best = groupOf(r.levers.filter((l) => l.effect > 0));
+    if (best.length) out.push(`If bringing ${many ? "them" : lead.name} down is not the aim, the ${best.length > 1 ? "inputs that add" : "input that adds"} most when raised ${best.length > 1 ? "are" : "is"} ${listOf(best.map((l) => l.name))}: ${eff(best[0].effect)}${best.length > 1 ? " each" : ""} for a 10% rise.`);
+  } else if (capped.length === r.top.length) {
+    // The top of the 10% test is a share that only gets there by reaching 100%, which page.md warns against pushing.
+    const nx = groupOf(r.levers.filter((l) => !inTop(l) && l.effect > 0));
+    const why = nx.length ? shareOf(nx, root) : "";
+    const next = nx.length ? ` The next ${nx.length > 1 ? "inputs" : "input"}, ${listOf(nx.map((l) => l.name))}, ${nx.length > 1 ? "add" : "adds"} ${fmt(nx[0].effect * 100, 1)}%${nx.length > 1 ? " each" : ""} to it for a 10% rise${why ? `: ${why}` : ""}.` : "";
+    named = nx;
+    if (many) out.push(`${names} top the 10% test at ${eff(lead.effect)} each, but only by reaching 100%, which a share rarely does.${next}`);
+    else {
+      out.push(`${lead.name} tops the 10% test at ${eff(lead.effect)}, but only by going from ${show(lead.value, lead.fmt)} to 100%, which a share rarely does.${next}`);
+      tightSkip = lead.key;
     }
+  } else if (many) {
+    out.push(`${names} move ${root} the most: a 10% rise in ${either} ${moves(lead.effect)} it.`);
+    if (capped.length) out.push(`${listOf(capped.map((l) => l.name))} ${capped.length > 1 ? "are shares that get" : "is a share that gets"} there only by reaching 100%.`);
+    else if (r.top.every((l) => l.pure)) out.push("They multiply, so a 10% gain in one is worth exactly the same as a 10% gain in another.");
+    else {
+      const s = shareOf(r.top, root);
+      if (s) out.push(`${upper1(s)}.`);
+    }
+    out.push("Work on the one your team can move by 10% soonest.");
+  } else {
+    out.push(`${lead.name} is the biggest lever for a 10% rise: it ${moves(lead.effect)} ${root}, more than any other input.`);
+    if (lead.pure) out.push("It multiplies straight through to the north star, so every 1% there is 1% at the top.");
+    else {
+      const s = shareOf([lead], root);
+      if (s) out.push(`${upper1(s)}.`);
+    }
+    out.push("Work on it if your team can move it by 10% as readily as the others.");
   }
-  // Rates near their ceiling have little left to give; rates far from it have room.
-  const tight = r.levers.filter((l) => l.fmt.kind === "pct" && Number.isFinite(l.headroom) && l.headroom < 0.25);
-  for (const l of tight.slice(0, 2)) out.push(`${l.name} is already ${show(l.value, l.fmt)}, so it can rise only ${pct(l.headroom, 1)} before it reaches 100%.`);
-  const roomy = r.levers.filter((l) => l.fmt.kind === "pct" && l.value > 0 && l.value < 0.5).sort((a, b) => a.value - b.value)[0];
+  // Shares near 100% have little left to give, the fullest first; shares far from it have room.
+  const tight = r.levers.filter((l) => Number.isFinite(l.headroom) && l.headroom < 0.25 && l.key !== tightSkip).sort((a, b) => a.headroom - b.headroom || a.i - b.i);
+  for (const l of tight.slice(0, 2)) out.push(l.headroom > 0 ? `${l.name} is already ${show(l.value, l.fmt)}, so it can rise only ${pct(l.headroom, 1)} before it reaches 100%.` : `${l.name} is already 100%, so it has no room to rise.`);
+  const roomy = r.levers.filter((l) => isShare(l) && l.effect > 0 && l.value > 0 && l.value < 0.5).sort((a, b) => a.value - b.value || a.i - b.i)[0];
   if (roomy && inTop(roomy) && tight.length) out.push(`${roomy.name} is at ${show(roomy.value, roomy.fmt)}, with far more room to grow.`);
   // The smallest levers, and why: an added input matters by its share.
-  if (r.bottom.length && r.bottom[0].above) {
-    const b = r.bottom;
-    const a = b[0].above;
-    const names = listOf(b.map((l) => l.name));
-    const where = a.part.key === b[0].key && b.length === 1 ? `it is a ${pct(a.share, 0)} share of ${a.sum.name}` : `${b.length > 1 ? "they feed" : "it feeds"} ${a.part.name}, a ${pct(a.share, 0)} share of ${a.sum.name}`;
-    out.push(`The smallest ${b.length > 1 ? "levers are" : "lever is"} ${names} (${eff(b[0].effect)}${b.length > 1 ? " each" : ""} for a 10% rise): ${where}.`);
+  const b = r.bottom;
+  const sameSet = (x, y) => x.length === y.length && x.every((l) => y.includes(l));
+  if (b.length && !sameSet(b, named)) {
+    const where = shareOf(b, root);
+    if (where) out.push(`The smallest ${b.length > 1 ? "levers are" : "lever is"} ${listOf(b.map((l) => l.name))} (${eff(b[0].effect)}${b.length > 1 ? " each" : ""} for a 10% rise): ${where}.`);
   }
+  const zeros = r.levers.filter((l) => l.value === 0);
+  if (zeros.length) out.push(`${listOf(zeros.map((l) => l.name))} ${zeros.length > 1 ? "are" : "is"} zero, so a percentage change cannot move ${zeros.length > 1 ? "them" : "it"}.`);
+  const broken = r.levers.filter((l) => !Number.isFinite(l.effect));
+  if (broken.length) out.push(`A 10% rise in ${listOf(broken.map((l) => l.name), "or")} would make a number the tree divides by zero or less, so ${broken.length > 1 ? "they have" : "it has"} no bar.`);
   if (roomy && !inTop(roomy)) out.push(`${roomy.name} is only ${show(roomy.value, roomy.fmt)}, though, so it can move far more than 10%: try a bigger change in the what-if.`);
   return out.join(" ");
 }
 
 function watchList(r) {
-  const out = [
-    "A north star should capture the value customers get from the product and lead revenue, not be revenue. Amplitude's North Star Playbook puts three to five inputs under it, each one a team can move directly.",
+  const own = [
+    ...r.levers
+      .filter((l) => l.capped)
+      .map((l) =>
+        l.value >= 1
+          ? `${l.name} is a share already at 100%, so the 10% test cannot raise it, and its bar is zero.`
+          : `${l.name} is a share, so the 10% test stops it at 100%: its bar shows a ${pct(l.headroom, 1)} rise, from ${show(l.value, l.fmt)} to 100%, not a 10% one.`
+      ),
+    ...r.levers
+      .filter((l) => l.over)
+      .map((l) =>
+        CAN_PASS_100.test(l.name)
+          ? `${l.name} can pass 100%, so the 10% test raised it in full, to ${show(l.value * 1.1, l.fmt)}.`
+          : `${l.name} is written in % but its name does not say rate, share, conversion or retention, so the 10% test raised it past 100%, to ${show(l.value * 1.1, l.fmt)}. If it cannot pass 100%, put rate or share in its name.`
+      ),
+  ];
+  return [
+    ...own,
+    "A north star should capture the value customers get from the product and lead revenue, not be revenue. Amplitude's guide to the north star metric puts three to five inputs under it, each one a team can move directly.",
     "Every input should be something one team can move this quarter. If nobody owns a box, break it down until someone does.",
     r.counters.length
       ? `Watch the counter-metrics while you push: ${listOf(r.counters.map((c) => c.name))}. A gain that moves one of them the wrong way is borrowed, not earned.`
       : "There are no counter-metrics. Add a line or two that start with ! for what a push on the inputs could break.",
-    "The 10% test moves one input and holds the others still. Real inputs move together (a push for new customers often lowers the average customer's orders for a while), so read the bars as a ranking, not a forecast.",
+    "The 10% test moves one input and holds the others still. Real inputs move together (a push for new customers can lower the average customer's orders for a while), so read the bars as a ranking, not a forecast.",
     "The tree holds formulas only: parts that multiply or add up exactly. An influence you believe in but cannot write as a formula belongs in a test, not in the maths.",
   ];
-  return out;
 }
 
 export function render(r) {
   const names = r.top.map((l) => l.name);
+  const formulas = r.model.order.length - r.leaves.length;
   const stats = statRow([
     { k: "North star", v: esc(show(r.rootV, r.root.fmtCalc)), sub: esc(r.root.name), tone: "c" },
-    { k: "Inputs", v: fmt(r.leaves.length), sub: `${fmt(r.model.order.length - r.leaves.length)} formulas, ${fmt(r.counters.length)} counter-metrics` },
+    { k: "Inputs", v: fmt(r.leaves.length), sub: `${fmt(r.root.children.length)} under the north star, ${plural(formulas, "formula", "formulas")}, ${plural(r.counters.length, "counter-metric", "counter-metrics")}` },
     {
       k: "Moves it most",
       v: `<span class="mt-lever">${esc(names[0])}</span>`,
-      sub: `${esc(eff(r.top[0].effect))} for a 10% rise${names.length > 1 ? `, tied with ${fmt(names.length - 1)} more` : ""}`,
+      sub: `${esc(eff(r.top[0].effect))} for a 10% rise${r.top[0].capped ? ", capped at 100%" : ""}${names.length > 1 ? `, tied with ${fmt(names.length - 1)} more` : ""}`,
     },
   ]);
   const tree = `<figure class="pfig mt-fig">
@@ -546,26 +762,33 @@ export function render(r) {
       <div class="mt-tree">${branch(r.root, r, 0)}</div>
       <figcaption>Each box is worked out from the boxes under it. The outlined ${r.top.length > 1 ? "boxes move" : "box moves"} the north star the most.</figcaption>
     </figure>`;
+  // An input whose 10% rise breaks a division has no bar; the verdict says why.
   const bars = barRows(
-    r.levers.map((l) => ({
-      label: esc(l.name),
-      value: l.effect * 100,
-      tone: l.effect < 0 ? "bad" : r.top.includes(l) ? "c" : "muted",
-      note: l.capped ? "capped at 100%" : "",
-    })),
+    r.levers
+      .filter((l) => Number.isFinite(l.effect))
+      .map((l) => ({
+        label: esc(l.name),
+        value: l.effect * 100,
+        tone: l.effect < 0 ? "bad" : r.top.includes(l) ? "c" : "muted",
+        note: l.capped ? "capped at 100%" : l.over ? "past 100%" : "",
+      })),
     { fmtV: (v) => signed(v, 1, "%") }
   );
+  const caption = ["Each bar raises one input by 10% and holds the rest."];
+  if (r.levers.some((l) => l.pure)) caption.push(`An input that multiplies into the north star moves it the full 10%${r.levers.some((l) => l.pure && l.capped) ? ", unless it is a share that stops at 100%" : ""}.`);
+  if (r.levers.some((l) => l.divisor)) caption.push("An input you divide by takes about 9.1% off the north star.");
+  if (r.levers.some((l) => l.above)) caption.push("An input that is added in moves the north star by its share of the sum, so a part that is 13% of its sum moves it about 1.3%.");
   const sens = `<figure class="pfig mt-fig">
       <h4 class="mt-h">What a 10% rise in each input does to ${esc(r.root.name)}</h4>
       ${bars}
-      <figcaption>Each bar raises one input by 10% and holds the rest. Inputs that multiply into the north star move it the full 10%; an input that is added in moves it by its share.</figcaption>
+      <figcaption>${esc(caption.join(" "))}</figcaption>
     </figure>`;
   const wiLeaf = r.whatIf?.key || r.levers[0].key;
   const wi = `<div class="mt-wi" data-mt-wi>
       <h4 class="mt-h">What if</h4>
       <div class="mt-wi-in">
         ${select("wiLeaf", "Input", wiLeaf, r.leaves.map((l) => [l.key, l.name]))}
-        ${field("wiChange", "Change", r.whatIf ? r.whatIf.change : 10, { step: "1", suffix: "%" })}
+        ${field("wiChange", "Change", r.whatIf ? r.whatIf.change : 10, { step: "any", suffix: "%" })}
       </div>
       <p class="mt-wi-out" data-mt-wi-out aria-live="polite">${whatIfText(r)}</p>
     </div>`;
@@ -594,10 +817,14 @@ function treeLines(node, r, depth = 0) {
 
 export function summary(r) {
   const lines = [`Metric tree: ${r.root.name} = ${show(r.rootV, r.root.fmtCalc)}`, "", ...treeLines(r.root, r), "", "What a 10% rise in each input does to the north star:"];
-  for (const l of r.levers) lines.push(`- ${l.name}: ${eff(l.effect)}${l.capped ? " (capped at 100%)" : ""}`);
-  if (r.whatIf && !r.whatIf.error) {
-    const leaf = r.model.nodes.get(r.whatIf.key);
-    lines.push("", `What if: ${r.whatIf.name} ${signed(r.whatIf.change, 0, "%")}, from ${show(r.whatIf.from, leaf.fmt)} to ${show(r.whatIf.to, leaf.fmt)}. The north star goes from ${show(r.whatIf.rootFrom, r.root.fmtCalc)} to ${show(r.whatIf.rootTo, r.root.fmtCalc)}, ${eff(r.whatIf.delta)}.`);
+  for (const l of r.levers) {
+    const note = l.capped ? " (a share, capped at 100%)" : l.over ? " (raised past 100%)" : "";
+    lines.push(`- ${l.name}: ${Number.isFinite(l.effect) ? eff(l.effect) : "no bar, because a 10% rise would make a number the tree divides by zero or less"}${note}`);
+  }
+  const w = r.whatIf;
+  if (w && !w.error) {
+    const leaf = r.model.nodes.get(w.key);
+    lines.push("", `What if: ${w.name} ${showChange(w.change)}, from ${show(w.from, leaf.fmt)} to ${show(w.to, toFmt(leaf.fmt, w.to))}${w.capped ? " (a share, so it stops at 100%)" : ""}. The north star goes from ${show(w.rootFrom, r.root.fmtCalc)} to ${show(w.rootTo, r.root.fmtCalc)}, ${eff(w.delta)}.`);
   }
   if (r.counters.length) lines.push("", `Counter-metrics (watched, not in the maths): ${r.counters.map((c) => `${c.name}${Number.isFinite(c.value) ? ` ${show(c.value, c.fmt)}` : ""}`).join("; ")}.`);
   lines.push("", `Where to work: ${readText(r)}`, "", "Made with the metric tree play, AI Workflow Handbook.");
@@ -633,7 +860,7 @@ export function mount(root) {
     data: pageData(root),
     inputLabel: "Your metric tree",
     inputHelp:
-      "One box per line. A formula: Name = A x B (or + - / and brackets). A value: Name: 12,400 (or 91%, $4.50, 3.5k). Indent each part two spaces under the formula that uses it. Lines that start with ! are counter-metrics; lines that start with # are comments.",
+      "One box per line. A formula: Name = A x B (or + - / and brackets). A value: Name: 12,400 (or 91%, $4.50, 3.5k), zero or above. Indent each part two spaces under the formula that uses it. A % whose name says rate, share, conversion or retention stops at 100% when it is raised; one whose name says growth or net revenue retention can pass 100%. Lines that start with ! are counter-metrics; lines that start with # are comments.",
     template: TEMPLATE,
     rows: 12,
     ownBrief: "Write your own north star and what it is made of, or start from the template. Two spaces in for each level.",

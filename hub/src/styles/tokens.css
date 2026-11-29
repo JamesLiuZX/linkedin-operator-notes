@@ -41,8 +41,10 @@
   --card: #ffffff;
   --ink: #0c0c0b;
   --ink-2: #3b3b36;
-  --muted: #77776f;
-  --faint: #a9a9a0;
+  /* Small grey text: 4.5:1 or better on every light surface here, paper-3 included. */
+  --muted: #67675f;
+  /* Lines, bars and big quiet numbers: 3:1 on white and paper-2. Not for small text. */
+  --faint: #8c8c84;
   --line: #e3e3db;
   --line-2: #eeeee8;
 
@@ -51,9 +53,14 @@
   --hi-soft: #f1ffb8;
   --hi-ink: #141a00;
 
-  /* The colour of the page you are on. Workflow pages set these four. */
+  /* The colour of the page you are on. Workflow pages set these five.
+     Every pair is checked against WCAG AA: --c-ink and --c-ink-2 read at
+     4.5:1 or better on --c, and --c-deep reads at 4.5:1 on --c-soft and on
+     white. Text on a colour uses --c-ink or --c-ink-2, never an opacity,
+     because a faded ink is how contrast gets lost. */
   --c: #0c0c0b;
   --c-ink: #ffffff;
+  --c-ink-2: #b6b6b6;
   --c-soft: #f1f1ec;
   --c-deep: #0c0c0b;
 
@@ -66,14 +73,15 @@
   --stage-line-2: #e8e8e0;
   --stage-ink: #0c0c0b;
   --stage-ink-2: #3b3b36;
-  --stage-muted: #77776f;
+  --stage-muted: #67675f;
   --signal: #0c0c0b;
 
-  --ok: #0a9a60;
+  /* Each status colour reads at 4.5:1 on white, paper-2 and every soft tint. */
+  --ok: #08784b;
   --ok-soft: #e0f6ec;
-  --warn: #a86400;
+  --warn: #985a00;
   --warn-soft: #fff1d2;
-  --bad: #d63a2f;
+  --bad: #c33126;
   --bad-soft: #fde9e6;
   --info: #2b50ff;
   --info-soft: #e8ecff;
@@ -105,24 +113,30 @@
   --ease-spring: cubic-bezier(0.3, 1.45, 0.5, 1);
 }
 
-/* One colour per workflow. Set data-wf on any element to put it in that colour. */
+/* One colour per workflow. Set data-wf on any element to put it in that colour.
+   A bright colour takes dark ink and a deep one takes white, whichever reads
+   at 4.5:1: white on coral or pink measures 3.1:1, so those two use dark ink,
+   as yellow and green always have. */
 [data-wf="journey-teardown"] {
   --c: #2b50ff;
   --c-ink: #ffffff;
+  --c-ink-2: #e6eaff;
   --c-soft: #e9edff;
   --c-deep: #1b37cf;
 }
 
 [data-wf="interview-synthesis"] {
   --c: #ff5a36;
-  --c-ink: #ffffff;
+  --c-ink: #2a0a00;
+  --c-ink-2: #4c1709;
   --c-soft: #ffece6;
-  --c-deep: #c93a1a;
+  --c-deep: #c33819;
 }
 
 [data-wf="premortem"] {
   --c: #ffbb2e;
   --c-ink: #1c1400;
+  --c-ink-2: #60460e;
   --c-soft: #fff4d8;
   --c-deep: #8f5d00;
 }
@@ -130,20 +144,23 @@
 [data-wf="decision-prd"] {
   --c: #14b876;
   --c-ink: #03231a;
+  --c-ink-2: #063e2b;
   --c-soft: #e1f8ee;
   --c-deep: #0a7a4c;
 }
 
 [data-wf="flagged-prototype"] {
-  --c: #7a5cff;
+  --c: #6e4eff;
   --c-ink: #ffffff;
+  --c-ink-2: #f9f8ff;
   --c-soft: #efebff;
   --c-deep: #4e33d6;
 }
 
 [data-wf="experiment-readout"] {
   --c: #ff4d9a;
-  --c-ink: #ffffff;
+  --c-ink: #2b0016;
+  --c-ink-2: #4f0d2c;
   --c-soft: #ffe7f1;
   --c-deep: #c21d68;
 }

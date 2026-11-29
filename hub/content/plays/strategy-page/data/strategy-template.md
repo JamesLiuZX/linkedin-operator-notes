@@ -1,9 +1,9 @@
-> A one-page strategy in Richard Rumelt's shape. Lines that start with > are notes to you; the checker skips them.
+> A one-page strategy: Richard Rumelt's three parts, plus what you will not do. Lines that start with > are notes to you; the checker skips them.
 # Diagnosis
 > What is in the way, and why? Two or three sentences, with a "because" in them.
 
 # Guiding policy
-> How you will deal with that, in one or two sentences. A number is a goal, not a policy.
+> How you will deal with that, in one or two sentences. A target is a goal, not a policy: put numbers under # Goals.
 
 # Coherent actions
 > Three to five things you will do, each starting with a verb, that only make sense together.
@@ -14,5 +14,5 @@
 -
 
 # Bets
-> Optional. Score each bet from 1 to 5 for delight, hard to copy and margin.
-- Your first bet | delight 3 | hard to copy 3 | margin 3
+> Optional. One bet per line, scored from 1 (weak) to 5 (strong) on this tool's own scale. For example: Saved baskets | delight 4 | hard to copy 2 | margin 3
+-

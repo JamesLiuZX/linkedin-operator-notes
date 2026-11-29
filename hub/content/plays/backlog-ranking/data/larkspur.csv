@@ -1,11 +1,11 @@
 item,reach,impact,evidence,effort
 Usage analytics,88300,massive,opinion,4
-Onboarding checklist,81600,low,usage data,4
-Share by link,14900,medium,test,2
+Setup checklist rework,81600,low,usage data,4
+Share by link,85500,medium,test,2
 Template gallery,81300,minimal,interviews,5
 CSV import,10100,medium,usage data,4
-Guest access,6200,high,interviews,6
+Ask to edit for guests,6200,high,interviews,6
 Comment mentions,14500,low,request,2
 Dark mode,19500,minimal,request,2
 Jira sync,2950,high,request,8
-SSO,400,massive,45%,6
+SSO,400,massive,interviews,6

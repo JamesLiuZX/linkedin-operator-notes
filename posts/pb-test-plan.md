@@ -1,47 +1,47 @@
 ---
-title: "Only about 1 in 3 tested ideas move their metric"
+title: "The test needed 4 weeks. It ran for 2"
 slug: pb-test-plan
 pillar: growth
 section: growth
 status: ready
 derivedFrom: hub/content/plays/test-plan/page.md
-publishAt: 2026-12-09T01:00:00Z
+publishAt: 2026-12-17T01:00:00Z
 platforms: linkedin
 tags: experimentation, product-management, ab-testing
-media: /hub/og/play-test-plan.png
+media: /hub/plays/test-plan/carousel.pdf, /hub/og/play-test-plan.png
 ---
 
 <!-- EVIDENCE
-Claim: The most useful number in an A/B test is chosen before it starts, the smallest lift worth shipping, and the traffic then decides how long the test must run.
-Moment: On 29 Nov 2026, while building the test planner, I set the split alarm at p below 0.001 from memory, then found Microsoft's own write-up uses 0.0005 and changed it.
-Numbers: About 1 in 3 ideas tested at Microsoft improved their target metric (Kohavi and others, KDD 2012); about 6% of Microsoft tests had a sample ratio mismatch, flagged below p 0.0005 (Microsoft Research, 2020); worked case: 33.4% baseline, 21,000 a week, 1 point, 35,175 per arm, 4 weeks, 58% power at 14 days; a 31,204 to 28,975 split.
-Names: Ron Kohavi, Microsoft Research, Evan Miller, AI Workflow Handbook, the test planner, Tangelo and Vireo (invented companies).
-Cost: My first version used a threshold I remembered instead of the published one. The worked cases are invented, and the planner uses the normal approximation, which is rough for very small samples.
-Counterexample: A team with millions of users a week can detect tiny lifts in days, and for them the plan is mostly about guardrails, not runtime.
-Reader action: Before the next test, write down the smallest lift you would ship and put it in the planner with your weekly traffic.
+Claim: How long an A/B test must run follows from the smallest lift worth shipping, agreed before launch, and the new people entering each week; a test cut shorter than that misses a real lift of that size often, as Tangelo's 14 days would about 4 times in 10.
+Moment: On 29 Nov 2026 two reviews of the test planner (logic and facts) found that its first version put Tangelo's 14-day plan in a green box, because the colour came from the 4 weeks the test needed, while the sentence in that box said a real 1-point lift would be missed about 4 times in 10. All 10 of the tool's tests passed with it. The fix the same day made the box amber and has it name the gap.
+Numbers: Worked case, invented, from hub/src/js/plays/test-plan.js run() on the tangelo controls in hub/content/plays/test-plan/meta.json: 4 weeks needed (23.45 days of traffic, rounded up to whole weeks); ran for 2 weeks, 14 days; at 14 days a real 1-point lift is seen 58% of the time, so missed about 4 times in 10; 33.4% of returning customers ordered within 7 days; about 21,000 entered the test a week; 1 point, 33.4% to 34.4%; 80% power; 35,175 per arm, 70,350 in all; two weeks give 21,000 per arm, 14,175 short (the plan's arithmetic: the readout's arms came back 20,912 and 20,958, so the post says "give", not "gave"); the chance of seeing a real 1-point lift drops from 80% to 58%. Build: the first version's test file had 10 tests and all passed with the green box (commit 64ff749). Real: only about 1 in 3 ideas tested at Microsoft improved the metric they were designed to improve (Kohavi and others, KDD 2012, page 2). Date: the two reviews and the fix, 29 Nov 2026.
+Names: Ron Kohavi, Microsoft, KDD, the test planner, the playbook in the AI Workflow Handbook, Tangelo (an invented grocery app).
+Cost: My first version showed a plan 14,175 people per arm short in a green box; all 10 of the tool's own tests passed with it, and two reviews caught it. The worked cases are invented. The planner sizes tests on rates only, not on averages such as revenue per user; it uses the normal approximation, which is rough for very small samples; its split check is for equal arms; and it cannot choose the lift worth shipping for you or say what broke a split.
+Counterexample: With plenty of new people a week the runtime stops being the problem and the plan is about whole weeks and guardrails: Vireo, also invented, needs 6,278 people per arm for 2 points on a 19% baseline, 1 week at 30,000 a week.
+Reader action: Before the next test, write down the smallest lift you would ship, in points, and put it in the planner with the new people you get each week.
 -->
 
 ## Draft
 
-Only about 1 in 3 tested ideas move their metric.
+The test needed 4 weeks. It ran for 2.
 
-That is Ron Kohavi and colleagues at Microsoft, KDD 2012: about a third of the ideas they tested improved the metric they were built for.
+At 2 weeks, a real 1-point lift would be missed about 4 times in 10. That is the worked case in my free test planner: Tangelo, an invented grocery app.
 
-So the most useful number in a test is picked before it starts. The smallest lift you would actually ship.
+In control, 33.4% of returning customers ordered within 7 days. About 21,000 of them entered the test each week. The smallest lift worth shipping was 1 point, 33.4% to 34.4%.
 
-I added a free test planner to the playbook on my site. Put in the baseline, that smallest lift and your weekly traffic. It gives people per arm, the runtime in whole weeks, and what a shorter test can really see.
+To see a real lift that size 80% of the time, the planner asks for 35,175 people per arm, 70,350 in all. At 21,000 a week, that is 4 whole weeks.
 
-On the worked grocery case (invented): a 33.4% baseline, 21,000 customers a week, 1 point worth shipping.
+Two weeks give each arm 21,000 people, 14,175 short. The chance of seeing that lift drops from 80% to 58%.
 
-The plan needs 35,175 people per arm. That is 4 weeks. The team planned 14 days, and at 14 days a real 1-point lift is seen only 58% of the time.
+Ron Kohavi and colleagues reported at KDD 2012 that only about 1 in 3 ideas tested at Microsoft improved the metric they were designed to improve. So size the test for the smallest lift you would ship, not the one you hope for.
 
-It also checks a finished test's split. 31,204 against 28,975 on a 50/50 test is far past Microsoft's alarm line of p below 0.0005. Their write-up puts it at about 6% of tests.
+What I got wrong: my first version put Tangelo's plan in a green box. The colour came from the 4 weeks the test needed and ignored the 14 days planned, while the sentence inside the box said the lift would be missed about 4 times in 10. The words warned. The colour said fine.
 
-What I got wrong: my first version raised the alarm at 0.001, a number I remembered. The published one is 0.0005, so the planner uses that now.
+All 10 of my tests passed with that bug in place. Two reviews caught it on 29 November 2026. The box is amber now and names the gap: 14,175 people per arm.
 
-It runs in the browser. Nothing you paste leaves the page.
+The planner runs in your browser, and nothing you type into it leaves the page.
 
-Takeaway: agree the lift worth shipping first, then let your traffic set the length.
+Takeaway: agree the smallest lift worth shipping before launch, then let the new people you get each week set the length.
 
 #ProductManagement #Experimentation #ABTesting
 

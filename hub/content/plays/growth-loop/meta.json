@@ -4,9 +4,9 @@
   "domain": "Growth loops",
   "title": "Model the growth loop before you build it",
   "headline": "Model the *loop* before you build it.",
-  "promise": "Find out how many sign-ups a sharing or referral loop would add, which step matters most, and whether it is an engine or just another channel, before anyone builds it.",
+  "promise": "Find out how many sign-ups a sharing or referral loop would add, whether K, the cycle or retention moves it most, and whether it multiplies your other channels or is just one more channel, before anyone builds it.",
   "minutes": 15,
-  "needs": "A rough guess at how often people share and how many sign up",
+  "needs": "Rough guesses at how often people share, how many see each share, how many of them sign up and how long new users stay",
   "tool": "growth-loop",
   "toolName": "Loop model",
   "toolLine": "K, weekly sign-ups with and without the loop, where they settle, and what 10% more of each input is worth.",
@@ -18,7 +18,7 @@
   "cases": {
     "larkspur": {
       "label": "Larkspur",
-      "brief": "Share by link: trial admins share view-only pages, and a viewer, who is free, can start a trial of their own. 6,600 trials a week come from elsewhere; at 1.5 shares a cycle, 3 viewers a share and 6% of viewers starting a trial, the loop adds about 60% over 26 weeks. Look at the 10% tests: the 10-day cycle costs nearly as much as K.",
+      "brief": "Share by link: trial admins share view-only pages, and this model adds a step no Larkspur document has yet, a free viewer starting a trial of their own. With 6,600 trials a week from other channels (the September test had 19,738 in three weeks) and guesses for the loop, such as 1.5 shares a cycle, 3 viewers a share and 6% of viewers starting a trial, the loop adds about 60% over 26 weeks. Look at the 10% tests: no loop input beats 10% more trials from elsewhere, retention comes closest, and going round 10% more often is worth exactly as much as 10% more K.",
       "controls": {
         "seed": 6600,
         "shares": 1.5,
@@ -32,7 +32,7 @@
     },
     "vireo": {
       "label": "Vireo",
-      "brief": "Every recap goes to the people in the meeting and carries a Made with Vireo line. Hosts share about 2 a week, each reaches 3 people who are not users, and 1.5% of them sign up, so K is only 0.09. The loop still adds over 40%, because hosts share every week they stay: retention is the lever.",
+      "brief": "Today Vireo emails every recap to everyone invited; this model adds a Made with Vireo line and guesses 2 recaps a host a week, 3 people who are not users on each and 1.5% of them signing up, so K is only 0.09. The loop still adds over 40%, because recaps go out every week a host stays: retention is the lever, though its 10% test, from 75% to 82.5% still active, means 30% fewer hosts leaving each week. The model starts from no hosts, while the October test alone had 60,179, so the hosts Vireo has would add more; and from March 2027 the PRD makes every send the host's choice, so measure the share step again then.",
       "controls": {
         "seed": 1100,
         "shares": 2,
@@ -46,7 +46,7 @@
     },
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Refer a friend: both get a $10 credit when the friend's first order arrives, so each referred customer costs $20. Few customers refer and the cycle is slow, 28 days, so the loop adds under 3% of sign-ups. Judge it as a paid channel: $20 a customer against what your other channels cost.",
+      "brief": "Refer a friend, an offer this model imagines for Tangelo: both get a $10 credit when the friend's first order arrives, so each referred customer costs $20. On guesses of few customers referring and a slow 28-day cycle, the loop adds under 3% of sign-ups. Judge it as a paid channel: at least $20 for each extra customer, more once you allow for friends who would have ordered anyway, against what your other channels cost.",
       "controls": {
         "seed": 4200,
         "shares": 0.25,
@@ -67,10 +67,10 @@
       "url": "https://www.reforge.com/blog/growth-loops"
     },
     {
-      "n": "$100M",
-      "text": "Brian Balfour's model-market fit test: ARPU times customers in the market times the share you can capture should reach $100M.",
-      "source": "Brian Balfour, Four Fits",
-      "url": "https://brianbalfour.com/four-fits-growth-framework"
+      "n": "20,470",
+      "text": "Users after 20 days in David Skok's viral model, starting from 10 users who each bring 2 more, on a 2-day cycle. Halve the cycle to 1 day and it is over 20 million. A worked model, not a measurement: read it as why the cycle time matters, not as a target.",
+      "source": "David Skok, 2009",
+      "url": "https://www.forentrepreneurs.com/lessons-learnt-viral-marketing/"
     }
   ]
 }

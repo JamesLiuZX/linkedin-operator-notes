@@ -1,10 +1,10 @@
 item,reach,impact,evidence,effort
-Reorder card,35500,medium,test,2
-Slot held on Home,45400,medium,usage data,3
+Reorder card,93500,medium,test,4
+Slot held on Home,45400,medium,interviews,3
 Live driver map,93500,massive,opinion,4
-Price change warning,48700,low,usage data,2.5
+Price change warning,48700,low,interviews,2.5
 Substitution rule per item,29800,high,interviews,5
 Running low row,39100,low,interviews,3
 Loyalty points,88700,high,opinion,8
-Recipe bundles,19200,medium,opinion,6
+Recipe bundles,19200,medium,request,6
 Gift cards,5150,low,request,3

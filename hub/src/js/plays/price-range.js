@@ -1,8 +1,8 @@
 // hub/src/js/plays/price-range.js
 //
-// Play: find the price range people will accept. Each person answers four
-// questions (Peter van Westendorp's price sensitivity meter, 1976): at what
-// price would it be so cheap you doubt the quality, a bargain, getting
+// Play: find the price range people say they will accept. Each person answers
+// four questions (Peter van Westendorp's price sensitivity meter, 1976): at
+// what price would it be so cheap you doubt the quality, a bargain, getting
 // expensive, too expensive to consider. Each question becomes a cumulative
 // curve over price, and where the curves cross gives the acceptable range,
 // the optimal price point and the indifference price point.
@@ -20,24 +20,33 @@
 // That is van Westendorp's original range, which the R package
 // pricesensitivitymeter calls "original". Its "narrower" option, the one the
 // Wikipedia article describes, crosses too cheap with expensive and too
-// expensive with cheap. The tool reports that range too, so a reader can match
-// another tool's output.
+// expensive with cheap. The tool reports that range too, so a reader can
+// compare with another tool's output.
 //
-// The curves are read on a fine grid of prices: a power-of-ten step, at least
-// 2,000 steps across the answers and never coarser than a tenth of the unit
-// the result is shown in, so a crossing at a jump in the curves reads as the
-// round price it is. Each crossing is found by linear interpolation between
-// the two grid prices either side of it; where two curves run level for a
-// stretch, the crossing is the middle of the stretch.
+// Every crossing is found exactly, with no grid. Each curve is flat between
+// two neighbouring answers, so reading the curves at every distinct answer and
+// once in each gap between two of them shows every curve at every price. Each
+// difference used (the falling curve minus the rising one, in people) never
+// rises as the price goes up. The crossing is where it first turns negative or,
+// where it is zero for a stretch, the middle of the stretch. So a crossing is
+// always a typed price or halfway between two of them.
+//
+// With every row in order, the optimal and indifference points can only sit
+// inside the range (and inside the narrower one), except where people give the
+// same price to several questions. So the tool does not judge a result by where
+// the points sit. It looks at how many people reject even the optimal point.
 //
 // scripts/plays-check.mjs runs price-range.test.mjs, which pins all of this to
 // small sets worked out by hand.
 
-import { mountWorkbench, pageData, lineChart, statRow, verdict, notes, table, field, select, formValues, parseTable, num, fmt, pct, money, esc } from "./_lib.js";
+import { mountWorkbench, pageData, lineChart, statRow, verdict, notes, table, field, select, formValues, parseTable, num, fmt, pct, money, round, esc } from "./_lib.js";
 
 const KEYS = ["tooCheap", "cheap", "expensive", "tooExpensive"];
 const COLS = ["too_cheap", "cheap", "expensive", "too_expensive"];
-const EPS = 1e-9;
+/** When this share or more rejects even the optimal point (too cheap plus too expensive), the answers probably mix very different buyers. Every worked case and segment sits at 16% or below. */
+const MIXED = 0.25;
+/** The answers per segment the page asks for: one person is then a point or less on every curve. */
+const ENOUGH = 100;
 
 /** Which column a header names, forgiving case, spaces and underscores. */
 function columnOf(h) {
@@ -50,18 +59,33 @@ function columnOf(h) {
   return null;
 }
 
-/** The currency the answers were typed in, so results are shown in it. Dollars when none is typed. */
+/** The currency sign typed most often in the prices, so results are shown in it. Dollars when none is typed. */
 function currencyOf(text) {
-  const n = { $: 0, "£": 0, "€": 0 };
-  for (const ch of String(text || "")) if (ch in n) n[ch]++;
-  const [cur, count] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
-  return count ? cur : "$";
+  const n = new Map();
+  for (const [ch] of String(text || "").matchAll(/\p{Sc}/gu)) if (ch !== "¢") n.set(ch, (n.get(ch) || 0) + 1);
+  let cur = "$";
+  let most = 0;
+  for (const [ch, k] of n) if (k > most) [cur, most] = [ch, k];
+  return cur;
+}
+
+/** One answer as a price. Any currency sign is dropped. A share such as "5%" is not a price, so it is unreadable, as a word is. */
+function price(cell) {
+  const s = String(cell ?? "");
+  if (s.includes("%")) return NaN;
+  return num(s.replace(/\p{Sc}/gu, (m) => (m === "¢" ? m : "")));
+}
+
+/** The line of the paste each table row came from. parseTable() skips blank lines, so counting rows would point at the wrong ones. */
+function lineNumbers(text) {
+  const lines = String(text ?? "").replace(/\r\n?/g, "\n").trim().split("\n");
+  return lines.flatMap((l, i) => (l.replace(/[\s,;"]/g, "") ? [i + 1] : []));
 }
 
 /**
  * Survey answers to a model. Rows whose four answers are not in order (too
  * cheap <= cheap <= expensive <= too expensive) or that miss an answer are
- * dropped and counted, with their row numbers in the pasted table.
+ * dropped and counted, with their line numbers in the pasted table.
  */
 export function parse(text) {
   const { headers, rows } = parseTable(text);
@@ -74,12 +98,23 @@ export function parse(text) {
   const missing = COLS.filter((_, i) => at[KEYS[i]] == null);
   if (missing.length) throw new Error(`The first row has to name the columns too_cheap, cheap, expensive and too_expensive. Missing: ${missing.join(", ")}.`);
   if (!rows.length) throw new Error("There are column names but no answers yet. Add one row per person.");
+  const lines = lineNumbers(text);
+  const lineOf = (i) => lines[i + 1] ?? i + 2;
+  const wide = rows.findIndex((r) => r.slice(headers.length).some((c) => c !== ""));
+  if (wide >= 0) {
+    throw new Error(`Row ${lineOf(wide)} has more cells than the first row has column names. A comma inside a number, such as 1,200, splits it in two: write 1200, or put the number in quotes. If the extra cells are a column, give it a name in the first row.`);
+  }
+  const cells = rows.flatMap((r) => KEYS.map((k) => String(r[at[k]] ?? "")));
+  // A spreadsheet set to a decimal-comma language copies 4.50 as "4,50", which would read as 450.
+  if (cells.some((c) => /\d,\d{1,2}(?!\d)/.test(c)) && !cells.some((c) => /\d\.\d{1,2}(?!\d)/.test(c))) {
+    throw new Error("Some prices use a comma for the decimals, such as 5,50. Change the commas to points, such as 5.50, and paste again.");
+  }
   const kept = [];
   const dropped = [];
   const segNames = new Map();
   rows.forEach((r, i) => {
-    const v = KEYS.map((k) => num(r[at[k]]));
-    const row = i + 2;
+    const v = KEYS.map((k) => price(r[at[k]]));
+    const row = lineOf(i);
     if (v.some((x) => !Number.isFinite(x) || x < 0)) return dropped.push({ row, why: "missing" });
     if (!(v[0] <= v[1] && v[1] <= v[2] && v[2] <= v[3])) return dropped.push({ row, why: "order" });
     let segment = "";
@@ -92,9 +127,12 @@ export function parse(text) {
     kept.push({ tooCheap: v[0], cheap: v[1], expensive: v[2], tooExpensive: v[3], segment });
   });
   if (!kept.length) {
+    if (dropped.every((d) => d.why === "missing")) {
+      throw new Error(`None of the ${fmt(rows.length)} rows has four prices the tool can read. Write each price as a plain number, such as 12 or 12.50, with no words, no percent sign and no comma inside a number. A currency sign such as $ or € is fine.`);
+    }
     throw new Error(`None of the ${fmt(rows.length)} rows can be used. Each needs four prices in order: too cheap at or below cheap, cheap at or below expensive, expensive at or below too expensive.`);
   }
-  return { rows: kept, dropped, total: rows.length, segments: [...segNames.values()], cur: currencyOf(text) };
+  return { rows: kept, dropped, total: rows.length, segments: [...segNames.values()], cur: currencyOf(cells.join(" ")) };
 }
 
 /* ------------------------------------------------------------ curves */
@@ -136,110 +174,46 @@ export function curvesAt(s, p) {
 }
 
 /**
- * The grid of prices the curves are read on. The step is a power of ten, so
- * grid prices land exactly on typed prices such as 12.34: about 2,000 steps
- * across the answers or more, never coarser than a tenth of the unit the
- * result is shown in (a tenth of a cent under 100), and never more than about
- * 200,000 steps. One extra step each side, where every curve is at 0 or 100%.
- */
-export function priceGrid(lo, hi, typical = hi) {
-  let span = hi - lo;
-  if (!(span > 0)) span = Math.max(Math.abs(hi), 1);
-  let e = Math.floor(Math.log10(span / 2000));
-  e = Math.min(e, typical < 100 ? -3 : -1);
-  e = Math.max(e, Math.ceil(Math.log10(span / 200000)));
-  const step = 10 ** e;
-  const inv = e < 0 ? 10 ** -e : 0;
-  const k0 = Math.floor(lo / step + EPS) - 1;
-  const k1 = Math.ceil(hi / step - EPS) + 1;
-  return { step, k0, k1, at: (k) => (inv ? k / inv : k * step) };
-}
-
-/**
- * Follows one falling-minus-rising difference along the grid and keeps where
- * it crosses zero. A sign change between two grid prices is placed by linear
- * interpolation; a stretch where the two curves are level gives the middle of
- * the stretch. NaN if it never turns negative.
- */
-function tracker() {
-  let seen = false;
-  let px = NaN;
-  let pd = NaN;
-  let z0 = NaN;
-  let z1 = NaN;
-  let out = NaN;
-  let done = false;
-  return {
-    push(x, d) {
-      if (done) return;
-      if (d > EPS) {
-        seen = true;
-        px = x;
-        pd = d;
-        z0 = z1 = NaN;
-      } else if (d < -EPS) {
-        done = true;
-        out = !Number.isNaN(z0) ? (z0 + z1) / 2 : seen ? px + ((x - px) * pd) / (pd - d) : x;
-      } else {
-        if (Number.isNaN(z0)) z0 = x;
-        z1 = x;
-      }
-    },
-    get value() {
-      return out;
-    },
-  };
-}
-
-/** Where curve a (falling) meets curve b (rising), both read on the prices xs. */
-export function crossing(xs, a, b) {
-  const t = tracker();
-  for (let i = 0; i < xs.length; i++) t.push(xs[i], a[i] - b[i]);
-  return t.value;
-}
-
-/**
  * The four points, and the narrower range some tools report, for one set of
- * rows. One pass along the grid with a running count per answer column, so
- * every difference between two curves is a whole number of people.
+ * rows. Every difference between two curves is counted in whole people, so a
+ * level stretch is exactly zero.
  */
 export function analyse(rows) {
   const s = Object.fromEntries(KEYS.map((k) => [k, sorted(rows.map((r) => r[k]))]));
   const n = rows.length;
-  const lo = s.tooCheap[0];
-  const hi = s.tooExpensive[n - 1];
-  const g = priceGrid(lo, hi, quantile(s.tooExpensive, 0.9));
-  const t = { pmc: tracker(), pme: tracker(), opp: tracker(), ipp: tracker(), nlo: tracker(), nhi: tracker() };
-  // a: too cheap answers below x; b: cheap answers below x; c: expensive at or below x; e: too expensive at or below x.
-  let a = 0;
-  let b = 0;
-  let c = 0;
-  let e = 0;
-  for (let k = g.k0; k <= g.k1; k++) {
-    const x = g.at(k);
-    while (a < n && s.tooCheap[a] < x) a++;
-    while (b < n && s.cheap[b] < x) b++;
-    while (c < n && s.expensive[c] <= x) c++;
-    while (e < n && s.tooExpensive[e] <= x) e++;
-    // In people: too cheap n-a, cheap n-b, not cheap b, expensive c, not expensive n-c, too expensive e.
-    t.pmc.push(x, n - a - b);
-    t.pme.push(x, n - c - e);
-    t.opp.push(x, n - a - e);
-    t.ipp.push(x, n - b - c);
-    t.nlo.push(x, n - a - c);
-    t.nhi.push(x, n - b - e);
-  }
+  // Every distinct answer (odd places) and a price inside each gap (even
+  // places), with one price below all the answers and one above them.
+  const vals = [...new Set(KEYS.flatMap((k) => [...s[k]]))].sort((x, y) => x - y);
+  const probes = [vals[0] - 1];
+  vals.forEach((v, i) => probes.push(v, i + 1 < vals.length ? (v + vals[i + 1]) / 2 : v + 1));
+  // In people at each probe: too cheap, cheap, expensive, too expensive.
+  const at = probes.map((p) => ({ tc: n - below(s.tooCheap, p), ch: n - below(s.cheap, p), ex: atMost(s.expensive, p), te: atMost(s.tooExpensive, p) }));
+  // A gap runs from the answer before it to the answer after it.
+  const left = (j) => (j % 2 ? probes[j] : probes[j - 1]);
+  const right = (j) => (j % 2 ? probes[j] : probes[j + 1]);
+  // Below every answer each difference is +n and above every answer -n, so every crossing exists.
+  const cross = (f) => {
+    let z0 = -1;
+    let z1 = -1;
+    for (let j = 0; j < at.length; j++) {
+      const d = f(at[j]);
+      if (d === 0) {
+        if (z0 < 0) z0 = j;
+        z1 = j;
+      } else if (d < 0) return z0 >= 0 ? (left(z0) + right(z1)) / 2 : left(j);
+    }
+    return NaN;
+  };
   return {
     n,
     sorted: s,
-    step: g.step,
-    lo,
-    hi,
-    pmc: t.pmc.value,
-    pme: t.pme.value,
-    opp: t.opp.value,
-    ipp: t.ipp.value,
-    narrow: [t.nlo.value, t.nhi.value],
+    lo: vals[0],
+    hi: vals.at(-1),
+    pmc: cross((c) => c.tc - (n - c.ch)),
+    pme: cross((c) => n - c.ex - c.te),
+    opp: cross((c) => c.tc - c.te),
+    ipp: cross((c) => c.ch - c.ex),
+    narrow: [cross((c) => c.tc - c.ex), cross((c) => c.ch - c.te)],
   };
 }
 
@@ -261,12 +235,109 @@ export function compute(m, opts = {}) {
 
 /* ------------------------------------------------------------- page */
 
-const decimals = (r) => (Math.max(r.pme || 0, r.check?.price || 0) < 100 ? 2 : 0);
-const moneyFor = (r) => {
-  const d = decimals(r);
-  return (x) => money(x, d, r.cur);
-};
+/** Decimals the result is shown with: cents, whole units once the range ends at 100 or more, and more places under one unit. */
+const decimals = (r) => (r.pme >= 100 ? 0 : r.pme >= 1 || !(r.pme > 0) ? 2 : Math.min(6, Math.max(2, 1 - Math.floor(Math.log10(r.pme)))));
+
+/** Decimals a chart tick needs: none for whole prices, else the fewest from two up that show it. */
+function tickDecimals(v) {
+  if (Number.isInteger(v)) return 0;
+  let k = 2;
+  while (k < 6 && Math.abs(round(v, k) - v) > 1e-9 * Math.max(1, Math.abs(v))) k++;
+  return k;
+}
+
 const quantile = (xs, q) => xs[Math.min(xs.length - 1, Math.max(0, Math.floor(q * (xs.length - 1))))];
+
+/** A price a person would pick for a test: whole units from 10 up, halves from 1, two significant figures under 1. */
+const testPrice = (x) => (x >= 10 ? Math.round(x) : x >= 1 ? Math.round(x * 2) / 2 : Number(x.toPrecision(2)));
+
+/**
+ * Two prices to test, as the page shows them. The optimal and indifference
+ * points when they are at least 10% apart. Otherwise the lower of them and a
+ * round price halfway from the upper one to the top of the range, or the top
+ * itself, since a test between two near-equal prices cannot tell them apart.
+ * The second price is null when the range cannot hold two prices 10% apart.
+ */
+export function testPair(r) {
+  const d = decimals(r);
+  const p = round(Math.min(r.opp, r.ipp), d);
+  const q = round(Math.max(r.opp, r.ipp), d);
+  if (q - p >= p * 0.1) return [p, q];
+  const top = round(r.pme, d);
+  const mid = round(testPrice((q + top) / 2), d);
+  if (mid >= p * 1.1 && mid <= top) return [p, mid];
+  return [p, top >= p * 1.1 ? top : null];
+}
+
+/**
+ * The two segments that want the most different prices: the one's optimal
+ * point sits outside the other's range. Only segments of 10 or more people
+ * with a range count. Null when no pair is that far apart.
+ */
+function segmentSplit(r, R) {
+  const ok = r.bySegment.filter((s) => s.n >= 10 && R(s.pme) > R(s.pmc));
+  let best = null;
+  for (const a of ok) {
+    for (const b of ok) {
+      if (!(R(b.opp) > R(a.opp))) continue;
+      const apart = R(b.opp) > R(a.pme) || R(a.opp) < R(b.pmc);
+      if (apart && (!best || R(b.opp) - R(a.opp) > R(best.high.opp) - R(best.low.opp))) best = { low: a, high: b };
+    }
+  }
+  return best;
+}
+
+const placeOf = (p, lo, hi) => (p < lo ? "below" : p > hi ? "above" : p === lo ? "bottom" : p === hi ? "top" : "inside");
+
+/**
+ * The result as the page shows it. Each point is rounded once, to the price on
+ * screen, and every share and comparison is read at that price, so the cards,
+ * the read and the copied text agree with each other.
+ */
+function readout(r) {
+  const d = decimals(r);
+  const R = (x) => round(x, d);
+  const M = (x) => money(R(x), d, r.cur);
+  const at = (x) => curvesAt(r.sorted, x);
+  const lo = R(r.pmc);
+  const hi = R(r.pme);
+  const opp = R(r.opp);
+  const ipp = R(r.ipp);
+  const narrow = r.narrow.map(R);
+  const o = at(opp);
+  const hasRange = hi > lo;
+  return {
+    R,
+    M,
+    lo,
+    hi,
+    opp,
+    ipp,
+    o,
+    i: at(ipp),
+    hasRange,
+    hasNarrow: narrow[1] > narrow[0],
+    mixed: hasRange && o.tooCheap + o.tooExpensive >= MIXED,
+    place: r.check ? placeOf(R(r.check.price), lo, hi) : "",
+    split: r.segment === "all" ? segmentSplit(r, R) : null,
+  };
+}
+
+const span = (lo, hi, M) => `${M(lo)} to ${M(hi)}`;
+
+/** "At $7.50, 2% call it too cheap and 2% too expensive", or "nobody" where nobody does. */
+function oppShares(x) {
+  const { tooCheap, tooExpensive } = x.o;
+  if (!tooCheap && !tooExpensive) return `At ${x.M(x.opp)}, nobody calls it too cheap or too expensive`;
+  return `At ${x.M(x.opp)}, ${pct(tooCheap, 0)} call it too cheap and ${pct(tooExpensive, 0)} too expensive`;
+}
+
+/** "At $7.00, 30% call it cheap and 19% expensive", or "nobody" where nobody does. */
+function ippShares(x) {
+  const { cheap, expensive } = x.i;
+  if (!cheap && !expensive) return `At ${x.M(x.ipp)}, nobody calls it cheap or expensive`;
+  return `At ${x.M(x.ipp)}, ${pct(cheap, 0)} call it cheap and ${pct(expensive, 0)} expensive`;
+}
 
 /** The prices the chart shows: the middle of the answers, widened to every point, padded a little. */
 function domain(r) {
@@ -288,19 +359,19 @@ function domain(r) {
 const swatch = (tone, dash, width) =>
   `<svg class="pc" viewBox="0 0 28 8" aria-hidden="true"><path class="pc-line t-${tone}${dash ? " dash" : ""}" d="M2 4h24" style="stroke-width:${width}"/></svg>`;
 
-const span = (lo, hi, M) => `${M(lo)} to ${M(hi)}`;
-
-function chart(r, M, compact = false) {
+function chart(r, x, compact = false) {
+  const { M } = x;
   const [x0, x1] = domain(r);
   const steps = 240;
   const pts = [];
   for (let i = 0; i <= steps; i++) {
-    const x = x0 + ((x1 - x0) * i) / steps;
-    pts.push({ x, ...curvesAt(r.sorted, x) });
+    const p = x0 + ((x1 - x0) * i) / steps;
+    pts.push({ x: p, ...curvesAt(r.sorted, p) });
   }
   const line = (k) => pts.map((p) => [p.x, p[k]]);
-  const mid = (x, a, b) => {
-    const v = curvesAt(r.sorted, x);
+  // A mark sits halfway between the two curves at its price, where the drawn lines cross.
+  const mid = (p, a, b) => {
+    const v = curvesAt(r.sorted, p);
     return (v[a] + v[b]) / 2;
   };
   const marks = [
@@ -332,7 +403,7 @@ function chart(r, M, compact = false) {
     // A narrow tool gets a taller drawing, so the curves and their labels are not squeezed flat.
     w: compact ? 420 : 640,
     h: compact ? 400 : 330,
-    xFmt: (v) => money(v, v % 1 ? 2 : 0, r.cur),
+    xFmt: (v) => money(v, tickDecimals(v), r.cur),
     yFmt: (v) => pct(v, 0),
     xLabel: "Price",
     yLabel: "Share of people",
@@ -340,11 +411,15 @@ function chart(r, M, compact = false) {
   });
   const key = `<ul class="pr-key" aria-label="What the lines are">
       <li>${swatch("info", false, 3)}Too cheap</li>
-      <li>${swatch("info", true, 1.6)}Not cheap</li>
-      <li>${swatch("bad", true, 1.6)}Not expensive</li>
+      <li>${swatch("info", true, 1.6)}Not cheap (past their bargain price)</li>
+      <li>${swatch("bad", true, 1.6)}Not expensive (below their expensive price)</li>
       <li>${swatch("bad", false, 3)}Too expensive</li>
     </ul>`;
-  return `<figure class="pfig">${key}${svg}<figcaption>The range runs between the green lines. Below it, more people call the price too cheap than call it not cheap (past their bargain price); above it, more call it too expensive than not expensive (under their expensive price). The black line is the optimal point, where as many call it too cheap as too expensive.</figcaption></figure>`;
+  const other = x.hasNarrow ? `That narrower range here is ${span(r.narrow[0], r.narrow[1], M)}.` : "On these answers that narrower range has no width.";
+  return `<figure class="pfig">${key}${svg}<figcaption>
+      <p>Solid lines are too cheap and too expensive. Dashed lines are not cheap and not expensive: the cheap and expensive answers turned over, as van Westendorp drew them. The range runs between the green lines, where each solid line meets the dashed line of its colour. The black line is the optimal point, where the two solid lines cross. The dashed lines cross at the indifference point, high on the chart because they count the people who do not call the price cheap or expensive; the card above gives the share who do.</p>
+      <p><b>Seen it drawn with cheap and expensive?</b> Those charts end the range where too cheap meets expensive and too expensive meets cheap. ${other} Say which one you used when you share a result.</p>
+    </figcaption></figure>`;
 }
 
 const rowList = (rows) => (rows.length > 6 ? `${rows.slice(0, 6).join(", ")} and ${fmt(rows.length - 6)} more` : rows.length > 1 ? `${rows.slice(0, -1).join(", ")} and ${rows.at(-1)}` : String(rows[0]));
@@ -359,30 +434,6 @@ function droppedNote(r) {
   return `${fmt(r.dropped.length)} of ${fmt(r.total)} rows were left out: ${parts.join(", and ")}. Answers out of order usually mean a question was misread, so check its wording before the next round.`;
 }
 
-/** The segment whose range sits lowest and the one that sits highest, if they differ enough to matter. */
-function segmentSplit(r) {
-  const ok = r.bySegment.filter((s) => s.n >= 10 && s.pme > s.pmc);
-  if (ok.length < 2) return null;
-  const lowS = ok.reduce((a, b) => (b.pme < a.pme ? b : a));
-  const highS = ok.reduce((a, b) => (b.pme > a.pme ? b : a));
-  return highS.pme >= lowS.pme * 1.25 ? { low: lowS, high: highS } : null;
-}
-
-/** A price a person would pick for a test: whole units from 10 up, halves below. */
-const testPrice = (x) => (x >= 10 ? Math.round(x) : Math.round(x * 2) / 2);
-
-/**
- * Two prices to test: the optimal and indifference points when they are at
- * least 10% apart; otherwise the lower of them and a price halfway up the rest
- * of the range, since a test between two near-equal prices cannot tell them apart.
- */
-export function testPair(r) {
-  const a = Math.min(r.opp, r.ipp);
-  const b = Math.max(r.opp, r.ipp);
-  if (b - a >= a * 0.1) return [a, b];
-  return [a, Math.min(r.pme, testPrice((b + r.pme) / 2))];
-}
-
 /** "9% think it too cheap and 3% too expensive", or "nobody" where nobody does. */
 function rejects(c) {
   const lo = c.tooCheap > 0 ? `${pct(c.tooCheap, 0)} think it too cheap` : "nobody thinks it too cheap";
@@ -390,19 +441,32 @@ function rejects(c) {
   return `${lo} and ${hi}`;
 }
 
+/** Where to look when many people reject even the optimal point. */
+const mixedAdvice = (r) =>
+  r.segment !== "all"
+    ? "split this segment further, by plan, team size or use, before you choose a price"
+    : r.segments.length
+      ? "compare the segments before you choose a price"
+      : "add a segment question, such as plan, team size or use, and compare the segments before you choose a price";
+
+/** The split read: the two segments, why one price does not suit both, and a test price for each. */
+function splitLine(x) {
+  const { M, R } = x;
+  const [l, h] = [x.split.low, x.split.high];
+  const why = R(h.opp) > R(l.pme) ? `the ${esc(h.segment)} one is above the ${esc(l.segment)} range` : `the ${esc(l.segment)} one is below the ${esc(h.segment)} range`;
+  return `The segments want different prices: ${esc(l.segment)} ${span(l.pmc, l.pme, M)}, ${esc(h.segment)} ${span(h.pmc, h.pme, M)}. Their optimal points are ${M(l.opp)} and ${M(h.opp)}: ${why}, so no single price sits near both. Consider pricing them as separate plans: test ${esc(l.segment)} near ${M(testPrice(Math.max(l.opp, l.ipp)))} and ${esc(h.segment)} near ${M(testPrice(Math.max(h.opp, h.ipp)))}.`;
+}
+
 export function render(r, opts = {}) {
-  const M = moneyFor(r);
-  const hasRange = r.pme > r.pmc;
-  const at = (x) => curvesAt(r.sorted, x);
-  // At a crossing the two curves meet, so each is reported as the level where they meet.
-  const oppLevel = (at(r.opp).tooCheap + at(r.opp).tooExpensive) / 2;
-  const ippLevel = (at(r.ipp).cheap + at(r.ipp).expensive) / 2;
+  const x = readout(r);
+  const { M, R } = x;
   const used = r.segment !== "all" ? `${esc(r.segment)} only, of ${fmt(r.all)}` : r.dropped.length ? `${fmt(r.dropped.length)} of ${fmt(r.total)} rows left out` : "No rows left out";
+  const crossings = "Too cheap meets not cheap, too expensive meets not expensive";
   const stats = statRow([
-    { k: "Acceptable range", v: hasRange ? `${M(r.pmc)} <i>to</i> ${M(r.pme)}` : "None", sub: "Too cheap meets not cheap, too expensive meets not expensive", tone: hasRange ? "c" : "bad" },
-    { k: "Optimal price point", v: M(r.opp), sub: `About ${pct(oppLevel, 0)} call it too cheap, and as many too expensive` },
-    { k: "Indifference point", v: M(r.ipp), sub: `About ${pct(ippLevel, 0)} call it cheap, and as many expensive` },
-    { k: "Respondents used", v: fmt(r.n), sub: used, tone: r.n < 30 ? "warn" : "" },
+    { k: "Acceptable range", v: x.hasRange ? `${M(r.pmc)} <i>to</i> ${M(r.pme)}` : "None", sub: x.hasNarrow ? `${crossings}. The narrower convention gives ${span(r.narrow[0], r.narrow[1], M)}` : crossings, tone: x.hasRange ? "c" : "bad" },
+    { k: "Optimal price point", v: M(r.opp), sub: oppShares(x) },
+    { k: "Indifference point", v: M(r.ipp), sub: ippShares(x) },
+    { k: "Respondents used", v: fmt(r.n), sub: used, tone: r.n < ENOUGH ? "warn" : "" },
   ]);
 
   const segTable = r.bySegment.length
@@ -410,60 +474,63 @@ export function render(r, opts = {}) {
         ["Segment", "People", "Range", "Optimal", "Indifference"],
         r.bySegment.map((s) => ({
           cls: s.segment === r.segment ? "is-top" : "",
-          cells: [esc(s.segment), fmt(s.n), s.pme > s.pmc ? span(s.pmc, s.pme, M) : "none", M(s.opp), M(s.ipp)],
+          cells: [esc(s.segment), fmt(s.n), R(s.pme) > R(s.pmc) ? span(s.pmc, s.pme, M) : "none", M(s.opp), M(s.ipp)],
         })),
         { align: ["", "r", "r", "r", "r"] }
       )}</div>`
     : "";
 
-  // The read: the range, where the reader's price sits, what the segments say, then what to test.
+  // The read: the range, where the reader's price sits, whether the answers hang together, then what to test.
   let tone = "c";
   const say = [];
-  if (!hasRange) {
+  if (!x.hasRange) {
     tone = "bad";
-    say.push(`These answers leave no acceptable range: too expensive overtakes not expensive at ${M(r.pme)}, before too cheap falls below not cheap at ${M(r.pmc)}. That usually means very different buyers are mixed together. Split the answers by segment, or check that everyone was asked about the same product.`);
+    say.push(x.lo === x.hi ? `These answers give a range with no width: both ends fall at ${M(r.pmc)}.` : `These answers give no range: it would end at ${M(r.pme)}, before it starts at ${M(r.pmc)}.`);
+    say.push("With every row in order, that happens only when many people give the same price to several of the questions. Check that the survey asked for four separate prices, and that everyone was asked about the same product.");
   } else {
-    say.push(`Price inside ${M(r.pmc)} to ${M(r.pme)}. Below it, more people doubt a price that low than think it is past a bargain; above it, more refuse to consider it than still think it is not expensive.`);
+    say.push(`The acceptable range is ${M(r.pmc)} to ${M(r.pme)}. Below it, more people doubt a price that low than think it is past a bargain; above it, more refuse to consider it than still think it is not expensive.`);
     if (r.check) {
       const c = r.check;
-      if (c.price < r.pmc) {
+      if (x.place === "below") {
         tone = "warn";
         say.push(`Your ${M(c.price)} is below the range: ${pct(c.tooCheap, 0)} would think it too cheap to be any good.`);
-      } else if (c.price > r.pme) {
+      } else if (x.place === "above") {
         tone = "warn";
         say.push(`Your ${M(c.price)} is above the range: ${pct(c.tooExpensive, 0)} would not consider it at that price.`);
+      } else if (x.place === "bottom" || x.place === "top") {
+        say.push(`Your ${M(c.price)} is at the ${x.place} of the range: ${rejects(c)}.`);
       } else {
-        const lo = Math.min(r.opp, r.ipp);
-        const hi = Math.max(r.opp, r.ipp);
+        const p = R(c.price);
         const where =
-          Math.abs(c.price - r.opp) <= r.opp * 0.05
+          Math.abs(p - x.opp) <= x.opp * 0.05
             ? "close to the optimal point"
-            : c.price < lo
+            : p < Math.min(x.opp, x.ipp)
               ? "below the optimal and indifference points"
-              : c.price > hi
+              : p > Math.max(x.opp, x.ipp)
                 ? "above the optimal and indifference points"
                 : "between the optimal and indifference points";
         say.push(`Your ${M(c.price)} is inside it, ${where}: ${rejects(c)}.`);
       }
     }
-    const split = r.segment === "all" ? segmentSplit(r) : null;
-    if (split) {
-      const [l, h] = [split.low, split.high];
-      say.push(`The segments want different prices: ${esc(l.segment)} ${span(l.pmc, l.pme, M)}, ${esc(h.segment)} ${span(h.pmc, h.pme, M)}. One price leaves money with ${esc(h.segment)} or loses ${esc(l.segment)}, so price them as separate plans: test ${esc(l.segment)} near ${M(testPrice(Math.max(l.opp, l.ipp)))} and ${esc(h.segment)} near ${M(testPrice(Math.max(h.opp, h.ipp)))}.`);
-    } else {
+    if (x.mixed) {
+      tone = "warn";
+      say.push(`At the optimal point, ${pct(x.o.tooCheap, 0)} call the price too cheap and ${pct(x.o.tooExpensive, 0)} too expensive, so even the most balanced price loses many people. The answers probably mix very different buyers, or people pictured different products: ${mixedAdvice(r)}.`);
+    }
+    if (x.split) say.push(splitLine(x));
+    else if (!x.mixed) {
       const [a, b] = testPair(r);
-      say.push(`Test ${M(a)} against ${M(b)} with real buyers before you commit to a price.`);
+      const today = r.check && R(r.check.price) !== a ? `your ${M(r.check.price)}` : "today's price";
+      say.push(b == null ? `The range is too narrow to test two prices inside it: test ${M(a)} against ${today}.` : `Test ${M(a)} against ${M(b)} with real buyers before you commit to a price.`);
     }
   }
 
-  const small = r.bySegment.filter((s) => s.n < 30).map((s) => `${esc(s.segment)} (${fmt(s.n)})`);
+  const small = r.segment === "all" ? r.bySegment.filter((s) => s.n < ENOUGH).map((s) => `${esc(s.segment)} (${fmt(s.n)})`) : [];
   const watch = [
     droppedNote(r),
-    r.n < 50 ? `Only ${fmt(r.n)} answers: each person moves every curve by ${pct(1 / r.n, 1)}, so treat the points as rough until you have more.` : "",
-    small.length ? `Small segments move a lot with each answer: ${small.join(", ")}.` : "",
-    Number.isFinite(r.narrow[0]) && Number.isFinite(r.narrow[1]) && r.narrow[1] > r.narrow[0]
-      ? `Some tools cross too cheap with expensive, and too expensive with cheap. That narrower range here is ${M(r.narrow[0])} to ${M(r.narrow[1])}. Say which one you used when you share the result.`
+    r.n < ENOUGH
+      ? `Only ${fmt(r.n)} answer${r.n === 1 ? "" : "s"}: each person moves every curve by ${fmt(100 / r.n, 1)} percentage points, more than the one point to aim for, so treat the points as rough until you have ${fmt(ENOUGH)}.`
       : "",
+    small.length ? `Segments under ${fmt(ENOUGH)} answers move every curve by more than a point with each answer: ${small.join(", ")}. Treat their ranges as a first look.` : "",
     "These are stated prices, not behaviour. What people say they would pay and what they pay are different, so use the range to choose what to test, and confirm with a price test on new customers before you move everyone.",
     "Ask only people who understand the product: current users, or prospects who have just seen it work. A price for something they have not seen is a guess.",
     r.segments.length ? "" : "Segment it. One range across very different buyers can hide two markets. Add a segment column (plan, company size, use) and compare.",
@@ -472,30 +539,44 @@ export function render(r, opts = {}) {
 
   return `
     ${stats}
-    ${chart(r, M, opts.compact)}
+    ${chart(r, x, opts.compact)}
     ${segTable}
     ${verdict(say.join(" "), tone, "The price")}
     ${notes(watch)}`;
 }
 
 export function summary(r) {
-  const M = moneyFor(r);
+  const x = readout(r);
+  const { M, R } = x;
+  const order = r.dropped.filter((d) => d.why === "order").length;
+  const miss = r.dropped.length - order;
+  const why = [order ? `${fmt(order)} with the answers out of order` : "", miss ? `${fmt(miss)} with a missing or unreadable answer` : ""].filter(Boolean).join(", ");
   const lines = [
     `Price range (van Westendorp price sensitivity meter)${r.segment !== "all" ? `, segment: ${r.segment}` : ""}.`,
-    `Respondents used: ${fmt(r.n)}${r.dropped.length ? ` (${fmt(r.dropped.length)} of ${fmt(r.total)} rows left out: answers out of order or missing)` : ""}.`,
-    r.pme > r.pmc
-      ? `Acceptable range: ${M(r.pmc)} to ${M(r.pme)} (point of marginal cheapness: too cheap meets not cheap; point of marginal expensiveness: too expensive meets not expensive).`
-      : `Acceptable range: none. Too expensive overtakes not expensive at ${M(r.pme)}, before too cheap falls below not cheap at ${M(r.pmc)}: the answers probably mix very different buyers.`,
-    `Optimal price point: ${M(r.opp)} (too cheap meets too expensive).`,
-    `Indifference price point: ${M(r.ipp)} (cheap meets expensive).`,
+    `Respondents used: ${fmt(r.n)}${r.dropped.length ? ` (${fmt(r.dropped.length)} of ${fmt(r.total)} rows left out: ${why})` : ""}.`,
+    x.hasRange
+      ? `Acceptable range: ${M(r.pmc)} to ${M(r.pme)} (van Westendorp's original crossings: too cheap meets not cheap, too expensive meets not expensive).`
+      : `Acceptable range: none, ${x.lo === x.hi ? `both ends fall at ${M(r.pmc)}` : `it would end at ${M(r.pme)}, before it starts at ${M(r.pmc)}`}. With every row in order, that happens only when many people give the same price to several questions.`,
   ];
-  if (Number.isFinite(r.narrow[0]) && Number.isFinite(r.narrow[1])) lines.push(`Narrower range some tools report (too cheap meets expensive, too expensive meets cheap): ${M(r.narrow[0])} to ${M(r.narrow[1])}.`);
+  if (x.hasNarrow) lines.push(`Narrower range some tools report (too cheap meets expensive, too expensive meets cheap): ${span(r.narrow[0], r.narrow[1], M)}.`);
+  lines.push(`Optimal price point: ${M(r.opp)} (too cheap meets too expensive). ${oppShares(x)}.`);
+  lines.push(`Indifference price point: ${M(r.ipp)} (cheap meets expensive). ${ippShares(x)}.`);
   if (r.check) {
     const c = r.check;
-    const where = c.price < r.pmc ? "below the range" : c.price > r.pme ? "above the range" : "inside the range";
-    lines.push(`Price checked: ${M(c.price)}, ${where}. ${pct(c.tooCheap, 0)} call it too cheap, ${pct(c.tooExpensive, 0)} too expensive.`);
+    const where = { below: ", below the range", above: ", above the range", bottom: ", at the bottom of the range", top: ", at the top of the range", inside: ", inside the range" }[x.place];
+    lines.push(`Price checked: ${M(c.price)}${x.hasRange ? where : ""}. ${pct(c.tooCheap, 0)} call it too cheap, ${pct(c.tooExpensive, 0)} too expensive.`);
   }
-  if (r.bySegment.length) lines.push(`By segment: ${r.bySegment.map((s) => `${s.segment} ${M(s.pmc)} to ${M(s.pme)}, optimal ${M(s.opp)} (${fmt(s.n)} people)`).join("; ")}.`);
+  if (x.mixed) lines.push(`Warning: at the optimal point ${pct(x.o.tooCheap, 0)} call the price too cheap and ${pct(x.o.tooExpensive, 0)} too expensive, so the answers probably mix very different buyers.`);
+  if (r.bySegment.length) lines.push(`By segment: ${r.bySegment.map((s) => `${s.segment} ${R(s.pme) > R(s.pmc) ? span(s.pmc, s.pme, M) : "no range"}, optimal ${M(s.opp)} (${fmt(s.n)} people)`).join("; ")}.`);
+  if (x.hasRange && x.split) {
+    const [l, h] = [x.split.low, x.split.high];
+    lines.push(`Segments that want different prices: ${l.segment} (optimal ${M(l.opp)}) and ${h.segment} (optimal ${M(h.opp)}). Prices to test: ${l.segment} near ${M(testPrice(Math.max(l.opp, l.ipp)))}, ${h.segment} near ${M(testPrice(Math.max(h.opp, h.ipp)))}.`);
+  } else if (x.hasRange && !x.mixed) {
+    const [a, b] = testPair(r);
+    lines.push(b == null ? `Prices to test: the range is too narrow for two prices inside it, so test ${M(a)} against today's price.` : `Prices to test: ${M(a)} against ${M(b)}.`);
+  }
+  const small = r.segment === "all" ? r.bySegment.filter((s) => s.n < ENOUGH).map((s) => s.segment) : [];
+  if (r.n < ENOUGH || small.length) lines.push(`Small samples: under ${fmt(ENOUGH)} answers ${r.n < ENOUGH ? `in total` : `in ${small.join(", ")}`}, so one person moves a curve by more than a point.`);
   lines.push("These are stated prices, not behaviour: confirm with a price test before changing the price.");
   lines.push("Made with the price range finder play, AI Workflow Handbook.");
   return lines.join("\n");
@@ -517,7 +598,7 @@ function segmentsIn(text) {
 }
 
 const TEMPLATE_HELP =
-  'One row per person, prices per month. Columns too_cheap, cheap, expensive, too_expensive, and an optional segment. "$12" and "12.00" both work. Rows not in order are left out and counted.';
+  'One row per person, each price in the unit you asked about (a month, a seat, an order). Columns too_cheap, cheap, expensive, too_expensive, and an optional segment. "$12" and "12.00" both work; use a point for decimals (12.50, not 12,50). Rows out of order or with a blank are left out and counted.';
 
 export function mount(root) {
   const data = pageData(root);
@@ -545,7 +626,7 @@ export function mount(root) {
     controls,
     readControls,
     ownControls: { segment: "all" },
-    ownBrief: "Paste one row per person with their four prices. Ask the four questions in this order: too cheap to trust, a bargain, getting expensive, too expensive to consider.",
+    ownBrief: "Paste one row per person with their four prices. Ask everyone the four questions in the same order, for example: too cheap to trust, a bargain, getting expensive, too expensive to consider.",
     parse,
     compute,
     render,
