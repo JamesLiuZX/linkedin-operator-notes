@@ -94,7 +94,7 @@ function home(ctx) {
           )
           .join("")}
       </nav>
-      <div class="xp-stage">${stage(ctx, first, { id: "xp-stage", start: 2.6 })}</div>
+      <div class="xp-stage">${stage(ctx, first, { id: "xp-stage", start: first.posterAt ?? 5.2 })}</div>
       <div class="xp-foot">
         ${flows
           .map(
@@ -367,7 +367,7 @@ function workflowPage(ctx, w) {
             .join("")}
         </div>
       </div>
-      ${stage(ctx, w, { start: 2.6 })}
+      ${stage(ctx, w, { start: w.posterAt ?? 5.2 })}
     </div>
 
     <div class="wrap wf-body">
