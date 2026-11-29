@@ -326,7 +326,7 @@ export const RULES = [
       if (!items.length || CAUSE.test(items.map((i) => i.text).join(" "))) return [];
       return [{ n: items[0].n, section: "diagnosis", text: items[0].text }];
     },
-    message: () => "The diagnosis names no cause. It says what is happening, not why, so the policy has nothing to push against.",
+    message: () => "It says what is happening, not why, so the policy has nothing to push against.",
     fix: () => 'Add the why, with a "because": "New teams leave in the first week because setting up takes an afternoon."',
     reason: () => "the diagnosis names no cause",
   },
@@ -345,7 +345,7 @@ export const RULES = [
       }
       return null;
     },
-    message: () => "This reads like a target, not a diagnosis. A target says where you want to be; a diagnosis says what is in the way.",
+    message: () => "A target says where you want to be; a diagnosis says what is in the way.",
     fix: () => "Move the number to your goals. In its place, say what stops you from reaching it today, and why.",
     reason: () => "the diagnosis is a target",
   },
@@ -378,7 +378,7 @@ export const RULES = [
       if (!hits.length) return null;
       return { words: hits.map((h) => h.f.word), insteads: hits.map((h) => h.f), spans: hits.flatMap((h) => h.spans), units: hits.reduce((a, h) => a + h.spans.length, 0) };
     },
-    message: (m) => `Fluff: ${listOf(m.words.map((w) => `"${w}"`))}. ${m.words.length > 1 ? "They sound" : "It sounds"} like strategy and ${m.words.length > 1 ? "give" : "gives"} the team nothing to act on.`,
+    message: (m) => `${cap1(listOf(m.words.map((w) => `"${w}"`)))} ${m.words.length > 1 ? "sound" : "sounds"} like strategy and ${m.words.length > 1 ? "give" : "gives"} the team nothing to act on.`,
     fix: (m) => m.insteads.map((f) => `Instead of "${f.word}", ${f.instead}.`).join(" "),
   },
   {
@@ -422,7 +422,7 @@ export const RULES = [
       for (const w of topicWords(text)) if (doc.policyWords.has(w)) return null;
       return {};
     },
-    message: () => "This action shares no words with the guiding policy. Does it follow from the policy, or is it a separate project?",
+    message: () => "It shares no words with the guiding policy. Is it part of carrying the policy out, or a separate project?",
     fix: () => "If it follows from the policy, say how in the line itself. If it would make sense under any policy, it is a project: move it to the backlog.",
   },
   {
@@ -581,6 +581,8 @@ const cap1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 const titleOf = (key) => SECTIONS.find((s) => s.key === key)?.title || "";
 const quoteName = (s) => `“${s}”`;
+/** A label as the start of a sentence: a full stop, unless it already ends in one or a question mark. */
+const stop = (s) => (/[.?!]$/.test(s) ? s : `${s}.`);
 
 /** A line of the page with what the checker matched marked. */
 function marked(text, spans = []) {
@@ -674,7 +676,7 @@ export function render(r) {
           return `<div class="plint-row is-${sev}">
             <span class="sp-where">${esc(where)}</span>
             ${f0.text ? `<q>${marked(f0.text, spans)}</q>` : ""}
-            <ul>${group.map((f) => `<li><b>${esc(f.label)}.</b> ${esc(f.message)}</li>`).join("")}</ul>
+            <ul>${group.map((f) => `<li><b>${esc(stop(f.label))}</b> ${esc(f.message)}</li>`).join("")}</ul>
             ${group.map((f) => `<p class="fix">${esc(f.fix)}</p>`).join("")}
           </div>`;
         })
@@ -747,7 +749,7 @@ export function summary(r) {
   const lines = [cleanPage(r.doc), "", "---", "", `Strategy check: ${fmt(r.score)} out of 100. ${plural(r.bad, "must-fix finding", "must-fix findings")}, ${plural(r.warn, "worth a look", "worth a look")}.`];
   for (const f of r.findings) {
     const where = f.n == null ? (f.section ? titleOf(f.section) : "the page") : `line ${f.n}${f.section ? `, ${titleOf(f.section)}` : ""}`;
-    lines.push(`- ${f.severity === "bad" ? "Must fix" : "Worth a look"} (${where}): ${f.message} Try: ${f.fix}`);
+    lines.push(`- ${f.severity === "bad" ? "Must fix" : "Worth a look"} (${where}). ${stop(f.label)} ${f.message} Try: ${f.fix}`);
   }
   if (!r.findings.length) lines.push("- No findings: every check passed.");
   lines.push("", `The read: ${verdictText(r).text}`, "", "Made with the strategy checker play, AI Workflow Handbook.");

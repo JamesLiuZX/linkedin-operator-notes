@@ -118,3 +118,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* From and to are short phrases, often longer than half the panel: one per row. */
+[data-play-tool="interview-questions"] .iq-switch .pf-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}

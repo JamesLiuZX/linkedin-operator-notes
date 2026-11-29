@@ -303,7 +303,7 @@ export const RULES = [
         /\bimagine\b/i,
         /\bin the future\b/i,
       ])(q),
-    message: "Asks about the future. People are poor at predicting what they would do and kind when they guess, so a yes here means nothing.",
+    message: "People are poor at predicting what they would do, and kind when they guess, so a yes here means nothing.",
   },
   {
     id: "compliment",
@@ -320,7 +320,7 @@ export const RULES = [
       /\b(?:rate|score) (?:our|the|this)\b/i,
       /\bon a scale of\b/i,
     ]),
-    message: "Fishes for a compliment. Praise is free to give and polite by default, so it tells you nothing about what people do.",
+    message: "Praise is free to give and polite by default, so it tells you nothing about what people do.",
   },
   {
     id: "leading",
@@ -336,7 +336,7 @@ export const RULES = [
       /\bwould you agree\b/i,
       /\bmust be (?:annoying|frustrating|painful|hard)\b/i,
     ]),
-    message: "Leads the witness. The question carries the answer you hope for, and people agree to be helpful.",
+    message: "The question carries the answer you hope for, and people agree to be helpful.",
   },
   {
     id: "closed",
@@ -345,14 +345,14 @@ export const RULES = [
     test: (q) =>
       /^(?:so,?\s+|and\s+|okay,?\s+)?(?:do|does|did|is|are|was|were|can|could|would|will|have|has|had|should|shall|am|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|can't|couldn't|wouldn't|won't|haven't|hasn't|shouldn't)\b/i.test(String(q).trim()) &&
       !OPEN.test(q),
-    message: "A yes or no question. You get one word back and no story to learn from.",
+    message: "You get one word back, and no story to learn from.",
   },
   {
     id: "double",
     label: "Two questions in one",
     severity: "warn",
     test: (q) => (String(q).match(/\?/g) || []).length > 1 || DOUBLE.test(q),
-    message: "Two questions in one. People answer the easier half, and you cannot tell which.",
+    message: "People answer the easier half, and you cannot tell which.",
   },
   {
     id: "pitching",
@@ -365,7 +365,7 @@ export const RULES = [
       /\bwe(?:'re| are)\s+(?:building|launching|making|designing|working on|thinking of|planning)\b/i,
       /\bwe(?:'ve| have)?\s+(?:just\s+)?(?:built|launched|designed)\b/i,
     ]),
-    message: "Pitches the product. Once people know what you are building, they talk about it instead of their own life.",
+    message: "Once people know what you are building, they talk about it instead of their own life.",
   },
   {
     id: "price",
@@ -381,21 +381,21 @@ export const RULES = [
       /\bworth (?:paying|[$\u00a3\u20ac]|\d)/i,
       /\b(?:pay|spend) (?:extra|more) for\b/i,
     ]),
-    message: "A price hypothetical. What people say they would pay is not what they pay. Ask what the problem costs them now.",
+    message: "What people say they would pay is not what they pay. Ask what the problem costs them now.",
   },
   {
     id: "why",
     label: "Why opener",
     severity: "warn",
     test: (q) => /^why\b/i.test(String(q).trim()),
-    message: 'Starts with "why", which can sound like an accusation, and people answer it with a reason made up on the spot.',
+    message: "It can sound like an accusation, and people answer it with a reason made up on the spot.",
   },
   {
     id: "general",
     label: "Generality",
     severity: "warn",
     test: (q) => /\b(?:usually|typically|normally|generally|in general|ever|tend to|on average|most of the time|how often)\b/i.test(q),
-    message: "Asks what usually happens. People describe the ideal version of themselves; the last real time is more honest.",
+    message: "People describe the ideal version of themselves; the last real time is more honest.",
   },
 ];
 
@@ -508,7 +508,7 @@ export function compute(model, opts = {}) {
 
 /* -------------------------------------------------------------- output */
 
-const listOf = (items) => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+const listOf = (items, last = "and") => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} ${last} ${items.at(-1)}`);
 
 function readText(r) {
   if (!r.flagged) {
@@ -518,10 +518,16 @@ function readText(r) {
     };
   }
   const tone = r.score >= 0.8 ? "ok" : r.score >= 0.5 ? "warn" : "bad";
-  const worst = ["future", "price", "pitching", "compliment", "leading"].filter((id) => r.counts[id]).map((id) => RULE_BY_ID[id].label.toLowerCase());
+  // The must-fix questions, by what they ask about.
+  const topics = [r.counts.future && "the future", r.counts.price && "price", (r.counts.pitching || r.counts.compliment) && "your idea"].filter(Boolean);
+  const why = topics.length
+    ? `: questions about ${listOf(topics, "or")}${r.counts.leading ? ", and leading ones," : ""} make a weak idea look validated`
+    : r.counts.leading
+      ? ": leading questions make a weak idea look validated"
+      : "";
   return {
     tone,
-    text: `${fmt(r.flagged)} of ${fmt(r.total)} questions would get you opinions, guesses or one-word answers. Swap in the rewrites${worst.length ? `, starting with the ${listOf(worst)} ${r.bad === 1 ? "question" : "questions"}: those are the ones that make a weak idea look validated` : ""}. Then add the switch questions, so each interview follows one real decision from the first thought to the purchase.`,
+    text: `${fmt(r.flagged)} of ${fmt(r.total)} questions would get you opinions, guesses or one-word answers. Swap in the rewrites${r.bad ? `, starting with the ${fmt(r.bad)} marked must fix${why}` : ""}. Then add the switch questions, so each interview follows one real decision from the first thought to the purchase.`,
   };
 }
 

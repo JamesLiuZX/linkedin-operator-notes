@@ -1,0 +1,131 @@
+{
+  "order": 10,
+  "part": "prove",
+  "domain": "AI governance",
+  "title": "Tier an AI use case the way a risk team will",
+  "headline": "Tier an AI use case *the way risk will*.",
+  "promise": "Answer twelve questions about an AI or agent use case and get the proposed risk tier, the controls a reviewer will expect and a one-page memo, mapped to the Monetary Authority of Singapore's 2026 AI risk management guidelines, with EU AI Act flags.",
+  "minutes": 15,
+  "needs": "A one-line description of the use case and how its output is used",
+  "tool": "ai-risk-tier",
+  "toolName": "Risk tier check",
+  "toolLine": "Twelve questions, a proposed tier with the rule that set it, the controls a reviewer will expect, and a memo to copy.",
+  "glyph": "ai-risk-tier",
+  "color": "premortem",
+  "hands": [
+    "premortem",
+    "decision-prd"
+  ],
+  "cases": {
+    "brindle-policy-search": {
+      "label": "Policy search",
+      "brief": "Brindle is an invented Singapore digital bank. Policy search is a GenAI assistant on a vendor model that answers staff questions from Brindle's internal policies and links the passage it used, and staff read that passage before they act. Look at Complexity, which is High, and at the tier, still Low: complexity never moves the tier on its own, and the use looks like the examples in MAS para 2.4.",
+      "controls": {
+        "useCase": "Policy search: a GenAI assistant on a vendor model answers staff questions from internal policies and cites the passage. No customer data goes in, and staff read the passage before acting.",
+        "I1": "L",
+        "I2": "L",
+        "I3": "L",
+        "I4": "L",
+        "C1": "H",
+        "C2": "M",
+        "C3": "H",
+        "C4": "H",
+        "R1": "L",
+        "R2": "L",
+        "R3": "L",
+        "R4": "L",
+        "floor": false,
+        "customer": false,
+        "chatbot": false,
+        "synthetic": false,
+        "agent": false,
+        "vendor": true,
+        "eu": false,
+        "annex": "none",
+        "art5": false
+      }
+    },
+    "brindle-spend-insights": {
+      "label": "Spending insights",
+      "brief": "Brindle, the invented digital bank, shows customers insights on their card spending from an in-house machine learning model, in a pilot with one segment, and nobody reviews an insight before the customer sees it. Look at Reliance, High because there is no per-case review, while Complexity is Medium, so the tier stays at Impact: Medium. Then set I4 to High, as a full rollout would, and watch the tier follow.",
+      "controls": {
+        "useCase": "Spending insights: an in-house machine learning model categorises card spending and shows insights in the app to a pilot segment, with no review before customers see them.",
+        "I1": "M",
+        "I2": "M",
+        "I3": "M",
+        "I4": "M",
+        "C1": "M",
+        "C2": "L",
+        "C3": "M",
+        "C4": "M",
+        "R1": "H",
+        "R2": "L",
+        "R3": "M",
+        "R4": "L",
+        "floor": false,
+        "customer": true,
+        "chatbot": false,
+        "synthetic": false,
+        "agent": false,
+        "vendor": false,
+        "eu": false,
+        "annex": "none",
+        "art5": false
+      }
+    },
+    "brindle-credit-agent": {
+      "label": "Credit limit agent",
+      "brief": "Brindle, the invented digital bank, plans an agent on a vendor model that reviews card accounts, proposes credit limit increases for an analyst to approve, then messages each customer itself. Look at the trace: impact starts it at High, complexity plus reliance would lift a Medium impact to High, and the credit floor holds it at High whatever the other answers say. The EU box is off; tick it and pick 5(b) to see what the EU AI Act adds.",
+      "controls": {
+        "useCase": "Credit limit agent: an agent on a vendor model reviews card accounts, proposes credit limit increases for an analyst to approve, then messages each customer the offer itself.",
+        "I1": "H",
+        "I2": "H",
+        "I3": "H",
+        "I4": "H",
+        "C1": "H",
+        "C2": "M",
+        "C3": "H",
+        "C4": "H",
+        "R1": "M",
+        "R2": "H",
+        "R3": "H",
+        "R4": "M",
+        "floor": true,
+        "customer": true,
+        "chatbot": false,
+        "synthetic": true,
+        "agent": true,
+        "vendor": true,
+        "eu": false,
+        "annex": "none",
+        "art5": false
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "n": "7 Oct 2027",
+      "text": "MAS's Guidelines on AI Risk Management take effect. Firms are expected to meet sections 3 and 4 (oversight, the AI inventory and risk materiality) from this date, and sections 5 and 6 (lifecycle controls and capabilities) by 7 October 2028.",
+      "source": "MAS Guidelines, para 1.8",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf"
+    },
+    {
+      "n": "2 Dec 2027",
+      "text": "EU AI Act obligations for Annex III high-risk uses, such as credit scoring of individuals, apply from this date, after the Digital Omnibus on AI moved them from 2 August 2026.",
+      "source": "European Commission, Navigating the AI Act",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act"
+    },
+    {
+      "n": "3",
+      "text": "Dimensions MAS expects every AI use case's risk materiality assessment to cover, at a minimum: impact, complexity and reliance.",
+      "source": "MAS Guidelines, para 4.12",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf"
+    },
+    {
+      "n": "2 Aug 2026",
+      "text": "The EU AI Act's transparency duties for chatbots and synthetic content (Article 50) apply from this date.",
+      "source": "European Commission, Navigating the AI Act",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act"
+    }
+  ]
+}

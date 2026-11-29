@@ -17,10 +17,19 @@
 
 [data-play-tool="metric-tree"] .mt-lever {
   display: block;
+  font-weight: 800;
+  color: var(--ink);
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+}
+
+/* The format is indented, so long formula lines scroll instead of wrapping onto the next level. */
+[data-play-tool="metric-tree"] .pwb-box textarea {
+  overflow-x: auto;
+  overflow-wrap: normal;
+  white-space: pre;
 }
 
 /* The tree: nested lists, with an elbow from the parent's line to each box. */
@@ -28,6 +37,7 @@
   --mt-x: 1.1rem;
   --mt-top: 0.45rem;
   --mt-y: 1.25rem;
+  --mt-line: color-mix(in srgb, var(--ink) 16%, var(--line));
   font-size: 0.92rem;
 }
 
@@ -48,7 +58,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  border-left: 1.5px solid var(--line);
+  border-left: 1.5px solid var(--mt-line);
 }
 
 [data-play-tool="metric-tree"] .mt-tree li:last-child::before {
@@ -62,7 +72,7 @@
   top: calc(var(--mt-top) + var(--mt-y));
   left: 0;
   width: var(--mt-x);
-  border-top: 1.5px solid var(--line);
+  border-top: 1.5px solid var(--mt-line);
 }
 
 [data-play-tool="metric-tree"] .mt-op {
@@ -76,7 +86,7 @@
   height: 1.2rem;
   border-radius: 50%;
   background: var(--paper);
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  box-shadow: inset 0 0 0 1.5px var(--mt-line);
   color: var(--ink-2);
   font: 700 0.74rem/1 var(--font-sans);
   transform: translate(-50%, -50%);
