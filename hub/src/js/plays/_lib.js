@@ -692,13 +692,18 @@ export function mountWorkbench(root, spec) {
     if (id === "own" || known(id)) pick(id, { remember: false, settings: s });
   });
 
-  /* On a wide screen the side panel stays in view beside a long result, when it fits on the screen. */
+  /* On a wide screen the side panel stays in view beside a result longer than
+     it: under the header when it fits on the screen, else by its foot, so the
+     column never turns into a long run of empty grey. */
   const wide = typeof matchMedia === "function" ? matchMedia("(min-width: 1041px)") : null;
   function pin() {
     if (!wide) return;
+    const on = wide.matches && outCol.offsetHeight > side.offsetHeight + 48;
+    root.classList.toggle("is-pinned", on);
+    if (!on) return root.style.removeProperty("--pwb-top");
     const nav = document.querySelector("[data-nav]");
-    const room = innerHeight - (nav ? nav.offsetHeight : 68) - 32;
-    root.classList.toggle("is-pinned", wide.matches && side.offsetHeight <= room && outCol.offsetHeight > side.offsetHeight + 48);
+    const under = (nav ? nav.offsetHeight : 68) + 16;
+    root.style.setProperty("--pwb-top", `${Math.min(under, innerHeight - side.offsetHeight - 16)}px`);
   }
   if (typeof ResizeObserver === "function") {
     const ro = new ResizeObserver(() => pin());

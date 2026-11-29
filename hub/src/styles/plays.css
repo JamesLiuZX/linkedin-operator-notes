@@ -650,9 +650,11 @@
   background: var(--paper-2);
 }
 
-/* Wide screens: the side panel is as tall as its inputs, and when it fits on
-   the screen the workbench pins it (.is-pinned), so the inputs stay in view
-   while the result beside them changes. */
+/* Wide screens: the side panel is as tall as its inputs, and beside a longer
+   result the workbench pins it (.is-pinned), so the inputs stay in view while
+   the result beside them changes. --pwb-top is set by the workbench: under the
+   header when the panel fits on the screen, else above the panel's height, so
+   it sticks by its foot. */
 @media (min-width: 1041px) {
   .pwb-side {
     align-self: start;
@@ -664,7 +666,7 @@
 
   .pwb.is-pinned .pwb-side {
     position: sticky;
-    top: calc(var(--nav-h) + 1rem);
+    top: var(--pwb-top, calc(var(--nav-h) + 1rem));
   }
 }
 
