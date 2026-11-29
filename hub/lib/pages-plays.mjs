@@ -37,7 +37,7 @@ export const GLYPH = {
   "test-plan": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M6 62h108"/><path class="g-soft" d="M8 62C24 62 30 14 44 14s20 48 36 48"/><path class="g-c" d="M40 62C56 62 62 14 76 14s20 48 36 48"/><path class="g-ink dash" d="M60 6v58"/></svg>',
   "interview-questions": '<svg viewBox="0 0 120 72" aria-hidden="true"><rect class="g-soft-f" x="8" y="8" width="62" height="20" rx="8"/><path class="g-bad" d="M14 18h50"/><rect class="g-c-f" x="44" y="38" width="68" height="22" rx="8"/><path class="g-ink-w" d="M52 46h40M52 52h28"/></svg>',
   "strategy-page": '<svg viewBox="0 0 120 72" aria-hidden="true"><rect class="g-soft-f" x="14" y="6" width="92" height="60" rx="6"/><rect class="g-c-f" x="22" y="14" width="40" height="6" rx="3"/><path class="g-ink" d="M22 28h76M22 36h60M22 44h70"/><path class="g-bad" d="M22 56h30"/><path class="g-ink" d="M84 50l6 6 12-12"/></svg>',
-  "ai-risk-tier": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M70 64h42"/><path class="g-soft-f" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-c" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-ink" d="M27 35l6 6 12-13"/><rect class="g-soft-f" x="72" y="48" width="10" height="16" rx="2.5"/><rect class="g-soft-f" x="87" y="34" width="10" height="30" rx="2.5"/><rect class="g-c-f" x="102" y="16" width="10" height="48" rx="2.5"/></svg>',
+  "ai-risk-tier": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M70 64h42"/><path class="g-soft-f" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-c" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-ink" d="M27 35l6 6 12-13"/><rect class="g-soft-f" x="72" y="48" width="10" height="16" rx="2.5"/><rect class="g-c" x="72" y="48" width="10" height="16" rx="2.5"/><rect class="g-soft-f" x="87" y="34" width="10" height="30" rx="2.5"/><rect class="g-c" x="87" y="34" width="10" height="30" rx="2.5"/><rect class="g-c-f" x="102" y="16" width="10" height="48" rx="2.5"/><rect class="g-c" x="102" y="16" width="10" height="48" rx="2.5"/></svg>',
 };
 
 export const glyph = (p) => GLYPH[p.glyph || p.slug] || GLYPH["strategy-page"];
@@ -59,8 +59,8 @@ function playbookIndex(ctx) {
   const body = `
   <header class="pb-head wrap">
     <span class="label">The playbook</span>
-    <h1 class="pb-h">${hl(`${plays.length} plays from the product manager's craft. *Each one does the math.*`)}</h1>
-    <p class="pb-sub">Strategy, metrics, activation, retention, growth loops, pricing, prioritisation and testing. Each play is the idea in plain words, the steps to run it this week, the mistakes people make, and a tool that runs the numbers on a worked case or on your own data.</p>
+    <h1 class="pb-h">${hl(`${plays.length} plays from the product manager's craft. *Each one comes with a working tool.*`)}</h1>
+    <p class="pb-sub">Strategy, metrics, activation, retention, growth loops, pricing, prioritisation, testing and AI risk. Each play is the idea in plain words, the steps to run it this week, the mistakes people make, and a tool that works through a worked case or your own data.</p>
     <div class="pb-how">
       <div><b>1</b><span>Open a play and start from a worked case</span></div>
       <div><b>2</b><span>Paste your own numbers, or a spreadsheet</span></div>

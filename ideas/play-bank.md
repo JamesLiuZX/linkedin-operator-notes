@@ -17,6 +17,7 @@ Each entry: slug, part, the job it does, the tool, where the method comes from.
 - [x] price-range (grow): find the price range people accept. Van Westendorp. 2026-11-29
 - [x] backlog-ranking (prove): rank the backlog with honest confidence. RICE, Itamar Gilad's Confidence Meter. 2026-11-29
 - [x] test-plan (prove): size the test before running it. Evan Miller, Kohavi. 2026-11-29
+- [x] ai-risk-tier (prove): tier an AI use case for risk review in a regulated firm. The MAS Guidelines on AI Risk Management, with EU AI Act flags. 2026-11-29
 
 ## Next, in order
 
@@ -30,4 +31,3 @@ Each entry: slug, part, the job it does, the tool, where the method comes from.
 - [ ] churn-reasons (grow): rank churn reasons by the revenue they cost. Tool: cancellation reasons and account values to a Pareto chart.
 - [ ] opportunity-tree (know): build an opportunity solution tree. Tool: an indented outcome, opportunities, solutions and tests, drawn as a tree with gaps flagged. Teresa Torres.
 - [ ] sequential-test (prove): look at a test early without fooling yourself. Tool: a simple sequential boundary (for example alpha spending) and when it is safe to stop.
-- [ ] ai-use-case-tier (know): tier an AI use case for risk and compliance review in a regulated company. Tool: the materiality questions and the controls a reviewer will expect, exported as a memo. Needs careful sourcing from the regulator's own text.

@@ -385,6 +385,7 @@ export function pageData(root) {
  *     compute(model, opts), the pure arithmetic
  *     render(result, opts), HTML for the output side
  *     summary(result),      plain text for "Copy the result"
+ *     remember,             false when the cases are not the site's three, so a pick is not saved site-wide
  *   })
  */
 export function mountWorkbench(root, spec) {
@@ -470,7 +471,9 @@ export function mountWorkbench(root, spec) {
 
   function pick(id) {
     current = id;
-    if (id !== "own") {
+    // A play whose cases are not the site's three (spec.remember === false)
+    // leaves the reader's site-wide choice alone.
+    if (id !== "own" && spec.remember !== false) {
       try {
         localStorage.setItem("hub-case", id);
       } catch {

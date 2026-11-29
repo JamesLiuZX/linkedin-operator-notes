@@ -520,7 +520,34 @@ button.chip:hover {
   display: none;
 }
 
-@media (max-width: 940px) {
+/* Between a laptop and a tablet the full row does not fit: tighten it, and
+   let the search button drop its label. Below 1000 px the links fold away. */
+@media (max-width: 1180px) {
+  .nav-in {
+    gap: 1rem;
+  }
+
+  .nav-links {
+    margin-left: 0;
+  }
+
+  .nav-links a {
+    padding: 0.5rem 0.55rem;
+  }
+
+  .kbd-btn span,
+  .kbd-btn kbd {
+    display: none;
+  }
+
+  .kbd-btn {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1000px) {
   .nav-links {
     display: none;
     position: absolute;

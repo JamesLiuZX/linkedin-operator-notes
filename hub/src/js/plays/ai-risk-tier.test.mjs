@@ -1,6 +1,7 @@
 // Pins the risk tier check to the scheme in research/ai-risk-sources.md,
 // section 6: its five sanity checks, each rule on its own, the controls table
-// (cumulative by tier, with its conditions), the flags and the memo.
+// (cumulative by tier, with its conditions), the flags and the memo. The floor
+// has one input, the first box: an Annex III pick without it is an open item.
 import { readFileSync } from "node:fs";
 import { run, render, summary, LEVELS } from "./ai-risk-tier.js";
 
@@ -26,6 +27,68 @@ const at = (i, c, r, extra = {}) => ({
 const rate = (controls) => run({ controls });
 
 export default [
+  {
+    name: "every one of the twelve answers counts in its dimension",
+    run: () => {
+      for (const [dim, ids] of [["impact", IDS.I], ["complexity", IDS.C], ["reliance", IDS.R]]) {
+        for (const id of ids) {
+          const r = rate({ ...at("L", "L", "L"), [id]: "H" });
+          eq(LEVELS[r[dim].rating], "High", `${id} High on its own`);
+          eq(r[dim].by.join(","), id, `${id} sets ${dim}`);
+        }
+      }
+    },
+  },
+  {
+    name: "the para 2.4 note keys on the final tier, not on impact",
+    run: () => {
+      yes(!rate({ ...at("L", "H", "H"), R1: "L" }).para24, "Low impact raised to Medium");
+      yes(!rate({ ...at("L", "L", "L"), floor: true }).para24, "Low impact floored to High");
+    },
+  },
+  {
+    name: "Annex III 5(c) flags with an EU connection and adds the four duties",
+    run: () => {
+      const r = rate({ ...at("H", "L", "M"), floor: true, eu: true, annex: "5c" });
+      yes(r.flags.some((f) => f.id === "annex" && /5\(c\)/.test(f.title)), "EU and 5(c) should flag");
+      eq(r.controls.filter((c) => c.eu).length, 4, "EU duties for 5(c)");
+    },
+  },
+  {
+    name: "Article 50 flags synthetic content as well as chatbots",
+    run: () => {
+      yes(rate({ ...at("L", "H", "L"), eu: true, synthetic: true }).flags.some((f) => f.id === "art50"), "EU synthetic content");
+    },
+  },
+  {
+    name: "a chatbot is customer-facing, and an agent gets the GenAI tests whatever C1 says",
+    run: () => {
+      yes(nums(rate({ ...at("M", "L", "L"), chatbot: true })).includes(12), "chatbot at Medium adds customer transparency");
+      const agent = rate({ ...at("M", "M", "M"), agent: true });
+      yes(/prompt injection/.test(agent.controls.find((c) => c.n === 8).name), "agent with C1 Medium still gets the GenAI tests");
+    },
+  },
+  {
+    name: "fairness is simplified at Medium and structured at High",
+    run: () => {
+      yes(/^Simplified/.test(rate(at("M", "L", "L")).controls.find((c) => c.n === 14).name), "Medium");
+      yes(/^Structured/.test(rate(at("H", "L", "L")).controls.find((c) => c.n === 14).name), "High");
+    },
+  },
+  {
+    name: "the floor is marked as changing the tier only when it does",
+    run: () => {
+      const held = rate({ ...at("H", "L", "L"), floor: true });
+      yes(held.trace[2].met && !held.trace[2].changed, "already High: met, not changed");
+      eq(held.setText, "Set by impact, held by the floor", "set text");
+    },
+  },
+  {
+    name: "the page says the tier is a proposal for the control function",
+    run: () => {
+      yes(/A proposal for your control function/.test(render(rate(at("M", "L", "L")))), "proposal line");
+    },
+  },
   {
     name: "sanity 1: an internal GenAI summariser (Low, High, Low) is Low, like MAS para 2.4(b)",
     run: () => {
@@ -73,7 +136,7 @@ export default [
     },
   },
   {
-    name: "the floor lifts Low and Medium to High, and Annex III 5(b) sets it without the box",
+    name: "the floor lifts Low and Medium to High, and an Annex III pick without the box is an open item",
     run: () => {
       const medium = { ...at("L", "L", "L"), I1: "M" };
       eq(tierName(rate(medium)), "Medium", "without the floor");
@@ -81,7 +144,25 @@ export default [
       eq(tierName(floored), "High", "with the floor");
       yes(floored.trace[2].changed, "the floor should be the rule that changed the tier");
       eq(tierName(rate({ ...at("L", "L", "L"), floor: true })), "High", "Low impact with the floor");
-      eq(tierName(rate({ ...at("L", "L", "L"), annex: "5b" })), "High", "5(b) picked, box unticked");
+      for (const annex of ["5b", "5c"]) {
+        const picked = rate({ ...at("L", "L", "L"), annex });
+        eq(tierName(picked), "Low", `${annex} picked, box unticked: the tier is unchanged`);
+        yes(!picked.trace[2].met, `${annex} picked, box unticked: the floor is not met`);
+        yes(picked.open.some((o) => o.id === "floor"), `${annex}: the missing floor box is an open item`);
+        yes(picked.para24, `${annex}: still Low with R1 Low, so the para 2.4 note stays`);
+      }
+      const both = rate({ ...at("L", "L", "L"), annex: "5b", floor: true });
+      yes(!both.open.some((o) => o.id === "floor"), "no floor item once the box is ticked");
+    },
+  },
+  {
+    name: "I1 High without the floor box is an open item, and the trace does not claim there is no such decision",
+    run: () => {
+      const r = rate({ ...at("L", "L", "L"), I1: "H" });
+      eq(tierName(r), "High", "tier");
+      yes(r.open.some((o) => o.kind === "check" && o.id === "I1"), "I1 High with the box unticked should be an open item");
+      yes(/is not ticked/.test(r.trace[2].text), `trace text: ${r.trace[2].text}`);
+      yes(!rate({ ...at("L", "L", "L"), I1: "H", floor: true }).open.some((o) => o.id === "I1"), "no I1 item once the box is ticked");
     },
   },
   {
@@ -107,6 +188,19 @@ export default [
     },
   },
   {
+    name: "the raise note names the answers holding each dimension at High",
+    run: () => {
+      // Reliance is High only because of R3, so per-case review (R1) would change nothing.
+      const r = rate({ ...at("L", "L", "L"), C1: "H", R3: "H" });
+      eq(tierName(r), "Medium", "raised from Low");
+      const html = render(r);
+      yes(/bringing either below High removes it/.test(html), "either dimension below High removes the raise");
+      yes(/Reliance comes down only when R3 is below High, and Complexity only when C1 is below High/.test(html), "the note names R3 and C1");
+      yes(!/complexity alone will not/.test(html), "no claim that complexity cannot remove the raise");
+      eq(tierName(rate({ ...at("L", "L", "L"), C1: "M", R3: "H" })), "Low", "lowering complexity alone removes the raise");
+    },
+  },
+  {
     name: "each dimension takes its highest answer, so one severe answer is never averaged away",
     run: () => {
       const r = rate({ ...at("L", "L", "L"), I3: "H" });
@@ -127,6 +221,8 @@ export default [
       const blank = rate({});
       eq(blank.dkCount, 12, "a blank form is twelve Don't knows");
       yes(blank.open.some((o) => o.kind === "use"), "a blank use case is an open item");
+      const mixed = rate({ ...at("L", "L", "L"), I1: "H", I2: "H", I3: "DK", I4: "H" });
+      yes(/set by I1, I2, I3 \(Don't know\) and I4/.test(mixed.trace[0].text), `a mixed top keeps its Don't know mark: ${mixed.trace[0].text}`);
     },
   },
   {
@@ -156,6 +252,8 @@ export default [
       yes(/prompt injection/.test(gen.controls.find((c) => c.n === 8).name), "GenAI adds the GenAI test list");
       yes(/prompt and response logs/.test(gen.controls.find((c) => c.n === 6).name), "GenAI adds prompt logs");
       yes(!/prompt injection/.test(rate(at("M", "M", "L")).controls.find((c) => c.n === 8).name), "no GenAI list for other ML");
+      const dk = rate({ ...at("M", "M", "L"), C1: "DK" });
+      yes(/C1 is Don't know, so treated as GenAI/.test(dk.controls.find((c) => c.n === 8).why), "a Don't know on C1 says why the GenAI tests apply");
     },
   },
   {
@@ -179,19 +277,39 @@ export default [
       yes(/stop/i.test(r.flags[0].title) && /legal review/.test(r.flags[0].title), "the flag should say stop and get legal review");
       eq(r.tier, rate(base).tier, "the tier is unchanged");
       yes(/<span>Stop<\/span>/.test(render(r)), "the verdict should be a stop");
+      yes(!r.para24, "no basic-governance note beside a possible prohibited practice");
+    },
+  },
+  {
+    name: "the memo puts the stop and the flags beside the tier, before the answers",
+    run: () => {
+      const r = rate({ ...at("L", "L", "L"), art5: true, eu: true, chatbot: true });
+      const m = summary(r, { today: new Date(2026, 10, 29) });
+      const head = m.split("## Answers")[0];
+      yes(head.includes("**Stop:**"), "the stop line comes before the answers");
+      yes(head.indexOf("**Stop:**") < head.indexOf("**Proposed inherent tier (before controls):**"), "the stop comes before the tier");
+      yes(/\*\*Flags beside the tier:\*\* Article 5: stop; Article 50\./.test(head), "the flags are named beside the tier");
+      yes(!/para 2\.4/.test(m), "no para 2.4 note beside a possible Article 5 practice");
+      const plain = summary(rate(at("M", "L", "L")), { today: new Date(2026, 10, 29) });
+      yes(!plain.includes("**Stop:**") && !plain.includes("**Flags beside the tier:**"), "no stop or flags line without flags");
     },
   },
   {
     name: "EU flags: Annex III needs an EU connection, adds four duties, and Article 50 needs a chatbot or synthetic content",
     run: () => {
       const eu5b = rate({ ...at("H", "L", "M"), floor: true, eu: true, annex: "5b" });
-      yes(eu5b.flags.some((f) => f.id === "annex"), "EU and 5(b) should flag");
+      const annex = eu5b.flags.find((f) => f.id === "annex");
+      yes(annex, "EU and 5(b) should flag");
+      yes(/provider/.test(annex.text) && /deployer/.test(annex.text), "the flag says the four duties are a deployer's, and names the provider role");
       eq(eu5b.controls.filter((c) => c.eu).length, 4, "EU duties");
+      yes(eu5b.controls.filter((c) => c.eu).every((c) => /Confirm the current text with legal/.test(c.why)), "each EU duty is hedged");
       const no = rate({ ...at("H", "L", "M"), floor: true, annex: "5b" });
       yes(!no.flags.length, "no EU connection, no flag");
       yes(no.open.some((o) => o.id === "eu"), "the mismatch is an open item");
       yes(rate({ ...at("M", "H", "L"), eu: true, chatbot: true }).flags.some((f) => f.id === "art50"), "EU chatbot");
-      yes(!rate({ ...at("M", "H", "L"), chatbot: true }).flags.length, "chatbot without EU");
+      const local = rate({ ...at("M", "H", "L"), chatbot: true });
+      yes(!local.flags.length, "chatbot without EU");
+      yes(/Article 50 flag is off for the chatbot/.test(render(local)), "the empty flags panel says why Article 50 is off");
     },
   },
   {
@@ -206,15 +324,27 @@ export default [
       eq(tierName(credit), "High", "credit limit agent");
       yes(credit.trace[1].met && credit.trace[2].met, "credit: both the raise and the floor are met");
       yes(!credit.flags.length, "credit: the EU flag is off");
+      // The policy search brief: with confidential policies, I3 is Medium and so is the tier.
+      eq(tierName(rate({ ...meta.cases["brindle-policy-search"].controls, I3: "M" })), "Medium", "policy search with I3 Medium");
+      // The credit brief: the floor alone holds High.
+      const alone = rate({ ...meta.cases["brindle-credit-agent"].controls, I1: "M", I2: "M", I3: "M", I4: "M", R2: "M", R3: "M" });
+      eq(tierName(alone), "High", "credit with the floor alone");
+      eq(alone.setText, "Set by the floor", "credit, floor alone: set text");
+      yes(alone.open.some((o) => o.id === "I1"), "credit, floor alone: I1 is an open item");
     },
   },
   {
-    name: "the memo has the title, use case, date, footer and sign-off",
+    name: "the memo has the title, use case, date, inventory fields, controls table, sources, footer and sign-off",
     run: () => {
       const r = rate({ ...at("M", "L", "L"), useCase: "Drafts replies for staff to check" });
       const m = summary(r, { today: new Date(2026, 10, 29) });
       yes(m.startsWith("# AI use-case risk memo"), "title");
       yes(m.includes("**Use case:** Drafts replies for staff to check"), "use case");
+      yes(m.includes("**Date:** 29 November 2026"), "date");
+      yes(m.includes("## For the inventory (MAS para 4.7)") && m.includes("- Business owner:"), "inventory fields");
+      yes(m.includes("| # | Control | Source | Owner | In place today |"), "controls table");
+      yes(/\n- Yes: none\.\n- No: [^\n]*customers see or are affected by its output[^\n]*a possible Article 5 practice\.\n- Annex III use: neither 5\(b\) nor 5\(c\)\./.test(m), "every fact as Yes or No");
+      yes(m.includes("## Sources") && m.includes("https://doi.org/10.6028/NIST.AI.100-1"), "sources");
       yes(m.includes("Indicative self-assessment against public frameworks as at 29 November 2026. Not legal or regulatory advice. Your firm's designated control function sets the risk materiality rating (MAS Guidelines, para 4.13)."), "footer");
       yes(m.trimEnd().endsWith("Made with the Risk tier check play, AI Workflow Handbook."), "sign-off");
     },
