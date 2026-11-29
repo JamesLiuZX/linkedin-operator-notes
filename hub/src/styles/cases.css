@@ -358,7 +358,7 @@
 
 .cp-wf span {
   font-size: 0.9rem;
-  opacity: 0.78;
+  color: var(--c-ink-2);
 }
 
 .cp-copy {
@@ -381,7 +381,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
-  opacity: 0.78;
+  color: var(--c-ink-2);
 }
 
 .cp-finds {

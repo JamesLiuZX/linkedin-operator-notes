@@ -151,7 +151,7 @@ export function parse(text) {
     const ev = evidenceOf(r[at.evidence]);
     if (!ev) throw new Error(`${where}: evidence has to be a rung of the ladder (opinion, request, interviews, data, test or launched) or a percentage.`);
     const effort = weeksOf(r[at.effort]);
-    if (!(effort > 0)) throw new Error(`${where}: effort has to be a number of person-weeks above zero, such as 3 or 3 weeks. Convert months first: 2 months is about 8.7 person-weeks.`);
+    if (!(effort > 0)) throw new Error(`${where}: effort has to be a number of person-weeks above zero, such as 3, 2.5 or 3 weeks. Convert months first: 2 months is about 8.7 person-weeks.`);
     if (reach > 1e10 || effort > 1e4) throw new Error(`${where}: reach or effort is out of range. Reach is people a quarter and effort is person-weeks.`);
     return { name, reach, impact, conf: ev.conf, rung: ev.rung, custom: ev.custom, effort, row: i + 2 };
   });
@@ -334,11 +334,12 @@ export function compute(m, opts = {}) {
         .filter((it) => it.rank > start.rank && strong(it) && swapOf(start, it) >= RIVAL)
         .sort((a, b) => swapOf(start, b) - swapOf(start, a) || a.rank - b.rank)
     : [];
+  const rivalSwaps = rivals.map((it) => swapOf(start, it));
   const rival = rivals[0] || null;
-  const rivalSwap = rival ? swapOf(start, rival) : 0;
+  const rivalSwap = rivalSwaps[0] ?? 0;
 
   const upgrade = contested ? settle(items, order, contested, { runs, seed }) : null;
-  return { items: order, n, K, runs, seed, same: sim.same / runs, pairs, contested, lead, start, rivals, rival, rivalSwap, upgrade, swapOf };
+  return { items: order, n, K, runs, seed, same: sim.same / runs, pairs, contested, lead, start, rivals, rivalSwaps, rival, rivalSwap, upgrade };
 }
 
 /* ------------------------------------------------------------- words */
@@ -377,12 +378,11 @@ function because(c, named) {
     parts.push(`both rest on ${evidenceWords(y)}, so each impact moves a step in ${share(y.move)} of runs`);
   }
   // An impact at either end of the scale can only step inward: say so where the clause above has not.
-  for (const it of [y, z]) {
-    if (it !== weak && it.move > 0 && (it.impact === 3 || it.impact === 0.25)) parts.push(`${it.name}'s ${impactWord(it.impact)} impact can only ${it.impact === 3 ? "slip" : "rise"}`);
-  }
+  const ends = [y, z].filter((it) => it !== weak && it.move > 0 && (it.impact === 3 || it.impact === 0.25));
+  if (ends.length) parts.push(ends.map((it) => `${it.name}'s ${impactWord(it.impact)} impact can only ${it.impact === 3 ? "slip" : "rise"}`).join(" and "));
   if (gap < 0.005) parts.push("the two scores are level");
   else if (gap < 0.5) parts.push(`the two scores are only ${pct(gap, 0)} apart`);
-  if (!parts.length) parts.push(`reach and effort estimates this rough overlap even when one score is ${fmt(y.rice / z.rice, 1)} times the other`);
+  else parts.push(`reach and effort estimates this rough overlap even when one score is ${fmt(y.rice / z.rice, 1)} times the other`);
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")}, and ${parts.at(-1)}` : parts[0];
 }
 
@@ -394,8 +394,10 @@ export function readOut(r) {
   const top = r.items.slice(0, K);
   const allWeak = !top.some(strong);
   // With more than one close rival, give the range of their swap shares.
-  const swaps = rivals.map((it) => r.swapOf(start, it));
-  const swapWords = rivals.length > 1 ? `${share(Math.min(...swaps))} to ${share(Math.max(...swaps))}` : share(r.rivalSwap);
+  const swaps = r.rivalSwaps || [];
+  const lo = share(Math.min(...swaps));
+  const hi = share(Math.max(...swaps));
+  const swapWords = rivals.length < 2 ? share(r.rivalSwap) : lo === hi ? `about ${hi}` : `${lo} to ${hi}`;
   const rivalWords = () => (rivals.length > 1 ? `${list(rivals.map((it) => it.name))} each swap places with it in ${swapWords} of runs` : `${r.rival.name} swaps places with it in ${swapWords} of runs`);
   if (strong(lead) && rivals.length) {
     s.push(`${lead.name} scores highest, but ${rivalWords()}, and ${lead.name} is first in only ${share(lead.p1)}: the scores are simply close. Start with whichever is cheaper to undo, or decide on strategy.`);
@@ -418,10 +420,9 @@ export function readOut(r) {
   if (c && c.swap >= SETTLED) {
     const named = strong(lead) ? null : lead;
     const head = c.swap > 0.6 ? `${c.z.name} finishes above ${c.y.name} in ${share(c.swap)} of runs, though it is lower on paper` : `${c.y.name} and ${c.z.name} swap places in ${share(c.swap)} of runs`;
-    const pair = [c.y, c.z];
-    if (rivals.length && pair.includes(start) && pair.some((it) => rivals.includes(it))) {
+    if (rivals.length && [c.y, c.z].every((it) => it === start || rivals.includes(it))) {
       // The first sentence already called this pair a close call: give the reason only.
-      s.push(`${head}, because ${because(c, named)}.`);
+      s.push(`${c.y.name} and ${c.z.name} swap because ${because(c, named)}.`);
     } else if (strong(c.y) && strong(c.z)) {
       s.push(`${head}, because ${because(c, named)}. Both already rest on usage data or better, so the scores are simply close: decide on strategy, or on which is cheaper to undo.`);
     } else if (u && u.settled) {

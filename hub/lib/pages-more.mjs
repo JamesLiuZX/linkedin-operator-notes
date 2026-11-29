@@ -879,7 +879,7 @@ h1{font-size:2.4rem;line-height:1;letter-spacing:-.04em;margin:2rem 0 .5rem}
 .item{padding:1.25rem 0;border-top:1px solid #e3e3db}
 .item a{color:#0c0c0b;font-weight:700;font-size:1.25rem;text-decoration:none}
 .item a:hover{text-decoration:underline}
-.date{color:#77776f;font-size:.9rem}
+.date{color:#67675f;font-size:.9rem}
 a.back{color:#0c0c0b}
 </style></head>
 <body><main>

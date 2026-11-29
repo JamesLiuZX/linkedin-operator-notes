@@ -325,19 +325,17 @@ function readout(r) {
 
 const span = (lo, hi, M) => `${M(lo)} to ${M(hi)}`;
 
-/** "At $7.50, 2% call it too cheap and 2% too expensive", or "nobody" where nobody does. */
-function oppShares(x) {
-  const { tooCheap, tooExpensive } = x.o;
-  if (!tooCheap && !tooExpensive) return `At ${x.M(x.opp)}, nobody calls it too cheap or too expensive`;
-  return `At ${x.M(x.opp)}, ${pct(tooCheap, 0)} call it too cheap and ${pct(tooExpensive, 0)} too expensive`;
+/** "2% call it too cheap and 5% too expensive", with "nobody" where nobody does. */
+function bothEnds(a, b, la, lb) {
+  if (!a && !b) return `nobody calls it ${la} or ${lb}`;
+  if (!a) return `nobody calls it ${la} and ${pct(b, 0)} call it ${lb}`;
+  if (!b) return `${pct(a, 0)} call it ${la} and nobody ${lb}`;
+  return `${pct(a, 0)} call it ${la} and ${pct(b, 0)} ${lb}`;
 }
 
-/** "At $7.00, 30% call it cheap and 19% expensive", or "nobody" where nobody does. */
-function ippShares(x) {
-  const { cheap, expensive } = x.i;
-  if (!cheap && !expensive) return `At ${x.M(x.ipp)}, nobody calls it cheap or expensive`;
-  return `At ${x.M(x.ipp)}, ${pct(cheap, 0)} call it cheap and ${pct(expensive, 0)} expensive`;
-}
+/** The shares at the optimal and indifference points, read at the price on screen. */
+const oppShares = (x) => `At ${x.M(x.opp)}, ${bothEnds(x.o.tooCheap, x.o.tooExpensive, "too cheap", "too expensive")}`;
+const ippShares = (x) => `At ${x.M(x.ipp)}, ${bothEnds(x.i.cheap, x.i.expensive, "cheap", "expensive")}`;
 
 /** The prices the chart shows: the middle of the answers, widened to every point, padded a little. */
 function domain(r) {
@@ -417,7 +415,7 @@ function chart(r, x, compact = false) {
     </ul>`;
   const other = x.hasNarrow ? `That narrower range here is ${span(r.narrow[0], r.narrow[1], M)}.` : "On these answers that narrower range has no width.";
   return `<figure class="pfig">${key}${svg}<figcaption>
-      <p>Solid lines are too cheap and too expensive. Dashed lines are not cheap and not expensive: the cheap and expensive answers turned over, as van Westendorp drew them. The range runs between the green lines, where each solid line meets the dashed line of its colour. The black line is the optimal point, where the two solid lines cross. The dashed lines cross at the indifference point, high on the chart because they count the people who do not call the price cheap or expensive; the card above gives the share who do.</p>
+      <p>Solid lines are too cheap and too expensive. Dashed lines are not cheap and not expensive: the cheap and expensive answers turned over, which is how van Westendorp's original range is defined. The range runs between the green lines, where each solid line meets the dashed line of its colour. The black line is the optimal point, where the two solid lines cross. The dashed lines cross at the indifference point. It sits high on the chart because one dashed line counts the people who do not call the price cheap, and the other those who do not call it expensive; the card above gives the share who do.</p>
       <p><b>Seen it drawn with cheap and expensive?</b> Those charts end the range where too cheap meets expensive and too expensive meets cheap. ${other} Say which one you used when you share a result.</p>
     </figcaption></figure>`;
 }
@@ -575,8 +573,9 @@ export function summary(r) {
     const [a, b] = testPair(r);
     lines.push(b == null ? `Prices to test: the range is too narrow for two prices inside it, so test ${M(a)} against today's price.` : `Prices to test: ${M(a)} against ${M(b)}.`);
   }
-  const small = r.segment === "all" ? r.bySegment.filter((s) => s.n < ENOUGH).map((s) => s.segment) : [];
-  if (r.n < ENOUGH || small.length) lines.push(`Small samples: under ${fmt(ENOUGH)} answers ${r.n < ENOUGH ? `in total` : `in ${small.join(", ")}`}, so one person moves a curve by more than a point.`);
+  const small = r.segment === "all" ? r.bySegment.filter((s) => s.n < ENOUGH).map((s) => `${s.segment} (${fmt(s.n)})`) : [];
+  if (r.n < ENOUGH) lines.push(`Small sample: ${fmt(r.n)} answer${r.n === 1 ? "" : "s"}, so each person moves every curve by ${fmt(100 / r.n, 1)} percentage points.`);
+  if (small.length) lines.push(`Small segments, under ${fmt(ENOUGH)} answers each: ${small.join(", ")}. Treat their ranges as a first look.`);
   lines.push("These are stated prices, not behaviour: confirm with a price test before changing the price.");
   lines.push("Made with the price range finder play, AI Workflow Handbook.");
   return lines.join("\n");

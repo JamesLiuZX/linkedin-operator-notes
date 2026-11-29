@@ -52,6 +52,8 @@
   --hi: #d8ff3f;
   --hi-soft: #f1ffb8;
   --hi-ink: #141a00;
+  /* Quieter words on the highlighter: 6.6:1 on --hi. */
+  --hi-ink-2: #4b5a12;
 
   /* The colour of the page you are on. Workflow pages set these five.
      Every pair is checked against WCAG AA: --c-ink and --c-ink-2 read at

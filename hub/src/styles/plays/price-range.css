@@ -36,6 +36,20 @@
   color: var(--muted);
 }
 
+/* The caption under the chart: how to read it, then how charts drawn the other way differ. */
+[data-play-tool="price-range"] .pfig figcaption p {
+  margin: 0 0 0.4rem;
+}
+
+[data-play-tool="price-range"] .pfig figcaption p:last-child {
+  margin-bottom: 0;
+}
+
+[data-play-tool="price-range"] .pfig figcaption b {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
 [data-play-tool="price-range"] .pr-segs {
   display: grid;
   gap: 0.5rem;
@@ -63,5 +77,16 @@
 
   [data-play-tool="price-range"] .pr-key svg {
     width: 22px;
+  }
+
+  /* The segment table fits a phone: tighter cells, and a range may wrap onto two lines. */
+  [data-play-tool="price-range"] .pr-segs .pt {
+    font-size: 0.8rem;
+  }
+
+  [data-play-tool="price-range"] .pr-segs .pt th,
+  [data-play-tool="price-range"] .pr-segs .pt td {
+    padding: 0.5rem 0.4rem;
+    white-space: normal;
   }
 }

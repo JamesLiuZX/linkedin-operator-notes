@@ -1,8 +1,10 @@
 # AI Workflow Handbook
 
-Practical AI workflows for product people. Six agent skills, each with a live demo, a worked example you can open, and a script that checks the output before it reaches you.
+The product manager's craft as plays you can run, and AI workflows that check their own work. Each play comes with a free browser tool that does the arithmetic; each of the six agent skills comes with a live demo, a worked example you can open, and a script that checks the output before it reaches you.
 
-**The handbook:** https://jamesliuzx.github.io/linkedin-operator-notes/
+**The handbook:** https://jamesliuzx.github.io/linkedin-operator-notes/ · **The playbook:** https://jamesliuzx.github.io/linkedin-operator-notes/playbook/ · **The free toolkit:** https://jamesliuzx.github.io/linkedin-operator-notes/toolkit/
+
+## The six AI workflows
 
 | Workflow | What you get | Skill |
 |---|---|---|
@@ -12,6 +14,25 @@ Practical AI workflows for product people. Six agent skills, each with a live de
 | [Decision-ready PRD](https://jamesliuzx.github.io/linkedin-operator-notes/workflows/decision-prd/) | Numbered points, each with its problem, change, evidence and how you would know | [skills/decision-prd](skills/decision-prd/) |
 | [Flagged prototype](https://jamesliuzx.github.io/linkedin-operator-notes/workflows/flagged-prototype/) | A clickable prototype with one switch per PRD point | [skills/flagged-prototype](skills/flagged-prototype/) |
 | [Experiment readout](https://jamesliuzx.github.io/linkedin-operator-notes/workflows/experiment-readout/) | One decision on an A/B test, with a script doing the arithmetic | [skills/experiment-readout](skills/experiment-readout/) |
+
+<!-- playbook:start (written by a script from hub/content/plays/*/meta.json) -->
+## The playbook
+
+Ten plays from the product manager's craft, each with a free tool that runs in the browser, three worked cases, sourced benchmarks, the steps, the mistakes and a prompt that hands the result to an agent. Every template, checklist, prompt and skill is in one free download: [the PM toolkit](https://jamesliuzx.github.io/linkedin-operator-notes/toolkit/).
+
+| Play | The tool |
+|---|---|
+| [Write a strategy that makes choices](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/strategy-page/) | Strategy checker: A one-page strategy that names what is in the way, picks an approach and says what you will give up, with a checker that flags the vague wording it knows and suggests a fix for each. |
+| [Build the metric tree under your north star](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/metric-tree/) | Metric tree: Know which input moves your north star most, and by how much, before you pick the quarter's work: write the metric as the numbers that multiply or add up to it, and test each one. |
+| [Ask interview questions that get the truth](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/interview-questions/) | Question checker: An interview guide where every question asks about something that happened, not what people would do or what they think of your idea, plus eight switch questions for your case. |
+| [Find the action that predicts retention](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/aha-moment/) | Aha moment finder: Find the early action that best separates the users who stay from the ones who leave, and the threshold that splits them best, so onboarding has one clear job and the next test has a target. |
+| [Find out if your retention curve flattens](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/retention-curve/) | Retention curve reader: Find out whether people stop leaving, when and at what level, and whether your newer cohorts are doing better than the old ones, from one cohort table. |
+| [Model the growth loop before you build it](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/growth-loop/) | Loop model: Find out how many sign-ups a sharing or referral loop would add, whether K, the cycle or retention moves it most, and whether it multiplies your other channels or is just one more channel, before anyone builds it. |
+| [Find the price range people say they will accept](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/price-range/) | Price range finder: Get the range of prices your customers say they will accept, where your own price sits in it, and the two prices to test first, from four survey questions. |
+| [Rank the backlog with honest confidence](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/backlog-ranking/) | Backlog ranker: Rank the backlog by RICE with confidence set by the evidence you hold, then see which places in the order survive your estimates being wrong. |
+| [Size the test before you run it](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/test-plan/) | Test planner: Find out how many people a test needs, how many weeks that takes, and whether the split you got can be trusted, before anyone reads a result. |
+| [Tier an AI use case the way a risk team will](https://jamesliuzx.github.io/linkedin-operator-notes/playbook/ai-risk-tier/) | Risk tier check: Answer twelve questions about an AI or agent use case and get the proposed risk tier, the controls a reviewer will expect and a memo to copy, mapped to the Monetary Authority of Singapore's 2026 AI risk management guidelines, with EU AI Act flags. |
+<!-- playbook:end -->
 
 ## Install
 
@@ -42,6 +63,11 @@ More, including what is in a skill folder and how each one was tested: [skills/R
 | [scripts/hub-check.mjs](scripts/hub-check.mjs) | The gate: every checker on every example, the statistics tests, versions and house style |
 | [scripts/hub-media.mjs](scripts/hub-media.mjs) | Renders posters, link cards, carousels and clips from the demos |
 | [NEWSLETTER.md](NEWSLETTER.md) | The weekly issue: what one run produces, and the one-time email setup |
+| [hub/content/plays/](hub/content/plays/) | The playbook: one folder per play (its page, worked cases and template) |
+| [hub/src/js/plays/](hub/src/js/plays/) | Each play's tool, on the shared engine `_lib.js`, with its tests |
+| [scripts/plays-check.mjs](scripts/plays-check.mjs) | The playbook's gate: every tool run on every case, and every test |
+| [scripts/plays-media.mjs](scripts/plays-media.mjs) | Renders each play's link card and LinkedIn carousel |
+| [PLAYBOOK.md](PLAYBOOK.md) | The weekly run that adds one play from [ideas/play-bank.md](ideas/play-bank.md) |
 
 ```bash
 npm run site:install   # once

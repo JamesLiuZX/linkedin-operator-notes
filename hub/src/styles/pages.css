@@ -1,6 +1,9 @@
 /* hub/src/styles/pages.css : the workflows index, a workflow page, prose and search. */
 
+/* The links read in full ink. The separator and the page you are on are
+   quieter, in a colour that still reads at 4.5:1 on whatever sits behind. */
 .crumbs {
+  --crumb-2: var(--muted);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -11,16 +14,14 @@
 
 .crumbs a {
   text-decoration: none;
-  opacity: 0.78;
 }
 
 .crumbs a:hover {
-  opacity: 1;
   text-decoration: underline;
 }
 
 .crumbs span {
-  opacity: 0.45;
+  color: var(--crumb-2);
 }
 
 /* The top of an index page: a label, a very large title, one paragraph. */
@@ -95,6 +96,10 @@
   color: var(--c-ink);
 }
 
+.wf-hero .crumbs {
+  --crumb-2: var(--c-ink-2);
+}
+
 .wf-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -133,7 +138,6 @@
   font-size: clamp(1.08rem, 1.5vw, 1.28rem);
   line-height: 1.42;
   letter-spacing: -0.012em;
-  opacity: 0.93;
 }
 
 .wf-cta {
@@ -175,7 +179,7 @@
 }
 
 .wf-facts dt {
-  opacity: 0.72;
+  color: var(--c-ink-2);
 }
 
 .wf-facts dd {
@@ -199,8 +203,10 @@
   color: var(--c-ink);
 }
 
+/* On colour the case control is an outline, so its words sit on the colour itself. */
 .wf-stage-head .cases {
-  background: color-mix(in srgb, var(--c-ink) 13%, transparent);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 32%, transparent);
 }
 
 .wf-stage-head .cases button b {
@@ -208,7 +214,7 @@
 }
 
 .wf-stage-head .cases button span {
-  color: color-mix(in srgb, var(--c-ink) 72%, transparent);
+  color: var(--c-ink-2);
 }
 
 .wf-stage-head .cases button[aria-pressed="true"] {
@@ -242,7 +248,7 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  opacity: 0.68;
+  color: var(--c-ink-2);
 }
 
 .wf-body {
@@ -718,7 +724,7 @@
 .wf-next-l {
   font-size: 0.92rem;
   font-weight: 600;
-  opacity: 0.75;
+  color: var(--c-ink-2);
 }
 
 .wf-next-t {
@@ -746,7 +752,7 @@
 
 .wf-next-p {
   max-width: 40rem;
-  opacity: 0.9;
+  color: var(--c-ink-2);
 }
 
 .wf-rail {

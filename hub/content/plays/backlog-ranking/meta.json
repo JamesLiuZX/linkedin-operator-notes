@@ -9,7 +9,7 @@
   "needs": "A list of items with rough reach, impact, evidence and effort",
   "tool": "backlog-ranking",
   "toolName": "Backlog ranker",
-  "toolLine": "RICE with an evidence ladder for confidence, and 2,000 runs with every estimate redrawn to show which ranks hold.",
+  "toolLine": "RICE with an evidence ladder for confidence, and 2,000 runs with reach, effort and impact redrawn to show which ranks hold.",
   "glyph": "backlog-ranking",
   "color": "premortem",
   "hands": [
@@ -19,15 +19,15 @@
   "cases": {
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Tangelo's backlog after the reorder card test, which won. Reach is returning customers a quarter. Look at the live driver map: third on paper, with the biggest reach and a massive impact, all of it opinion."
+      "brief": "Tangelo's backlog while the reorder card test runs on: its headline rose 1.7 points, but one guardrail is unsettled, so the test was extended to 2 December 2026, and the card ships only if that guardrail clears. Every item is scored against one goal, returning customers who order within 7 days, and reach is returning customers a quarter. The card's row includes the stock check (PRD point 2.1), which ships with it. Look at the live driver map: second on paper, with a massive impact on opinion alone, yet in the top 3 in only about half the runs."
     },
     "larkspur": {
       "label": "Larkspur",
-      "brief": "Larkspur's backlog for the next quarter. Reach is trial and paying workspaces a quarter. Usage analytics tops the list on opinion alone: compare how often it is really first with share by link, a smaller item that has already been tested."
+      "brief": "Larkspur's backlog for the next quarter. Every item is scored against one goal, a second active person in the workspace within 7 days, and reach is trial and paying workspaces a quarter. Share by link, tested from 7 to 27 September 2026 with a ship verdict, reaches every new trial and tops the list in almost every run. Below it, usage analytics sits second on paper on opinion alone: see how often the setup checklist rework, which rests on usage data, finishes above it."
     },
     "vireo": {
       "label": "Vireo",
-      "brief": "Vireo's backlog after the draft-first recap test. That test's split was broken, so the recap counts as interviews, not a test. Watch the mobile app, third on paper on opinion, against Slack share, small but already launched for Teams users and measured."
+      "brief": "Vireo's backlog after the draft-first recap test of 5 to 18 October 2026, whose split was broken, so the recap counts as interviews, not a test. Every item is scored against one goal, hosts who share a recap within 24 hours, and reach is meeting hosts a quarter. The recap still scores highest, so see where the ranker says to start: Slack share is small, but the same share is already live for Microsoft Teams users and was measured there. Then watch the mobile app, third on paper on opinion alone."
     }
   },
   "template": "backlog-ranking-template.csv",
@@ -40,15 +40,9 @@
     },
     {
       "n": "1 in 3",
-      "text": "Ideas tested at Microsoft that improved the metric they were built to improve. Most items deliver less than their scores promise, which is why confidence matters.",
+      "text": "Ideas tested at Microsoft that improved the metric they were designed to improve: Microsoft's own figure, first reported in 2009. Most ideas fail to move their metric, which is why confidence matters.",
       "source": "Kohavi and others, KDD 2012",
       "url": "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf"
-    },
-    {
-      "n": "32.3%",
-      "text": "Product people in Teresa Torres's 2023 survey who use opportunity solution trees, the tool for choosing which problem to solve before ranking solutions.",
-      "source": "Product Talk, 2023",
-      "url": "https://www.producttalk.org/adoption-of-discovery-habits.md"
     }
   ]
 }

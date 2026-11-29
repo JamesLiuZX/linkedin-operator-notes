@@ -9,7 +9,8 @@
 
 .hero-kicker {
   display: inline-flex;
-  align-items: center;
+  /* The dot sits on the first line, however many lines the kicker wraps to. */
+  align-items: flex-start;
   gap: 0.65rem;
   color: var(--ink-2);
   font-size: 0.98rem;
@@ -20,6 +21,7 @@
   flex: none;
   width: 10px;
   height: 10px;
+  margin-top: 0.48em;
   border-radius: 50%;
   background: var(--hi);
   box-shadow: 0 0 0 1.5px var(--ink);
@@ -89,6 +91,12 @@
   }
 }
 
+@media (max-width: 560px) {
+  .hero-side {
+    justify-items: stretch;
+  }
+}
+
 /* ------------------------------------------------------------- explorer */
 
 /* One panel in the colour of the workflow being shown. Pick a case, pick a
@@ -113,9 +121,10 @@
   gap: 0.75rem 2rem;
 }
 
-/* The case control, on colour. */
+/* The case control, on colour: an outline, so its words sit on the colour itself. */
 .xp .cases {
-  background: color-mix(in srgb, var(--c-ink) 13%, transparent);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 32%, transparent);
 }
 
 .xp .cases button b {
@@ -123,7 +132,7 @@
 }
 
 .xp .cases button span {
-  color: color-mix(in srgb, var(--c-ink) 72%, transparent);
+  color: var(--c-ink-2);
 }
 
 .xp .cases button[aria-pressed="true"] {
@@ -159,7 +168,7 @@
   margin-bottom: 0.1rem;
   font-size: 0.8rem;
   font-weight: 600;
-  opacity: 0.68;
+  color: var(--c-ink-2);
 }
 
 .xp-nav {
@@ -178,7 +187,8 @@
   padding: 0 0.95rem;
   border: 0;
   border-radius: 15px;
-  background: color-mix(in srgb, var(--c-ink) 11%, transparent);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 32%, transparent);
   color: inherit;
   font-size: 0.96rem;
   font-weight: 600;
@@ -190,7 +200,7 @@
 }
 
 .xp-nav button:hover {
-  background: color-mix(in srgb, var(--c-ink) 20%, transparent);
+  box-shadow: inset 0 0 0 2px var(--c-ink);
 }
 
 .xp-nav button i {
@@ -199,7 +209,11 @@
   font-size: 0.86rem;
   font-style: normal;
   font-weight: 700;
-  opacity: 0.6;
+  color: var(--c-ink-2);
+}
+
+.xp-nav button[aria-pressed="true"] i {
+  color: var(--muted);
 }
 
 .xp-nav button span {
@@ -360,7 +374,7 @@
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0;
-  opacity: 0.78;
+  color: var(--c-ink-2);
 }
 
 .tile-t {
@@ -375,7 +389,7 @@
 .tile-p {
   font-size: 1rem;
   line-height: 1.45;
-  opacity: 0.9;
+  color: var(--c-ink-2);
 }
 
 .tile-meta {
@@ -385,10 +399,11 @@
   margin-top: 0.3rem;
 }
 
+/* Outlined, so the words sit on the tile's own colour and keep its contrast. */
 .tile-meta span {
   padding: 0.28rem 0.62rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--c) 85%, var(--c-ink));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 45%, transparent);
   font-size: 0.8rem;
   font-weight: 550;
   white-space: nowrap;

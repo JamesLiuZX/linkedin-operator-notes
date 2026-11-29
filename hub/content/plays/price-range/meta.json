@@ -2,9 +2,9 @@
   "order": 7,
   "part": "grow",
   "domain": "Pricing",
-  "title": "Find the price range people will accept",
-  "headline": "Find the price range people *accept*.",
-  "promise": "Get the range of prices your customers will accept, where your own price sits in it, and the two prices to test first, from four survey questions.",
+  "title": "Find the price range people say they will accept",
+  "headline": "Find the price range people *say* they accept.",
+  "promise": "Get the range of prices your customers say they will accept, where your own price sits in it, and the two prices to test first, from four survey questions.",
   "minutes": 20,
   "needs": "Survey answers to four price questions",
   "tool": "price-range",
@@ -18,7 +18,7 @@
   "cases": {
     "tangelo": {
       "label": "Tangelo",
-      "brief": "Tangelo asked 200 weekly shoppers the four questions about a monthly delivery pass, and the team's working price is $12.99. Look at where $12.99 lands, and at the seven rows the tool leaves out: six with the answers out of order and one with a blank.",
+      "brief": "Tangelo asked 200 weekly shoppers the four questions about a monthly delivery pass, described as free delivery on every order with no minimum basket, and the team's working price is $12.99. Look at where $12.99 lands, and at the seven rows the tool leaves out: six with the answers out of order and one with a blank.",
       "controls": {
         "segment": "all",
         "check": 12.99
@@ -34,7 +34,7 @@
     },
     "vireo": {
       "label": "Vireo",
-      "brief": "Vireo asked 150 hosts about the Pro plan, which is $15 a month today: 91 use it alone and 59 share recaps with a team. Switch the segment between solo and team, and compare both with the pooled range.",
+      "brief": "Vireo asked 150 hosts about the Pro plan, which is $15 a month per host today: 91 pay for it on their own and 59 as part of a team. Switch the segment between solo and team, and compare both with the pooled range.",
       "controls": {
         "segment": "all",
         "check": 15
@@ -45,19 +45,19 @@
   "benchmarks": [
     {
       "n": "3 to 5%",
-      "text": "A good free-to-paid conversion for a self-serve freemium product (6 to 8% is great). Free trials: 8 to 12% good, 15 to 25% great. Survey of 1,000+ products.",
+      "text": "A good free-to-paid conversion for a self-serve freemium product (6 to 8% is great): a yardstick for the conversion a price test sees on new customers. Free trials: 8 to 12% good, 15 to 25% great. Survey of 1,000+ products, mostly B2B SaaS.",
       "source": "Lenny Rachitsky and Kyle Poyar, Aug 2023",
       "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion"
     },
     {
       "n": "8%",
-      "text": "Median free-to-paid conversion across 200 products in January 2026. Trials that required a card converted at about 30%, more than five times those that did not.",
-      "source": "ChartMogul, The SaaS Conversion Report, 2026",
+      "text": "Median free-to-paid conversion across all 200 products, freemium and trials together, in a survey run in January 2026. Trials that required a card converted at about 30%, more than five times those that did not.",
+      "source": "Kyle Poyar for ChartMogul, The SaaS Conversion Report, Feb 2026",
       "url": "https://chartmogul.com/reports/saas-conversion-report/"
     },
     {
       "n": "50 to 100%",
-      "text": "How much more a premium edition is usually priced than the base, with 15 to 25% of customers taking it, from Kyle Poyar's talks with three dozen founders. A heuristic, not a survey.",
+      "text": "How much more a premium edition is typically priced than the base, with 15 to 25% of customers taking it. Kyle Poyar's rule of thumb, given without a source: a heuristic, not a survey.",
       "source": "Growth Unhinged, Oct 2025",
       "url": "https://www.growthunhinged.com/p/your-pricing-is-broken"
     }

@@ -14,7 +14,10 @@
 // A play module exports `compute(model)` (pure, tested in Node) and
 // `mount(root, ctx)` (the page). mountWorkbench() below does the wiring that
 // every tool shares: case tabs, the data box, recompute on edit, errors,
-// downloads and "copy the result".
+// downloads, "copy the result", a link to this exact result (the case and the
+// settings, kept in the address after the #, so it works on a static site and
+// nothing is sent anywhere), and a side panel that stays in view on a wide
+// screen while the result changes.
 
 export const esc = (s) =>
   String(s ?? "")
@@ -227,6 +230,14 @@ export function table(headers, rows, { cls = "", align = [] } = {}) {
 
 /* -------------------------------------------------------------- charts */
 
+// The width, in CSS pixels, the workbench is drawing a result into. It is set
+// only while a tool's render() runs, and stays 0 in Node, so the tests and the
+// media script draw every chart at its usual size.
+const DRAW = { width: 0 };
+// Below this width a chart is drawn at the width it is shown, one unit to a
+// pixel, so its words keep their real size instead of shrinking with it.
+const TIGHT = 600;
+
 const niceStep = (span, ticks) => {
   const raw = span / Math.max(1, ticks);
   const mag = 10 ** Math.floor(Math.log10(raw));
@@ -252,8 +263,23 @@ export function ticks(lo, hi, n = 5) {
  *   bands:  [{ y0, y1, label, tone }]   horizontal ranges, for benchmarks
  *   vlines: [{ x, label, tone }]        vertical markers
  *   marks:  [{ x, y, label, tone }]     labelled points
+ *
+ * w and h are the drawing's size in its own units (640 by 320 unless given).
+ * Inside a workbench narrower than 600 pixels the chart is drawn at the width
+ * it is shown instead, taller for its width, with fewer x ticks, and marked
+ * .is-tight, so plays.css can set its words in real pixels.
  */
-export function lineChart({ series = [], bands = [], vlines = [], marks = [], xLabel = "", yLabel = "", xFmt = (v) => fmt(v), yFmt = (v) => fmt(v), xDomain, yDomain, w = 640, h = 320, xTicks = 6, yTicks = 5, title = "" }) {
+export function lineChart({ series = [], bands = [], vlines = [], marks = [], xLabel = "", yLabel = "", xFmt = (v) => fmt(v), yFmt = (v) => fmt(v), xDomain, yDomain, w: wAsked, h: hAsked, xTicks = 6, yTicks = 5, title = "" }) {
+  let w = wAsked ?? 640;
+  let h = hAsked ?? 320;
+  const tight = DRAW.width > 0 && DRAW.width < TIGHT && w > DRAW.width;
+  if (tight) {
+    const shown = Math.max(280, Math.round(DRAW.width));
+    // A chart drawn at the default size grows taller on a phone; one drawn at a size of its own keeps its shape.
+    h = Math.round(h * (shown / w) * (hAsked == null ? 1.5 : 1));
+    w = shown;
+    xTicks = Math.min(xTicks, Math.max(3, Math.floor((w - 70) / 52)));
+  }
   const pad = { l: 52, r: 18, t: 16, b: 40 };
   const all = series.flatMap((s) => s.points);
   const xs = all.map((p) => p[0]);
@@ -269,7 +295,7 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
   const yt = ticks(y0, y1, yTicks);
   const xt = ticks(x0, x1, xTicks).filter((v) => v >= x0 && v <= x1);
   const path = (pts) => pts.filter((p) => Number.isFinite(p[1])).map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
-  return `<svg class="pc" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title || yLabel)}" preserveAspectRatio="xMidYMid meet">
+  return `<svg class="pc${tight ? " is-tight" : ""}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title || yLabel)}" preserveAspectRatio="xMidYMid meet">
     ${bands.map((b) => `<rect class="pc-band t-${b.tone || "muted"}" x="${pad.l}" y="${Y(b.y1).toFixed(1)}" width="${w - pad.l - pad.r}" height="${Math.max(1, Y(b.y0) - Y(b.y1)).toFixed(1)}"/>${b.label ? `<text class="pc-band-l t-${b.tone || "muted"}" x="${w - pad.r - 6}" y="${(Y(b.y1) + 13).toFixed(1)}" text-anchor="end">${esc(b.label)}</text>` : ""}`).join("")}
     ${yt.map((v) => `<line class="pc-grid" x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="pc-tick" x="${pad.l - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${esc(yFmt(v))}</text>`).join("")}
     ${xt.map((v) => `<text class="pc-tick" x="${X(v).toFixed(1)}" y="${h - pad.b + 18}" text-anchor="middle">${esc(xFmt(v))}</text>`).join("")}
@@ -370,6 +396,62 @@ export function pageData(root) {
   }
 }
 
+/* --------------------------------------------------- a link to a result */
+
+// A tool's state goes after the # in the address: the case, then every setting
+// that is a number, a choice or a tick. The part after the # is never sent to a
+// server, and text a reader types or pastes is never put in it.
+const CASE_KEY = "case";
+
+/** The state in the address, or null when the # holds none (an anchor such as #tool). */
+function linkedState() {
+  const h = typeof location === "undefined" ? "" : location.hash.slice(1);
+  if (!h.includes("=")) return null;
+  const s = new URLSearchParams(h);
+  return s.get(CASE_KEY) ? s : null;
+}
+
+/** The settings in a form that a link can carry, as [name, value] pairs. Free text is left out. */
+function linkSettings(form) {
+  const out = [];
+  for (const el of form.querySelectorAll("input[name], select[name]")) {
+    if (el.disabled || el.name === CASE_KEY) continue;
+    const t = String(el.type || "").toLowerCase();
+    if (el.tagName === "SELECT") out.push([el.name, el.value]);
+    else if (t === "checkbox") out.push([el.name, el.checked ? "1" : "0"]);
+    else if (t === "radio") {
+      if (el.checked) out.push([el.name, el.value]);
+    } else if (t === "number" || t === "range") out.push([el.name, el.value]);
+  }
+  return out;
+}
+
+/** Puts a link's settings back into a form. Returns the fields it changed. */
+function applySettings(form, params) {
+  const changed = [];
+  for (const el of form.querySelectorAll("input[name], select[name]")) {
+    if (!params.has(el.name)) continue;
+    const v = params.get(el.name);
+    const t = String(el.type || "").toLowerCase();
+    if (t === "checkbox") {
+      if (el.checked !== (v === "1")) (el.checked = v === "1"), changed.push(el);
+    } else if (t === "radio") {
+      if (el.checked !== (el.value === v)) (el.checked = el.value === v), changed.push(el);
+    } else if (el.tagName === "SELECT") {
+      if ([...el.options].some((o) => o.value === v) && el.value !== v) (el.value = v), changed.push(el);
+    } else if ((t === "number" || t === "range") && el.value !== v) (el.value = v), changed.push(el);
+  }
+  return changed;
+}
+
+/** The tool's own label, and what it reads after a click, for a moment. */
+function flash(btn, text, back) {
+  const label = btn.querySelector("span") || btn;
+  label.textContent = text;
+  clearTimeout(btn._flash);
+  btn._flash = setTimeout(() => (label.textContent = back), 1600);
+}
+
 /**
  * The workbench every play uses.
  *
@@ -379,43 +461,62 @@ export function pageData(root) {
  *     inputLabel,           what the box holds ("Cohort table, as CSV")
  *     inputHelp,            one line under the box
  *     template,             { name, text }  the blank file a reader downloads
+ *     wrap,                 false to keep each line of the box on one line; the default for a .csv or .tsv template
  *     controls(state),      optional HTML for extra inputs (sliders, selects) above the box
  *     readControls(form),   reads those inputs into an object
  *     parse(text, extra),   text to a model; throw an Error with a plain message on bad input
  *     compute(model, opts), the pure arithmetic
  *     render(result, opts), HTML for the output side
- *     summary(result),      plain text for "Copy the result"
+ *     summary(result),      plain text for "Copy the result"; the engine adds a link to the result under it
  *     remember,             false when the cases are not the site's three, so a pick is not saved site-wide
  *   })
+ *
+ * After a reader picks a case or changes a setting, the address holds the case
+ * and the settings (#case=vireo&baseline=4.2), so "Copy link" and a reload give
+ * back the same result. Text in the data box or in a text field never goes in
+ * the link: once the reader has changed the data box, the link opens the tool
+ * without it, and says so.
  */
 export function mountWorkbench(root, spec) {
   const data = spec.data || {};
   const cases = (spec.cases || Object.keys(data).map((id) => ({ id, label: data[id].label || id }))).filter((c) => data[c.id]);
-  // Open on the case in the address (?case=vireo), else the one the reader last
-  // picked anywhere on the site, else the first.
+  const known = (id) => cases.some((c) => c.id === id);
+  // Open on the case in a shared link (#case=vireo), else the one in the address
+  // (?case=vireo), else the one the reader last picked anywhere on the site, else the first.
+  const found = linkedState();
+  // A link to a case this play no longer has opens the play as usual.
+  const shared = found && (found.get(CASE_KEY) === "own" || known(found.get(CASE_KEY))) ? found : null;
+  const linked = shared?.get(CASE_KEY) || "";
   let wanted = "";
   try {
     wanted = new URLSearchParams(location.search).get("case") || localStorage.getItem("hub-case") || "";
   } catch {
     wanted = "";
   }
-  const first = cases.some((c) => c.id === wanted) ? wanted : cases[0]?.id || "";
-  let current = first;
+  const first = [linked, wanted].find(known) || cases[0]?.id || "";
+  const start = linked === "own" ? "own" : first;
+  let current = start;
   let last = null;
+  // Whether the reader has typed into the data box, or into a text field, since the last pick.
+  let boxEdited = false;
+  let textEdited = false;
+  let applying = false;
+  const hasBox = spec.box !== false;
+  const noWrap = spec.wrap === false || (spec.wrap == null && /\.(csv|tsv)$/i.test(spec.template?.name || ""));
 
   root.classList.add("pwb");
   root.innerHTML = `
     <div class="pwb-in">
       <div class="pwb-side">
         <div class="pwb-cases" role="tablist" aria-label="Start from a case">
-          ${cases.map((c) => `<button type="button" role="tab" data-pcase="${esc(c.id)}" aria-selected="${c.id === first}">${esc(c.label)}</button>`).join("")}
-          <button type="button" role="tab" data-pcase="own" aria-selected="false">Your data</button>
+          ${cases.map((c) => `<button type="button" role="tab" data-pcase="${esc(c.id)}" aria-selected="${c.id === start}">${esc(c.label)}</button>`).join("")}
+          <button type="button" role="tab" data-pcase="own" aria-selected="${start === "own"}">Your data</button>
         </div>
         <p class="pwb-brief" data-pbrief></p>
         <form class="pwb-controls" data-pcontrols onsubmit="return false"></form>
-        <label class="pwb-box"${spec.box === false ? " hidden" : ""}>
+        <label class="pwb-box"${hasBox ? "" : " hidden"}>
           <span>${esc(spec.inputLabel || "Data")}</span>
-          <textarea data-pinput spellcheck="false" rows="${spec.rows || 9}"></textarea>
+          <textarea data-pinput spellcheck="false" rows="${spec.rows || 9}"${noWrap ? ' wrap="off"' : ""}></textarea>
         </label>
         ${spec.inputHelp ? `<p class="pwb-help">${spec.inputHelp}</p>` : ""}
         <div class="pwb-actions">
@@ -423,12 +524,13 @@ export function mountWorkbench(root, spec) {
           <button type="button" class="pbtn ghost" data-preset-data>Reset the example</button>
         </div>
         <p class="pwb-error" data-perror role="alert" hidden></p>
+        <p class="pwb-fine">Runs in your browser, and nothing you paste leaves this page. A link to a result holds only the case and the settings.</p>
       </div>
       <div class="pwb-out" aria-live="polite">
         <div data-pout></div>
         <div class="pwb-out-foot">
           <button type="button" class="pbtn" data-pcopy><span>Copy the result</span></button>
-          <span class="pwb-fine">Runs in your browser. Nothing you paste leaves this page.</span>
+          <button type="button" class="pbtn ghost" data-plink aria-label="Copy link to this result"><span>Copy link</span></button>
         </div>
       </div>
     </div>`;
@@ -439,6 +541,9 @@ export function mountWorkbench(root, spec) {
   const err = $("[data-perror]");
   const brief = $("[data-pbrief]");
   const controls = $("[data-pcontrols]");
+  const linkBtn = $("[data-plink]");
+  const side = $(".pwb-side");
+  const outCol = $(".pwb-out");
 
   const extra = () => (spec.readControls ? spec.readControls(controls) : {});
 
@@ -451,13 +556,52 @@ export function mountWorkbench(root, spec) {
     controls.hidden = false;
   }
 
-  function run() {
+  /* The link. */
+  // A link gives back this result unless the result rests on data the reader typed into the box.
+  const exact = () => !(hasBox && boxEdited);
+  function state() {
+    const p = new URLSearchParams();
+    p.set(CASE_KEY, current);
+    for (const [k, v] of linkSettings(controls)) p.append(k, v);
+    return p;
+  }
+  // The tool's own section, so a link without the result still opens on the tool.
+  const anchor = () => root.closest("[id]")?.id || "";
+  const here = () => `${location.origin}${location.pathname}`;
+  const link = () => (exact() ? `${here()}#${state()}` : `${here()}${anchor() ? `#${anchor()}` : ""}`);
+  /** Writes the state into the address, without a new history entry, or takes a stale one out. */
+  function keep() {
+    try {
+      const url = new URL(location.href);
+      if (exact()) url.hash = state().toString();
+      else if (linkedState()) url.hash = "";
+      else return;
+      if (url.href !== location.href) history.replaceState(history.state, "", url.href);
+    } catch {
+      /* an address that cannot be changed, such as a file opened from disk */
+    }
+  }
+  function linkLabel() {
+    linkBtn.setAttribute("aria-label", exact() ? "Copy link to this result" : "Copy link to the tool, without your data");
+    linkBtn.title = exact() ? "A link that opens this case with these settings" : "Your data stays on this page, so the link opens the tool, not this result";
+  }
+
+  function run({ save = false } = {}) {
+    if (applying) return;
     try {
       const opts = extra();
       const model = spec.parse(input.value, opts);
       const result = spec.compute(model, opts);
       last = result;
-      out.innerHTML = spec.render(result, opts);
+      // Charts in render() are drawn for the width they will be shown at.
+      DRAW.width = out.clientWidth || 0;
+      let html;
+      try {
+        html = spec.render(result, opts);
+      } finally {
+        DRAW.width = 0;
+      }
+      out.innerHTML = html;
       err.hidden = true;
       root.classList.remove("has-error");
       spec.after?.(out, result, opts);
@@ -466,14 +610,18 @@ export function mountWorkbench(root, spec) {
       err.hidden = false;
       root.classList.add("has-error");
     }
+    if (save) keep();
+    linkLabel();
   }
-  const later = debounce(run);
+  const later = debounce(() => run({ save: true }));
 
-  function pick(id) {
+  function pick(id, { remember = true, settings = null, save = false } = {}) {
     current = id;
+    boxEdited = false;
+    textEdited = false;
     // A play whose cases are not the site's three (spec.remember === false)
     // leaves the reader's site-wide choice alone.
-    if (id !== "own" && spec.remember !== false) {
+    if (remember && id !== "own" && spec.remember !== false) {
       try {
         localStorage.setItem("hub-case", id);
       } catch {
@@ -491,27 +639,85 @@ export function mountWorkbench(root, spec) {
       input.value = d?.text || "";
       setControls(d?.controls);
     }
-    run();
+    if (settings) {
+      // The tool's own listeners hear each change (a unit that follows a select, say); the result is worked out once, after.
+      applying = true;
+      try {
+        for (const el of applySettings(controls, settings)) el.dispatchEvent(new Event("change", { bubbles: true }));
+      } finally {
+        applying = false;
+      }
+    }
+    run({ save });
   }
 
   root.addEventListener("click", async (ev) => {
     const c = ev.target.closest("[data-pcase]");
-    if (c) return pick(c.dataset.pcase);
+    if (c) return pick(c.dataset.pcase, { save: true });
     if (ev.target.closest("[data-ptemplate]") && spec.template) return download(spec.template.name, spec.template.text);
-    if (ev.target.closest("[data-preset-data]")) return pick(current === "own" ? first : current);
+    if (ev.target.closest("[data-preset-data]")) return pick(current === "own" ? first : current, { save: true });
     const cp = ev.target.closest("[data-pcopy]");
     if (cp && last) {
-      const ok = await copyText(spec.summary ? spec.summary(last, extra()) : out.innerText);
-      const label = cp.querySelector("span");
-      label.textContent = ok ? "Copied" : "Copy failed";
-      setTimeout(() => (label.textContent = "Copy the result"), 1400);
+      const body = String(spec.summary ? spec.summary(last, extra()) : out.innerText).trimEnd();
+      const ok = await copyText(`${body}\n${exact() ? "Open this result" : "The free tool"}: ${link()}`);
+      return flash(cp, ok ? "Copied" : "Copy failed", "Copy the result");
+    }
+    const lk = ev.target.closest("[data-plink]");
+    if (lk) {
+      keep();
+      const ok = await copyText(link());
+      flash(lk, ok ? (exact() ? (textEdited ? "Copied, not your text" : "Link copied") : "Copied, not your data") : "Copy failed", "Copy link");
     }
   });
-  input.addEventListener("input", later);
-  controls.addEventListener("input", later);
-  controls.addEventListener("change", run);
+  const typed = (ev) => {
+    const el = ev.target;
+    if (el === input) boxEdited = true;
+    else if (el?.tagName === "TEXTAREA" || (el?.tagName === "INPUT" && /^(text|search|email|url|tel)?$/i.test(el.type || ""))) textEdited = true;
+  };
+  input.addEventListener("input", (ev) => {
+    typed(ev);
+    later();
+  });
+  controls.addEventListener("input", (ev) => {
+    typed(ev);
+    later();
+  });
+  controls.addEventListener("change", () => run({ save: true }));
 
-  pick(first || "own");
+  // A link pasted into the same tab changes only the part after the #.
+  addEventListener("hashchange", () => {
+    const s = linkedState();
+    if (!s || s.toString() === state().toString()) return;
+    const id = s.get(CASE_KEY);
+    if (id === "own" || known(id)) pick(id, { remember: false, settings: s });
+  });
+
+  /* On a wide screen the side panel stays in view beside a long result, when it fits on the screen. */
+  const wide = typeof matchMedia === "function" ? matchMedia("(min-width: 1041px)") : null;
+  function pin() {
+    if (!wide) return;
+    const nav = document.querySelector("[data-nav]");
+    const room = innerHeight - (nav ? nav.offsetHeight : 68) - 32;
+    root.classList.toggle("is-pinned", wide.matches && side.offsetHeight <= room && outCol.offsetHeight > side.offsetHeight + 48);
+  }
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => pin());
+    ro.observe(side);
+    ro.observe(outCol);
+  }
+  addEventListener("resize", debounce(pin, 120));
+
+  pick(start || "own", { remember: false, settings: shared });
+  pin();
+  // A shared result opens on the tool, not at the top of the page. A reload or
+  // a step back keeps the place the browser restores.
+  let arrived = "navigate";
+  try {
+    arrived = performance.getEntriesByType("navigation")[0]?.type || "navigate";
+  } catch {
+    arrived = "navigate";
+  }
+  if (shared && arrived === "navigate") requestAnimationFrame(() => (root.closest("[id]") || root).scrollIntoView({ block: "start" }));
   return { run, pick, get result() { return last; } };
 }
 

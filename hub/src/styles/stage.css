@@ -285,7 +285,7 @@
   left: 1px;
   overflow: hidden;
   max-width: 100%;
-  color: var(--faint);
+  color: var(--muted);
   font-size: 0.7rem;
   font-weight: 500;
   line-height: 1.2;
@@ -481,7 +481,8 @@
 
 .run-step b {
   display: block;
-  color: var(--faint);
+  /* A step not yet run is quieter than one that has, and still readable. */
+  color: var(--muted);
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.3;

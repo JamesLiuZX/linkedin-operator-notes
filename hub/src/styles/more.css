@@ -111,7 +111,8 @@
 /* A folder is three layers: the back with its tab, a page of real output, and
    the front that carries the label. The page sits between the two. */
 .folder {
-  --back: color-mix(in srgb, var(--c) 80%, var(--ink));
+  /* Darker than the front, and light enough that the tab's ink still reads at 4.5:1. */
+  --back: color-mix(in srgb, var(--c) 88%, var(--ink));
   --tab: 2.75rem;
   position: relative;
   display: grid;
@@ -208,7 +209,7 @@
 }
 
 .folder-n span {
-  opacity: 0.8;
+  color: var(--c-ink-2);
 }
 
 .folder-n code {
@@ -216,7 +217,7 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  opacity: 0.85;
+  color: var(--c-ink-2);
 }
 
 .folder h3 {
@@ -239,7 +240,7 @@
 .folder-p {
   font-size: 0.98rem;
   line-height: 1.45;
-  opacity: 0.92;
+  color: var(--c-ink-2);
 }
 
 .folder-meta {
@@ -254,7 +255,7 @@
 .folder-meta li {
   padding: 0.28rem 0.62rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--c) 85%, var(--c-ink));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 45%, transparent);
   font-size: 0.8rem;
   font-weight: 550;
   white-space: nowrap;
@@ -1027,7 +1028,7 @@ a.wk-bar-ed:hover svg {
 }
 
 .iss-badge > span:last-child {
-  opacity: 0.8;
+  color: var(--c-ink-2);
 }
 
 .iss-body {
@@ -1193,8 +1194,7 @@ a.wk-bar-ed:hover svg {
 }
 
 .iss-try .label {
-  color: inherit;
-  opacity: 0.78;
+  color: var(--c-ink-2);
 }
 
 .iss-try h2 {
@@ -1205,7 +1205,7 @@ a.wk-bar-ed:hover svg {
 .iss-try p {
   font-size: 1.06rem;
   line-height: 1.45;
-  opacity: 0.93;
+  color: var(--c-ink-2);
 }
 
 .iss-try-go {
@@ -1487,8 +1487,8 @@ a.wk-bar-ed:hover svg {
   color: var(--hi-ink);
 }
 
-.gd-hero .crumbs span:last-child {
-  opacity: 0.7;
+.gd-hero .crumbs {
+  --crumb-2: var(--hi-ink-2);
 }
 
 .gd-hero-grid {
@@ -1668,7 +1668,8 @@ a.wk-bar-ed:hover svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.75rem;
+  /* Room for each link's taller touch area, so two rows never overlap. */
+  gap: 1.25rem 1.75rem;
   margin-top: 1.75rem;
 }
 
@@ -2058,6 +2059,7 @@ a.chg-tag:hover {
 }
 
 .chg-tag.pack {
+  --c-ink-2: var(--hi-ink-2);
   background: var(--hi);
   color: var(--hi-ink);
 }
@@ -2084,7 +2086,7 @@ a.chg-tag:hover {
 .chg-tag small {
   font-size: 0.84rem;
   font-weight: 550;
-  opacity: 0.85;
+  color: var(--c-ink-2);
 }
 
 .chg-log {

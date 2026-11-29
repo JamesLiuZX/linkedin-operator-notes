@@ -147,7 +147,12 @@ pre {
 }
 
 .section {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Two plain sections in a row share one gap, not two. A coloured band keeps its own. */
+.section.wrap + .section.wrap {
+  padding-top: 0;
 }
 
 .section-head {
@@ -691,6 +696,14 @@ button.chip:hover {
   }
 }
 
+/* On a phone the phrase fits the column exactly. 7.15 is its width in em at
+   phone sizes, where Bricolage's optical size makes it a little wider. */
+@media (max-width: 640px) {
+  .footer-word {
+    font-size: calc((100vw - 2 * var(--gutter)) / 7.15);
+  }
+}
+
 /* --------------------------------------------------------- command lines */
 
 .cmd {
@@ -1022,6 +1035,105 @@ button.chip:hover {
 
   .nav-end > a.icon-btn {
     display: none;
+  }
+}
+
+/* ---------------------------------------------------------- touch targets */
+
+/* On a phone or a touch screen every control is at least 44 px tall. Links
+   that sit in a line of text keep their look and get a taller hit area. */
+@media (max-width: 860px), (pointer: coarse) {
+  .nav .btn.sm {
+    min-height: 44px;
+  }
+
+  .kbd-btn,
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+
+  button.chip {
+    min-height: 44px;
+  }
+
+  .copy {
+    min-height: 44px;
+  }
+
+  .tabs [role="tab"] {
+    min-height: 44px;
+  }
+
+  .footer ul {
+    gap: 0;
+  }
+
+  .footer li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  a.arrow-link,
+  .crumbs a,
+  .xp-link,
+  .stage-open {
+    position: relative;
+  }
+
+  a.arrow-link::after,
+  .crumbs a::after,
+  .xp-link::after,
+  .stage-open::after {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
+  }
+}
+
+/* On a phone the install tabs and the case switch show every choice at once,
+   two or three to a row, instead of scrolling labels out of sight. */
+@media (max-width: 560px) {
+  .install .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .install .tabs [role="tab"] {
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .cases button {
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .cases button span {
+    display: none;
+  }
+
+  /* The main buttons of a hero fill the column: one edge, one big target. */
+  .hero-cta .btn,
+  .play-cta .btn,
+  .tk-get .btn {
+    flex: 1 1 100%;
   }
 }
 

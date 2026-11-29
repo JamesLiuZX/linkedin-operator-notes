@@ -23,17 +23,17 @@ Reader action: Before the next onboarding change, export one row per new account
 
 ## Draft
 
-The action with the best conversion rate reached 6% of trials.
+43% of trials that made six plans in week one paid.
 
-Larkspur, an invented planning tool: 43% of trial workspaces with six or more plans in week one paid.
+Larkspur is an invented planning tool. Only 72 of its 1,240 trial workspaces got there.
 
-It is the wrong one to push in onboarding.
+Making six plans is the wrong action to push in onboarding.
 
-Only 72 of 1,240 workspaces got there: a trait of power users, not a moment most trials can reach.
+It is a trait of power users, not a moment most trials can reach.
 
-I added an aha moment finder to my playbook for one decision: which early action onboarding should push first.
+I added an aha moment finder to my playbook for one decision: which early action onboarding should push first. Larkspur is its first worked case.
 
-Paste one row per new account. It tries each early action at up to twelve thresholds and scores it against who stayed, with a Matthews correlation. For the same gap, the score is lower when few accounts reach an action.
+Paste one row per new account. It tries each early action at up to twelve thresholds and scores it against who stayed, with a Matthews correlation. For the same gap in stay rates, the score is lower when few accounts reach an action.
 
 In Larkspur, staying means paying within 30 days. 11.3% did.
 
@@ -41,11 +41,11 @@ Ranked first, scoring 0.40: a second active person in the first 7 days. 23% of w
 
 That is about 8 times the rate. Lenny Rachitsky and Yuriy Timen's rule of thumb, from 2022: users who reach the activation milestone should retain at least 2x better than the rest.
 
-Second, scoring 0.30: sending an invite. Every workspace with a second person had sent one, since in Larkspur an invite is the only way in. So the invite is what onboarding can push. Test it first. The score shows correlation, not cause.
+Second, scoring 0.30: sending an invite. Every workspace with a second person had sent one, since today an invite is the only way in. So the invite is what onboarding can push. The score shows correlation, not cause, so test the push first.
 
-What I got wrong: my page first said the score handles the six-plan trap, high only when enough accounts reach an action. It only partly does. Those plans score 0.25: third, but above the 0.15 the finder calls a lead worth testing. And when a rare action came top, the verdict named it the best candidate with no warning.
+What I got wrong: my page first said the score handles the six-plan trap, high only when enough accounts reach an action. It only partly does. Six plans still scores 0.25: third, but above the 0.15 the finder calls a lead worth testing. And if a rare action came top, the verdict called it the best candidate, with no warning.
 
-Caught in review on 29 November 2026. The page now says to check reach yourself, and the verdict warns when under 10% reach the top action.
+A review caught both on 29 November 2026. The page now says to check reach yourself, and the verdict warns when under 10% of accounts reach the top action.
 
 It runs in your browser. Nothing you paste leaves the page.
 

@@ -52,8 +52,13 @@ Files, all new, for slug `<slug>`:
    for the highlighter), `promise`, `minutes`, `needs`, `tool`, `toolName`,
    `toolLine`, `glyph`, `color` (a workflow id: the workflow the play hands its
    result to), `hands`, `cases` (tangelo, larkspur, vireo; each with `label`,
-   `brief` and either `controls` or a `data/<case>.csv`), `template` for CSV
-   tools, and `benchmarks` (each `{ n, text, source, url }`, from step 2 only).
+   `brief` and either `controls` or a `data/<case>.csv`), `template` (the
+   blank file for the toolkit: a CSV for tools that take a table, a Markdown
+   worksheet for the rest), and `benchmarks` (2 to 4, each
+   `{ n, text, source, url }`, from step 2 only). Use the site's three cases
+   unless the method cannot apply to them; then invent three cases inside one
+   invented company that fits, as `ai-risk-tier` does with Brindle, a bank,
+   and say why in the first case's brief.
 4. `hub/content/plays/<slug>/page.md` with `## The idea`, `## Run it this week`,
    `## What good looks like`, `## The mistakes`, `## Do it with AI`, `## Sources`.
 5. `hub/content/plays/<slug>/data/`: deterministic fictional example data
@@ -98,7 +103,11 @@ fine and labelled; real-world numbers only with a source.
    Playwright: no console errors, no sideways scroll on the phone.
 3. Land on `master` as CLAUDE.md says. The push deploys the site.
 4. Tick the entry in `ideas/play-bank.md` with the date.
-5. Log one line in the status log of `AUTOPILOT.md` in `JamesLiuZX/command`.
+5. Add one entry at the top of `hub/content/changelog.json`: today's date, the
+   `version` from `skills/.claude-plugin/plugin.json` unchanged, and one
+   sentence naming the play and what its tool does. The Tuesday issue's
+   changelog part reads it.
+6. Log one line in the status log of `AUTOPILOT.md` in `JamesLiuZX/command`.
 
 ## Hard rules
 
