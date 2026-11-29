@@ -23,10 +23,15 @@
 // expensive with cheap. The tool reports that range too, so a reader can match
 // another tool's output.
 //
-// The curves are read on a fine grid of prices (a power-of-ten step, 2,000 to
-// 20,000 steps across the answers). Each crossing is found by linear
-// interpolation between the two grid prices either side of it; where two
-// curves run level for a stretch, the crossing is the middle of the stretch.
+// The curves are read on a fine grid of prices: a power-of-ten step, at least
+// 2,000 steps across the answers and never coarser than a tenth of the unit
+// the result is shown in, so a crossing at a jump in the curves reads as the
+// round price it is. Each crossing is found by linear interpolation between
+// the two grid prices either side of it; where two curves run level for a
+// stretch, the crossing is the middle of the stretch.
+//
+// scripts/plays-check.mjs runs price-range.test.mjs, which pins all of this to
+// small sets worked out by hand.
 
 import { mountWorkbench, pageData, lineChart, statRow, verdict, notes, table, field, select, formValues, parseTable, num, fmt, pct, money, esc } from "./_lib.js";
 
@@ -478,7 +483,9 @@ export function summary(r) {
   const lines = [
     `Price range (van Westendorp price sensitivity meter)${r.segment !== "all" ? `, segment: ${r.segment}` : ""}.`,
     `Respondents used: ${fmt(r.n)}${r.dropped.length ? ` (${fmt(r.dropped.length)} of ${fmt(r.total)} rows left out: answers out of order or missing)` : ""}.`,
-    `Acceptable range: ${M(r.pmc)} to ${M(r.pme)} (point of marginal cheapness: too cheap meets not cheap; point of marginal expensiveness: too expensive meets not expensive).`,
+    r.pme > r.pmc
+      ? `Acceptable range: ${M(r.pmc)} to ${M(r.pme)} (point of marginal cheapness: too cheap meets not cheap; point of marginal expensiveness: too expensive meets not expensive).`
+      : `Acceptable range: none. Too expensive overtakes not expensive at ${M(r.pme)}, before too cheap falls below not cheap at ${M(r.pmc)}: the answers probably mix very different buyers.`,
     `Optimal price point: ${M(r.opp)} (too cheap meets too expensive).`,
     `Indifference price point: ${M(r.ipp)} (cheap meets expensive).`,
   ];

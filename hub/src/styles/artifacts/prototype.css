@@ -662,8 +662,18 @@
 
 /* ------------------------------------------------- a test with one person */
 
-/* The participant sees the device and one card. The panel and the pins are the reviewer's. */
+/* The participant sees the device and one card, over the whole window and anything the page has
+ * pinned to it. The panel and the pins are the reviewer's. */
 .proto.is-testing {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483600;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: clamp(12px, 2.2vw, 30px) !important;
+  background: #ecece6;
   grid-template-columns: minmax(0, 1fr) !important;
   grid-template-rows: minmax(0, 1fr) !important;
 }
@@ -1303,7 +1313,7 @@
 
 .proto-state select {
   min-width: 0;
-  max-width: 172px;
+  max-width: 236px;
   height: 26px;
   padding: 0 6px;
   border: 0;
@@ -1406,6 +1416,19 @@
 
 /* Impact */
 
+.proto-im-src summary {
+  margin-top: 3px;
+  color: var(--a-muted);
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.proto-im-src p {
+  margin-top: 3px;
+  color: var(--a-muted);
+  font-size: 0.9em;
+}
+
 .proto-im-metric {
   display: grid;
   gap: 2px;
@@ -1475,6 +1498,8 @@
 
 .proto-im-why {
   color: var(--a-ink2);
+  font-size: 0.96em;
+  line-height: 1.4;
 }
 
 .proto-im-cost {
@@ -1500,10 +1525,10 @@
 
 /* Tracking: the plan scrolls, the copy buttons and the live log stay in view under it. */
 
+/* With too little height for both, the whole pane scrolls rather than cutting anything off. */
 .proto-pane[data-kind="tracking"] {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .proto-pane[data-kind="tracking"] > * {
@@ -1867,10 +1892,18 @@
   order: 3;
 }
 
+/* On a narrow screen a pane does not squeeze the device: it runs on below it, and the page scrolls. */
+.proto[data-layout="strip"].is-tabbed:not([data-showing="switches"]) {
+  grid-template-rows: minmax(min(56vh, 460px), 1fr) auto;
+}
+
+.proto[data-layout="strip"] .proto-panel {
+  align-self: start;
+}
+
 .proto[data-layout="strip"] .proto-pane {
   order: 2;
   flex: 1 1 100%;
-  max-height: min(44vh, 420px);
   margin: 0;
   padding: 2px;
 }

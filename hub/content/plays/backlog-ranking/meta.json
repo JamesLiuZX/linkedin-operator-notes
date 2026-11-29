@@ -12,7 +12,10 @@
   "toolLine": "RICE with an evidence ladder for confidence, and 2,000 runs with every estimate redrawn to show which ranks hold.",
   "glyph": "backlog-ranking",
   "color": "premortem",
-  "hands": ["premortem", "decision-prd"],
+  "hands": [
+    "premortem",
+    "decision-prd"
+  ],
   "cases": {
     "tangelo": {
       "label": "Tangelo",
@@ -28,5 +31,24 @@
     }
   },
   "template": "backlog-ranking-template.csv",
-  "benchmarks": []
+  "benchmarks": [
+    {
+      "n": "3 to 0.25",
+      "text": "Intercom's impact scale for RICE: 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal. Confidence 100%, 80% or 50%; effort in person-months.",
+      "source": "Intercom, 2018",
+      "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"
+    },
+    {
+      "n": "1 in 3",
+      "text": "Ideas tested at Microsoft that improved the metric they were built to improve. Most items deliver less than their scores promise, which is why confidence matters.",
+      "source": "Kohavi and others, KDD 2012",
+      "url": "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf"
+    },
+    {
+      "n": "32.3%",
+      "text": "Product people in Teresa Torres's 2023 survey who use opportunity solution trees, the tool for choosing which problem to solve before ranking solutions.",
+      "source": "Product Talk, 2023",
+      "url": "https://www.producttalk.org/adoption-of-discovery-habits.md"
+    }
+  ]
 }

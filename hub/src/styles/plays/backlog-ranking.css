@@ -44,6 +44,10 @@
   gap: 0.5rem;
 }
 
+[data-play-tool="backlog-ranking"] .br-table .pt td small.br-conf-m {
+  display: none;
+}
+
 [data-play-tool="backlog-ranking"] .br-copy {
   display: flex;
   justify-content: flex-end;
@@ -62,11 +66,34 @@
 [data-play-tool="backlog-ranking"] .pstat .br-name {
   display: block;
   font-size: 0.72em;
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 @media (max-width: 640px) {
+  [data-play-tool="backlog-ranking"] .br-ladder {
+    padding: 0.8rem 0.75rem;
+  }
+
+  [data-play-tool="backlog-ranking"] .br-ladder .pt {
+    font-size: 0.8rem;
+  }
+
+  [data-play-tool="backlog-ranking"] .br-ladder .pt th,
+  [data-play-tool="backlog-ranking"] .br-ladder .pt td {
+    padding: 0.38rem 0.4rem;
+  }
+
+  [data-play-tool="backlog-ranking"] .br-ladder .pt th {
+    white-space: normal;
+  }
+
+  [data-play-tool="backlog-ranking"] .pt code {
+    font-size: 0.74rem;
+  }
+
   [data-play-tool="backlog-ranking"] .br-table .pt th,
   [data-play-tool="backlog-ranking"] .br-table .pt td {
     padding: 0.45rem 0.4rem;
@@ -80,8 +107,16 @@
     min-width: 6.5rem;
   }
 
-  [data-play-tool="backlog-ranking"] .br-table .pt td small {
+  [data-play-tool="backlog-ranking"] .br-table .pt td small.br-conf-m {
     display: block;
     margin-left: 0;
+  }
+
+  /* On a phone the confidence sits under the item name, and the median rank gives way to the chance of a top place. */
+  [data-play-tool="backlog-ranking"] .br-table .pt th:nth-child(4),
+  [data-play-tool="backlog-ranking"] .br-table .pt td:nth-child(4),
+  [data-play-tool="backlog-ranking"] .br-table .pt th:nth-child(5),
+  [data-play-tool="backlog-ranking"] .br-table .pt td:nth-child(5) {
+    display: none;
   }
 }

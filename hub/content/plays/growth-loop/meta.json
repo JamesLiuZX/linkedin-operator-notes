@@ -12,23 +12,65 @@
   "toolLine": "K, weekly sign-ups with and without the loop, where they settle, and what 10% more of each input is worth.",
   "glyph": "growth-loop",
   "color": "flagged-prototype",
-  "hands": ["flagged-prototype"],
+  "hands": [
+    "flagged-prototype"
+  ],
   "cases": {
     "larkspur": {
       "label": "Larkspur",
       "brief": "Share by link: trial admins share view-only pages, and a viewer, who is free, can start a trial of their own. 6,600 trials a week come from elsewhere; at 1.5 shares a cycle, 3 viewers a share and 6% of viewers starting a trial, the loop adds about 60% over 26 weeks. Look at the 10% tests: the 10-day cycle costs nearly as much as K.",
-      "controls": { "seed": 6600, "shares": 1.5, "reach": 3, "conv": 0.06, "cycle": 10, "retention": 0.55, "horizon": 26, "cost": 0 }
+      "controls": {
+        "seed": 6600,
+        "shares": 1.5,
+        "reach": 3,
+        "conv": 0.06,
+        "cycle": 10,
+        "retention": 0.55,
+        "horizon": 26,
+        "cost": 0
+      }
     },
     "vireo": {
       "label": "Vireo",
       "brief": "Every recap goes to the people in the meeting and carries a Made with Vireo line. Hosts share about 2 a week, each reaches 3 people who are not users, and 1.5% of them sign up, so K is only 0.09. The loop still adds over 40%, because hosts share every week they stay: retention is the lever.",
-      "controls": { "seed": 1100, "shares": 2, "reach": 3, "conv": 0.015, "cycle": 7, "retention": 0.75, "horizon": 26, "cost": 0 }
+      "controls": {
+        "seed": 1100,
+        "shares": 2,
+        "reach": 3,
+        "conv": 0.015,
+        "cycle": 7,
+        "retention": 0.75,
+        "horizon": 26,
+        "cost": 0
+      }
     },
     "tangelo": {
       "label": "Tangelo",
       "brief": "Refer a friend: both get a $10 credit when the friend's first order arrives, so each referred customer costs $20. Few customers refer and the cycle is slow, 28 days, so the loop adds under 3% of sign-ups. Judge it as a paid channel: $20 a customer against what your other channels cost.",
-      "controls": { "seed": 4200, "shares": 0.25, "reach": 1, "conv": 0.15, "cycle": 28, "retention": 0.7, "horizon": 26, "cost": 20 }
+      "controls": {
+        "seed": 4200,
+        "shares": 0.25,
+        "reach": 1,
+        "conv": 0.15,
+        "cycle": 28,
+        "retention": 0.7,
+        "horizon": 26,
+        "cost": 20
+      }
     }
   },
-  "benchmarks": []
+  "benchmarks": [
+    {
+      "n": "20+",
+      "text": "Loop types Reforge's authors say they have identified. The essay contrasts a one-off push that adds 500 users with work that compounds at 10% a week.",
+      "source": "Reforge, 2018",
+      "url": "https://www.reforge.com/blog/growth-loops"
+    },
+    {
+      "n": "$100M",
+      "text": "Brian Balfour's model-market fit test: ARPU times customers in the market times the share you can capture should reach $100M.",
+      "source": "Brian Balfour, Four Fits",
+      "url": "https://brianbalfour.com/four-fits-growth-framework"
+    }
+  ]
 }

@@ -1651,3 +1651,19 @@
 .wf-plays .pb-hands {
   margin-top: 0.75rem;
 }
+
+/* On a phone the chart shrinks to about half its drawn width, and its text
+   with it. Its text is set larger in the chart's own units to stay legible. */
+@media (max-width: 640px) {
+  .pc-tick {
+    font-size: 17px;
+  }
+
+  .pc-label,
+  .pc-band-l,
+  .pc-vline-l,
+  .pc-mark-l,
+  .pc-series-l {
+    font-size: 17px;
+  }
+}

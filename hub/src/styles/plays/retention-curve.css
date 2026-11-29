@@ -2,7 +2,7 @@
 
 /* The cohort triangle: each cell shaded by its share, the cohort name kept in view while it scrolls. */
 [data-play-tool="retention-curve"] .rc-heat .pt {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 [data-play-tool="retention-curve"] .rc-heat caption {
@@ -15,7 +15,7 @@
 
 [data-play-tool="retention-curve"] .rc-heat th,
 [data-play-tool="retention-curve"] .rc-heat td {
-  padding: 0.38rem 0.5rem;
+  padding: 0.34rem 0.4rem;
 }
 
 [data-play-tool="retention-curve"] .rc-heat tr > :first-child {
@@ -42,13 +42,16 @@
 /* Chart words are SVG units, so they shrink with the chart on a phone. Bring them back up. */
 @media (max-width: 560px) {
   [data-play-tool="retention-curve"] .pc-tick {
-    font-size: 17px;
+    font-size: 20px;
   }
 
-  [data-play-tool="retention-curve"] .pc-label,
+  [data-play-tool="retention-curve"] .pc-label {
+    font-size: 18px;
+  }
+
   [data-play-tool="retention-curve"] .pc-band-l,
   [data-play-tool="retention-curve"] .pc-vline-l,
   [data-play-tool="retention-curve"] .pc-series-l {
-    font-size: 17px;
+    font-size: 19px;
   }
 }

@@ -474,7 +474,9 @@ export function parse(text, opts = {}) {
   src.split("\n").forEach((raw, i) => {
     const line = raw.trim();
     if (!line || line.startsWith("#") || /:$/.test(line)) return;
-    const q = line.replace(/^(?:[-*•+]|\d+[.)]|q\d+[:.)])\s*/i, "").trim();
+    // A bullet, a number or a "Q2:" in front, or a bullet and then a "Q2:".
+    const mark = /^(?:[-*•+]|\d+[.)]|q\d+[:.)])\s*/i;
+    const q = line.replace(mark, "").replace(mark, "").trim();
     if (q) questions.push({ n: i + 1, text: q });
   });
   if (!questions.length) throw new Error("Paste your interview guide first: one question per line. Lines that start with # are skipped.");
@@ -533,7 +535,7 @@ function watchList() {
   ];
 }
 
-function render(r) {
+export function render(r) {
   const tone = r.score >= 0.8 ? "ok" : r.score >= 0.5 ? "warn" : "bad";
   const stats = statRow([
     { k: "Questions", v: fmt(r.total) },
@@ -581,7 +583,7 @@ function render(r) {
     ${notes(watchList().map(esc))}`;
 }
 
-function summary(r) {
+export function summary(r) {
   const lines = [`Interview guide, checked: ${fmt(r.total)} questions, ${fmt(r.clean)} clean, ${fmt(r.flagged)} rewritten. Score ${pct(r.score, 0)}.`, "", "The guide, rewritten:"];
   let k = 0;
   for (const x of r.items) {

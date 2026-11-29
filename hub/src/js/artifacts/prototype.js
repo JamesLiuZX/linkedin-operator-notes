@@ -496,12 +496,13 @@ export function createPrototype(root, spec, opts = {}) {
       <div class="proto-im-metric">
         <b>${esc(m.name || "The metric")}</b>
         <span>${pctOf(m.baseline)}${m.unit ? ` of ${esc(m.unit)}` : ""} today${m.weekly > 0 ? `, about ${num(m.weekly)} a week` : ""}.</span>
+        ${m.source ? `<details class="proto-im-src"><summary>Where these two numbers come from</summary><p>${esc(m.source)}</p></details>` : ""}
       </div>
       ${scopeToggle(onFlags.length)}
       ${list.length ? `<div class="proto-im-list">${rows}</div>` : `<p class="proto-pane-empty">No switch is on. Turn one on, pick a preset, or list all the points.</p>`}
       ${sum}
       ${speed ? `<p class="proto-im-speed">${speed}</p>` : ""}
-      <p class="proto-fine">Estimates come from the PRD's evidence, not from a test. Test sizes are for a two-sided test at 5% with 80% power and two arms of equal size${m.weekly > 0 ? `, filled at about ${num(m.weekly)} ${esc(m.unit || "people")} a week` : ""}.${m.source ? ` ${esc(m.source)}` : ""}</p>`;
+      <p class="proto-fine">Estimates come from the PRD's evidence, not from a test. Test sizes are for a two-sided test at 5% with 80% power and two arms of equal size${m.weekly > 0 ? `, filled at about ${num(m.weekly)} ${esc(m.unit || "people")} a week` : ""}.</p>`;
   }
 
   /* ----------------------------------------------------------- tracking */
@@ -748,6 +749,10 @@ export function createPrototype(root, spec, opts = {}) {
     if (tabbed) state.tab = "test";
     render();
     fit();
+    // Open on this person's results: inside the panel beside the device, or down the page when narrow.
+    const res = paneEl?.querySelector(".proto-results");
+    if (res && layout === "strip") res.scrollIntoView({ block: "start" });
+    else if (res) paneEl.scrollTop += res.getBoundingClientRect().top - paneEl.getBoundingClientRect().top - 8;
   }
 
   function renderTestCard() {

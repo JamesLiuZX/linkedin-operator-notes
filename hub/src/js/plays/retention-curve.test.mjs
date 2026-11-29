@@ -109,10 +109,15 @@ export default [
     },
   },
   {
-    name: "benchmarks start empty, and a filled one is compared at its period",
+    name: "every category has a sourced six-month band, and a band is compared at its period",
     run: () => {
-      if (Object.keys(BENCHMARKS).length) throw new Error("BENCHMARKS should start empty");
       if (!CATEGORIES.length) throw new Error("no categories");
+      for (const [id] of CATEGORIES) {
+        const b = BENCHMARKS[id];
+        if (!b) throw new Error(`no benchmark for ${id}`);
+        if (b.period !== "month 6" || !(b.low > 0 && b.low < b.high && b.high < 1)) throw new Error(`${id}: bad band ${JSON.stringify(b)}`);
+        if (!/^https:\/\//.test(b.url || "") || !b.source) throw new Error(`${id}: band has no source`);
+      }
       const m = parse(data("vireo.csv"), { unit: "month", benchmark: "consumer-saas" });
       const r = compute(m, {}, { "consumer-saas": { period: "month 6", low: 0.2, high: 0.25, label: "Test band", source: "test", url: "https://example.org" } });
       if (!r.bench || r.bench.at !== 6 || r.bench.where !== "above") throw new Error(`benchmark read as ${JSON.stringify(r.bench)}`);

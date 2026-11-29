@@ -151,7 +151,6 @@ export function parse(text, opts = {}) {
   }
   if (!behaviours.length) throw new Error("There is no column of early actions to test. Add one numeric column per action: counts, or 0 and 1.");
 
-
   return {
     idName: idCol?.name || "",
     unit: unitOf(idCol?.name || ""),
@@ -346,9 +345,15 @@ export function render(r) {
     : "";
 
   let read;
-  if (!top || t.score < 0.05) {
+  if (!top) {
     read = verdict(
-      `None of these actions goes with staying: the best score is ${top ? fmt(t.score, 2) : "n/a"}, close to no relation at all. Before you design onboarding around any of them, check the outcome column means what you think, and look for actions you are not tracking yet.`,
+      `No action splits the ${many}: at every threshold tried, either everyone or no one reaches it. The finder tries whole-number thresholds from 1, so give it counts or 0 and 1, not shares or averages.`,
+      "bad",
+      "The read"
+    );
+  } else if (t.score < 0.05) {
+    read = verdict(
+      `None of these actions goes with staying: the best score is ${fmt(t.score, 2)}, close to no relation at all. Before you design onboarding around any of them, check the outcome column means what you think, and look for actions you are not tracking yet.`,
       "bad",
       "The read"
     );

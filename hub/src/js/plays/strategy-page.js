@@ -655,7 +655,7 @@ function watchList(r) {
   return out;
 }
 
-function render(r) {
+export function render(r) {
   const tone = r.score >= 85 ? "ok" : r.score >= 60 ? "warn" : "bad";
   const stats = statRow([
     { k: "Score", v: fmt(r.score), sub: "out of 100", tone },
@@ -743,7 +743,7 @@ export function cleanPage(doc) {
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-function summary(r) {
+export function summary(r) {
   const lines = [cleanPage(r.doc), "", "---", "", `Strategy check: ${fmt(r.score)} out of 100. ${plural(r.bad, "must-fix finding", "must-fix findings")}, ${plural(r.warn, "worth a look", "worth a look")}.`];
   for (const f of r.findings) {
     const where = f.n == null ? (f.section ? titleOf(f.section) : "the page") : `line ${f.n}${f.section ? `, ${titleOf(f.section)}` : ""}`;

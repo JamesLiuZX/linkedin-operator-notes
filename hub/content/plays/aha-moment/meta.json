@@ -12,7 +12,10 @@
   "toolLine": "Every early action at every threshold, scored against who stayed, with the small-group trap flagged.",
   "glyph": "aha-moment",
   "color": "journey-teardown",
-  "hands": ["journey-teardown", "experiment-readout"],
+  "hands": [
+    "journey-teardown",
+    "experiment-readout"
+  ],
   "cases": {
     "larkspur": {
       "label": "Larkspur",
@@ -28,5 +31,24 @@
     }
   },
   "template": "aha-moment-template.csv",
-  "benchmarks": []
+  "benchmarks": [
+    {
+      "n": "25%",
+      "text": "Median activation rate across 500+ products in Lenny Rachitsky and Yuriy Timen's survey; the average was 34%. For SaaS alone the median was 30%.",
+      "source": "Lenny's Newsletter, Oct 2022",
+      "url": "https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate"
+    },
+    {
+      "n": "2,000 messages",
+      "text": "Slack's threshold, as Stewart Butterfield described it: of the teams that had sent 2,000 messages, 93% were still using Slack. Company reported.",
+      "source": "First Round Review, 2015",
+      "url": "https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy/"
+    },
+    {
+      "n": "15%",
+      "text": "Rise in activation Pinterest reported after renaming its \"Pin It\" button to \"Save\", as Reforge tells it. Company reported.",
+      "source": "Reforge, 2020",
+      "url": "https://www.reforge.com/blog/product-work-beyond-product-market-fit"
+    }
+  ]
 }

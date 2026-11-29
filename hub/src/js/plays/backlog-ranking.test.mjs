@@ -2,7 +2,7 @@
 // and the impact scale as words and numbers, the impact step rule, the seeded
 // simulation (same input, same answer), and the cases' lessons.
 import { readFileSync } from "node:fs";
-import { parse, compute, rice, evidenceOf, impactOf, stepImpact, medianRank, run, summary, TEMPLATE } from "./backlog-ranking.js";
+import { parse, compute, rice, evidenceOf, impactOf, stepImpact, medianRank, simulate, run, summary, TEMPLATE } from "./backlog-ranking.js";
 import { rng } from "./_lib.js";
 
 const near = (a, b, tol, what) => {
@@ -89,6 +89,22 @@ export default [
       const r = compute(parse("item,reach,impact,evidence,effort\nTwin A,1000,medium,data,2\nTwin B,1000,medium,data,2\nOther,100,low,opinion,4"));
       if (r.items[0].name !== "Twin A") throw new Error("ties should keep the input order");
       near(byName(r, "Twin A").p1, 0.5, 0.05, "Twin A first");
+    },
+  },
+  {
+    name: "the evidence that settles a pair is the cheapest rung that brings its swap rate under 1 in 5",
+    run: () => {
+      const r = run({ text: read("larkspur.csv") });
+      const u = r.upgrade;
+      if (u.item.name !== "Usage analytics" || u.to.id !== "interviews" || !u.settled || !(u.swap < 0.2)) throw new Error(`got ${u.item.name} to ${u.to.id}, swap ${u.swap}`);
+      // One rung lower, a customer request, is cheaper but leaves the pair swapping in 1 run in 5 or more.
+      const items = r.items.slice().sort((a, b) => a.i - b.i);
+      const changed = items.map((o) => (o === u.item ? { ...o, conf: 0.2 } : o));
+      const sim = simulate(changed, { runs: r.runs, seed: r.seed });
+      const swap = sim.beats[u.other.i][u.item.i] / r.runs;
+      if (!(swap >= 0.2)) throw new Error(`a customer request already settles it (swap ${swap})`);
+      // RICE on paper with interviews: 40% instead of 10% multiplies the score by four.
+      near(u.newRice, u.item.rice * 4, 1e-6, "new score");
     },
   },
   {

@@ -36,7 +36,7 @@ For the bets that come out of a strategy, Gibson Biddle, who led product at Netf
 
 - **Writing the goal and calling it a strategy.** "Reach $120m in annual sales" says where you want to be, not how you will get there. Keep the number as the measure, and write the approach.
 - **A diagnosis with no cause.** "The market is changing fast" is true of every market. Say what is in your way and why.
-- **Fluff that sounds like a decision.** World-class, seamless, customer-centric: each sounds like a choice and commits to nothing. Say the specific thing you mean.
+- **Fluff that sounds like a decision.** "World-class", "seamless", "customer-centric": each sounds like a choice and commits to nothing. Say the specific thing you mean.
 - **Ten actions, each on its own.** A long list spreads the team thin and hides which three matter. Rumelt's coherent actions are few, and coordinated.
 - **No trade-offs.** A strategy that disappoints nobody has not chosen anything. An empty "We will not" list makes the page a wish.
 - **Backing the bet that is easy to copy.** A bet that delights customers but that a rival can ship next quarter buys you one quarter. Biddle's hard-to-copy test is there to catch it.

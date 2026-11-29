@@ -172,7 +172,7 @@ export function render(r) {
     r.k < 1
       ? `Going round once: if each user went round the loop once and stopped, each user from other channels would bring ${fmt(r.once, 2)} users in all, counting themselves. That is 1 / (1 - K).`
       : `K is 1 or more, so one trip round the loop already replaces every user: the closed form 1 / (1 - K) has no limit.`,
-    `Staying active: new users go round about ${fmt(r.trips, 1)} times while active (a ${fmt(r.cycle)}-day cycle, ${pct(r.retention, 0)} still active each week), so each brings K × ${fmt(r.trips, 1)} = ${fmt(r.life, 2)} sign-ups over their active life${
+    `Staying active: new users go round about ${fmt(r.trips, 2)} times while active (a ${fmt(r.cycle)}-day cycle, ${pct(r.retention, 0)} still active each week), so each brings ${fmt(r.k, 2)} × ${fmt(r.trips, 2)} = ${fmt(r.life, 2)} sign-ups over their active life${
       r.explosive ? ". That is 1 or more, so in this model sign-ups grow without limit." : `. Weekly sign-ups settle at 1 / (1 - ${fmt(r.life, 2)}) = ${fmt(r.settle, 2)} times your other channels.`
     }`,
     r.doubling

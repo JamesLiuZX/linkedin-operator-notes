@@ -49,7 +49,16 @@ export const TEMPLATE = {
  *   source, url  where the numbers come from
  * A category with no entry shows in the select as "(coming)", and cannot be picked.
  */
-export const BENCHMARKS = {};
+// Six-month user retention, good to great: averages of 20+ experts and investors,
+// "the percentage of users who signed up and are still active" six months later.
+// The enterprise range uses the article's table (~70% good); its heading says ~75%.
+export const BENCHMARKS = {
+  "consumer-social": { period: "month 6", low: 0.25, high: 0.45, label: "Consumer social, good to great", source: "Lenny Rachitsky and Casey Winters, 2020", url: "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29" },
+  "consumer-transactional": { period: "month 6", low: 0.3, high: 0.5, label: "Consumer transactional, good to great", source: "Lenny Rachitsky and Casey Winters, 2020", url: "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29" },
+  "consumer-saas": { period: "month 6", low: 0.4, high: 0.7, label: "Consumer SaaS, good to great", source: "Lenny Rachitsky and Casey Winters, 2020", url: "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29" },
+  "smb-saas": { period: "month 6", low: 0.6, high: 0.8, label: "SMB and mid-market SaaS, good to great", source: "Lenny Rachitsky and Casey Winters, 2020", url: "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29" },
+  "enterprise-saas": { period: "month 6", low: 0.7, high: 0.9, label: "Enterprise SaaS, good to great", source: "Lenny Rachitsky and Casey Winters, 2020", url: "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29" },
+};
 
 export const CATEGORIES = [
   ["consumer-social", "Consumer social"],
@@ -431,7 +440,7 @@ export function render(r) {
   series.push({ name: "Average", points: r.judged.map((v, k) => [k, v * 100]), tone: "c", width: 3.5, dots: true, label: "Average" });
   const bands = [];
   if (Number.isFinite(r.floor) && r.floor >= FLOOR_MIN)
-    bands.push({ y0: Math.max(0, r.floor - 0.01) * 100, y1: (r.floor + 0.01) * 100, tone: "c", label: r.floorHow === "low" ? `Low point ${pct(r.floor, 0)}` : `Floor about ${pct(r.floor, 0)}` });
+    bands.push({ y0: Math.max(0, r.floor - 0.01) * 100, y1: (r.floor + 0.01) * 100, tone: "c" });
   if (r.bench?.matches) bands.push({ y0: r.bench.low * 100, y1: r.bench.high * 100, tone: "info", label: r.bench.label });
   const chart = lineChart({
     series,
@@ -443,7 +452,8 @@ export function render(r) {
     xFmt: (v) => fmt(v),
     yFmt: (v) => `${fmt(v)}%`,
     xDomain: [0, Math.max(1, N)],
-    yDomain: [0, 100],
+    yDomain: [0, 108],
+    yTicks: 6,
     xTicks: Math.min(N, 12),
     title: `Retention by ${u} since sign-up: every cohort, and the size-weighted average`,
   });
@@ -456,13 +466,18 @@ export function render(r) {
     `Late ${us} average only the oldest cohorts, so the average curve mixes old behaviour with new. Read the newest-against-oldest number before you trust the average.`,
     `Count someone as active when they get the product's value (a plan edited, an order placed), not when they log in. A login curve flattens higher than a value curve.`,
     r.shape === "smiling" ? "A smile can also come from win-back emails, a season or a price change. Check what the returning people do before you celebrate." : "",
-    r.bench && !r.bench.matches ? `The ${esc(r.bench.label)} benchmark is per ${r.bench.unit}. Switch the period to ${r.bench.unit} to compare.` : "",
+    r.bench && !r.bench.matches
+      ? `The ${esc(r.bench.label)} benchmark is measured in ${r.bench.unit}s and this table is in ${us}, so it is not drawn. It needs a ${r.bench.unit === "week" ? "weekly" : "monthly"} cohort table.`
+      : "",
+    r.bench?.matches && r.bench.at != null && !Number.isFinite(r.bench.value) ? `The ${esc(r.bench.label)} benchmark is for ${u} ${r.bench.at}, and this table stops before it.` : "",
     `Read as ${r.mode === "count" ? "counts of active people, divided by each cohort's size" : "shares of each cohort"}${r.reordered ? `, with the cohorts put ${r.reordered === "sorted" ? "in date order" : "oldest first"}` : ""}.`,
   ].filter(Boolean);
 
   return `
     ${stats}
-    <figure class="pfig">${chart}<figcaption>Each thin line is one cohort. The bold line is the average of the cohorts that reached each ${u}, weighted by size${r.thinTail > 0 ? "; it turns dashed where only one cohort is left" : ""}.</figcaption></figure>
+    <figure class="pfig">${chart}<figcaption>Each thin line is one cohort. The bold line is the average of the cohorts that reached each ${u}, weighted by size${r.thinTail > 0 ? "; it turns dashed where only one cohort is left" : ""}.${
+      Number.isFinite(r.floor) && r.floor >= FLOOR_MIN ? (r.floorHow === "low" ? ` The shaded band is the low point, ${pct(r.floor, 0)} at ${u} ${r.smile.lowAt}.` : ` The shaded band is the floor, about ${pct(r.floor, 0)}.`) : ""
+    }</figcaption></figure>
     ${heat(r)}
     ${verdict(rd.text + trendLine(r) + benchLine(r), rd.tone, "The read")}
     ${notes(watch)}`;

@@ -530,7 +530,7 @@ function watchList(r) {
   return out;
 }
 
-function render(r) {
+export function render(r) {
   const names = r.top.map((l) => l.name);
   const stats = statRow([
     { k: "North star", v: esc(show(r.rootV, r.root.fmtCalc)), sub: esc(r.root.name), tone: "c" },
@@ -592,7 +592,7 @@ function treeLines(node, r, depth = 0) {
   return [line, ...node.children.flatMap((c) => treeLines(c, r, depth + 1))];
 }
 
-function summary(r) {
+export function summary(r) {
   const lines = [`Metric tree: ${r.root.name} = ${show(r.rootV, r.root.fmtCalc)}`, "", ...treeLines(r.root, r), "", "What a 10% rise in each input does to the north star:"];
   for (const l of r.levers) lines.push(`- ${l.name}: ${eff(l.effect)}${l.capped ? " (capped at 100%)" : ""}`);
   if (r.whatIf && !r.whatIf.error) {

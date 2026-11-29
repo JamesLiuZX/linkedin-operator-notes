@@ -53,3 +53,10 @@
 [data-play-tool="aha-moment"] .am-every .pt-wrap {
   margin-top: 0.2rem;
 }
+
+/* On a phone the three numbers wrap two and one: let the best candidate take the whole row. */
+@media (max-width: 430px) {
+  [data-play-tool="aha-moment"] .pstats > .pstat:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}

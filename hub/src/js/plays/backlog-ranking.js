@@ -218,6 +218,43 @@ export function medianRank(h, runs) {
 
 const strong = (it) => it.conf >= 0.4;
 
+/** A contested pair counts as settled when the two swap in fewer runs than this. */
+export const SETTLED = 0.2;
+
+/**
+ * The cheapest evidence that would settle a contested pair: walk the weaker
+ * item (both, when their evidence is level) up the ladder one rung at a time,
+ * rerun the same seeded runs with only that confidence changed, and stop at
+ * the first rung where the two swap in fewer than 1 run in 5. This is the
+ * branch where the new evidence backs the estimate; evidence against it would
+ * settle the pair the other way. Returns the cheapest rung found, or the top
+ * rung with settled: false when no rung settles it.
+ */
+export function settle(items, order, pair, { runs = RUNS, seed = SEED } = {}) {
+  const { y, z } = pair;
+  const cands = y.conf < z.conf ? [y] : z.conf < y.conf ? [z] : [z, y];
+  let best = null;
+  for (const it of cands) {
+    for (const to of LADDER.filter((r) => r.conf > it.conf + 1e-9)) {
+      const changed = items.map((o) => (o === it ? { ...o, conf: to.conf } : o));
+      const newRice = rice({ ...it, conf: to.conf });
+      const upper = (it === y ? newRice : y.rice) >= (it === z ? newRice : z.rice) ? y : z;
+      const lower = upper === y ? z : y;
+      const sim = simulate(changed, { runs, seed });
+      const swap = sim.beats[lower.i][upper.i] / runs;
+      const newRank = 1 + order.filter((o) => o !== it && o.rice > newRice).length;
+      const found = { item: it, other: it === y ? z : y, to, newRice, newRank, swap, settled: swap < SETTLED };
+      if (found.settled) {
+        if (!best || !best.settled || to.conf < best.to.conf) best = found;
+        break;
+      }
+      // Unsettled: keep the highest rung tried for the first item, to say that even it is not enough.
+      if (!best || (!best.settled && best.item === it)) best = found;
+    }
+  }
+  return best;
+}
+
 /**
  * model: parse() output. opts: { runs, seed } for tests; the page uses the defaults.
  */
@@ -249,21 +286,7 @@ export function compute(m, opts = {}) {
   const lead = order[0];
   const start = strong(lead) ? lead : order.slice(0, K).find(strong) || lead;
 
-  // The cheapest evidence that would move the contested pair: one rung up on
-  // the weaker of the two (the lower-ranked one when they are level).
-  let upgrade = null;
-  if (contested) {
-    const { y, z } = contested;
-    const cands = y.conf < z.conf ? [y, z] : [z, y];
-    for (const it of cands) {
-      const next = LADDER.find((r) => r.conf > it.conf + 1e-9);
-      if (!next) continue;
-      const newRice = (it.rice * next.conf) / it.conf;
-      const newRank = 1 + order.filter((o) => o !== it && o.rice > newRice).length;
-      upgrade = { item: it, to: next, newRice, newRank };
-      break;
-    }
-  }
+  const upgrade = contested ? settle(items, order, contested, { runs, seed }) : null;
   return { items: order, n, K, runs, seed, same: sim.same / runs, pairs, contested, lead, start, upgrade };
 }
 
@@ -281,12 +304,18 @@ const riceFmt = (x) => fmt(x, x < 10 ? 1 : 0);
 const rankFmt = (x) => fmt(x, Number.isInteger(x) ? 0 : 1);
 
 /** Why two items swap: the weaker evidence, the closeness of the scores, or both. */
-function because(c) {
+function because(c, named) {
   const { y, z } = c;
   const gap = y.rice / z.rice - 1;
   const weak = y.conf < z.conf ? y : z.conf < y.conf ? z : null;
   const parts = [];
-  if (weak) parts.push(`${weak.name} rests on ${evidenceWords(weak)}, so its impact moves a step in ${pct(weak.move, 0)} of runs`);
+  if (weak) {
+    parts.push(
+      weak === named
+        ? `the impact of ${weak.name} moves a step in ${pct(weak.move, 0)} of runs`
+        : `${weak.name} rests on ${evidenceWords(weak)}, so its impact moves a step in ${pct(weak.move, 0)} of runs`
+    );
+  }
   if (gap < 0.005) parts.push("the two scores are level");
   else if (gap < 0.5) parts.push(`the two scores are only ${pct(gap, 0)} apart`);
   if (!parts.length) parts.push(`reach and effort estimates this rough overlap even when one score is ${fmt(y.rice / z.rice, 1)} times the other`);
@@ -297,24 +326,25 @@ function because(c) {
 export function readOut(r) {
   const s = [];
   const { lead, start, K } = r;
-  if (start === lead) {
-    s.push(`Start with ${lead.name}: it is first in ${pct(lead.p1, 0)} of runs and ${topWords(K)} in ${pct(lead.pk, 0)}.`);
+  const allWeak = !r.items.slice(0, K).some(strong);
+  if (strong(lead)) {
+    s.push(`Start with ${lead.name}: it is first in ${pct(lead.p1, 0)} of runs${K > 1 ? ` and ${topWords(K)} in ${pct(lead.pk, 0)}` : ""}.`);
+  } else if (!allWeak) {
+    s.push(`${lead.name} scores highest, but on ${evidenceWords(lead)} alone, and it is first in only ${pct(lead.p1, 0)} of runs: get evidence before anyone builds it. Start the build with ${start.name}, which is ${topWords(K)} in ${pct(start.pk, 0)} of runs.`);
   } else {
-    s.push(`${lead.name} scores highest, but on ${evidenceWords(lead)} alone, and it is first in only ${pct(lead.p1, 0)} of runs: test it before anyone builds it. Start the build with ${start.name}, which is ${topWords(K)} in ${pct(start.pk, 0)} of runs.`);
-  }
-  if (!r.items.slice(0, K).some(strong)) {
-    s.push(`Every item ${topWords(K)} rests on opinion or a single request, so the order is a guess until you have better evidence.`);
+    s.push(`${lead.name} scores highest, on ${evidenceWords(lead)} alone, and it is first in ${pct(lead.p1, 0)} of runs. Every item ${topWords(K)} rests on opinion or a single request, so the order is a guess: get evidence on them before anyone builds one.`);
   }
   const c = r.contested;
+  const u = r.upgrade;
   if (c && c.swap >= 0.1) {
-    const tail = r.upgrade
-      ? `; the cheapest way to settle it is to raise the evidence on ${r.upgrade.item.name} from ${evidenceWords(r.upgrade.item)} to ${r.upgrade.to.short}`
-      : "; more evidence will not settle it, since both are already measured, so re-estimate the effort or let the strategy decide";
-    s.push(`${c.y.name} and ${c.z.name} swap places in ${pct(c.swap, 0)} of runs, because ${because(c)}${tail}.`);
-    if (r.upgrade) {
-      const u = r.upgrade;
-      const move = u.newRank < u.item.rank ? `move up to ${ordinal(u.newRank)}` : `stay ${ordinal(u.item.rank)}`;
-      s.push(`With ${u.to.short} behind it, ${u.item.name} would score ${riceFmt(u.newRice)} and ${move}; without it, its place is a guess.`);
+    const named = strong(lead) ? null : lead;
+    if (u && u.settled) {
+      s.push(`${c.y.name} and ${c.z.name} swap places in ${pct(c.swap, 0)} of runs, because ${because(c, named)}; the cheapest way to settle it is to raise the evidence on ${u.item.name} from ${evidenceWords(u.item)} to ${u.to.short}.`);
+      const move = u.newRank < u.item.rank ? `, move up to ${ordinal(u.newRank)},` : "";
+      s.push(`With ${u.to.short} behind it, ${u.item.name} would score ${riceFmt(u.newRice)}${move} and the two would swap in only ${pct(u.swap, 0)} of runs.`);
+    } else {
+      const at = u ? ` Even with ${u.to.short} behind ${u.item.name}, the two would swap in ${pct(u.swap, 0)} of runs.` : "";
+      s.push(`${c.y.name} and ${c.z.name} swap places in ${pct(c.swap, 0)} of runs, because ${because(c, named)}.${at} More evidence will not settle this pair on its own: split the items to sharpen the estimates, or decide on strategy.`);
     }
   } else if (c) {
     s.push(`The order near the top holds: no two of the top ${fmt(Math.min(r.n, K + 1))} swap places in more than 1 run in 10.`);
@@ -352,7 +382,8 @@ export function render(r) {
 
   const rows = r.items.map((it) => ({
     cls: it.rank <= K ? "is-top" : "",
-    cells: [fmt(it.rank), esc(it.name), riceFmt(it.rice), `${pct(it.conf, 0)} <small>${esc(sourceWords(it))}</small>`, rankFmt(it.median), pct(it.pk, 0)],
+    // The item cell repeats the confidence for phones, where the confidence and median columns are hidden.
+    cells: [fmt(it.rank), `${esc(it.name)}<small class="br-conf-m">${pct(it.conf, 0)} ${esc(sourceWords(it))}</small>`, riceFmt(it.rice), `${pct(it.conf, 0)} <small>${esc(sourceWords(it))}</small>`, rankFmt(it.median), pct(it.pk, 0)],
   }));
   const ranked = `<div class="br-table">${table(HEAD(K), rows, { align: ["r", "", "r", "", "r", "r"] })}
     <div class="br-copy"><button type="button" class="pbtn ghost" data-br-copy><span>Copy as a table</span></button></div></div>`;
@@ -365,7 +396,10 @@ export function render(r) {
   const weakTop = r.items.slice(0, K).filter((it) => !strong(it));
   const big = r.items.filter((it) => it.effort >= 8);
   const watch = [
-    ...weakTop.map((it) => `${esc(it.name)} is ${topWords(K)} on ${esc(evidenceWords(it))}. In ${pct(it.move, 0)} of runs its impact moves a step, and it is ${topWords(K)} in ${pct(it.pk, 0)}. Treat it as a bet to test, not a plan.`),
+    ...weakTop.map(
+      (it) =>
+        `${esc(it.name)} is ${ordinal(it.rank)} on paper on ${esc(evidenceWords(it))} alone. Its impact moves a step in ${pct(it.move, 0)} of runs, and it holds a place ${topWords(K)} in ${it.pk < 0.6 ? "only " : ""}${pct(it.pk, 0)}. Treat it as a bet to test, not a plan.`
+    ),
     big.length ? `${list(big.map((it) => esc(it.name)))} ${big.length > 1 ? "are" : "is"} ${big.length > 1 ? "each " : ""}8 person-weeks or more. Split big items and score the parts: one score for a big item hides several bets with different reach and impact.` : "",
     "RICE only compares items that serve the same goal. Rank the work for one goal at a time.",
     "Strategy filters first. Drop what does not serve this quarter's goal before you score anything, or the list ranks distractions.",
@@ -376,7 +410,7 @@ export function render(r) {
     ${stats}
     ${ranked}
     ${bars}
-    ${verdict(esc(readOut(r).join(" ")), r.start !== r.lead ? "warn" : (r.contested?.swap ?? 0) >= 0.35 ? "c" : "ok", "Where to start")}
+    ${verdict(esc(readOut(r).join(" ")), !strong(r.lead) ? "warn" : (r.contested?.swap ?? 0) >= 0.35 ? "c" : "ok", "Where to start")}
     ${notes(watch)}`;
 }
 
