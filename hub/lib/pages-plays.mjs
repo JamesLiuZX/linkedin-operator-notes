@@ -16,7 +16,7 @@ import { subscribe } from "./partials.mjs";
 export const PARTS = [
   { id: "know", n: "A", title: "Know where you stand", blurb: "Strategy, the metric that sums up the product, and what customers actually do." },
   { id: "grow", n: "B", title: "Grow", blurb: "Activation, retention, the loop that brings people in, and the price they pay." },
-  { id: "prove", n: "C", title: "Prove it", blurb: "Rank the work honestly, then test it so the result can be trusted." },
+  { id: "prove", n: "C", title: "Prove it", blurb: "Rank the work honestly, test it so the result can be trusted, and clear it with risk." },
 ];
 
 const partOf = (id) => PARTS.find((p) => p.id === id) || PARTS[0];
@@ -169,7 +169,7 @@ function playPage(ctx, p, all) {
           <ul class="play-facts">
             <li><span>Time</span><b>${esc(p.minutes)} minutes</b></li>
             <li><span>You need</span><b>${esc(p.needs)}</b></li>
-            <li><span>Worked on</span><b>${cases.map(caseLabel).join(", ") || "your data"}</b></li>
+            <li><span>Worked on</span><b>${cases.map((id) => p.data[id]?.label || caseLabel(id)).join(", ") || "your data"}</b></li>
           </ul>
           <div class="play-cta">
             <a class="btn" href="#tool">Open the tool ${ICON.arrow}</a>

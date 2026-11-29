@@ -51,7 +51,7 @@
 
 /* Outputs get dropped into pages with their own heading styles. Start from nothing. */
 /* Zero specificity on purpose: any class a screen uses must win over this. */
-:where(.proto-screen, .proto-panel, .proto-tour) :where(h1, h2, h3, h4, p) {
+:where(.proto-screen, .proto-panel, .proto-tour, .proto-test) :where(h1, h2, h3, h4, p) {
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
@@ -312,9 +312,11 @@
   transform: scale(1.1);
 }
 
+/* The two labels ride on the handle, so they never cover the address line or the status bar. */
 .proto-split span {
   position: absolute;
-  top: 10px;
+  top: 50%;
+  transform: translateY(-50%);
   padding: 4px 9px;
   border-radius: 999px;
   background: #0c0c0b;
@@ -326,11 +328,11 @@
 }
 
 .proto-split span:first-of-type {
-  right: calc((1 - var(--split)) * 100% + 12px);
+  right: calc((1 - var(--split)) * 100% + 24px);
 }
 
 .proto-split span:last-of-type {
-  left: calc(var(--split) * 100% + 12px);
+  left: calc(var(--split) * 100% + 24px);
   background: var(--a-hi);
   color: var(--a-hi-ink);
   box-shadow: 0 0 0 1.5px #0c0c0b;
@@ -656,6 +658,97 @@
 .proto-tour-x svg {
   width: 13px;
   height: 13px;
+}
+
+/* ------------------------------------------------- a test with one person */
+
+/* The participant sees the device and one card. The panel and the pins are the reviewer's. */
+.proto.is-testing {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+.proto.is-testing .proto-panel,
+.proto.is-testing .pin {
+  display: none !important;
+}
+
+/* The card sits under the device, never over a control the person needs. */
+.proto.is-testing .proto-stage {
+  padding-bottom: var(--test-h, 0px);
+}
+
+/* Before Start, and after a task ends, the screen waits behind a veil. */
+.proto.is-test-wait .proto-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: rgba(12, 12, 11, 0.38);
+  cursor: default;
+}
+
+.proto-test {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  z-index: 9;
+  display: grid;
+  gap: 9px;
+  width: min(94%, 460px);
+  padding: 13px 14px 12px;
+  border-radius: 18px;
+  background: #0c0c0b;
+  color: #ffffff;
+  box-shadow: 0 24px 44px -16px rgba(12, 12, 11, 0.6);
+  transform: translateX(-50%);
+}
+
+.proto-test[hidden] {
+  display: none;
+}
+
+.proto-test-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.proto-test-top b {
+  color: var(--a-hi);
+  font-family: var(--a-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.proto-test-top .proto-tour-x {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px -4px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+.proto-test p {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.proto-test .proto-tour-nav small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 /* ---------------------------------------------------------------- panel */
@@ -1120,6 +1213,512 @@
   line-clamp: 2;
 }
 
+/* ------------------------------------------------- tabs, state and panes */
+
+.proto-tabs {
+  display: flex;
+  gap: 2px;
+  margin: -6px -6px 0;
+  border-bottom: 1px solid var(--a-line2);
+}
+
+.proto-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 9px;
+  border: 0;
+  background: none;
+  color: var(--a-muted);
+  font-size: 0.86em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.proto-tabs button:hover,
+.proto-tabs button[aria-selected="true"] {
+  color: var(--a-ink);
+}
+
+.proto-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: -1px;
+  left: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: #0c0c0b;
+}
+
+.proto-tabs em {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--a-hi);
+  color: var(--a-hi-ink);
+  font-family: var(--a-mono);
+  font-size: 0.8em;
+  font-style: normal;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.proto-tabs em:empty {
+  display: none;
+}
+
+.proto-tabs button:focus-visible,
+.proto-scope button:focus-visible,
+.proto-state select:focus-visible {
+  outline: 2px solid var(--a-info);
+  outline-offset: 1px;
+}
+
+/* The state select: the same screens with empty, error or extreme data. */
+.proto-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 4px 0 10px;
+  border-radius: 10px;
+  background: #f1f1ec;
+  color: var(--a-ink2);
+  font-size: 0.86em;
+  font-weight: 600;
+}
+
+.proto-state select {
+  min-width: 0;
+  max-width: 172px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(12, 12, 11, 0.12), 0 0 0 1px rgba(12, 12, 11, 0.05);
+  color: var(--a-ink);
+  font: inherit;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.proto-flags[hidden],
+.proto-pane[hidden] {
+  display: none !important;
+}
+
+.proto-pane {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 -8px;
+  padding: 0 8px 2px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  font-size: 0.92em;
+  line-height: 1.42;
+}
+
+.proto.is-tabbed:not([data-showing="switches"]) .proto-review {
+  display: none;
+}
+
+.proto-pane-empty {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f5f1;
+  color: var(--a-ink2);
+}
+
+.proto-pane-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.proto-pane .proto-mode {
+  height: 34px;
+}
+
+.proto-fine {
+  color: var(--a-muted);
+  font-size: 0.88em;
+  line-height: 1.42;
+}
+
+.proto-fine a {
+  color: var(--a-ink2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.proto-scope {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #f1f1ec;
+}
+
+.proto-scope button {
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--a-ink2);
+  font-size: 0.94em;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.proto-scope button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--a-ink);
+  box-shadow: 0 1px 2px rgba(12, 12, 11, 0.12), 0 0 0 1px rgba(12, 12, 11, 0.05);
+}
+
+.proto-scope em {
+  margin-left: 2px;
+  color: var(--a-muted);
+  font-style: normal;
+}
+
+/* Impact */
+
+.proto-im-metric {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f5f1;
+}
+
+.proto-im-metric b {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.proto-im-metric span {
+  color: var(--a-ink2);
+}
+
+.proto-im-metric small {
+  color: var(--a-muted);
+  font-size: 0.9em;
+}
+
+.proto-im-list {
+  display: grid;
+  gap: 2px;
+}
+
+.proto-im {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.proto-im.on {
+  background: #fafaf6;
+  box-shadow: inset 0 0 0 1px var(--a-line2);
+}
+
+.proto-im-top {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.proto-im-top b {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.proto-im-top em {
+  flex: none;
+  font-family: var(--a-mono);
+  font-size: 0.9em;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.proto-im.on .proto-id {
+  background: var(--a-hi);
+  color: var(--a-hi-ink);
+}
+
+.proto-im-why {
+  color: var(--a-ink2);
+}
+
+.proto-im-cost {
+  color: var(--a-muted);
+  font-size: 0.94em;
+}
+
+.proto-im-sum {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--a-hi-soft);
+  box-shadow: inset 0 0 0 1px rgba(12, 12, 11, 0.08);
+}
+
+.proto-im-sum b,
+.proto-im-speed b {
+  font-weight: 650;
+}
+
+.proto-im-speed {
+  color: var(--a-ink2);
+}
+
+/* Tracking */
+
+.proto-track-plan {
+  display: grid;
+  gap: 2px;
+}
+
+.proto-ev {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 10px;
+}
+
+.proto-ev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.proto-pane code {
+  font-family: var(--a-mono);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.proto-ev p {
+  color: var(--a-ink2);
+}
+
+.proto-ev-props {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.proto-ev-props code {
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #f1f1ec;
+  color: var(--a-ink2);
+  font-weight: 500;
+}
+
+.proto-ev.is-hit {
+  animation: proto-hit 1.4s ease-out both;
+}
+
+@keyframes proto-hit {
+  0%,
+  35% {
+    background: var(--a-hi-soft);
+    box-shadow: inset 0 0 0 1.5px #0c0c0b;
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px transparent;
+  }
+}
+
+.proto-log {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0c0c0b;
+  color: #ffffff;
+}
+
+.proto-log-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proto-log-head b {
+  font-weight: 650;
+}
+
+.proto-log-head span {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.proto-log-head button {
+  height: 24px;
+  margin-left: auto;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.proto-log p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.proto-log ol {
+  display: grid;
+  gap: 1px;
+  max-height: 140px;
+  margin: 0 -6px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.proto-log li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 7px;
+}
+
+.proto-log li.is-new {
+  animation: proto-log-in 1.4s ease-out both;
+}
+
+@keyframes proto-log-in {
+  0%,
+  30% {
+    background: var(--a-hi);
+    color: var(--a-hi-ink);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.proto-log time {
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--a-mono);
+  font-size: 0.86em;
+}
+
+.proto-log li.is-new time {
+  color: inherit;
+}
+
+.proto-log .proto-id {
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+}
+
+/* Test */
+
+.proto-test-lead,
+.proto-test-on {
+  color: var(--a-ink2);
+}
+
+.proto-tasks {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-tasks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px 10px 9px 8px;
+  border-radius: 12px;
+  background: #f5f5f1;
+}
+
+.proto-tasks b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.proto-tasks small {
+  display: block;
+  margin-top: 2px;
+  color: var(--a-muted);
+  font-size: 0.9em;
+}
+
+.proto-results {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--a-line2);
+}
+
+.proto-results h3 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.proto-results h3 small {
+  margin-left: 4px;
+  color: var(--a-muted);
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+.proto-results ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-results li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.proto-ok {
+  color: var(--a-ok);
+  font-weight: 650;
+}
+
+.proto-stuck {
+  color: var(--a-bad);
+  font-weight: 650;
+}
+
 /* Inside the handbook's stage there is less height: keep the switches, drop the small print. */
 .proto.is-compact :is(.proto-panel-head p, .proto-legal, .proto-pins, .proto-group h2) {
   display: none;
@@ -1224,4 +1823,28 @@
 
 .proto[data-layout="strip"] .proto-caption b::after {
   content: ".";
+}
+
+.proto[data-layout="strip"] .proto-tabs {
+  order: -1;
+  flex: 1 1 100%;
+  margin: -4px 0 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.proto[data-layout="strip"] .proto-state {
+  order: 3;
+}
+
+.proto[data-layout="strip"] .proto-pane {
+  order: 2;
+  flex: 1 1 100%;
+  max-height: min(44vh, 420px);
+  margin: 0;
+  padding: 2px;
+}
+
+.proto[data-layout="strip"].is-tabbed:not([data-showing="switches"]) .proto-caption {
+  display: none;
 }

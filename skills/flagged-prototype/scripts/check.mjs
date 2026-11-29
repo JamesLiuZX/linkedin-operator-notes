@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Check a prototype spec against the flagged-prototype quality bar.
 //
-//   node check.mjs spec.js                  the six scripted checks
+//   node check.mjs spec.js                  the ten scripted checks
 //   node check.mjs spec.js --prd prd.json   also compare switch IDs with the PRD's point IDs
 //   node check.mjs spec.js --json           the report as JSON
 //
 // Exit code 0 when every check passes, 1 when any fails, 2 when the spec cannot
-// be loaded. Check 4 also validates the spec's tour. No dependencies. It imports the spec, calls its screen functions
-// and reads the HTML they return. It never opens a browser or the network.
+// be loaded. Check 4 also validates the spec's tour. Checks 7 to 10 cover the
+// optional parts (impact, tracking, test tasks, edge states) and are skipped
+// when the spec does not use them. No dependencies. It imports the spec, calls
+// its screen functions and reads the HTML they return. It never opens a browser
+// or the network.
 
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -85,7 +88,7 @@ function sheetsFor(on) {
   return out;
 }
 
-const errors = { points: [], changes: [], pins: [], taps: [], journey: [], label: [] };
+const errors = { points: [], changes: [], pins: [], taps: [], journey: [], label: [], impact: [], events: [], tasks: [], states: [] };
 const warnings = [];
 
 /* 1. Every PRD point has a switch. */
@@ -286,6 +289,183 @@ if (!/illustrative|fictional|made up|made-up|not real|concept|sample data|placeh
   errors.label.push("the legal line does not say the data is illustrative. Set spec.legal.");
 }
 
+/* ------------------------------------------------- the optional parts */
+
+// Every set of switches a reviewer can reach in one click: everything off, each preset, everything on.
+const presetSets = [
+  { label: "everything off", on: setOf([]) },
+  ...(spec.presets || []).map((p) => ({ label: `preset "${p.label}"`, on: setOf(p.on) })),
+  { label: "everything on", on: setOf("all") },
+];
+const SNAKE = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
+
+/** The data under an edge state: a fresh copy of state(), with the state's apply() run on it. */
+function stateData(s) {
+  const d = freshData();
+  if (!s) return d;
+  const out = s.apply(d);
+  return out && typeof out === "object" ? out : d;
+}
+
+/** Every screen, and every sheet a screen opens, drawn with one set of switches and one state. Throws are returned, not raised. */
+function drawAll(on, s) {
+  const out = [];
+  for (const n of names) {
+    let html = "";
+    try {
+      html = String(screens[n].render(context(on, stateData(s))));
+    } catch (err) {
+      out.push({ where: `screen "${n}"`, error: err.message });
+      continue;
+    }
+    out.push({ where: `screen "${n}"`, html });
+    for (const m of html.matchAll(/data-sheet-open="([^"]+)"(?:[^>]*?data-k="([^"]*)")?/g)) {
+      if (!spec.sheets?.[m[1]]) continue;
+      try {
+        out.push({ where: `sheet "${m[1]}" on "${n}"`, html: String(spec.sheets[m[1]](context(on, stateData(s)), m[2])) });
+      } catch (err) {
+        out.push({ where: `sheet "${m[1]}" on "${n}"`, error: err.message });
+      }
+    }
+  }
+  return out;
+}
+
+const edgeStates = Array.isArray(spec.states) ? spec.states.filter((s) => s && typeof s.apply === "function" && /^[\w-]+$/.test(String(s.id || ""))) : [];
+
+/* 7. Impact estimates are in range and sourced. */
+const metric = spec.metric;
+const estimated = flags.filter((f) => f.impact !== undefined);
+const usesImpact = metric !== undefined || estimated.length > 0;
+if (usesImpact) {
+  const okMetric = metric && typeof metric === "object";
+  if (!okMetric) errors.impact.push("switches carry impact estimates, but the spec has no metric: { name, baseline, unit, weekly }");
+  else {
+    if (!String(metric.name || "").trim()) errors.impact.push("the metric has no name");
+    if (!(typeof metric.baseline === "number" && metric.baseline > 0 && metric.baseline < 1)) errors.impact.push(`the metric's baseline is ${metric.baseline}. It is a share between 0 and 1: 33.4% is 0.334`);
+    if (!(typeof metric.weekly === "number" && metric.weekly > 0)) errors.impact.push("the metric has no weekly count, so the length of a test cannot be worked out");
+    if (!String(metric.unit || "").trim()) warnings.push("the metric has no unit. Say who the baseline counts, such as \"returning customers\".");
+    if (!estimated.length) warnings.push("the spec has a metric, but no switch carries an impact estimate");
+  }
+  for (const f of estimated) {
+    const im = f.impact;
+    if (!im || typeof im !== "object") {
+      errors.impact.push(`${f.id}: impact must be { low, high, evidence }`);
+      continue;
+    }
+    const { low, high } = im;
+    if (![low, high].every((x) => typeof x === "number" && Number.isFinite(x))) errors.impact.push(`${f.id}: low and high must be numbers. They are shares: 2 points is 0.02`);
+    else {
+      if (low > high) errors.impact.push(`${f.id}: low (${low}) is above high (${high})`);
+      if (low < -1 || low > 1 || high < -1 || high > 1) errors.impact.push(`${f.id}: low and high are shares between -1 and 1. Write 2 points as 0.02`);
+      else if (okMetric && metric.baseline > 0 && metric.baseline < 1 && (metric.baseline + low < 0 || metric.baseline + high > 1)) errors.impact.push(`${f.id}: the estimate takes ${metric.name || "the metric"} below 0% or above 100%`);
+      else if (Math.max(Math.abs(low), Math.abs(high)) > 0.1) warnings.push(`${f.id}: an estimate of more than 10 points is rare. Half a point is 0.005, not 0.5`);
+    }
+    if (!String(im.evidence || "").trim()) errors.impact.push(`${f.id}: impact has no evidence: one sentence on where the estimate comes from`);
+  }
+  if (okMetric && estimated.length && estimated.length < flags.length) {
+    warnings.push(`${flags.length - estimated.length} of ${flags.length} switches have no impact estimate: ${flags.filter((f) => f.impact === undefined).map((f) => f.id).join(", ")}`);
+  }
+}
+
+/* 8. Every tracked event is declared. */
+const declared = new Map();
+let usesEvents = false;
+for (const f of flags) {
+  if (f.events === undefined) continue;
+  usesEvents = true;
+  if (!Array.isArray(f.events)) {
+    errors.events.push(`${f.id}: events must be a list of { name, when, props }`);
+    continue;
+  }
+  for (const e of f.events) {
+    const name = String(e?.name || "");
+    if (!SNAKE.test(name)) errors.events.push(`${f.id}: event "${name}" is not a snake_case name`);
+    if (!String(e?.when || "").trim()) errors.events.push(`${f.id}: event ${name} does not say when it fires`);
+    if (e?.props !== undefined && !Array.isArray(e.props)) errors.events.push(`${f.id}: the props of ${name} must be a list`);
+    for (const p of Array.isArray(e?.props) ? e.props : []) if (!SNAKE.test(String(p))) errors.events.push(`${f.id}: property "${p}" of ${name} is not snake_case`);
+    if (name) declared.set(name, [...(declared.get(name) || []), f.id]);
+  }
+}
+for (const [name, by] of declared) if (by.length > 1) warnings.push(`event ${name} is declared by ${by.join(" and ")}. The live log credits ${by[0]}.`);
+const carried = new Map();
+for (const s of [null, ...edgeStates]) {
+  for (const set of presetSets) {
+    for (const d of drawAll(set.on, s)) {
+      for (const m of String(d.html || "").matchAll(/data-event="([^"]*)"/g)) {
+        if (!carried.has(m[1])) carried.set(m[1], `${d.where}, with ${set.label}${s ? ` in state "${s.id}"` : ""}`);
+      }
+    }
+  }
+}
+if (carried.size) usesEvents = true;
+for (const [name, where] of carried) if (!declared.has(name)) errors.events.push(`${where} carries data-event="${name}", which no switch declares in its events`);
+
+/* 9. Every test task ends on the journey. */
+const usesTasks = spec.tasks !== undefined;
+if (usesTasks) {
+  const tasks = spec.tasks;
+  const first = spec.start || names[0];
+  if (!Array.isArray(tasks) || !tasks.length) errors.tasks.push("tasks must be a list of { id, ask, done: { screen } }");
+  else {
+    const seen = new Set();
+    tasks.forEach((t, i) => {
+      const at = `task ${t?.id || i + 1}`;
+      if (!t || typeof t !== "object") return errors.tasks.push(`task ${i + 1} is not an object`);
+      if (!String(t.id || "").trim()) errors.tasks.push(`task ${i + 1} has no id`);
+      else if (seen.has(String(t.id))) errors.tasks.push(`two tasks share the id ${t.id}`);
+      seen.add(String(t.id));
+      if (!String(t.ask || "").trim()) errors.tasks.push(`${at} has no ask: the words read to the person`);
+      const target = t.done?.screen;
+      if (!target) errors.tasks.push(`${at} has no done.screen`);
+      else if (!screens[target]) errors.tasks.push(`${at} ends on screen "${target}", which does not exist`);
+      else if (!journey.includes(target)) errors.tasks.push(`${at} ends on "${target}", which is not on the journey, so no preset is sure to reach it`);
+      else if (target === first && !t.done.sheet) errors.tasks.push(`${at} ends on "${target}", where every task starts, so it is over before it begins`);
+      if (t.done?.sheet !== undefined) {
+        if (!spec.sheets?.[t.done.sheet]) errors.tasks.push(`${at} waits for sheet "${t.done.sheet}", which does not exist`);
+        else if (screens[target] && !presetSets.some((set) => new RegExp(`data-sheet-open="${t.done.sheet}"`).test(render(target, set.on)))) {
+          warnings.push(`${at}: no preset draws a control on "${target}" that opens ${t.done.sheet}`);
+        }
+      }
+    });
+  }
+}
+
+/* 10. Every edge state draws every screen. */
+const usesStates = spec.states !== undefined;
+if (usesStates) {
+  if (!Array.isArray(spec.states) || !spec.states.length) errors.states.push("states must be a list of { id, label, apply(data) }");
+  else {
+    const seen = new Set();
+    for (const s of spec.states) {
+      const id = String(s?.id || "");
+      if (!/^[\w-]+$/.test(id)) {
+        errors.states.push(`state "${id}": an id is letters, digits, - and _ only, because it goes in the address`);
+        continue;
+      }
+      if (seen.has(id)) errors.states.push(`two states share the id ${id}`);
+      seen.add(id);
+      if (!String(s.label || "").trim()) errors.states.push(`state "${id}" has no label`);
+      if (typeof s.apply !== "function") {
+        errors.states.push(`state "${id}": apply is not a function`);
+        continue;
+      }
+      try {
+        stateData(s);
+      } catch (err) {
+        errors.states.push(`state "${id}": apply throws: ${err.message}`);
+        continue;
+      }
+      for (const set of presetSets) for (const d of drawAll(set.on, s)) if (d.error) errors.states.push(`state "${id}", ${set.label}: ${d.where} throws: ${d.error}`);
+      const usual = names.map((n) => render(n, setOf("all")));
+      if (names.every((n, i) => render(n, setOf("all"), stateData(s)) === usual[i]) && names.every((n, i) => render(n, setOf([]), stateData(s)) === render(n, setOf([])))) {
+        warnings.push(`state "${id}" draws every screen exactly as the usual data does`);
+      }
+    }
+  }
+}
+errors.states = [...new Set(errors.states)];
+
 const CHECKS = [
   ["points", "Every PRD point has a switch"],
   ["changes", "Every switch changes at least one screen"],
@@ -293,7 +473,18 @@ const CHECKS = [
   ["taps", "No dead taps"],
   ["journey", "Any preset can finish the journey"],
   ["label", "Made-up data is labelled"],
+  ["impact", "Impact estimates are in range and sourced"],
+  ["events", "Every tracked event is declared"],
+  ["tasks", "Every test task ends on the journey"],
+  ["states", "Every edge state draws every screen"],
 ];
+// The last four check optional parts of a spec. A spec without the part skips the check.
+const unused = {
+  impact: !usesImpact && "the spec has no metric and no impact estimates",
+  events: !usesEvents && "no switch declares events and no screen carries data-event",
+  tasks: !usesTasks && "the spec has no tasks",
+  states: !usesStates && "the spec has no edge states",
+};
 const report = {
   screens: names.length,
   switches: ids.length,
@@ -303,6 +494,7 @@ const report = {
     pass: !errors[id].length,
     // Without --prd the IDs were checked against each other only, not against a PRD.
     partial: id === "points" && !comparedWithPrd,
+    skipped: Boolean(unused[id]),
     errors: errors[id],
   })),
   warnings,
@@ -314,7 +506,8 @@ if (asJson) {
 } else {
   console.log(`${report.screens} screens, ${report.switches} switches`);
   for (const c of report.checks) {
-    console.log(`  ${!c.pass ? "FAIL" : c.partial ? "PART" : "PASS"}  ${c.name}${c.partial && c.pass ? " (no --prd given: IDs not compared with a PRD)" : ""}`);
+    const note = c.skipped ? ` (${unused[c.id]})` : c.partial && c.pass ? " (no --prd given: IDs not compared with a PRD)" : "";
+    console.log(`  ${!c.pass ? "FAIL" : c.skipped ? "SKIP" : c.partial ? "PART" : "PASS"}  ${c.name}${note}`);
     for (const e of c.errors) console.log(`        ${e}`);
   }
   console.log("  ----  All switches off is the product today (yours to judge)");
@@ -323,6 +516,8 @@ if (asJson) {
     for (const w of warnings) console.log(`  - ${w}`);
   }
   const partial = report.checks.filter((c) => c.pass && c.partial).length;
-  console.log(`${report.checks.length - failed.length - partial} of ${report.checks.length} scripted checks passed${partial ? `, ${partial} only in part` : ""}`);
+  const skipped = report.checks.filter((c) => c.pass && c.skipped).length;
+  const extra = [partial && `${partial} only in part`, skipped && `${skipped} not used by this spec`].filter(Boolean).join(", ");
+  console.log(`${report.checks.length - failed.length - partial - skipped} of ${report.checks.length} scripted checks passed${extra ? `, ${extra}` : ""}`);
 }
 process.exit(failed.length ? 1 : 0);

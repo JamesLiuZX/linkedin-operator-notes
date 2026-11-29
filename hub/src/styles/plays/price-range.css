@@ -1,1 +1,67 @@
 /* hub/src/styles/plays/price-range.css: styles only the price-range tool needs. Scope every rule under [data-play-tool="price-range"]. */
+
+/* The key above the chart: which line is which. */
+[data-play-tool="price-range"] .pr-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+[data-play-tool="price-range"] .pr-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+[data-play-tool="price-range"] .pr-key svg {
+  display: inline-block;
+  width: 28px;
+  height: 8px;
+  overflow: visible;
+}
+
+/* "to" between the two ends of the range, quieter than the prices. */
+[data-play-tool="price-range"] .pstat b i {
+  font-family: var(--font-sans);
+  font-size: 0.55em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+[data-play-tool="price-range"] .pr-segs {
+  display: grid;
+  gap: 0.5rem;
+}
+
+[data-play-tool="price-range"] .pr-segs h4 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* On a phone the chart is drawn at half size, so its text is set larger to stay readable. */
+@media (max-width: 560px) {
+  [data-play-tool="price-range"] .pc-tick,
+  [data-play-tool="price-range"] .pc-label {
+    font-size: 17px;
+  }
+
+  [data-play-tool="price-range"] .pc-mark-l,
+  [data-play-tool="price-range"] .pc-vline-l {
+    font-size: 16px;
+  }
+
+  [data-play-tool="price-range"] .pr-key svg {
+    width: 22px;
+  }
+}

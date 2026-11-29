@@ -3,6 +3,11 @@
 // Tangelo is a fictional grocery delivery app. Every name, price and number
 // here is made up. The six switches match the six points of the PRD in
 // ../../../decision-prd/examples/tangelo/prd.json, ID for ID.
+//
+// The impact estimates are judgements for the review, read from the PRD's
+// evidence (the interview counts and the teardown). The PRD itself sizes no
+// lift. The metric's baseline and weekly count come from the control group in
+// ../../../experiment-readout/examples/tangelo/input/results.json.
 
 /* ---------- data (illustrative) ---------- */
 
@@ -32,11 +37,16 @@ const SLOTS = [
 ];
 
 const SWAP = {
+  milk: { name: "Semi-skimmed milk 2L", diff: 0 },
   oat: { name: "Oat milk barista 1L", diff: 0.3 },
   sourdough: { name: "Seeded loaf 800g", diff: 0 },
 };
 
 const RULES = { similar: "Similar item", named: "A named swap", none: "Do not swap" };
+
+// Counts read as English: "1 item is", "2 items are".
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+const listed = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
 function basket() {
   return [
@@ -53,11 +63,13 @@ function basket() {
 
 const REST = { n: 13, total: 28.35 }; // the part of the shop below the fold, unchanged from last week
 const kept = (d) => d.items.filter((i) => !i.removed);
-const count = (d) => REST.n + kept(d).reduce((n, i) => n + i.qty, 0);
-const subtotal = (d) => REST.total + kept(d).reduce((n, i) => n + (i.price + (i.swapped ? SWAP[i.id].diff : 0)) * i.qty, 0);
-const rises = (d) => d.items.filter((i) => i.price > i.was);
-const riseTotal = (d) => rises(d).reduce((n, i) => n + (i.price - i.was) * i.qty, 0);
+const count = (d) => d.rest.n + kept(d).reduce((n, i) => n + i.qty, 0);
+const swapDiff = (i) => (i.swapped && SWAP[i.id] ? SWAP[i.id].diff : 0);
+const subtotal = (d) => d.rest.total + kept(d).reduce((n, i) => n + (i.price + swapDiff(i)) * i.qty, 0);
 const missing = (d) => d.items.filter((i) => i.oos && !i.swapped && !i.removed);
+// A price rise counts only for an item that will arrive.
+const rises = (d) => kept(d).filter((i) => i.price > i.was && !missing(d).includes(i));
+const riseTotal = (d) => rises(d).reduce((n, i) => n + (i.price - i.was) * i.qty, 0);
 
 /* ---------- screens ---------- */
 
@@ -84,10 +96,12 @@ function slotStrip(ctx) {
       ${ctx.pin("3.1")}
       <div class="p-card-row"><h3 style="font-size:13px">Next delivery slots</h3><small style="font-size:11px;color:var(--a-muted)">Held for 20 min once you start</small></div>
       <div class="p-slots">
-        ${SLOTS.map((s) => `<button class="p-slot${d.slot === s.id ? " on" : ""}" data-act="slot" data-k="${s.id}"><b>${s.day}</b>${s.time}</button>`).join("")}
+        ${SLOTS.map((s) => `<button class="p-slot${d.slot === s.id ? " on" : ""}" data-act="slot" data-k="${s.id}" data-event="slot_held"><b>${s.day}</b>${s.time}</button>`).join("")}
       </div>
     </div>`;
 }
+
+const hasShop = (d) => d.orders.length > 0 && count(d) > 0;
 
 function home(ctx) {
   const d = ctx.data;
@@ -100,19 +114,21 @@ function home(ctx) {
     ${ctx.on("3.1") ? slotStrip(ctx) : ""}
 
     ${
-      ctx.on("1.1")
+      ctx.on("1.1") && hasShop(d)
         ? `<div class="p-card brand has-pin" ${ctx.flag("1.1")}>
         ${ctx.pin("1.1")}
         <div class="p-card-row">
-          <div><h3>Your usual shop</h3><p>${count(d)} items, about $${Math.round(subtotal(d) + DELIVERY)}. Last ordered Sunday.</p></div>
-          <button class="p-btn light" data-act="reorder" data-cta="reorder">Reorder</button>
+          <div><h3>Your usual shop</h3><p>${many(count(d), "item", "items")}, about $${Math.round(subtotal(d) + DELIVERY)}. Last ordered Sunday.</p></div>
+          <button class="p-btn light" data-act="reorder" data-cta="reorder" data-event="reorder_card_tapped">Reorder</button>
         </div>
       </div>`
-        : ""
+        : ctx.on("1.1")
+          ? `<div class="p-card has-pin" ${ctx.flag("1.1")}>${ctx.pin("1.1")}<h3>Your usual shop</h3><p>It appears here after your first order, ready to repeat in one tap.</p></div>`
+          : ""
     }
 
     ${
-      ctx.on("1.2")
+      ctx.on("1.2") && d.orders.length
         ? `<div class="has-pin" ${ctx.flag("1.2")}>
         <div class="p-h"><span>Running low?${ctx.pin("1.2").replace('class="pin"', 'class="pin inline"')}</span><small>From how often you buy</small></div>
         <div class="p-strip">
@@ -122,7 +138,7 @@ function home(ctx) {
             ["coffee", "Ground coffee", "Every 3 weeks"],
           ]
             .map(
-              ([k, n, r]) => `<div class="p-mini">${thumb(k)}<button class="p-add" data-act="add" data-k="${n}" aria-label="Add ${n}">+</button><b>${n}</b><small>${r}</small></div>`
+              ([k, n, r]) => `<div class="p-mini">${thumb(k)}<button class="p-add" data-act="add" data-k="${n}" data-event="running_low_added" aria-label="Add ${n}">+</button><b>${n}</b><small>${r}</small></div>`
             )
             .join("")}
         </div>
@@ -150,24 +166,25 @@ function home(ctx) {
   ${tabbar("home")}`;
 }
 
-function orders() {
+function orders(ctx) {
+  const list = ctx.data.orders;
   return `
   <div class="p-scroll">
     <div class="p-top"><span class="p-addr"><b>Orders</b></span><span class="p-avatar">M</span></div>
     <h1 class="p-h1">Past orders</h1>
-    ${[
-      ["Sunday 15 Nov", "23 items", "$59.80"],
-      ["Sunday 8 Nov", "26 items", "$64.10"],
-      ["Sunday 1 Nov", "21 items", "$55.90"],
-    ]
-      .map(
-        ([day, n, t], i) => `
+    ${
+      list.length
+        ? list
+            .map(
+              ([day, n, t], i) => `
       <div class="p-card">
-        <div class="p-card-row"><div><h3 style="font-size:14px">${day}</h3><p>${n} · ${t}</p></div>
+        <div class="p-card-row"><div><h3 style="font-size:14px">${day}</h3><p>${many(n, "item", "items")} · ${t}</p></div>
         <button class="p-btn sm ghost" ${i === 0 ? 'data-act="reorder"' : 'data-toast-text="Opens that order as an editable basket."'}>Reorder</button></div>
       </div>`
-      )
-      .join("")}
+            )
+            .join("")
+        : `<div class="p-card"><h3 style="font-size:14px">No orders yet</h3><p>Your first order will show here, ready to repeat.</p><button class="p-btn sm" style="margin-top:10px" data-go="home">Start shopping</button></div>`
+    }
     <p class="p-fine">Today this is the only way to repeat a shop: Orders, the order, Reorder.</p>
   </div>
   ${tabbar("orders")}`;
@@ -177,11 +194,13 @@ function basketScreen(ctx) {
   const d = ctx.data;
   const gone = missing(d);
   const slot = SLOTS.find((s) => s.id === d.slot);
+  // When the stock service does not answer, the basket cannot say what is missing.
+  const checked = ctx.on("2.1") && !d.stockError;
   const row = (i) => {
-    const swapped = i.oos && i.swapped;
+    const swapped = i.oos && i.swapped && SWAP[i.id];
     const name = swapped ? SWAP[i.id].name : i.name;
-    const price = swapped ? i.price + SWAP[i.id].diff : i.price;
-    const struck = i.oos && !i.swapped && ctx.on("2.1");
+    const price = i.price + swapDiff(i);
+    const struck = i.oos && !i.swapped && checked;
     return `
     <div class="p-row${struck ? " oos" : ""}">
       ${thumb(i.icon)}
@@ -192,15 +211,16 @@ function basketScreen(ctx) {
             ? "<small>Out of stock today</small>"
             : `<span class="p-step"><button data-act="qty" data-k="${i.id}:-1" aria-label="One fewer">−</button><span>${i.qty}</span><button data-act="qty" data-k="${i.id}:1" aria-label="One more">+</button></span>`
         }
-        ${ctx.on("2.2") && !struck ? `<br><button class="p-rule" data-sheet-open="rule" data-k="${i.id}" ${ctx.flag("2.2")}>If out: ${RULES[i.rule].toLowerCase()} ▾</button>` : ""}
+        ${ctx.on("2.2") && !struck ? `<br><button class="p-rule" data-sheet-open="rule" data-k="${i.id}" data-event="swap_rule_opened" ${ctx.flag("2.2")}>If out: ${RULES[i.rule].toLowerCase()} ▾</button>` : ""}
       </div>
       <span class="p-price">${struck ? "" : money(price * i.qty)}${ctx.on("3.2") && i.price > i.was && !struck ? `<small style="color:var(--a-warn)">was ${money(i.was * i.qty)}</small>` : ""}</span>
     </div>`;
   };
+  const up = rises(d);
 
   return `
   <div class="p-scroll">
-    <div class="p-top"><button class="p-back" data-back aria-label="Back">${BACK}</button><span class="p-addr">${count(d)} items</span></div>
+    <div class="p-top"><button class="p-back" data-back aria-label="Back">${BACK}</button><span class="p-addr">${many(count(d), "item", "items")}</span></div>
     <h1 class="p-h1">Your basket</h1>
 
     ${
@@ -210,29 +230,39 @@ function basketScreen(ctx) {
     }
 
     ${
-      ctx.on("2.1") && gone.length
-        ? `<div class="p-note has-pin" ${ctx.flag("2.1")}>
+      ctx.on("2.1") && d.stockError
+        ? `<div class="p-note bad has-pin" ${ctx.flag("2.1")}>${ctx.pin("2.1")}<b>Stock could not be checked just now</b>Nothing has been taken out of your basket. It is checked again when you place the order.</div>`
+        : checked && gone.length
+          ? `<div class="p-note has-pin" ${ctx.flag("2.1")}>
         ${ctx.pin("2.1")}
-        <b>${gone.length} ${gone.length === 1 ? "item is" : "items are"} out of stock today</b>Pick a swap now, so nothing is missing at the door.
+        <b>${many(gone.length, "item is", "items are")} out of stock today</b>Pick a swap now, so nothing is missing at the door.
         ${gone
-          .map(
-            (i) => `<div class="p-swap"><div>${i.name}<small>Swap for ${SWAP[i.id].name}${SWAP[i.id].diff ? `, ${money(SWAP[i.id].diff)} more` : ", same price"}</small></div>
-            <div><button class="p-btn sm" data-act="swap" data-k="${i.id}">Swap</button><button class="p-btn sm ghost" data-act="remove" data-k="${i.id}">Remove</button></div></div>`
+          .map((i) =>
+            SWAP[i.id]
+              ? `<div class="p-swap"><div>${i.name}<small>Swap for ${SWAP[i.id].name}${SWAP[i.id].diff ? `, ${money(SWAP[i.id].diff)} more` : ", same price"}</small></div>
+            <div><button class="p-btn sm" data-act="swap" data-k="${i.id}" data-event="swap_accepted">Swap</button><button class="p-btn sm ghost" data-act="remove" data-k="${i.id}" data-event="missing_item_removed">Remove</button></div></div>`
+              : `<div class="p-swap"><div>${i.name}<small>No similar item in stock today</small></div>
+            <div><button class="p-btn sm ghost" data-act="remove" data-k="${i.id}" data-event="missing_item_removed">Remove</button></div></div>`
           )
           .join("")}
       </div>`
-        : ""
+          : ""
     }
 
     <div class="p-list${ctx.on("2.2") ? " has-pin" : ""}">
       ${ctx.on("2.2") ? ctx.pin("2.2") : ""}
-      ${d.items.filter((i) => !i.removed).map(row).join("")}
-      <div class="p-row"><span class="p-thumb" style="--tint:#f1f2ee"></span><div><b>${REST.n} more items</b><small>Same as last week</small></div><span class="p-price">${money(REST.total)}</span></div>
+      ${kept(d).map(row).join("")}
+      ${
+        d.rest.n
+          ? `<div class="p-row"><span class="p-thumb" style="--tint:#f1f2ee"></span><div><b>${many(d.rest.n, "more item", "more items")}</b><small>Same as last week</small></div><span class="p-price">${money(d.rest.total)}</span></div>`
+          : ""
+      }
+      ${count(d) ? "" : `<div class="p-row"><span class="p-thumb" style="--tint:#f1f2ee"></span><div><b>Your basket is empty</b><small>Add something from Home to start an order</small></div><span class="p-price"></span></div>`}
     </div>
 
     ${
-      ctx.on("3.2") && rises(d).length
-        ? `<div class="p-note has-pin" ${ctx.flag("3.2")}>${ctx.pin("3.2")}<b>${rises(d).length} items cost more than last week</b>That adds ${money(riseTotal(d))} to this shop. The old prices are shown beside each one.</div>`
+      ctx.on("3.2") && up.length
+        ? `<div class="p-note has-pin" ${ctx.flag("3.2")}>${ctx.pin("3.2")}<b>${many(up.length, "item costs", "items cost")} more than last week</b>That adds ${money(riseTotal(d))} to this shop. ${up.length === 1 ? "The old price is shown beside it." : "The old prices are shown beside each one."}</div>`
         : ""
     }
 
@@ -242,28 +272,42 @@ function basketScreen(ctx) {
       <div class="p-kv total"><span>Total</span><span>${money(subtotal(d) + DELIVERY)}</span></div>
     </div>
   </div>
-  <div class="p-bar"><button class="p-btn wide" data-go="checkout" data-cta="checkout">Go to checkout · ${money(subtotal(d) + DELIVERY)}</button></div>`;
+  <div class="p-bar">${
+    count(d)
+      ? `<button class="p-btn wide" data-go="checkout" data-cta="checkout">Go to checkout · ${money(subtotal(d) + DELIVERY)}</button>`
+      : `<button class="p-btn wide" data-toast-text="Add something to your basket first." style="opacity:.45">Go to checkout</button>`
+  }</div>`;
 }
 
 function checkout(ctx) {
   const d = ctx.data;
   const slot = SLOTS.find((s) => s.id === d.slot);
   const gone = missing(d);
-  const blocked = gone.length > 0 && !ctx.on("2.1");
+  // Without 2.1, or when its check failed, stock is checked here, at the last step.
+  const blocked = gone.length > 0 && (!ctx.on("2.1") || d.stockError);
+  const empty = count(d) === 0;
+  const up = rises(d);
+  const place = empty
+    ? 'data-toast-text="Your basket is empty." style="opacity:.45"'
+    : blocked
+      ? `data-toast-text="Remove the unavailable ${gone.length === 1 ? "item" : "items"} first." style="opacity:.45"`
+      : `data-go="done"${ctx.on("3.2") && up.length ? ' data-event="order_placed_after_price_rise"' : ""}`;
   return `
   <div class="p-scroll">
     <div class="p-top"><button class="p-back" data-back aria-label="Back">${BACK}</button><span class="p-addr">Step 2 of 2</span></div>
     <h1 class="p-h1">Checkout</h1>
 
+    ${empty ? `<div class="p-note"><b>Your basket is empty</b>Add something before you check out.</div>` : ""}
+
     ${
       blocked
-        ? `<div class="p-note bad"><b>${gone.length} items are no longer available</b>${gone.map((i) => i.name).join(" and ")} went out of stock while you were shopping.<br><button class="p-btn sm ghost" style="margin-top:8px" data-act="dropMissing">Remove them and carry on</button></div>`
+        ? `<div class="p-note bad"><b>${many(gone.length, "item is", "items are")} no longer available</b>${listed(gone.map((i) => i.name))} went out of stock while you were shopping.<br><button class="p-btn sm ghost" style="margin-top:8px" data-act="dropMissing">${gone.length === 1 ? "Remove it and carry on" : "Remove them and carry on"}</button></div>`
         : ""
     }
 
     ${
       ctx.on("3.1") && slot
-        ? `<div class="p-card has-pin" ${ctx.flag("3.1")}>${ctx.pin("3.1")}<div class="p-card-row"><div><h3 style="font-size:14px">${slot.day}, ${slot.time}</h3><p>Your held slot. Nothing to choose here.</p></div><button class="p-btn sm ghost" data-toast-text="Opens the full slot list.">Change</button></div></div>`
+        ? `<div class="p-card has-pin" ${ctx.flag("3.1")}>${ctx.pin("3.1")}<div class="p-card-row"><div><h3 style="font-size:14px">${slot.day}, ${slot.time}</h3><p>Your held slot. Nothing to choose here.</p></div><button class="p-btn sm ghost" data-toast-text="Opens the full slot list." data-event="held_slot_changed">Change</button></div></div>`
         : `<div class="p-h"><span>Choose a delivery slot</span></div>
         <div class="p-slots">
           <button class="p-slot full" data-toast-text="That slot filled while you were shopping."><b>Today</b>6 to 7pm · full</button>
@@ -275,12 +319,12 @@ function checkout(ctx) {
 
     <div style="margin-top:14px">
       <div class="p-kv"><span>Items</span><span>${money(subtotal(d))}</span></div>
-      ${ctx.on("3.2") && rises(d).length ? `<div class="p-kv up has-pin" ${ctx.flag("3.2")}><span>Price changes since last week</span><span>+${money(riseTotal(d))}</span></div>` : ""}
+      ${ctx.on("3.2") && up.length ? `<div class="p-kv up has-pin" ${ctx.flag("3.2")}><span>Price changes since last week</span><span>+${money(riseTotal(d))}</span></div>` : ""}
       <div class="p-kv"><span>Delivery</span><span>${money(DELIVERY)}</span></div>
       <div class="p-kv total"><span>Total</span><span>${money(subtotal(d) + DELIVERY)}</span></div>
     </div>
   </div>
-  <div class="p-bar"><button class="p-btn wide" ${blocked ? 'data-toast-text="Remove the unavailable items first." style="opacity:.45"' : 'data-go="done"'}>Place order</button></div>`;
+  <div class="p-bar"><button class="p-btn wide" ${place}>Place order</button></div>`;
 }
 
 function done(ctx) {
