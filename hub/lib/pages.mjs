@@ -46,6 +46,8 @@ function home(ctx) {
     ["Set a price", "price-range", "play"],
     ["Turn interviews into findings", "interview-synthesis", "wf"],
     ["Write a strategy that makes choices", "strategy-page", "play"],
+    ["Choose the metrics under your north star", "metric-tree", "play"],
+    ["Get an AI feature through risk review", "ai-risk-tier", "play"],
   ].filter(([, slug, kind]) => (kind === "play" ? playOf(slug) : ctx.workflow(slug)));
 
   const body = `

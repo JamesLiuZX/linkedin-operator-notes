@@ -986,9 +986,10 @@
   letter-spacing: -0.025em;
 }
 
+/* Twelve jobs: four, three, two or one to a row, never a ragged last row. */
 .jobs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: 0.6rem;
 }
 
