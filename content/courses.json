@@ -242,6 +242,26 @@
       "price": "Free",
       "url": "https://youtu.be/2-DmxENygRc",
       "why": "One hour on CORS, error disclosure, information leaks, secure cookies, path traversal and rate limiting, the control that slows an attack agent sending thousands of requests a minute. Not new (posted 19 Sep 2024)."
+    },
+    {
+      "added": "2026-11-30",
+      "digest": "2026-11-30-the-limit-lives-outside-the-agent",
+      "title": "AIGP - Complete Course | Lead Responsible AI Governance",
+      "provider": "Cyvitrix Learning on Udemy",
+      "platform": "Udemy",
+      "price": "Paid",
+      "url": "https://www.udemy.com/course/ai-governance-and-compliance/",
+      "why": "A course for the AIGP, the IAPP's AI governance certification: 23 hours over 133 lectures, rated 4.4 from 26 ratings and updated in October 2026. Its lectures on human oversight by design and RACI accountability are about who signs off before an AI system acts. Few ratings so far, and no lecture on agents."
+    },
+    {
+      "added": "2026-11-30",
+      "digest": "2026-11-30-the-limit-lives-outside-the-agent",
+      "title": "Agentic AI using LangGraph: Build AI Agents & Automate Workflows",
+      "provider": "freeCodeCamp.org",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://www.youtube.com/watch?v=Zy7EXDONlTY",
+      "why": "24 hours on single and multi-agent systems with LangChain and LangGraph, including human-in-the-loop, the pattern that pauses an agent until a person approves its next step, plus RAG, streaming and deployment. Not new (posted 30 Jul 2026), but it teaches the approval step Kenya's ODPC and Australia's ACCC ask for."
     }
   ]
 }
