@@ -10,7 +10,7 @@ Each entry: slug, part, the job it does, the tool, where the method comes from.
 
 - [x] strategy-page (know): write a strategy that makes choices. Rumelt's kernel, Biddle's DHM. 2026-11-29
 - [x] metric-tree (know): build the tree under the north star. Amplitude's North Star playbook. 2026-11-29
-- [x] interview-questions (know): ask questions that get the truth. The Mom Test, the switch interview. 2026-11-29
+- [x] interview-questions (know): ask interview questions about what really happened. The Mom Test, the switch interview. 2026-11-29
 - [x] aha-moment (grow): find the action that predicts retention. Activation, as Reforge and Lenny Rachitsky describe it. 2026-11-29
 - [x] retention-curve (grow): find out if retention flattens. Cohort curves and their shapes. 2026-11-29
 - [x] growth-loop (grow): model the loop before building it. Reforge's growth loops essay. 2026-11-29

@@ -280,9 +280,8 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
     w = shown;
     xTicks = Math.min(xTicks, Math.max(3, Math.floor((w - 70) / 52)));
   }
-  // A chart drawn at its real width on a phone keeps its axis title above the
-  // plot, so the title and a marker's label never sit on the same line.
-  const pad = { l: 52, r: 18, t: tight && yLabel ? 34 : 16, b: 40 };
+  // The axis title sits above the plot, so it never shares a line with a marker's label.
+  const pad = { l: 52, r: 18, t: yLabel ? 34 : 16, b: 40 };
   const all = series.flatMap((s) => s.points);
   const xs = all.map((p) => p[0]);
   const ys = all.map((p) => p[1]).concat(bands.flatMap((b) => [b.y0, b.y1]));
@@ -297,6 +296,44 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
   const yt = ticks(y0, y1, yTicks);
   const xt = ticks(x0, x1, xTicks).filter((v) => v >= x0 && v <= x1);
   const path = (pts) => pts.filter((p) => Number.isFinite(p[1])).map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  // A mark's label goes above and to the right of its point, or wherever, of
+  // eight places around it, it stays inside the plot and clears the dots and
+  // the labels already placed (else wherever it overlaps least). Widths are
+  // estimated from the characters, at the size plays.css sets.
+  const fs = tight ? 12.5 : 11;
+  const wide = (text) => String(text).length * fs * 0.58 + 4;
+  const taken = [
+    ...vlines.filter((v) => v.label).map((v) => ({ l: X(v.x) + 5, r: X(v.x) + 5 + wide(v.label), t: pad.t + 11 - fs, b: pad.t + 14 })),
+    ...marks.map((m) => ({ l: X(m.x) - 6, r: X(m.x) + 6, t: Y(m.y) - 6, b: Y(m.y) + 6 })),
+  ];
+  const markLabel = (m) => {
+    const px = X(m.x);
+    const py = Y(m.y);
+    const lw = wide(m.label);
+    const up = fs + 4;
+    const tries = [
+      [px + 9, py - 9, "start"], [px - 9, py - 9, "end"], [px, py - 12, "middle"],
+      [px + 9, py - 9 - up, "start"], [px - 9, py - 9 - up, "end"],
+      [px + 9, py + 9 + fs, "start"], [px - 9, py + 9 + fs, "end"], [px, py + 14 + fs, "middle"],
+    ];
+    const box = ([x, y, a]) => {
+      const l = a === "end" ? x - lw : a === "middle" ? x - lw / 2 : x;
+      return { l, r: l + lw, t: y - fs, b: y + 3 };
+    };
+    const clash = (b) =>
+      // Inside the plot, clear of the tick labels to its left and below it.
+      (b.l < pad.l || b.r > w || b.t < pad.t - 4 || b.b > h - pad.b ? 1e9 : 0) +
+      taken.reduce((sum, o) => sum + Math.max(0, Math.min(b.r, o.r) - Math.max(b.l, o.l)) * Math.max(0, Math.min(b.b, o.b) - Math.max(b.t, o.t)), 0);
+    let at = tries[0];
+    let worst = Infinity;
+    for (const t of tries) {
+      const c = clash(box(t));
+      if (c < worst) [at, worst] = [t, c];
+      if (!c) break;
+    }
+    taken.push(box(at));
+    return `<text class="pc-mark-l t-${m.tone || "ink"}" x="${at[0].toFixed(1)}" y="${at[1].toFixed(1)}"${at[2] === "start" ? "" : ` text-anchor="${at[2]}"`}>${esc(m.label)}</text>`;
+  };
   return `<svg class="pc${tight ? " is-tight" : ""}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title || yLabel)}" preserveAspectRatio="xMidYMid meet">
     ${bands.map((b) => `<rect class="pc-band t-${b.tone || "muted"}" x="${pad.l}" y="${Y(b.y1).toFixed(1)}" width="${w - pad.l - pad.r}" height="${Math.max(1, Y(b.y0) - Y(b.y1)).toFixed(1)}"/>${b.label ? `<text class="pc-band-l t-${b.tone || "muted"}" x="${w - pad.r - 6}" y="${(Y(b.y1) + 13).toFixed(1)}" text-anchor="end">${esc(b.label)}</text>` : ""}`).join("")}
     ${yt.map((v) => `<line class="pc-grid" x1="${pad.l}" x2="${w - pad.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="pc-tick" x="${pad.l - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${esc(yFmt(v))}</text>`).join("")}
@@ -310,9 +347,9 @@ export function lineChart({ series = [], bands = [], vlines = [], marks = [], xL
       ${s.label ? (() => { const last = s.points.filter((p) => Number.isFinite(p[1])).at(-1); return last ? `<text class="pc-series-l t-${s.tone || "c"}" x="${(X(last[0]) - 4).toFixed(1)}" y="${(Y(last[1]) - 8).toFixed(1)}" text-anchor="end">${esc(s.label)}</text>` : ""; })() : ""}`
       )
       .join("")}
-    ${marks.map((m) => `<circle class="pc-mark t-${m.tone || "ink"}" cx="${X(m.x).toFixed(1)}" cy="${Y(m.y).toFixed(1)}" r="5"/>${m.label ? `<text class="pc-mark-l t-${m.tone || "ink"}" x="${(X(m.x) + 9).toFixed(1)}" y="${(Y(m.y) - 9).toFixed(1)}">${esc(m.label)}</text>` : ""}`).join("")}
+    ${marks.map((m) => `<circle class="pc-mark t-${m.tone || "ink"}" cx="${X(m.x).toFixed(1)}" cy="${Y(m.y).toFixed(1)}" r="5"/>${m.label ? markLabel(m) : ""}`).join("")}
     ${xLabel ? `<text class="pc-label" x="${(pad.l + (w - pad.r)) / 2}" y="${h - 6}" text-anchor="middle">${esc(xLabel)}</text>` : ""}
-    ${yLabel ? `<text class="pc-label" x="12" y="${tight ? 14 : pad.t + 2}" text-anchor="start">${esc(yLabel)}</text>` : ""}
+    ${yLabel ? `<text class="pc-label" x="12" y="14" text-anchor="start">${esc(yLabel)}</text>` : ""}
   </svg>`;
 }
 

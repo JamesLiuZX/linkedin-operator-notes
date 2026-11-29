@@ -760,7 +760,7 @@ export const RULES = [
       /[$\u00a3\u20ac]\s?\d[^?]*\btoo (?:much|expensive|pricey)\b|\btoo (?:expensive|pricey)\b|\b(?:be|is|was|seem)\s+too\s+much\s*\?*$/i,
       /\b(?:would|will|could|might)\b[^?]*\b(?:a fiver|a tenner|\d+\s*(?:pounds|dollars|euros|quid|bucks|pence|cents))\b/i,
     ],
-    message: "What people say they would pay is not what they pay. Ask what the problem costs them now.",
+    message: "What people say they would pay is not what they pay. Ask what the problem cost them the last time, or what they pay now.",
   },
   {
     id: "why",
