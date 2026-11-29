@@ -81,12 +81,30 @@
 
   /* The segment table fits a phone: tighter cells, and a range may wrap onto two lines. */
   [data-play-tool="price-range"] .pr-segs .pt {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   [data-play-tool="price-range"] .pr-segs .pt th,
   [data-play-tool="price-range"] .pr-segs .pt td {
-    padding: 0.5rem 0.4rem;
+    padding: 0.45rem 0.3rem;
     white-space: normal;
   }
+
+  [data-play-tool="price-range"] .pr-segs .pt th {
+    font-size: 0.7rem;
+  }
+
+  [data-play-tool="price-range"] .pr-segs .pt th:first-child,
+  [data-play-tool="price-range"] .pr-segs .pt td:first-child {
+    padding-left: 0.55rem;
+  }
+
+  [data-play-tool="price-range"] .pr-segs .pt th:last-child,
+  [data-play-tool="price-range"] .pr-segs .pt td:last-child {
+    padding-right: 0.55rem;
+  }
+}
+
+[data-play-tool="price-range"] .pr-nw {
+  white-space: nowrap;
 }

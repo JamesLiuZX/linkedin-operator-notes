@@ -32,6 +32,42 @@ export const ICON = {
   linkedin: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM5 13H2.9V6.2H5V13ZM3.9 5.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM13.1 13H11V9.6c0-.9-.3-1.5-1.1-1.5-.6 0-1 .4-1.1.8-.1.2-.1.4-.1.6V13H6.6V6.2h2.1v.9c.3-.5.9-1.1 2-1.1 1.5 0 2.4 1 2.4 3V13Z"/></svg>',
 };
 
+/**
+ * schema.org structured data, so search engines and answer engines see who
+ * wrote a page and what it is. A page passes `schema` (one object or a list)
+ * and the shell writes it into the head.
+ */
+/** "trading and AI product manager": the author's role, to sit after "a". */
+export const authorRole = () => SITE.author.role[0].toLowerCase() + SITE.author.role.slice(1);
+
+export const person = () => ({
+  "@type": "Person",
+  name: SITE.author.name,
+  url: SITE.author.url,
+  jobTitle: SITE.author.role,
+  sameAs: [SITE.author.linkedin, `https://github.com/${SITE.repo.owner}`],
+});
+
+/** An article-shaped page: a play, a workflow, a guide or an issue. */
+export const articleLd = (ctx, { type = "Article", headline, description = "", path, image = "", published = "", modified = "" }) => ({
+  "@context": "https://schema.org",
+  "@type": type,
+  headline,
+  description,
+  url: ctx.abs(path),
+  mainEntityOfPage: ctx.abs(path),
+  inLanguage: "en",
+  isAccessibleForFree: true,
+  author: person(),
+  publisher: person(),
+  ...(image ? { image: ctx.abs(image) } : {}),
+  ...(published ? { datePublished: published } : {}),
+  dateModified: modified || published || ctx.built,
+});
+
+const ld = (schema) =>
+  [].concat(schema).map((o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll("<", "\\u003c")}</script>`).join("\n");
+
 /** The mark: a page with one highlighted line. */
 const MARK_BODY =
   '<rect width="24" height="24" rx="7" fill="#0c0c0b"/><rect x="6" y="6.300" width="9.500" height="2" rx="1" fill="#ffffff" opacity=".42"/><rect x="4.800" y="10.200" width="14.400" height="3.800" rx="1.200" fill="#d8ff3f"/><rect x="6" y="15.900" width="6.500" height="2" rx="1" fill="#ffffff" opacity=".42"/>';
@@ -39,11 +75,12 @@ export const MARK = `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true">${
 
 const FAVICON = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${MARK_BODY}</svg>`);
 
+// Skills is not in the bar: to a product manager it reads as jargon beside
+// Workflows. It stays in the footer, on each workflow page and on the home page.
 const NAV = [
   ["/playbook/", "Playbook"],
   ["/workflows/", "Workflows"],
   ["/cases/", "Cases"],
-  ["/skills/", "Skills"],
   ["/weekly/", "Weekly"],
   ["/about/", "About"],
 ];
@@ -53,7 +90,8 @@ const NAV = [
  * @param {object} p    page: { title, description, path, body, active, ogImage, type, bodyClass, head, noindex }
  */
 export function page(ctx, p) {
-  const fullTitle = p.path === "/" ? `${SITE.name}: ${SITE.tagline[0].toLowerCase()}${SITE.tagline.slice(1)}` : `${p.title} · ${SITE.name}`;
+  const homeTitle = `${SITE.name}: ${SITE.tagline[0].toLowerCase()}${SITE.tagline.slice(1)}`;
+  const fullTitle = p.path === "/" ? homeTitle : `${p.title} · ${SITE.name}`;
   const description = p.description || SITE.description;
   const canonical = ctx.abs(p.path);
   const og = ctx.abs(p.ogImage || "/hub/og/default.png");
@@ -69,7 +107,7 @@ export function page(ctx, p) {
 <link rel="canonical" href="${esc(canonical)}">
 ${p.noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:site_name" content="${esc(SITE.name)}">
-<meta property="og:title" content="${esc(p.path === "/" ? SITE.name : p.title)}">
+<meta property="og:title" content="${esc(p.path === "/" ? homeTitle : p.title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${p.type || "website"}">
 <meta property="og:url" content="${esc(canonical)}">
@@ -86,6 +124,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="preload" href="${ctx.url("/hub/fonts/bricolage-grotesque-latin-opsz-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${ctx.url(ctx.assets.css)}">
 <script>document.documentElement.className="js"</script>
+${p.schema ? ld(p.schema) : ""}
 ${p.head || ""}
 </head>
 <body class="${esc(p.bodyClass || "")}" data-base="${esc(ctx.url("/"))}"${p.wf ? ` data-wf="${esc(p.wf)}"` : ""}>
@@ -112,11 +151,13 @@ ${p.body}
     <div class="footer-grid">
       <div class="footer-about">
         <a class="brand" href="${ctx.url("/")}">${MARK}<span>${esc(SITE.name)}</span></a>
-        <p>Working AI workflows for product, research, data and strategy people. Free. Every example on this site has passed its skill's own checks.</p>
+        <p>Free plays and AI workflows for product managers. Every tool does the maths in your browser, and every example has passed its skill's own checks.</p>
       </div>
       <div>
         <h4 class="label">Handbook</h4>
         <ul>
+          <li><a href="${ctx.url("/playbook/")}">The playbook</a></li>
+          <li><a href="${ctx.url("/toolkit/")}">The free toolkit</a></li>
           <li><a href="${ctx.url("/workflows/")}">All workflows</a></li>
           <li><a href="${ctx.url("/cases/")}">The three cases</a></li>
           <li><a href="${ctx.url("/guides/start/")}">Start here</a></li>
@@ -140,12 +181,13 @@ ${p.body}
           <li><a href="${ctx.url("/feed.xml")}">RSS</a></li>
           <li><a href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="${ctx.url("/about/")}">About</a></li>
-          <li><a href="${ctx.url("/archive/")}">Earlier notes and digest</a></li>
+          <li><a href="${ctx.url("/digest/")}">The AI digest</a></li>
+          <li><a href="${ctx.url("/archive/")}">Earlier notes</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-base">
-      <span>Made by <a href="${esc(SITE.author.url)}" target="_blank" rel="noopener">${esc(SITE.author.name)}</a>. Every company, person and number in the examples is invented.</span>
+      <span>Made by <a href="${esc(SITE.author.url)}" target="_blank" rel="noopener">${esc(SITE.author.name)}</a>, a ${esc(authorRole())}. Every company, person and number in the examples is invented.</span>
       <span>Skills are MIT licensed.</span>
     </div>
     <p class="footer-word" aria-hidden="true">Show your work.</p>

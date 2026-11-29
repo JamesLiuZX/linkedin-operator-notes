@@ -25,11 +25,12 @@ const nn = (n) => String(n).padStart(2, "0");
 
 /**
  * Each play's mark: a small drawing of what its tool shows. Lines use
- * currentColor; the accent uses the play's colour.
+ * currentColor; the accent uses the play's colour. No words: the marks are
+ * also drawn at thumbnail size, where words turn into smudges.
  */
 export const GLYPH = {
   "retention-curve": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M8 64h104M8 44h104M8 24h104"/><path class="g-soft" d="M10 8C26 40 40 50 60 53s34 2 50 2"/><path class="g-c" d="M10 8C24 30 36 38 56 40s36 0 54 0"/><circle class="g-dot" cx="110" cy="40" r="3.4"/></svg>',
-  "aha-moment": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M8 64h104"/><rect class="g-soft-f" x="18" y="40" width="22" height="24" rx="3"/><rect class="g-c-f" x="46" y="12" width="22" height="52" rx="3"/><path class="g-ink" d="M82 22l8 8 16-18"/><text class="g-t" x="29" y="35" text-anchor="middle">did not</text><text class="g-t" x="57" y="8" text-anchor="middle">did it</text></svg>',
+  "aha-moment": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M8 64h104"/><rect class="g-soft-f" x="18" y="40" width="22" height="24" rx="3"/><rect class="g-c-f" x="46" y="12" width="22" height="52" rx="3"/><path class="g-ink" d="M82 22l8 8 16-18"/></svg>',
   "growth-loop": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-c" d="M60 10a26 26 0 1 1-25 33"/><path class="g-c" d="M30 38l5 6 6-5"/><circle class="g-dot" cx="60" cy="10" r="3.4"/><circle class="g-soft-f" cx="86" cy="36" r="4"/><circle class="g-soft-f" cx="60" cy="62" r="4"/><circle class="g-soft-f" cx="34" cy="36" r="4"/></svg>',
   "price-range": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M8 64h104"/><path class="g-soft" d="M10 10C40 14 54 50 110 62"/><path class="g-c" d="M10 62C50 56 70 20 110 12"/><path class="g-ink dash" d="M58 8v58"/><circle class="g-dot" cx="58" cy="37" r="3.4"/></svg>',
   "metric-tree": '<svg viewBox="0 0 120 72" aria-hidden="true"><rect class="g-c-f" x="44" y="6" width="32" height="14" rx="4"/><path class="g-ink" d="M60 20v8M24 28h72M24 28v8M60 28v8M96 28v8"/><rect class="g-soft-f" x="10" y="36" width="28" height="12" rx="4"/><rect class="g-soft-f" x="46" y="36" width="28" height="12" rx="4"/><rect class="g-soft-f" x="82" y="36" width="28" height="12" rx="4"/><path class="g-ink" d="M24 48v6M14 54h20M14 54v6M34 54v6"/><rect class="g-soft-f" x="6" y="60" width="16" height="8" rx="3"/><rect class="g-soft-f" x="26" y="60" width="16" height="8" rx="3"/></svg>',
@@ -37,16 +38,39 @@ export const GLYPH = {
   "test-plan": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M6 62h108"/><path class="g-soft" d="M8 62C24 62 30 14 44 14s20 48 36 48"/><path class="g-c" d="M40 62C56 62 62 14 76 14s20 48 36 48"/><path class="g-ink dash" d="M60 6v58"/></svg>',
   "interview-questions": '<svg viewBox="0 0 120 72" aria-hidden="true"><rect class="g-soft-f" x="8" y="8" width="62" height="20" rx="8"/><path class="g-bad" d="M14 18h50"/><rect class="g-c-f" x="44" y="38" width="68" height="22" rx="8"/><path class="g-ink-w" d="M52 46h40M52 52h28"/></svg>',
   "strategy-page": '<svg viewBox="0 0 120 72" aria-hidden="true"><rect class="g-soft-f" x="14" y="6" width="92" height="60" rx="6"/><rect class="g-c-f" x="22" y="14" width="40" height="6" rx="3"/><path class="g-ink" d="M22 28h76M22 36h60M22 44h70"/><path class="g-bad" d="M22 56h30"/><path class="g-ink" d="M84 50l6 6 12-12"/></svg>',
-  "ai-risk-tier": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M70 64h42"/><path class="g-soft-f" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-c" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-ink" d="M27 35l6 6 12-13"/><rect class="g-soft-f" x="72" y="48" width="10" height="16" rx="2.5"/><rect class="g-c" x="72" y="48" width="10" height="16" rx="2.5"/><rect class="g-soft-f" x="87" y="34" width="10" height="30" rx="2.5"/><rect class="g-c" x="87" y="34" width="10" height="30" rx="2.5"/><rect class="g-c-f" x="102" y="16" width="10" height="48" rx="2.5"/><rect class="g-c" x="102" y="16" width="10" height="48" rx="2.5"/></svg>',
+  "ai-risk-tier": '<svg viewBox="0 0 120 72" aria-hidden="true"><path class="g-grid" d="M70 64h42"/><path class="g-soft-f" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-c" d="M36 6l22 8v18c0 15-9 27-22 33C23 59 14 47 14 32V14z"/><path class="g-ink" d="M27 35l6 6 12-13"/><rect class="g-soft-f" x="72" y="48" width="10" height="16" rx="2.5"/><rect class="g-soft-f" x="87" y="34" width="10" height="30" rx="2.5"/><rect class="g-c-f" x="102" y="16" width="10" height="48" rx="2.5"/></svg>',
 };
 
 export const glyph = (p) => GLYPH[p.glyph || p.slug] || GLYPH["strategy-page"];
+
+/** The share card a play's page names as its og:image, or the playbook's own while the play's is not drawn yet. */
+const ogOf = (ctx, p) => (ctx.exists?.(`hub/static/hub/og/play-${p.slug}.png`) ? `/hub/og/play-${p.slug}.png` : "/hub/og/playbook.png");
+
+/**
+ * Days since a play went up, from ctx.playLaunched ({ slug: "YYYY-MM-DD" },
+ * the ticked lines of ideas/play-bank.md, when the build provides it).
+ */
+const ageOf = (ctx, slug) => {
+  const on = ctx.playLaunched?.[slug];
+  if (!on || !ctx.built) return null;
+  const days = (Date.parse(`${ctx.built}T00:00:00Z`) - Date.parse(`${on}T00:00:00Z`)) / 864e5;
+  return Number.isFinite(days) && days >= 0 ? days : null;
+};
+/** "New" for a play up for a week or so, unless every play is that new and the mark would say nothing. */
+const NEW_DAYS = 8;
+const isNew = (ctx, p) => {
+  const fresh = (slug) => {
+    const a = ageOf(ctx, slug);
+    return a != null && a <= NEW_DAYS;
+  };
+  return fresh(p.slug) && !(ctx.plays || []).every((x) => fresh(x.slug));
+};
 
 /** One play as a card for the index and the home page. */
 export function playCard(ctx, p, i = 0) {
   return `
   <a class="playcard rise" style="--i:${i % 3}" href="${ctx.url(`/playbook/${p.slug}/`)}" data-wf="${esc(p.color || "")}">
-    <span class="playcard-top"><span class="playcard-n">Play ${nn(p.order)}</span><span class="playcard-d">${esc(p.domain)}</span></span>
+    <span class="playcard-top"><span class="playcard-n">Play ${nn(p.order)}${isNew(ctx, p) ? '<b class="playcard-new">New</b>' : ""}</span><span class="playcard-d">${esc(p.domain)}</span></span>
     <span class="playcard-g">${glyph(p)}</span>
     <span class="playcard-t">${esc(p.title)}</span>
     <span class="playcard-p">${esc(p.promise)}</span>
@@ -61,10 +85,11 @@ function playbookIndex(ctx) {
     <span class="label">The playbook</span>
     <h1 class="pb-h">${hl(`${plays.length} plays from the product manager's craft. *Each one comes with a working tool.*`)}</h1>
     <p class="pb-sub">Strategy, metrics, activation, retention, growth loops, pricing, prioritisation, testing and AI risk. Each play is the idea in plain words, the steps to run it this week, the mistakes people make, and a tool that works through a worked case or your own data.</p>
+    <p class="pb-next">A new play goes up every Thursday.${ctx.playNext ? ` Next: <b>${esc(ctx.playNext)}</b>.` : ""}</p>
     <div class="pb-how">
       <div><b>1</b><span>Open a play and start from a worked case</span></div>
       <div><b>2</b><span>Paste your own numbers, or a spreadsheet</span></div>
-      <div><b>3</b><span>Copy the result, then hand it to a workflow</span></div>
+      <div><b>3</b><span>Copy the result or a link to it, then hand it to a workflow</span></div>
     </div>
   </header>
   ${PARTS.map((part) => {
@@ -76,16 +101,6 @@ function playbookIndex(ctx) {
     <div class="playcards">${items.map((p, i) => playCard(ctx, p, i)).join("")}</div>
   </section>`;
   }).join("")}
-  <section class="section wrap">
-    <div class="pb-kit">
-      <div>
-        <span class="label">The toolkit</span>
-        <h2>Every template and prompt in one download.</h2>
-        <p>A blank template for each tool, the prompt that turns its result into a document, and a one-page checklist per play. Plain CSV and Markdown, so it opens in a spreadsheet, a doc or an agent.</p>
-      </div>
-      <a class="btn hi" href="${ctx.url("/playbook/pm-toolkit.zip")}" download data-goatcounter-click="toolkit-download-playbook">${ICON.download}Download the toolkit</a>
-    </div>
-  </section>
   <section class="section wrap">${subscribe(ctx, { compact: true })}</section>`;
 
   return {
@@ -102,6 +117,25 @@ function playbookIndex(ctx) {
 /** The sections of a play page, in order. Missing sections are skipped. */
 const ORDER = ["The idea", "Run it this week", "What good looks like", "The mistakes", "Do it with AI", "Sources"];
 
+/** What a search engine or an answer engine reads about a play: an article, by a person. */
+function playLd(ctx, p, ogImage) {
+  const author = { "@type": "Person", name: SITE.author.name, url: SITE.author.url, sameAs: [SITE.author.linkedin] };
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.title,
+    description: p.promise,
+    url: ctx.abs(`/playbook/${p.slug}/`),
+    image: ctx.abs(ogImage),
+    ...(ctx.playLaunched?.[p.slug] ? { datePublished: ctx.playLaunched[p.slug] } : {}),
+    dateModified: ctx.built,
+    isAccessibleForFree: true,
+    author,
+    publisher: author,
+  };
+  return `<script type="application/ld+json">${JSON.stringify(ld).replaceAll("<", "\\u003c")}</script>`;
+}
+
 function playPage(ctx, p, all) {
   const part = partOf(p.part);
   const i = all.indexOf(p);
@@ -113,11 +147,37 @@ function playPage(ctx, p, all) {
   const extra = p.sections.filter((s) => !ORDER.includes(s.title));
   const ordered = [...ORDER.map((t) => bySection.get(t)).filter(Boolean), ...extra];
   const toc = ordered.map((s) => `<a href="#${s.id}">${esc(s.title)}</a>`).join("");
+  const ogImage = ogOf(ctx, p);
   const payload = JSON.stringify(
     Object.fromEntries(
       Object.entries(p.data || {}).map(([id, d]) => [id, { label: d.label || caseLabel(id), brief: d.brief || "", text: d.text || "", controls: d.controls || null }])
     )
   ).replaceAll("<", "\\u003c");
+
+  // Right under the result, where the reader is most willing: the toolkit, a
+  // share, and where to take the result next. Copying the result and a link to
+  // it are the workbench's own (hub/src/js/plays/_lib.js).
+  const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(ctx.abs(`/playbook/${p.slug}/`))}`;
+  const goTo = [
+    hands[0]
+      ? `<a class="pb-take-go is-wf" href="${ctx.url(`/workflows/${hands[0].slug}/`)}" data-wf="${esc(hands[0].slug)}"><span>Hand the result to</span><b>${esc(hands[0].title)}</b>${ICON.arrow}</a>`
+      : "",
+    next
+      ? `<a class="pb-take-go" href="${ctx.url(`/playbook/${next.slug}/`)}"><span>Next play</span><b>${esc(next.title)}</b>${ICON.arrow}</a>`
+      : `<a class="pb-take-go" href="${ctx.url("/playbook/")}"><span>Back to</span><b>All ${all.length} plays</b>${ICON.arrow}</a>`,
+  ].join("");
+  const take = `
+      <div class="pb-take">
+        <div class="pb-take-kit">
+          <p><b>Take it with you.</b> ${p.template ? "The blank template, the checklist and the prompt for this play" : "The checklist and the prompt for this play"}, with all ${all.length} plays, in one free download.</p>
+          <div class="pb-take-btns">
+            <a class="btn" href="${ctx.url("/toolkit/")}" data-goatcounter-click="toolkit-from-tool-${esc(p.slug)}">${ICON.download}Get the free toolkit</a>
+            <a class="arrow-link" href="${esc(share)}" target="_blank" rel="noopener" data-goatcounter-click="share-${esc(p.slug)}">${ICON.linkedin}Share the play on LinkedIn</a>
+          </div>
+        </div>
+        <nav class="pb-take-next" aria-label="Where to take the result">${goTo}</nav>
+      </div>`;
+
   const tool = `
     <section class="wrap pb-tool" id="tool" aria-label="${esc(p.toolName || "The tool")}">
       <div class="pb-tool-head">
@@ -128,6 +188,7 @@ function playPage(ctx, p, all) {
         <noscript><p class="pb-noscript">This tool runs in your browser and needs JavaScript. Everything else on the page reads without it.</p></noscript>
       </div>
       <script type="application/json" data-play-data>${payload}</script>
+      ${take}
     </section>`;
 
   const benchmarks = (p.benchmarks || []).length
@@ -169,12 +230,12 @@ function playPage(ctx, p, all) {
           <p class="play-sub">${esc(p.promise)}</p>
           <ul class="play-facts">
             <li><span>Time</span><b>${esc(p.minutes)} minutes</b></li>
-            <li><span>You need</span><b>${esc(p.needs)}</b></li>
             <li><span>Worked on</span><b>${cases.map((id) => p.data[id]?.label || caseLabel(id)).join(", ") || "your data"}</b></li>
+            <li class="is-wide"><span>You need</span><b>${esc(p.needs)}</b></li>
           </ul>
           <div class="play-cta">
             <a class="btn" href="#tool">Open the tool ${ICON.arrow}</a>
-            ${p.template ? `<a class="btn ghost" href="${ctx.url(`/playbook/${p.slug}/${p.template.name}`)}" download>${ICON.download}The template</a>` : ""}
+            ${p.template ? `<a class="btn ghost" href="${ctx.url(`/playbook/${p.slug}/${p.template.name}`)}" download data-goatcounter-click="template-${esc(p.slug)}">${ICON.download}The template</a>` : ""}
           </div>
         </div>
         <div class="play-glyph" aria-hidden="true">${glyph(p)}</div>
@@ -194,44 +255,86 @@ function playPage(ctx, p, all) {
 
   return {
     path: `/playbook/${p.slug}/`,
-    title: p.title,
+    // A play can carry a title for search (seoTitle) without changing its heading.
+    title: p.seoTitle || p.title,
     description: `${p.promise} A free ${String(p.toolName || "tool").toLowerCase()}, worked on a case, with the steps, the benchmarks and the mistakes.`,
     body,
     active: "/playbook/",
     priority: "0.85",
-    ogImage: `/hub/og/play-${p.slug}.png`,
+    type: "article",
+    ogImage,
+    head: playLd(ctx, p, ogImage),
     scripts: [ctx.assets.plays?.[p.tool]],
   };
 }
 
+/** A mailto that lets a reader on a phone send the download to themselves, for a laptop later. */
+const emailSelf = (ctx) =>
+  `mailto:?subject=${encodeURIComponent("The free PM toolkit")}&body=${encodeURIComponent(
+    `Download it on a laptop: ${ctx.abs("/playbook/pm-toolkit.zip")}\n\nThe plays and their tools: ${ctx.abs("/playbook/")}`
+  )}`;
+
+/** The play whose checklist /toolkit/ shows as a sample, as the zip holds it. */
+function samplePlay(ctx) {
+  const has = (p) => p?.sections?.some((s) => s.title === "Run it this week" && s.body.trim());
+  const pick = ctx.plays.find((p) => p.slug === "test-plan");
+  return has(pick) ? pick : ctx.plays.find(has) || null;
+}
+
+/** The maker, in one line. A photo once hub/static/hub/author.jpg exists, else the initials. */
+function maker(ctx) {
+  const photo = ctx.exists?.("hub/static/hub/author.jpg");
+  return `
+  <div class="tk-maker">
+    ${photo ? `<img class="tk-maker-mark" src="${ctx.url("/hub/author.jpg")}" alt="${esc(SITE.author.name)}" width="96" height="96" loading="lazy">` : `<span class="tk-maker-mark" aria-hidden="true">JL</span>`}
+    <p>Made by <a href="${ctx.url("/about/")}">${esc(SITE.author.name)}</a>, a trading and AI product manager in Singapore. The worked cases are invented companies, so nothing here comes from an employer.</p>
+    <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-toolkit-maker">${ICON.linkedin}Follow on LinkedIn</a>
+  </div>`;
+}
+
 /**
- * The lead magnet's own page: what is in the toolkit, and the one way to get
- * it. LinkedIn posts link here from their first comment.
+ * The lead magnet's own page: what is in the toolkit, a real file from it, and
+ * the one way to get it. LinkedIn posts link here from their first comment.
  */
 function toolkitPage(ctx) {
   const plays = ctx.plays;
   const flows = ctx.workflows.filter((w) => w.status !== "planned");
+  const withTemplate = plays.filter((p) => p.template).length;
   const w = SITE.weekly;
-  const zip = ctx.url("/playbook/pm-toolkit.zip");
   const get = w.formAction
     ? `<form class="tk-form" action="${esc(w.formAction)}" method="post" target="_blank">
         <label class="sr" for="tk-email">Email address</label>
         <input id="tk-email" type="email" name="${esc(w.formEmailField)}" placeholder="you@work.com" autocomplete="email" required>
-        <button class="btn hi" type="submit">${ICON.download}Send me the toolkit</button>
+        <button class="btn" type="submit">${ICON.download}Send me the toolkit</button>
       </form>
       <p class="tk-fine">It arrives in your inbox in a minute, with one new play every Tuesday after it. Unsubscribe in one click.</p>`
     : `<div class="tk-get">
-        <a class="btn hi" href="${zip}" download data-goatcounter-click="toolkit-download">${ICON.download}Download the toolkit</a>
+        <a class="btn" href="${ctx.url("/toolkit/thanks/")}" data-goatcounter-click="toolkit-download">${ICON.download}Download the toolkit</a>
         <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-toolkit">${ICON.linkedin}Follow for the next play</a>
       </div>
-      <p class="tk-fine">A .zip of plain CSV and Markdown files. No sign-up. New plays go up every week.</p>`;
+      <p class="tk-fine">One .zip of plain CSV and Markdown files. No sign-up. A new play is added every Thursday. On a phone? <a href="${esc(emailSelf(ctx))}" data-goatcounter-click="toolkit-email-self">Email yourself the link</a> for later.</p>`;
+
+  const sample = samplePlay(ctx);
+  const steps = sample?.sections.find((s) => s.title === "Run it this week");
+  const peek = sample
+    ? `<figure class="tk-peek">
+        <figcaption><b>pm-toolkit/${nn(sample.order)}-${esc(sample.slug)}/README.md</b><span>One of the ${plays.length} checklists, as it opens</span></figcaption>
+        <div class="tk-peek-sheet" aria-label="The start of the checklist for ${esc(sample.title)}">
+          <p class="tk-peek-h">Play ${nn(sample.order)}: ${esc(sample.title)}</p>
+          <p class="tk-peek-p">${esc(sample.promise)}</p>
+          <p class="tk-peek-h2">Run it this week</p>
+          <div class="prose">${ctx.md(steps.body)}</div>
+        </div>
+      </figure>`
+    : "";
+
   const body = `
   <section class="tk wrap">
     <div class="tk-in">
       <div class="tk-copy">
-        <span class="label">Free · ${plays.length} ${plays.length === 1 ? "play" : "plays"} · ${flows.length} AI skills</span>
-        <h1 class="tk-h">${hl("The product manager's toolkit. *Free.*")}</h1>
-        <p class="tk-sub">Everything in the handbook in one download: a template and a one-page checklist for each play, the prompt that turns each result into a document, and the ${flows.length} agent skills that draft PRDs, prototypes, synthesis and test readouts and check their own work.</p>
+        <span class="label">The PM toolkit · free · ${plays.length} ${plays.length === 1 ? "play" : "plays"} · ${flows.length} AI skills</span>
+        <h1 class="tk-h">${hl("Run every play on *your own numbers.*")}</h1>
+        <p class="tk-sub">A one-page checklist for each of the ${plays.length} plays, a blank template for each of the ${withTemplate} tools that read pasted data, the prompt that turns each result into a document, and the ${flows.length} AI skills that draft PRDs, prototypes, synthesis and test readouts. Plain CSV and Markdown, so it opens in a spreadsheet, a doc or an agent.</p>
         ${get}
       </div>
       <div class="tk-stack" aria-hidden="true">
@@ -245,17 +348,20 @@ function toolkitPage(ctx) {
 
   <section class="section wrap" aria-labelledby="tk-in-h">
     <div class="section-head"><div><span class="label">What is inside</span><h2 id="tk-in-h">One folder per play, one per skill.</h2></div></div>
-    <div class="tk-grid">
-      ${plays
-        .map(
-          (p) => `<a class="tk-item" href="${ctx.url(`/playbook/${p.slug}/`)}" data-wf="${esc(p.color || "")}"><span class="tk-item-g">${glyph(p)}</span><span><small>Play ${nn(p.order)} · ${esc(p.domain)}</small><b>${esc(p.title)}</b><em>${p.template ? "Template, checklist and prompt" : "Checklist and prompt"}</em></span></a>`
-        )
-        .join("")}
-      ${flows
-        .map(
-          (f) => `<a class="tk-item is-skill" href="${ctx.url(`/workflows/${f.slug}/`)}" data-wf="${esc(f.slug)}"><span class="tk-item-g tk-skill-mark">${esc(String(f.order || "").padStart(2, "0"))}</span><span><small>AI skill · ${esc(f.skill)}</small><b>${esc(f.title)}</b><em>SKILL.md, checker script, template and a worked example</em></span></a>`
-        )
-        .join("")}
+    <div class="tk-inside">
+      ${peek}
+      <div class="tk-grid">
+        ${plays
+          .map(
+            (p) => `<a class="tk-item" href="${ctx.url(`/playbook/${p.slug}/`)}" data-wf="${esc(p.color || "")}"><span class="tk-item-g">${glyph(p)}</span><span><small>Play ${nn(p.order)} · ${esc(p.domain)}</small><b>${esc(p.title)}</b><em>${p.template ? "Template, checklist and prompt" : "Checklist and prompt"}</em></span></a>`
+          )
+          .join("")}
+        ${flows
+          .map(
+            (f) => `<a class="tk-item is-skill" href="${ctx.url(`/workflows/${f.slug}/`)}" data-wf="${esc(f.slug)}"><span class="tk-item-g tk-skill-mark">${esc(String(f.order || "").padStart(2, "0"))}</span><span><small>AI skill · ${esc(f.skill)}</small><b>${esc(f.title)}</b><em>SKILL.md, checker script, template and a worked example</em></span></a>`
+          )
+          .join("")}
+      </div>
     </div>
   </section>
 
@@ -275,11 +381,12 @@ function toolkitPage(ctx) {
     <div class="tk-faq">
       <details><summary>Is it really free?</summary><p>Yes. The skills are MIT licensed and the templates are yours to use at work. There is no paid tier hiding behind this page.</p></details>
       <details><summary>Do I need an AI agent?</summary><p>No. The templates open in any spreadsheet and the tools run on this site in your browser. The prompts work in any chat assistant. The skills need an agent such as Claude Code, the Claude app, Cursor, Codex or Gemini CLI.</p></details>
-      <details><summary>Does my data go anywhere?</summary><p>No. Every tool on this site runs in your browser, and nothing you paste is sent to a server or a model.</p></details>
+      <details><summary>Does my data go anywhere?</summary><p>No. Every tool on this site runs in your browser, and nothing you paste is sent to a server or a model. A link to a result holds only the case and the settings, never pasted data.</p></details>
       <details><summary>Where do the benchmarks come from?</summary><p>Each one links to its public source on the play's page, with the year and whether it was a survey or a company's own report. The worked cases are invented companies with invented numbers.</p></details>
     </div>
+    ${maker(ctx)}
   </section>
-  <section class="section wrap">${subscribe(ctx, { compact: true, id: "tk-sub" })}</section>`;
+  <section class="section wrap">${subscribe(ctx, { compact: true, id: "tk-sub", self: true })}</section>`;
   return {
     path: "/toolkit/",
     title: "The free PM toolkit",
@@ -291,9 +398,38 @@ function toolkitPage(ctx) {
   };
 }
 
+/**
+ * Where "Download the toolkit" lands: the zip starts on its own, and the page
+ * offers the next step while it does. Not in the sitemap.
+ */
+function toolkitThanks(ctx) {
+  const zip = ctx.url("/playbook/pm-toolkit.zip");
+  const named = ["retention-curve", "backlog-ranking", "test-plan"].map((s) => ctx.plays.find((p) => p.slug === s)).filter(Boolean);
+  const picks = named.length === 3 ? named : ctx.plays.slice(0, 3);
+  const body = `
+  <section class="tk tk-thanks wrap">
+    <span class="label">Your toolkit is downloading</span>
+    <h1 class="tk-h">${hl("Now pick *one play* for this week.")}</h1>
+    <p class="tk-sub">If the download did not start, <a href="${zip}" download data-goatcounter-click="toolkit-download-again">download it here</a>. Open README.md first: it lists every play and what each folder holds. On a phone? <a href="${esc(emailSelf(ctx))}" data-goatcounter-click="toolkit-email-self-thanks">Email yourself the link</a> and open it on a laptop.</p>
+    <div class="playcards tk-picks">${picks.map((p, i) => playCard(ctx, p, i)).join("")}</div>
+    <p class="tk-all"><a class="arrow-link" href="${ctx.url("/playbook/")}">All ${ctx.plays.length} plays ${ICON.arrow}</a></p>
+  </section>
+  <section class="section wrap">${subscribe(ctx, { compact: true, id: "thanks-sub", self: true })}</section>`;
+  return {
+    path: "/toolkit/thanks/",
+    title: "Your toolkit",
+    description: "The free PM toolkit is downloading. Pick one play for this week.",
+    body,
+    active: "/toolkit/",
+    noindex: true,
+    ogImage: "/hub/og/toolkit.png",
+    head: `<meta http-equiv="refresh" content="1;url=${esc(zip)}">`,
+  };
+}
+
 export function pages(ctx) {
   if (!ctx.plays?.length) return [];
-  return [playbookIndex(ctx), toolkitPage(ctx), ...ctx.plays.map((p) => playPage(ctx, p, ctx.plays))];
+  return [playbookIndex(ctx), toolkitPage(ctx), toolkitThanks(ctx), ...ctx.plays.map((p) => playPage(ctx, p, ctx.plays))];
 }
 
 /** Files the playbook adds beside its pages: each template, and the toolkit zip. */

@@ -15,13 +15,15 @@ const sub = existsSync(subFile) ? JSON.parse(readFileSync(subFile, "utf8")) : {}
 export const SITE = {
   name: "AI Workflow Handbook",
   short: "Handbook",
-  tagline: "Practical AI workflows for product people",
+  // The home page's title is "<name>: <tagline>". The description is the home
+  // page's meta and link-preview text, and the summary at the top of llms.txt.
+  tagline: "Free PM plays, tools and AI workflows",
   description:
-    "A free handbook of working AI workflows for product, research, data and strategy. Each one is an agent skill with a live demo and a worked example you can open before you install anything.",
+    "Free plays for product managers, each with a tool that does the maths on your own numbers, and AI workflows that draft the PRD, the prototype and the readout and check their own work.",
 
   author: {
     name: "James Liu",
-    role: "Product owner. Builds with AI agents every working day.",
+    role: "Trading and AI product manager",
     url: "https://jamesliuzx.com",
     linkedin: "https://www.linkedin.com/in/james-liu-zx/",
   },

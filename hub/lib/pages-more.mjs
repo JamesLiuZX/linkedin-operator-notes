@@ -1,7 +1,7 @@
 // hub/lib/pages-more.mjs : skills, the weekly, guides, about, the changelog, and the machine-readable files.
 
 import { SITE, repoUrl, repoSlug } from "../site.config.mjs";
-import { esc, hl, ICON, MARK } from "./html.mjs";
+import { esc, hl, ICON, MARK, person, articleLd } from "./html.mjs";
 import { stageOf, roleTitle, installTabs, installSurfaces, subscribe, exampleHref, exampleOf, fmtDate, sheet, cmd, stage } from "./partials.mjs";
 import { emailHtml, issueText } from "./email.mjs";
 
@@ -504,11 +504,11 @@ function guidePage(ctx, g) {
 }
 
 const RULES = [
-  ["Show the output.", "Every workflow has a finished example you can open. If the output is not worth opening, the workflow is not worth publishing."],
-  ["Check, then hand over.", "Each skill ends with checks. Anything with a right answer is checked by a script."],
-  ["Say how it fails.", "Every page lists the ways the workflow goes wrong and how to catch them."],
-  ["Few and finished.", "A small number of workflows done properly beats a long list of prompts."],
-  ["Free and readable.", "No sign-up, no paywall, MIT licence. Read every line before you run it."],
+  ["Show the output.", "Every play has a tool you can run on a worked case, and every workflow has a finished example you can open. If the output is not worth opening, it is not worth publishing."],
+  ["Check, then hand over.", "Each skill ends with checks, and anything with a right answer is checked by a script. Each play's tool is tested on its worked cases before it goes up."],
+  ["Say how it fails.", "Every play lists the mistakes people make with it, and every workflow page lists the ways it goes wrong and how to catch them."],
+  ["Few and finished.", "A small number of plays and workflows done properly beats a long list of prompts."],
+  ["Free and readable.", "No paywall and no account. The skills are MIT licensed: read every line before you run it."],
 ];
 
 function aboutPage(ctx) {
@@ -519,18 +519,22 @@ function aboutPage(ctx) {
   const initials = names.map((p) => p[0]).join("").slice(0, 2).toUpperCase();
   const site = a.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const companies = ctx.cases.map((c) => c.company);
+  const plays = ctx.plays || [];
+  const face = ctx.exists("hub/static/hub/author.jpg")
+    ? `<img class="ab-face" src="${u("/hub/author.jpg")}" alt="${esc(a.name)}" width="96" height="96">`
+    : `<span class="ab-face" aria-hidden="true">${esc(initials)}</span>`;
   const body = `
   <article class="ab">
     <header class="ab-hero wrap">
       <div class="ab-say">
         <span class="label">About</span>
-        <p class="ab-kick">Most writing about AI at work is a list of prompts.</p>
-        <h1 class="hl-draw" data-hl>You cannot tell from a prompt whether the result is any good. This handbook <span class="hl">shows the result first.</span></h1>
+        <p class="ab-kick">Most product calls are made on a hunch and defended with a slide.</p>
+        <h1 class="hl-draw" data-hl>This handbook is for making them with <span class="hl">the numbers in front of you.</span></h1>
       </div>
       <aside class="ab-card" aria-label="Who makes it">
-        <span class="ab-face" aria-hidden="true">${esc(initials)}</span>
+        ${face}
         <p class="ab-name">I am ${esc(a.name)}.</p>
-        <p class="ab-role">A product owner who works with AI agents every working day. I make this handbook.</p>
+        <p class="ab-role">A trading and AI product manager in Singapore. I ship with AI agents every day and write down the plays that hold up.</p>
         <p class="ab-links">
           <a class="btn sm" href="${esc(a.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}LinkedIn</a>
           <a class="ab-site" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(site)} ${ICON.arrowUpRight}</a>
@@ -541,13 +545,14 @@ function aboutPage(ctx) {
     <section class="ab-row wrap" aria-labelledby="ab-what">
       <h2 id="ab-what">What it is</h2>
       <div class="prose">
-        <p>The ${esc(SITE.name)} is a free, growing set of AI workflows for people who build products: product managers first, and the researchers, analysts and strategy people who work beside them.</p>
-        <p>Each workflow is three things at once. It is a page that explains when to use it and how it fails. It is a demo that builds the real output step by step. And it is a skill, a small folder of plain text you can install into an AI agent so it does the same job on your material.</p>
+        <p>The ${esc(SITE.name)} is free and has two halves. <a href="${u("/playbook/")}">The playbook</a> is ${word(plays.length).toLowerCase()} ${plays.length === 1 ? "play" : "plays"} from the product manager's craft, from strategy and metrics to pricing, test design and AI risk. Each one has the idea in plain words, the steps to run it this week, the mistakes people make, and a tool that does the maths on a worked case or on your own data, in your browser.</p>
+        <p><a href="${u("/workflows/")}">The workflows</a> are ${word(flows.length).toLowerCase()} AI agent skills that turn the answer into something a team can act on: a teardown, a synthesis, a pre-mortem, a PRD, a prototype or a test readout. Each one checks its own work before you see it, has a demo that builds the real output step by step, and installs into an AI agent so it does the same job on your material.</p>
       </div>
     </section>
 
     <section class="wrap" aria-label="In numbers">
       <dl class="ab-nums">
+        ${plays.length ? `<div><dt>${plays.length}</dt><dd>${plays.length === 1 ? "play" : "plays"} with a working tool</dd></div>` : ""}
         <div><dt>${flows.length}</dt><dd>workflows<span class="ab-six" aria-hidden="true">${flows.map((w, i) => `<i data-wf="${esc(w.slug)}">${i + 1}</i>`).join("")}</span></dd></div>
         <div><dt>${flows.reduce((n, w) => n + scripted(w), 0)}</dt><dd>scripted checks</dd></div>
         <div><dt>${ctx.issues.length}</dt><dd>${ctx.issues.length === 1 ? "issue" : "issues"} of ${esc(SITE.weekly.name)}</dd></div>
@@ -566,13 +571,14 @@ function aboutPage(ctx) {
       <div class="prose">
         <p>The examples follow ${word(companies.length).toLowerCase()} fictional companies, <a href="${u("/cases/")}">${esc(listAnd(companies))}</a>. Each case stays with one company from the first question to the test result, so its outputs connect.</p>
         <p>For ${esc(companies[0])}, four of the six outputs were produced by a fresh agent session that was given only the skill folder and the input, with nobody to answer its questions. The PRD and the Tangelo prototype were written alongside their skills as reference examples, and the prototype skill was then tested on a different brief. Each workflow page says which is which, with the date, the checker's result, and a record of what the run found wrong with the skill.</p>
+        <p>The plays' worked cases are invented in the same way. Every benchmark on a play page links to its public source.</p>
       </div>
     </section>
 
     <section class="ab-row wrap" aria-labelledby="ab-who">
       <h2 id="ab-who">Who makes it</h2>
       <div class="prose">
-        <p>I am ${esc(a.name)}, a product owner who works with AI agents every working day. The formats here are the ones I use: a teardown laid out by journey stage, a PRD where every point is numbered and tied to evidence, a prototype where each point can be switched on and off. Nothing on this site comes from an employer, past or present. Every company, customer and number in the examples is invented.</p>
+        <p>I am ${esc(a.name)}, a trading and AI product manager in Singapore, and I use AI agents for real product work every day. The plays are the ones I reach for before a call has to be defended. The formats are the ones I use: a PRD where every point is numbered and tied to evidence, a prototype where each point can be switched on and off, a readout that checks the split before it reads the result. Nothing on this site comes from an employer, past or present. Every company, customer and number in the examples is invented.</p>
         <p><a class="arrow-link" href="${esc(a.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin} Follow on LinkedIn</a></p>
       </div>
     </section>
@@ -580,7 +586,7 @@ function aboutPage(ctx) {
     <section class="ab-row wrap" aria-labelledby="ab-wrong">
       <h2 id="ab-wrong">Tell me what is wrong</h2>
       <div class="ab-ask">
-        <p>If a workflow gave you a bad result, that is the most useful thing you can tell me. Open an issue with what you gave it and what came back.</p>
+        <p>If a play or a workflow gave you a bad result, that is the most useful thing you can tell me. Open an issue with what you gave it and what came back.</p>
         <a class="btn" href="${repoUrl()}/issues" target="_blank" rel="noopener">${ICON.github}Open an issue</a>
         <p class="ab-sign hl-draw" data-hl><span class="hl">${esc(names[0])}</span></p>
       </div>
@@ -588,7 +594,7 @@ function aboutPage(ctx) {
 
     <nav class="ab-start wrap" aria-label="Start here">
       <span class="label">Start here</span>
-      <a href="${u("/guides/start/")}"><span>Set up in ten minutes</span>${ICON.arrow}</a>
+      <a href="${u("/playbook/")}"><span>Open the playbook</span>${ICON.arrow}</a>
       <a href="${u("/workflows/")}"><span>Browse the workflows</span>${ICON.arrow}</a>
       <a href="${u("/cases/")}"><span>Read the ${word(companies.length).toLowerCase()} cases</span>${ICON.arrow}</a>
     </nav>
@@ -597,10 +603,11 @@ function aboutPage(ctx) {
   return {
     path: "/about/",
     title: "About",
-    description: "Why the AI Workflow Handbook exists, the rules it is built on, and who makes it.",
+    description: `Why the ${SITE.name} exists, the rules its plays and workflows are built on, and who makes it: ${a.name}, a trading and AI product manager.`,
     body,
     active: "/about/",
     priority: "0.5",
+    schema: { "@context": "https://schema.org", "@type": "AboutPage", name: `About the ${SITE.name}`, url: ctx.abs("/about/"), mainEntity: person() },
   };
 }
 

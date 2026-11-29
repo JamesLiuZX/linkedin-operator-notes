@@ -40,7 +40,7 @@ A good decision uses the range to choose what to test, and a price test to choos
 - **Asking people who have never used it.** A price for something they cannot picture is a guess, and the curves come out wide and flat.
 - **Pooling different buyers.** Solo users and teams often have different ranges. One pooled range can sit between them and fit neither.
 - **Reading the optimal point as the price that earns the most.** It is where "too cheap" and "too expensive" balance, not where revenue peaks. The method asks no purchase question; the Newton, Miller and Smith extension adds two for that.
-- **Keeping rows that are out of order.** Someone whose bargain price is above their too expensive price misread a question. Their answers count the same person as both cheap and expensive, or both too cheap and too expensive, at some prices, which moves the crossings. Leave them out and fix the wording.
+- **Keeping rows that are out of order.** Someone whose bargain price is above their too expensive price misread a question. Their answers count one person as both cheap and expensive, or both too cheap and too expensive, at some prices, which moves the crossings, so leave them out and fix the wording.
 - **Comparing results across tools without checking the convention.** Two tools can report different ranges from the same answers, and even one convention gives slightly different prices: the R package leaves out anyone who gives one price to two questions and, where two curves meet at several prices, takes the lowest, while this tool keeps those people and takes the middle. Say which crossing you used.
 - **Stopping at the survey.** Saying a price is acceptable is not paying it. Confirm with a price test on new customers.
 

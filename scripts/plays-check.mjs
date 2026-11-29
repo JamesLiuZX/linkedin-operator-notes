@@ -7,12 +7,15 @@
 //   2. every page.md has the sections a play page is built from, and a source;
 //   3. every benchmark carries a link;
 //   4. every tool runs every one of its worked cases without a page (run());
-//   5. every tool's own tests pass (hub/src/js/plays/<tool>.test.mjs).
+//   5. every tool's own tests pass (hub/src/js/plays/<tool>.test.mjs);
+//   6. every play has its pictures, drawn by scripts/plays-media.mjs: the
+//      link-preview card its page names as og:image and the carousel its
+//      launch post attaches, and the playbook has its index cards and deck.
 //
 //   node scripts/plays-check.mjs          prints PASS or FAIL lines, exits 1 on a failure
 
 import { readFile, readdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, openSync, readSync, closeSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadPlays, loadWorkflows } from "../hub/lib/content.mjs";
@@ -86,6 +89,43 @@ for (const p of plays) {
   } catch (e) {
     fail(`${p.slug}: tool loads`, [e.message]);
   }
+}
+
+// Every play's pictures. A missing share card is a blank or broken preview on
+// every LinkedIn post that links the play; a missing carousel is a post with
+// nothing to attach. Each file is checked for what it is, not only that it is there.
+const STATIC = join(ROOT, "hub", "static", "hub");
+const DRAW = "run npm run hub:build, then node scripts/plays-media.mjs";
+const head = (file, n) => {
+  const fd = openSync(file, "r");
+  try {
+    const b = Buffer.alloc(n);
+    return b.subarray(0, readSync(fd, b, 0, n, 0));
+  } finally {
+    closeSync(fd);
+  }
+};
+/** What is wrong with a picture at hub/static/hub/<rel>, or "" when it is a PNG of that size or a PDF. */
+function picture(rel, size) {
+  const file = join(STATIC, rel);
+  const shown = `hub/static/hub/${rel}`;
+  if (!existsSync(file)) return `${shown} is missing: ${DRAW}`;
+  const b = head(file, 24);
+  if (!size) return b.subarray(0, 5).toString("latin1") === "%PDF-" ? "" : `${shown} is not a PDF: ${DRAW}`;
+  if (b.length < 24 || b.readUInt32BE(0) !== 0x89504e47) return `${shown} is not a PNG: ${DRAW}`;
+  const [w, h] = [b.readUInt32BE(16), b.readUInt32BE(20)];
+  return w === size[0] && h === size[1] ? "" : `${shown} is ${w} by ${h}, not ${size[0]} by ${size[1]}: ${DRAW}`;
+}
+const CARD = [1200, 630];
+const SLIDE = [1080, 1350];
+for (const [name, files] of [
+  ["every play has its share card", plays.map((p) => [`og/play-${p.slug}.png`, CARD])],
+  ["every play has its carousel", plays.flatMap((p) => [[`plays/${p.slug}/carousel.pdf`], [`plays/${p.slug}/slide-01.png`, SLIDE]])],
+  ["the playbook has its index cards and launch deck", [["og/playbook.png", CARD], ["og/toolkit.png", CARD], ["plays/carousel.pdf"], ["plays/slide-01.png", SLIDE]]],
+]) {
+  const problems = files.map(([rel, size]) => picture(rel, size)).filter(Boolean);
+  if (problems.length) fail(name, problems);
+  else ok(`${name} (${files.length} files)`);
 }
 
 // Each tool's own tests.

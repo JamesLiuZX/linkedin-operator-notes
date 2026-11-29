@@ -29,6 +29,17 @@
   color: var(--ink-2);
 }
 
+/* When to come back. */
+.pb-next {
+  margin-top: 1rem;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+}
+
+.pb-next b {
+  color: var(--ink);
+}
+
 .pb-how {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -133,7 +144,20 @@
 }
 
 .playcard-n {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--c-deep);
+}
+
+/* A play that went up in the last week or so. */
+.playcard-new {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--hi);
+  color: var(--hi-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
 }
 
 .playcard-g {
@@ -180,6 +204,90 @@
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-2);
+}
+
+/* Three to a row, and no row left with one or two cards in it: when the count
+   does not divide by three, the first card (and with one over, the last) is
+   drawn twice as wide, its drawing beside its words. Groups of three are left
+   alone. */
+@media (min-width: 1100px) {
+  .playcards:has(> .playcard:last-child:nth-child(3n + 1)) > .playcard:is(:first-child, :last-child),
+  .playcards:has(> .playcard:last-child:nth-child(3n + 2)) > .playcard:first-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "g top" "g t" "g p" "g meta";
+    column-gap: 1.5rem;
+    align-content: start;
+  }
+
+  .playcards:has(> .playcard:last-child:nth-child(3n + 1)) > .playcard:is(:first-child, :last-child) > .playcard-g,
+  .playcards:has(> .playcard:last-child:nth-child(3n + 2)) > .playcard:first-child > .playcard-g {
+    grid-area: g;
+    height: 100%;
+    min-height: 13rem;
+  }
+
+  .playcard > .playcard-top {
+    grid-area: top;
+  }
+
+  .playcard > .playcard-t {
+    grid-area: t;
+  }
+
+  .playcard > .playcard-p {
+    grid-area: p;
+  }
+
+  .playcard > .playcard-meta {
+    grid-area: meta;
+    align-self: end;
+  }
+}
+
+/* On a phone the home page lists the plays as short rows; /playbook/ keeps the full cards. */
+@media (max-width: 640px) {
+  .home-plays .playcard {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    grid-template-areas: "g top" "g t" "g meta";
+    align-items: start;
+    gap: 0.3rem 0.9rem;
+    padding: 0.85rem;
+  }
+
+  .home-plays .playcard-g {
+    grid-area: g;
+    height: 4.25rem;
+    border-radius: 12px;
+  }
+
+  .home-plays .playcard-g svg {
+    width: 86%;
+  }
+
+  .home-plays .playcard-top {
+    grid-area: top;
+    font-size: 0.78rem;
+  }
+
+  .home-plays .playcard-t {
+    grid-area: t;
+    font-size: 1.1rem;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .home-plays .playcard-p {
+    display: none;
+  }
+
+  .home-plays .playcard-meta {
+    grid-area: meta;
+    padding-top: 0.15rem;
+  }
 }
 
 .pb-kit {
@@ -271,13 +379,6 @@
   stroke-width: 2.4;
 }
 
-.g-t {
-  fill: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 7px;
-  font-weight: 600;
-}
-
 /* --------------------------------------------------------- play page */
 
 .play-head {
@@ -343,6 +444,11 @@
   color: var(--muted);
 }
 
+/* "You need" is the long one: it takes a line of its own under the short two. */
+.play-facts li.is-wide {
+  flex-basis: 100%;
+}
+
 .play-cta {
   display: flex;
   flex-wrap: wrap;
@@ -390,6 +496,105 @@
 .pb-noscript {
   padding: 2rem;
   color: var(--ink-2);
+}
+
+/* Under the tool: take the result somewhere. */
+.pb-take {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pb-take-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+}
+
+.pb-take-kit p {
+  max-width: 40rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.pb-take-kit p b {
+  color: var(--ink);
+}
+
+.pb-take-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.pb-take-btns .btn svg {
+  transform: none;
+}
+
+.pb-take-btns .arrow-link {
+  min-height: 44px;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.pb-take-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+
+.pb-take-go {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  min-height: 44px;
+  padding: 1rem 3.25rem 1rem 1.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.25s var(--ease-out);
+}
+
+.pb-take-go:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.pb-take-go.is-wf {
+  border-left: 5px solid var(--c);
+}
+
+.pb-take-go span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pb-take-go b {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.pb-take-go svg {
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: translateY(-50%);
 }
 
 .play-body {
@@ -513,10 +718,11 @@
   transform: translateY(-2px);
 }
 
+/* Words on a colour use its inks, never an opacity: a faded ink loses contrast. */
 .pb-hand span {
   font-size: 0.82rem;
   font-weight: 600;
-  opacity: 0.8;
+  color: var(--c-ink-2, var(--c-ink));
 }
 
 .pb-hand b {
@@ -528,7 +734,6 @@
 
 .pb-hand small {
   font-size: 0.95rem;
-  opacity: 0.9;
 }
 
 .pb-hand svg {
@@ -572,11 +777,14 @@
   color: var(--ink-2);
 }
 
+/* The source: a 44 px target to tap, in the same space as the line it was. */
 .pb-bench-facts a {
   display: block;
-  margin-top: 0.45rem;
+  margin: -0.35rem 0 -0.8rem;
+  padding: 0.8rem 0;
   color: var(--muted);
   font-size: 0.84rem;
+  line-height: 1.4;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
@@ -1665,20 +1873,192 @@
 }
 
 .tk-faq details {
-  padding: 1rem 1.2rem;
+  padding: 0.2rem 1.2rem;
   border-radius: var(--r-md);
   background: var(--paper-2);
 }
 
+/* A plus that turns into a cross, in place of the browser's own triangle. */
 .tk-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
   font-weight: 650;
+  list-style: none;
   cursor: pointer;
 }
 
+.tk-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.tk-faq summary::after {
+  content: "+";
+  flex: none;
+  font: 600 1.35rem/1 var(--font-sans);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.tk-faq details[open] > summary::after {
+  transform: rotate(45deg);
+}
+
 .tk-faq p {
-  margin-top: 0.6rem;
+  margin: 0.1rem 0 0.95rem;
   color: var(--ink-2);
   line-height: 1.55;
+}
+
+/* What is inside: a real file from the zip beside the list of folders. */
+.tk-inside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.tk-inside .tk-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+.tk-peek {
+  position: sticky;
+  top: calc(var(--nav-h) + 1rem);
+  margin: 0;
+}
+
+.tk-peek figcaption {
+  display: grid;
+  gap: 0.15rem;
+  margin-bottom: 0.7rem;
+}
+
+.tk-peek figcaption b {
+  font: 600 0.86rem/1.35 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.tk-peek figcaption span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* A sheet of paper: the top of the checklist, fading where the page goes on. */
+.tk-peek-sheet {
+  position: relative;
+  max-height: 26rem;
+  overflow: hidden;
+  padding: 1.4rem 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+}
+
+.tk-peek-sheet::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 7rem;
+  background: linear-gradient(to bottom, transparent, var(--paper) 85%);
+  pointer-events: none;
+}
+
+.tk-peek-h {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.tk-peek-p {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.tk-peek-h2 {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.tk-peek-sheet .prose {
+  margin-top: 0.4rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.tk-peek-sheet .prose ol,
+.tk-peek-sheet .prose ul {
+  padding-left: 1.2rem;
+}
+
+.tk-peek-sheet .prose li + li {
+  margin-top: 0.45rem;
+}
+
+/* Who made it, in a line. */
+.tk-maker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  max-width: 50rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1.5px solid var(--line);
+}
+
+.tk-maker-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  object-fit: cover;
+}
+
+.tk-maker p {
+  flex: 1 1 18rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.tk-maker p a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* After the download: three plays to start with. */
+.tk-thanks {
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.tk-thanks .tk-h {
+  max-width: 16ch;
+}
+
+.tk-thanks .tk-sub a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tk-picks {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.tk-all {
+  margin-top: 1.5rem;
 }
 
 .sub-fine a {
@@ -1692,16 +2072,35 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* The fanned cards stay inside the screen: narrower, and fanned less. */
+  .tk {
+    overflow-x: clip;
+  }
+
   .tk-stack {
     min-height: 19rem;
   }
 
   .tk-card {
+    width: min(100% - 4rem, 22rem);
     height: 12.5rem;
+    transform: translate(calc((var(--k) - 2) * 0.9rem), calc((var(--k) - 2) * 1.3rem)) rotate(calc((var(--k) - 2) * 2.5deg));
   }
 
   .tk-how ol {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tk-inside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tk-peek {
+    position: static;
+  }
+
+  .tk-peek-sheet {
+    max-height: 22rem;
   }
 }
 

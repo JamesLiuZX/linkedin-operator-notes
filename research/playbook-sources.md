@@ -15,7 +15,8 @@ on 24 Mar 2026 (https://miro.com/newsroom/miro-acquires-reforge-to-help-organiza
 - Lenny Rachitsky: a good activation metric is causal for retention, not just correlated; brainstorm, regress against retention, then experiment. https://www.lennysnewsletter.com/p/how-to-determine-your-activation (8 Nov 2022)
 - Activation rate survey, 500+ products: average 34%, median 25%; SaaS average 36%, median 30%; 60th percentile is good, 80th great. Survey. https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate (25 Oct 2022)
 - Slack: after 2,000 messages, 93% of those customers were still using Slack. Company reported. https://review.firstround.com/from-0-to-1b-slacks-founder-shares-their-epic-launch-strategy/ (27 Feb 2015)
-- Pinterest: renaming "Pin It" to "Save" raised activation 15%. Company reported via Reforge. https://www.reforge.com/blog/product-work-beyond-product-market-fit (22 Jun 2020)
+- Rule of thumb from the same guide: users who hit the activation milestone should retain at least 2x better than those who do not. A rule of thumb, not a measured figure; printed on the aha moment play's card. https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate (25 Oct 2022)
+- Pinterest: renaming "Pin It" to "Save" raised activation 15%. Company reported via Reforge. No longer printed on the site (replaced by the 2x rule on 29 Nov 2026); kept as background. https://www.reforge.com/blog/product-work-beyond-product-market-fit (22 Jun 2020)
 
 ## Retention
 

@@ -6,7 +6,7 @@
 // reader sees is written in this file except interface copy.
 
 import { SITE, STAGES, ROLES, repoUrl, repoSlug } from "../site.config.mjs";
-import { esc, ICON } from "./html.mjs";
+import { esc, ICON, person, articleLd } from "./html.mjs";
 import {
   stage, stageOf, roleTitle, tile, sheet, caseTabs, clientData, installTabs, subscribe, exampleHref, exampleOf, fmtDate, cmd,
 } from "./partials.mjs";
@@ -34,6 +34,8 @@ function home(ctx) {
 
   const plays = ctx.plays || [];
   const playOf = (slug) => plays.find((p) => p.slug === slug);
+  const photo = ctx.exists("hub/static/hub/author.jpg");
+  const face = photo ? `<img class="hero-face" src="${u("/hub/author.jpg")}" alt="" width="28" height="28">` : "";
   // The router: what a visitor needs to get done, and the page that does it.
   const jobs = [
     ["Find out why users leave", "retention-curve", "play"],
@@ -52,16 +54,17 @@ function home(ctx) {
 
   const body = `
   <section class="hero wrap">
-    <p class="hero-kicker rise"><i></i>Free for product managers. ${plays.length ? `${word(plays.length)} ${plays.length === 1 ? "play" : "plays"} with working tools, ` : ""}${word(flows.length).toLowerCase()} AI workflows, ${word(ctx.cases.length).toLowerCase()} worked cases.</p>
+    <p class="hero-kicker rise"><i></i>Free for product managers. Every tool runs in your browser.</p>
     <h1 class="hero-h rise" style="--i:1">Make product calls <span class="hl-draw" data-hl><span class="hl">you can defend.</span></span></h1>
     <div class="hero-row rise" style="--i:2">
-      <p class="hero-sub">The product manager's craft as plays you can run: retention, activation, pricing, prioritisation and test design, each with a tool that does the maths. Then AI workflows that draft the documents and check their own work before you see them.</p>
+      <p class="hero-sub">Why users leave, what to build next, what to charge, how long to run a test: ${word(plays.length).toLowerCase()} ${plays.length === 1 ? "play" : "plays"} for the calls you make every quarter, each with a free tool that does the maths on your own numbers. Then ${word(flows.length).toLowerCase()} AI workflows turn the answer into a PRD, a prototype or a readout, and check their own work before you see it.</p>
       <div class="hero-side">
         <div class="hero-cta">
           <a class="btn" href="${u("/toolkit/")}">${ICON.download}Get the free toolkit</a>
           <a class="btn ghost" href="#jobs">Start with a problem</a>
         </div>
-        <p class="hero-fine">By <a href="${u("/about/")}">James Liu</a>, a trading and AI product manager who ships with agents every day.</p>
+        <p class="hero-fine">${SITE.weekly.formAction ? "Every play's checklist and prompt, the templates and the AI skills, by email. Unsubscribe in one click." : "One download: every play's checklist and prompt, the templates and the AI skills. No sign-up."}</p>
+        <p class="hero-fine hero-by">${face}By <a href="${u("/about/")}">${esc(SITE.author.name)}</a>, a trading and AI product manager who ships with AI agents every day.</p>
       </div>
     </div>
   </section>
@@ -123,6 +126,14 @@ function home(ctx) {
       <a class="btn ghost" href="${u("/playbook/")}">See the playbook ${ICON.arrow}</a>
     </div>
     <div class="playcards">${plays.map((p, i) => playPages.playCard(ctx, p, i)).join("")}</div>
+    <div class="home-kit">
+      <div>
+        <span class="label">The toolkit</span>
+        <h2>Every play in one free download.</h2>
+        <p>A one-page checklist and an AI prompt for each play, a blank template wherever the tool takes data, and the ${word(flows.length).toLowerCase()} AI skills. Plain CSV and Markdown, so it opens in a spreadsheet, a doc or an agent.</p>
+      </div>
+      <a class="btn hi" href="${u("/toolkit/")}" data-goatcounter-click="toolkit-from-home-plays">${ICON.download}Get the free toolkit</a>
+    </div>
   </section>`
       : ""
   }
@@ -143,6 +154,7 @@ function home(ctx) {
       ${flows.map((w, i) => tile(ctx, w, i, { wide: i % 4 === 0 || i % 4 === 3 })).join("")}
     </div>
     ${planned(ctx).length ? `<p class="next-up"><span class="label">Next up</span> ${planned(ctx).map((w) => esc(w.title)).join(" · ")}</p>` : ""}
+    <p class="wf-install">Using Claude Code, Cursor or Codex? <a class="arrow-link" href="${u("/skills/")}">Install all ${word(flows.length).toLowerCase()} skills in one line ${ICON.arrow}</a></p>
   </section>
 
   ${
@@ -191,31 +203,19 @@ function home(ctx) {
   <section class="section wrap" aria-labelledby="who-h">
     <div class="who">
       ${
-        ctx.exists("hub/static/hub/author.jpg")
+        photo
           ? `<img class="who-mark who-photo" src="${u("/hub/author.jpg")}" alt="${esc(SITE.author.name)}" width="320" height="320" loading="lazy">`
           : `<div class="who-mark" aria-hidden="true">JL</div>`
       }
       <div class="who-copy">
         <span class="label">Who makes this</span>
-        <h2 id="who-h">A product manager, writing down what works.</h2>
-        <p>I am James Liu. I build trading and AI products, and I use AI agents for real product work every day. This handbook is the part I can share: the plays I reach for, the workflows I trust, and the checks that caught the mistakes. Every company in the examples is invented, so nothing here comes from an employer.</p>
+        <h2 id="who-h">Written by a product manager who has to defend his calls too.</h2>
+        <p>I am James Liu. I build trading and AI products in Singapore and use AI agents for real product work every day. These are the plays I reach for before a call has to hold up in a review, written down with the maths, the mistakes and the sources, and the AI workflows I trust to draft what comes after. Each one is worked through on three cases before it goes up. Every company in them is invented, so nothing here comes from an employer.</p>
         <div class="who-cta">
           <a class="btn" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}Follow on LinkedIn</a>
-          <a class="btn ghost" href="${repoUrl()}" target="_blank" rel="noopener">${ICON.github}Star the skills on GitHub</a>
+          <a class="btn ghost" href="${u("/about/")}">More about me ${ICON.arrow}</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="inst-h">
-    <div class="install-band">
-      <div class="install-copy">
-        <span class="label">Install</span>
-        <h2 id="inst-h">The whole pack, in about a minute.</h2>
-        <p>The skills are plain text in a public repository. Read them first if you like. Nothing phones home, and nothing needs an account here.</p>
-        <a class="arrow-link" href="${u("/skills/")}">Everything about the pack ${ICON.arrow}</a>
-      </div>
-      ${installTabs(ctx, null, "home-install")}
     </div>
   </section>
 
@@ -225,7 +225,17 @@ function home(ctx) {
   </section>
   ${clientData(ctx)}`;
 
-  return { path: "/", title: SITE.name, description: SITE.description, body, priority: "1.0", bodyClass: "home" };
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: ctx.abs("/"),
+    description: SITE.description,
+    inLanguage: "en",
+    author: person(),
+    publisher: person(),
+  };
+  return { path: "/", title: SITE.name, description: SITE.description, body, priority: "1.0", bodyClass: "home", schema };
 }
 
 /* ------------------------------------------------------ workflows index */
@@ -236,7 +246,7 @@ function workflowsIndex(ctx) {
   <header class="page-head wrap">
     <span class="label">The handbook</span>
     <h1>${word(flows.length)} workflows.</h1>
-    <p>Working AI workflows for product people, in the order work happens. Each has a demo you can scrub, worked examples from three cases and a skill you can install.</p>
+    <p>AI agent skills that turn what you already have, from interview notes to a test's raw numbers, into the document a team acts on, in the order work happens. Each one checks its own work before you see it, and each has a demo you can scrub, a finished example from each of the three cases and a skill you can install.</p>
     <div class="chips filter" data-filter role="group" aria-label="Filter by role">
       <button class="chip solid" type="button" data-role="all" aria-pressed="true">All roles</button>
       ${ROLES.map((r) => `<button class="chip" type="button" data-role="${r.id}" aria-pressed="false">${esc(r.title)}</button>`).join("")}
@@ -262,7 +272,7 @@ function workflowsIndex(ctx) {
   return {
     path: "/workflows/",
     title: "Workflows",
-    description: `${flows.length} working AI workflows for product, research, data and strategy people. Each has a live demo, worked examples and an installable skill.`,
+    description: `${word(flows.length)} AI workflows for product managers, in the order work happens. Each checks its own work, and each has a live demo, worked examples from three cases and a skill you install in your agent.`,
     body,
     active: "/workflows/",
     priority: "0.9",
@@ -508,6 +518,7 @@ function workflowPage(ctx, w) {
     lastmod: w.verified,
     priority: "0.9",
     wf: w.slug,
+    schema: articleLd(ctx, { type: "TechArticle", headline: w.title, description: w.promise, path: `/workflows/${w.slug}/`, image: `/hub/og/${w.slug}.png`, modified: w.verified }),
   };
 }
 

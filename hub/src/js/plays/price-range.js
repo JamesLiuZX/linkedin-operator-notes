@@ -472,7 +472,8 @@ export function render(r, opts = {}) {
         ["Segment", "People", "Range", "Optimal", "Indifference"],
         r.bySegment.map((s) => ({
           cls: s.segment === r.segment ? "is-top" : "",
-          cells: [esc(s.segment), fmt(s.n), R(s.pme) > R(s.pmc) ? span(s.pmc, s.pme, M) : "none", M(s.opp), M(s.ipp)],
+          // Each end stays whole, so on a phone a range wraps onto two lines at most.
+          cells: [esc(s.segment), fmt(s.n), R(s.pme) > R(s.pmc) ? `<span class="pr-nw">${M(s.pmc)} to</span> <span class="pr-nw">${M(s.pme)}</span>` : "none", M(s.opp), M(s.ipp)],
         })),
         { align: ["", "r", "r", "r", "r"] }
       )}</div>`

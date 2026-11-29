@@ -204,10 +204,16 @@ export function tile(ctx, w, i = 0, { wide = false } = {}) {
  * an email field (the form's incentive email delivers the toolkit). Without
  * one it offers the toolkit as a straight download and a LinkedIn follow, so
  * no page ever points at a form that does not exist.
+ *
+ * self: the block sits on the toolkit's own pages, so without a form it does
+ * not offer the toolkit again (a link to the page you are on); it asks the
+ * reader to follow along instead.
  */
-export function subscribe(ctx, { compact = false, id = "subscribe" } = {}) {
+export function subscribe(ctx, { compact = false, id = "subscribe", self = false } = {}) {
   const w = SITE.weekly;
   const kit = ctx.url("/toolkit/");
+  const feed = `<a href="${ctx.url("/feed.xml")}">RSS feed</a>`;
+  const own = self && !w.formAction;
   const form = w.formAction
     ? `<form class="sub-form" action="${esc(w.formAction)}" method="post" target="_blank">
          <label class="sr" for="${id}-email">Email address</label>
@@ -215,16 +221,22 @@ export function subscribe(ctx, { compact = false, id = "subscribe" } = {}) {
          <button class="btn hi" type="submit">Send me the toolkit</button>
        </form>
        <p class="sub-fine">The toolkit arrives by email, then one new play or workflow every Tuesday. Unsubscribe in one click.</p>`
-    : `<div class="sub-alt">
+    : own
+      ? `<div class="sub-alt">
+         <a class="btn hi" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-${id}">${ICON.linkedin}Follow on LinkedIn</a>
+         <a class="btn ghost" href="${ctx.url("/weekly/")}" data-goatcounter-click="weekly-from-${id}">Read the latest issue</a>
+       </div>
+       <p class="sub-fine">A new play goes up here every Thursday, and ${esc(w.name)} every Tuesday. Read the issues in a feed reader with the ${feed}.</p>`
+      : `<div class="sub-alt">
          <a class="btn hi" href="${kit}" data-goatcounter-click="toolkit-from-${id}">${ICON.download}Get the free toolkit</a>
          <a class="btn ghost" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-${id}">${ICON.linkedin}Follow on LinkedIn</a>
        </div>
-       <p class="sub-fine">Every template, checklist, prompt and skill, free. New issues go up here and on LinkedIn every Tuesday, and there is a <a href="${ctx.url("/feed.xml")}">feed</a> for readers.</p>`;
+       <p class="sub-fine">Every template, checklist, prompt and skill, free. New issues go up here and on LinkedIn every Tuesday. Read them in a feed reader with the ${feed}.</p>`;
   return `
   <section class="sub${compact ? " compact" : ""}" id="${id}" aria-labelledby="${id}-h">
     <div class="sub-copy">
       <span class="label">${esc(w.name)}</span>
-      <h2 id="${id}-h">${hl("Get the toolkit. Then *one new play a week*.")}</h2>
+      <h2 id="${id}-h">${hl(own ? "The toolkit grows by *one play a week*." : "Get the toolkit. Then *one new play a week*.")}</h2>
       <p>${esc(w.promise)}</p>
     </div>
     <div class="sub-action">${form}</div>
