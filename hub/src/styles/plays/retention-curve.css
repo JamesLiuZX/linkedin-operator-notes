@@ -38,20 +38,3 @@
   border-top: 1.5px solid var(--line);
   font-weight: 700;
 }
-
-/* Chart words are SVG units, so they shrink with the chart on a phone. Bring them back up. */
-@media (max-width: 560px) {
-  [data-play-tool="retention-curve"] .pc-tick {
-    font-size: 20px;
-  }
-
-  [data-play-tool="retention-curve"] .pc-label {
-    font-size: 18px;
-  }
-
-  [data-play-tool="retention-curve"] .pc-band-l,
-  [data-play-tool="retention-curve"] .pc-vline-l,
-  [data-play-tool="retention-curve"] .pc-series-l {
-    font-size: 19px;
-  }
-}

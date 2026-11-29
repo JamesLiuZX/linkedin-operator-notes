@@ -1,12 +1,5 @@
 /* hub/src/styles/plays/ai-risk-tier.css: styles only the ai-risk-tier tool needs. Scope every rule under [data-play-tool="ai-risk-tier"]. */
 
-/* The shared workbench hides overflow, which stops anything inside it from
-   sticking. Clip does the same job for the rounded corners and lets the tier
-   stay in sight while the long form scrolls. */
-[data-play-tool="ai-risk-tier"].pwb {
-  overflow: clip;
-}
-
 /* ------------------------------------------------------------ inputs */
 
 [data-play-tool="ai-risk-tier"] .ark-use textarea {
@@ -117,6 +110,8 @@
   grid-template-columns: 1.15rem minmax(0, 1fr);
   gap: 0.6rem;
   align-items: start;
+  min-height: 44px;
+  padding-block: 0.55rem;
   font-size: 0.9rem;
   line-height: 1.42;
   color: var(--ink-2);
@@ -145,8 +140,9 @@
   margin-left: 1.75rem;
 }
 
-[data-play-tool="ai-risk-tier"] .ark-eu:has(input[name="eu"]:not(:checked)) .ark-annex {
-  opacity: 0.55;
+/* Without EU users the Annex III pick only raises an open item: quieter, still readable. */
+[data-play-tool="ai-risk-tier"] .ark-eu:has(input[name="eu"]:not(:checked)) .ark-annex > span:first-child {
+  color: var(--muted);
 }
 
 [data-play-tool="ai-risk-tier"] .ark-art5-hint {

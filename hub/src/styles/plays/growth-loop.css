@@ -30,20 +30,3 @@
   line-height: 1.45;
   color: var(--ink-2);
 }
-
-/* Chart words are SVG units, so they shrink with the chart on a phone. Bring them back up. */
-@media (max-width: 560px) {
-  [data-play-tool="growth-loop"] .pc-tick {
-    font-size: 20px;
-  }
-
-  [data-play-tool="growth-loop"] .pc-label {
-    font-size: 18px;
-  }
-
-  [data-play-tool="growth-loop"] .pc-band-l,
-  [data-play-tool="growth-loop"] .pc-vline-l,
-  [data-play-tool="growth-loop"] .pc-series-l {
-    font-size: 19px;
-  }
-}
