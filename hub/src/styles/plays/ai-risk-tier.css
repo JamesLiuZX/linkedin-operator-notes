@@ -2,9 +2,22 @@
 
 /* ------------------------------------------------------------ inputs */
 
-[data-play-tool="ai-risk-tier"] .ark-use input {
-  font-weight: 500;
-  font-size: 0.94rem;
+[data-play-tool="ai-risk-tier"] .ark-use textarea {
+  width: 100%;
+  min-height: 4.6rem;
+  max-height: 11rem;
+  field-sizing: content;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.92rem/1.45 var(--font-sans);
+  resize: vertical;
+}
+
+[data-play-tool="ai-risk-tier"] .ark-use textarea:focus {
+  outline: 2px solid var(--c);
+  outline-offset: 1px;
 }
 
 [data-play-tool="ai-risk-tier"] .ark-dim {

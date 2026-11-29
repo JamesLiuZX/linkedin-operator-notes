@@ -2,17 +2,17 @@
 
 **An indicative self-assessment, not legal or regulatory advice.**
 
-A product manager who walks into the risk review with the use case tiered, the controls listed and the gaps named gets a conversation about how to launch. One who walks in with a demo gets a list of findings and a later date.
+A product manager who walks into the risk review with the use case tiered, the controls listed and the gaps named gets a conversation about how to launch. One who walks in with a demo gets findings and a later date.
 
-The Monetary Authority of Singapore (MAS) issued its Guidelines on AI Risk Management on 7 October 2026. They take effect on 7 October 2027: firms are expected to meet sections 3 and 4 (oversight, identifying AI, the inventory and risk materiality) from that date, and sections 5 and 6 (lifecycle controls and capabilities) by 7 October 2028. At their centre is one habit: rate each use case, the specific context an AI is put to, on at least three dimensions (para 4.12).
+The Monetary Authority of Singapore (MAS) issued its Guidelines on AI Risk Management on 7 October 2026. They take effect on 7 October 2027: firms are expected to meet sections 3 and 4 (oversight, identifying AI, the inventory and risk materiality) from that date, and sections 5 and 6 (lifecycle controls and capabilities) by 7 October 2028. At their centre: rate each use case, not each model, on at least three dimensions (para 4.12).
 
-- **Impact**: what a failure or poor performance would do to the firm and its customers, including how sensitive the data is.
-- **Complexity**: how new, opaque or hard to explain the technology, its application and its data are, including how much you can see inside a vendor's model.
+- **Impact**: what a failure would do to the firm and its customers, including how sensitive the data is.
+- **Complexity**: how new or opaque the technology, its use and its data are, including how much you can see inside a vendor's model.
 - **Reliance**: how much the decision rests on the AI, how much it does on its own, and how closely people oversee it.
 
 MAS sets no formula and no threshold for "high" (Response to Feedback, 7.19), and your firm's designated control function approves each rating (para 4.13). So the tool proposes a tier with rules you can see: start at impact, go up one level when complexity and reliance are both high, and never go below high for credit, insurance underwriting or pricing, financial advice or fund management. The EU AI Act and the NIST AI Risk Management Framework appear only as cross-checks.
 
-Do it before the review, not after. The tier decides which controls you build, and a High use case needs independent validation before launch: that belongs in the plan from the first week, not in the delay.
+Do it before the review, not after: the tier decides what you build, and a High tier's independent validation belongs in the plan from week one, not in the delay.
 
 ## Run it this week
 

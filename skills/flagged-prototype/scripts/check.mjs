@@ -360,6 +360,7 @@ if (usesImpact) {
       if (low < -1 || low > 1 || high < -1 || high > 1) errors.impact.push(`${f.id}: low and high are shares between -1 and 1. Write 2 points as 0.02`);
       else if (okMetric && metric.baseline > 0 && metric.baseline < 1 && (metric.baseline + low < 0 || metric.baseline + high > 1)) errors.impact.push(`${f.id}: the estimate takes ${metric.name || "the metric"} below 0% or above 100%`);
       else if (Math.max(Math.abs(low), Math.abs(high)) > 0.1) warnings.push(`${f.id}: an estimate of more than 10 points is rare. Half a point is 0.005, not 0.5`);
+      if ([low, high].some((x) => Math.abs(x * 1000 - Math.round(x * 1000)) > 1e-6)) warnings.push(`${f.id}: an estimate finer than a tenth of a point claims more precision than evidence usually carries`);
     }
     if (!String(im.evidence || "").trim()) errors.impact.push(`${f.id}: impact has no evidence: one sentence on where the estimate comes from`);
   }

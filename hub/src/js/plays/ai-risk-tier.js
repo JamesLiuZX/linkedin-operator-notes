@@ -433,7 +433,7 @@ function verdictFor(r) {
     const extra = [r.thirdParty ? "third-party due diligence" : "", r.customerFacing ? "customer transparency" : ""].filter(Boolean);
     text = `Plan for testing against agreed thresholds, a documented review by someone outside the build team, named human reviewers${extra.length ? `, ${extra.join(", ")}` : ""} and a simplified fairness assessment. Send the memo to your control function now, so the review is booked rather than found at launch.`;
   } else {
-    text = `The baseline controls apply: an inventory entry, use rules, data and security basics, monitoring and change control.${r.para24 ? ` ${PARA_24}` : ""}`;
+    text = `The baseline controls apply: an inventory entry, an approved risk assessment, use rules, data and security basics, monitoring and change control.${r.para24 ? ` ${PARA_24}` : ""}`;
   }
   if (r.dkCount) {
     const n = r.dkCount === 1 ? "One answer is" : `${r.dkCount} answers are`;
@@ -459,7 +459,7 @@ export function render(r) {
   const T = r.tier;
   const dimStat = (d) => ({ k: d.name, v: LEVELS[d.rating], sub: setBy(d) });
   const stop = r.flags.some((f) => f.id === "art5")
-    ? `<p class="ark-stop" role="alert"><b>Stop.</b> A possible Article 5 practice comes first: get legal review before any more work.</p>`
+    ? `<p class="ark-stop"><b>Stop.</b> A possible Article 5 practice comes first: get legal review before any more work.</p>`
     : "";
   const chips = r.flags.length
     ? `<div class="ark-chips" aria-label="Flags beside the tier">${r.flags.map((f) => `<a class="ark-fchip t-${f.tone}" href="#ark-flags">${esc(f.short)}</a>`).join("")}</div>`
@@ -580,7 +580,7 @@ function controlsForm(v) {
   const c = { ...DEFAULTS, ...(v || {}) };
   const fact = (id) => check(id, FACTS.find((x) => x.id === id).label, truthy(c[id]));
   return `
-    <label class="pf ark-use"><span>Use case</span><span class="pf-in"><input type="text" name="useCase" value="${esc(c.useCase)}" maxlength="300" autocomplete="off" placeholder="A GenAI assistant that drafts replies for staff to check"></span><small>One line: what it does, and how its output is used.</small></label>
+    <label class="pf ark-use"><span>Use case</span><span class="pf-in"><textarea name="useCase" rows="4" maxlength="300" spellcheck="true" placeholder="A GenAI assistant that drafts replies for staff to check">${esc(c.useCase)}</textarea></span><small>One line: what it does, and how its output is used.</small></label>
     ${DIMENSIONS.map(
       (d) => `
     <fieldset class="ark-dim">

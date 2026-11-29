@@ -16,7 +16,7 @@ A prototype from this skill is not handed over until these hold. Ten are checked
 | 10 | Every edge state draws every screen | Script, when used | A state with no label, an id that cannot go in the address, an `apply` that throws, or any screen or sheet that throws in that state under any preset |
 | 11 | All switches off is the product today | You | Compare the Today preset with the live product |
 
-The checker also prints warnings. They do not fail the run, but read each one: a switch with no pin, a switch that changes a screen it does not list, a tour step whose `tap` is not on the screen before it, a missing tour, a tour shorter than 6 or longer than 12 steps, a switch with no impact estimate when others have one, an estimate of more than 10 points, an event declared by two switches, a task whose sheet no preset can open, a state that draws every screen exactly as the usual data does.
+The checker also prints warnings. They do not fail the run, but read each one: a switch with no pin, a switch that changes a screen it does not list, a tour step whose `tap` is not on the screen before it, a missing tour, a tour shorter than 6 or longer than 12 steps, a switch with no impact estimate when others have one, an estimate of more than 10 points or one finer than a tenth of a point, an event declared by two switches, a task whose sheet no preset can open, a state that draws every screen exactly as the usual data does.
 
 ## Why these eleven
 
