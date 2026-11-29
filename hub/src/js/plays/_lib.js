@@ -722,7 +722,11 @@ export function mountWorkbench(root, spec) {
   } catch {
     arrived = "navigate";
   }
-  if (shared && arrived === "navigate") requestAnimationFrame(() => (root.closest("[id]") || root).scrollIntoView({ block: "start" }));
+  // It waits for the fonts, which can still move the tool down the page.
+  if (shared && arrived === "navigate") {
+    const go = () => requestAnimationFrame(() => (root.closest("[id]") || root).scrollIntoView({ block: "start" }));
+    Promise.resolve(document.fonts?.ready).then(go, go);
+  }
   return { run, pick, get result() { return last; } };
 }
 

@@ -23,12 +23,19 @@
 //
 //   node scripts/plays-media.mjs                        everything, for every play
 //   node scripts/plays-media.mjs test-plan aha-moment   some plays
-//   node scripts/plays-media.mjs --only og,carousel     some kinds: og, carousel
+//   node scripts/plays-media.mjs --only og,carousel     some kinds: og, carousel, index
+//   node scripts/plays-media.mjs --only index           the playbook and toolkit cards only
+//   node scripts/plays-media.mjs --dry                  lay everything out and check it fits; write nothing
 //
 // Build the site first (npm run hub:build): the stylesheet and the fonts are
-// served from site/dist. Everything else (meta.json, page.md, the tools) is read
+// served from site/dist, or from HUB_DIST when it is set, as for
+// scripts/hub-build.mjs. Everything else (meta.json, page.md, the tools) is read
 // when the script runs, so a play edited since the build is drawn as it is now.
 // The index cards and the launch deck are drawn only when no play is named.
+// The index cards print no count, so a new play never leaves them out of date.
+//
+// A link-preview card's title is shrunk in steps until every word sits inside
+// the card, clear of its footer; a card that cannot fit is not written.
 //
 // The worked case runs the play's tool in Node on its first case, the way
 // scripts/plays-check.mjs does, and shows what the tool itself shows: its
@@ -44,7 +51,7 @@
 
 import { readFile, mkdir, stat } from "node:fs/promises";
 import { existsSync, statSync } from "node:fs";
-import { join, dirname, extname, relative } from "node:path";
+import { join, dirname, extname, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
@@ -53,7 +60,7 @@ import { loadPlays, loadWorkflows } from "../hub/lib/content.mjs";
 import { glyph, PARTS } from "../hub/lib/pages-plays.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = join(ROOT, "site", "dist");
+const DIST = process.env.HUB_DIST ? resolve(process.env.HUB_DIST) : join(ROOT, "site", "dist");
 const OUT = join(ROOT, "hub", "static", "hub", "og");
 const DECKS = join(ROOT, "hub", "static", "hub", "plays");
 const TOOLS = join(ROOT, "hub", "src", "js", "plays");
@@ -64,6 +71,7 @@ const HOST = (process.env.SITE_URL || SITE.defaultOrigin).replace(/\/+$/, "").re
 const argv = process.argv.slice(2);
 const onlyAt = argv.indexOf("--only");
 const KINDS = new Set((onlyAt === -1 ? "og,carousel" : argv[onlyAt + 1] || "").split(",").filter(Boolean));
+const DRY = argv.includes("--dry");
 const wanted = argv.filter((a, i) => !a.startsWith("--") && !(onlyAt !== -1 && i === onlyAt + 1));
 
 function loadPlaywright() {
@@ -135,15 +143,61 @@ function card(css, { kicker, title, sub, art, wf, foot }) {
 </div></body></html>`;
 }
 
-async function ogCards(browser, css, plays, all, workflows) {
+/**
+ * Runs in the page. Shrinks a card's title (then its line under the title) in
+ * steps until every word sits inside the card and clear of its footer.
+ * Returns the sizes it settled on, or ok: false.
+ */
+function fitCard() {
+  const og = document.querySelector(".og");
+  const copy = og.firstElementChild;
+  const h1 = copy.querySelector("h1");
+  const sub = copy.querySelector("p");
+  const foot = og.querySelector(".og-foot").getBoundingClientRect();
+  const box = og.getBoundingClientRect();
+  const right = copy.getBoundingClientRect().right;
+  const range = document.createRange();
+  const inside = () => {
+    for (const el of copy.querySelectorAll("*")) {
+      const r = el.getBoundingClientRect();
+      if (r.top < box.top + 24 || r.bottom > foot.top - 14) return false;
+    }
+    const walk = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+      if (!t.data.trim()) continue;
+      range.selectNodeContents(t);
+      for (const r of range.getClientRects()) if (r.right > right + 1 || r.top < box.top + 24 || r.bottom > foot.top - 14) return false;
+    }
+    return true;
+  };
+  const h0 = parseFloat(getComputedStyle(h1).fontSize);
+  const p0 = sub ? parseFloat(getComputedStyle(sub).fontSize) : 0;
+  for (let k = 1; k >= 0.64 - 1e-6; k -= 0.04) {
+    h1.style.fontSize = `${Math.round(h0 * k)}px`;
+    if (sub) sub.style.fontSize = `${Math.round(p0 * Math.max(k, 0.82))}px`;
+    if (inside()) return { ok: true, k: Math.round(k * 100) / 100, title: Math.round(h0 * k) };
+  }
+  return { ok: false };
+}
+
+async function ogCards(browser, css, plays, all, workflows, { index }) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await mkdir(OUT, { recursive: true });
+  if (!DRY) await mkdir(OUT, { recursive: true });
+  let failed = 0;
 
   const shoot = async (name, html) => {
     await page.setContent(html, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+    const fit = await page.evaluate(fitCard);
+    if (!fit.ok) {
+      console.error(`plays-media: ${name}: the title does not fit on the card even at 64% type, so it was not written`);
+      failed++;
+      return;
+    }
+    const note = fit.k < 1 ? ` (title set at ${fit.title}px to fit)` : "";
+    if (DRY) return console.log(`plays-media: ${name} fits${note}`);
     await page.screenshot({ path: join(OUT, name), type: "png" });
-    console.log(`plays-media: wrote hub/static/hub/og/${name}`);
+    console.log(`plays-media: wrote hub/static/hub/og/${name}${note}`);
   };
 
   for (const p of plays) {
@@ -160,30 +214,31 @@ async function ogCards(browser, css, plays, all, workflows) {
     );
   }
 
-  if (!wanted.length) {
-    const strip = all
+  if (index) {
+    // No count of plays on these two: a new play every Thursday would leave a number out of date.
+    const tiles = all
       .slice(0, 4)
       .map((p) => `<span data-wf="${esc(p.color)}" style="display:grid;place-items:center;border-radius:22px;background:var(--c-soft)">${glyph(p)}</span>`)
       .join("");
-    const grid = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:88%;height:86%">${strip}</div>`;
+    const grid = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:88%;height:86%">${tiles}</div>`;
     await shoot(
       "playbook.png",
       card(css, {
-        kicker: `<b>Free</b>${all.length} plays`,
+        kicker: "<b>Free</b>Every play comes with a tool",
         title: "The PM playbook. *Each play does the maths.*",
-        sub: PARTS.map((x) => x.title).join(", ") + ".",
+        sub: "Strategy, metrics, retention, pricing, testing and AI risk, each with a free tool.",
         art: grid,
         wf: "decision-prd",
-        foot: "Retention, activation, pricing, testing",
+        foot: "Runs in your browser",
       })
     );
     const flows = workflows.filter((w) => w.status !== "planned");
     await shoot(
       "toolkit.png",
       card(css, {
-        kicker: `<b>Free</b>${all.length} plays · ${flows.length} AI skills`,
-        title: "The product manager's toolkit. *Free.*",
-        sub: "Every template, checklist, prompt and agent skill in one download.",
+        kicker: "<b>Free</b>The PM toolkit",
+        title: "Run every play on *your own numbers.*",
+        sub: `Templates, checklists and prompts for every play, and ${flows.length} AI skills. One download.`,
         art: grid,
         wf: "flagged-prototype",
         foot: "CSV, Markdown and SKILL.md files",
@@ -191,6 +246,7 @@ async function ogCards(browser, css, plays, all, workflows) {
     );
   }
   await page.close();
+  return failed;
 }
 
 /* ---------------------------------------------------------- page.md text */
@@ -675,6 +731,10 @@ async function printDeck(page, html, dir, name) {
     else if (f.cut.length || f.dropped || f.below) console.log(`plays-media: ${name}: slide ${nn(i + 1)}: ${did.join(", ")}`);
   });
   if (fit.some((f) => !f.ok)) return false;
+  if (DRY) {
+    console.log(`plays-media: ${name}: ${fit.length} slides fit`);
+    return true;
+  }
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: join(dir, "slide-01.png"), clip: { x: 0, y: 0, width: 1080, height: 1350 } });
   const pdf = join(dir, "carousel.pdf");
@@ -726,12 +786,13 @@ async function carousels(browser, css, plays, all) {
 /* ------------------------------------------------------------------ main */
 
 async function main() {
-  for (const k of KINDS) if (!["og", "carousel"].includes(k)) throw new Error(`unknown kind "${k}": use og, carousel or both`);
-  if (!KINDS.size) throw new Error("nothing to draw: --only takes og, carousel or both");
-  if (!existsSync(join(DIST, "index.html"))) throw new Error("site/dist has no build. Run npm run hub:build first.");
+  for (const k of KINDS) if (!["og", "carousel", "index"].includes(k)) throw new Error(`unknown kind "${k}": use og, carousel or index`);
+  if (!KINDS.size) throw new Error("nothing to draw: --only takes og, carousel or index");
+  const built = relative(ROOT, DIST) || DIST;
+  if (!existsSync(join(DIST, "index.html"))) throw new Error(`${built} has no build. Run npm run hub:build first.`);
   const index = await readFile(join(DIST, "index.html"), "utf8");
   const cssPath = /href="([^"]*hub\/hub\.[^"]+\.css)"/.exec(index)?.[1];
-  if (!cssPath) throw new Error("Could not find the site's stylesheet in site/dist/index.html.");
+  if (!cssPath) throw new Error(`Could not find the site's stylesheet in ${built}/index.html.`);
   const [all, workflows] = await Promise.all([loadPlays(ROOT), loadWorkflows(ROOT)]);
   const unknown = wanted.filter((s) => !all.some((p) => p.slug === s));
   if (unknown.length) throw new Error(`no play called ${unknown.join(", ")}`);
@@ -742,17 +803,19 @@ async function main() {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   let failed = 0;
+  let cardsFailed = 0;
   try {
-    if (KINDS.has("og")) await ogCards(browser, css, plays, all, workflows);
+    // "index" alone draws the playbook and toolkit cards and no play's.
+    const drawIndex = KINDS.has("index") || (KINDS.has("og") && !wanted.length);
+    if (KINDS.has("og") || drawIndex) cardsFailed = await ogCards(browser, css, KINDS.has("og") ? plays : [], all, workflows, { index: drawIndex });
     if (KINDS.has("carousel")) failed = await carousels(browser, css, plays, all);
   } finally {
     await browser.close();
     srv.close();
   }
-  if (failed) {
-    console.error(`plays-media: ${failed} carousel${failed === 1 ? "" : "s"} not written: a slide's text would not fit`);
-    process.exitCode = 1;
-  }
+  if (cardsFailed) console.error(`plays-media: ${cardsFailed} card${cardsFailed === 1 ? "" : "s"} not written: a title would not fit`);
+  if (failed) console.error(`plays-media: ${failed} carousel${failed === 1 ? "" : "s"} not written: a slide's text would not fit`);
+  if (failed || cardsFailed) process.exitCode = 1;
 }
 
 await main();

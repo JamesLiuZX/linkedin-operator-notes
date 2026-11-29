@@ -577,10 +577,10 @@ export function createPrototype(root, spec, opts = {}) {
   /** The switches a test runs with: the ones on now, else the first release, else everything. */
   function testSwitches() {
     const onNow = ids.filter((id) => state.on[id]);
-    if (onNow.length) return { on: onNow, why: "the switches that are on now" };
+    if (onNow.length) return { on: onNow, lead: "The test uses the switches that are on now" };
     const first = presets.find((p) => p.id === "first");
-    if (first) return { on: first.on === "all" ? ids : first.on, why: `the ${first.label} preset, because no switch is on` };
-    return { on: ids, why: "every switch, because none is on" };
+    if (first) return { on: first.on === "all" ? ids : first.on, lead: `No switch is on, so the test uses the ${first.label} preset` };
+    return { on: ids, lead: "No switch is on, so the test uses every switch" };
   }
 
   const doneWhen = (t) => `${screenName(t.done.screen)}${t.done.sheet ? `, with the ${t.done.sheet} ${frame === "desktop" ? "dialog" : "sheet"} open` : ""}`;
@@ -606,7 +606,7 @@ export function createPrototype(root, spec, opts = {}) {
       <ol class="proto-tasks">
         ${tasks.map((t) => `<li><span class="proto-id">${esc(t.id)}</span><div><b>${esc(t.ask || "")}</b><small>Ends on ${esc(doneWhen(t))}</small></div></li>`).join("")}
       </ol>
-      <p class="proto-test-on">It runs with ${esc(sw.why)}: ${esc(sw.on.join(", ") || "none")}. State: ${esc(edgeLabel(state.edge))}.</p>
+      <p class="proto-test-on">${esc(sw.lead)}: ${esc(sw.on.join(", ") || "none")}. State: ${esc(edgeLabel(state.edge))}.</p>
       <div class="proto-pane-actions">
         <button type="button" class="proto-mode" data-test-start>${I.tour}<span>${state.people.length ? "Add another person" : "Run a test with one person"}</span></button>
       </div>

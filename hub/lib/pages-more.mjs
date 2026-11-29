@@ -191,8 +191,8 @@ export function issueTeaser(ctx, issue, { lead = false } = {}) {
 }
 
 const ISSUE_PARTS = [
-  ["The workflow", "One workflow, what it is for, the steps, and a line you can paste to run it."],
-  ["Try it", "The live demo and the finished output, one click away."],
+  ["The play or workflow", "One play or AI workflow: what it is for, the steps, and the tool or the line you paste to run it."],
+  ["Try it", "The tool, the live demo or the finished output, one click away."],
   ["Three things", "What changed in AI this week that matters to people who ship products. Each with its source and its catch."],
   ["One tip", "A small habit that makes agent output easier to trust."],
   ["One number", "A single sourced figure worth knowing."],
@@ -202,14 +202,17 @@ const ISSUE_PARTS = [
 function weeklyIndex(ctx) {
   const u = ctx.url;
   const latest = ctx.issues[0];
+  const digest = (ctx.digests || [])[0];
   const body = `
   <header class="wk-mast wrap">
     <div class="wk-plate">
       <h1 class="wk-word hl-draw" data-hl>${wordmark()}</h1>
-      <p class="wk-date"><i></i><span>Every Tuesday</span><span>About four minutes</span><a href="${u("/feed.xml")}">${ICON.rss}RSS</a></p>
+      <p class="wk-date"><i></i><span>Every Tuesday</span><span>About four minutes</span><a href="${u("/feed.xml")}">${ICON.rss}RSS</a>${SITE.weekly.formAction ? "" : `<a href="${u("/weekly.ics")}" download>Put Tuesdays in your calendar</a>`}</p>
+      <p class="wk-promise">One play or AI workflow you can run that week, the three AI changes that matter to people who ship products, and one tip. A new play goes up on the playbook every Thursday.${ctx.playNext ? ` Next: ${esc(ctx.playNext.replace(/^\w/, (c) => c.toLowerCase()))}.` : ""}</p>
     </div>
   </header>
   ${latest ? `<section class="wrap wk-lead" aria-label="The latest issue">${issueTeaser(ctx, latest, { lead: true })}</section>` : `<p class="wrap wk-empty">The first issue goes out on Tuesday.</p>`}
+  ${digest ? `<p class="wrap wk-between"><span class="label">Between issues</span><span>The AI digest, every two days: <a href="${u(`/digest/${digest.slug}`)}">${esc(digest.title)}</a></span></p>` : ""}
   <section class="section wrap" aria-labelledby="fmt-h">
     <div class="section-head"><div><span class="label">What is in each issue</span><h2 id="fmt-h">The same six parts, every week.</h2></div></div>
     <ol class="wk-parts">
@@ -398,7 +401,12 @@ function issuePage(ctx, issue) {
         <div class="rail-card">
           <span class="label">${esc(SITE.weekly.name)}</span>
           <p>Every Tuesday, about four minutes.</p>
-          <a class="btn sm" href="#subscribe">Subscribe ${ICON.arrow}</a>
+          ${
+            SITE.weekly.formAction
+              ? `<a class="btn sm" href="#subscribe">Subscribe ${ICON.arrow}</a>`
+              : `<a class="btn sm" href="${esc(SITE.author.linkedin)}" target="_blank" rel="noopener" data-goatcounter-click="linkedin-follow-issue-rail">${ICON.linkedin}Follow on LinkedIn</a>
+          <p class="rail-links"><a class="arrow-link" href="${u("/feed.xml")}">${ICON.rss}RSS</a> <a class="arrow-link" href="${u("/weekly.ics")}" download>Add Tuesdays to a calendar</a></p>`
+          }
         </div>
       </aside>
     </div>
@@ -413,6 +421,7 @@ function issuePage(ctx, issue) {
     type: "article",
     lastmod: issue.date,
     priority: "0.6",
+    schema: articleLd(ctx, { headline: issue.title, description: issue.hook, path: `/weekly/${issue.slug}/`, published: issue.date }),
   };
 }
 
@@ -500,6 +509,7 @@ function guidePage(ctx, g) {
     type: "article",
     lastmod: g.verified,
     priority: "0.6",
+    schema: articleLd(ctx, { headline: g.title, description: g.summary || "", path: `/guides/${g.slug}/`, modified: g.verified }),
   };
 }
 
@@ -722,8 +732,11 @@ function clipEnd(ctx, w) {
 
 /** The 1200 by 630 card a link preview shows. w is a workflow, or null for the site's own card. */
 function ogCard(ctx, w) {
-  const title = w ? w.clipTitle || w.title : "AI workflows that *show their work*";
-  const line = w ? w.clipLine || w.promise : "Six free agent skills for product, research, data and strategy people. Watch each one run, open its output, then install it.";
+  // The site's own card carries no count, so it does not go stale when a play is added.
+  const title = w ? w.clipTitle || w.title : "Make product calls *you can defend.*";
+  const line = w
+    ? w.clipLine || w.promise
+    : "Free plays for product managers, each with a tool that does the maths on your own numbers, and AI workflows that check their own work.";
   const shown = w || ctx.workflow(SITE.heroDemo || "flagged-prototype");
   const body = `
   <div class="og" data-clip>
@@ -801,14 +814,22 @@ export async function files(ctx) {
 
   for (const w of flows) out.push({ path: `/workflows/${w.slug}.md`, contents: workflowMd(ctx, w) });
 
+  const plays = ctx.plays || [];
   out.push({
     path: "/llms.txt",
     contents: `# ${SITE.name}
 
 > ${SITE.description}
 
-Each workflow below has a page for people, a markdown twin for agents, and an installable skill in the open SKILL.md format.
-
+By ${SITE.author.name}, a ${SITE.author.role[0].toLowerCase()}${SITE.author.role.slice(1)}. Each play below has a page with the steps, the mistakes, sourced benchmarks and a tool that runs in the browser on a worked case or your own data. Each workflow has a page for people, a markdown twin for agents, and an installable skill in the open SKILL.md format.
+${
+  plays.length
+    ? `
+## Plays
+${plays.map((p) => `- [${p.title}](${ctx.abs(`/playbook/${p.slug}/`)}): ${p.promise}`).join("\n")}
+`
+    : ""
+}
 ## Workflows
 ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.promise}`).join("\n")}
 
@@ -818,7 +839,8 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
 - Source: ${repoUrl(SITE.repo.skillsDir)}
 
 ## More
-- [The playbook](${ctx.abs("/playbook/")}): plays from the product manager's craft, each with a free tool that does the arithmetic.
+- [The playbook](${ctx.abs("/playbook/")}): every play, grouped by part. A new play goes up every Thursday.
+- [The PM toolkit](${ctx.abs("/toolkit/")}): every play's checklist and prompt, the templates and the agent skills, in one free download.
 - [The three cases](${ctx.abs("/cases/")}): three fictional companies, each followed through every workflow.
 - [${SITE.weekly.name}](${ctx.abs("/weekly/")}): the weekly issue. Feed: ${ctx.abs("/feed.xml")}
 `,
@@ -829,7 +851,7 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
     ...flows.map((w) => ({ t: w.title, p: `/workflows/${w.slug}/`, k: "Workflow", d: w.promise, x: [w.skill, ...(w.roles || []), stageOf(w.stage).title].join(" ") })),
     ...ctx.guides.map((g) => ({ t: g.title, p: `/guides/${g.slug}/`, k: "Guide", d: g.summary || "" })),
     ...ctx.issues.map((i) => ({ t: i.title, p: `/weekly/${i.slug}/`, k: `Issue ${i.n}`, d: i.hook || "" })),
-    { t: "The playbook", p: "/playbook/", k: "Page", d: "Plays from the product manager's craft, each with a tool that does the math." },
+    { t: "The playbook", p: "/playbook/", k: "Page", d: "Plays from the product manager's craft, each with a tool that does the maths." },
     { t: "Install the skills", p: "/skills/", k: "Page", d: "Every way to install the pack." },
     { t: "The three cases", p: "/cases/", k: "Page", d: "Three fictional companies, each followed through all six workflows." },
     { t: "The PM toolkit", p: "/toolkit/", k: "Page", d: "Every template, checklist, prompt and skill in one free download." },
@@ -839,17 +861,35 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
   ];
   out.push({ path: "/hub/search.json", contents: JSON.stringify(search) });
 
-  const items = ctx.issues
-    .map(
-      (i) => `    <item>
+  // The feed carries every issue and every new play, newest first. A play
+  // without a launch date in ideas/play-bank.md is left out rather than dated
+  // by the build, so its item never jumps back to the top of a reader.
+  const issueItems = ctx.issues.map((i) => ({
+    date: String(i.date),
+    xml: `    <item>
       <title>${esc(i.title)}</title>
       <link>${ctx.abs(`/weekly/${i.slug}/`)}</link>
       <guid isPermaLink="true">${ctx.abs(`/weekly/${i.slug}/`)}</guid>
       <pubDate>${new Date(`${i.date}T01:00:00Z`).toUTCString()}</pubDate>
       <description>${esc(i.hook || "")}</description>
       <content:encoded><![CDATA[${emailHtml(ctx, i, { fragment: true })}]]></content:encoded>
-    </item>`
-    )
+    </item>`,
+  }));
+  const playItems = plays
+    .filter((p) => ctx.playLaunched?.[p.slug])
+    .map((p) => ({
+      date: ctx.playLaunched[p.slug],
+      xml: `    <item>
+      <title>${esc(`New play: ${p.title}`)}</title>
+      <link>${ctx.abs(`/playbook/${p.slug}/`)}</link>
+      <guid isPermaLink="true">${ctx.abs(`/playbook/${p.slug}/`)}</guid>
+      <pubDate>${new Date(`${ctx.playLaunched[p.slug]}T01:00:00Z`).toUTCString()}</pubDate>
+      <description>${esc(p.promise || "")}</description>
+    </item>`,
+    }));
+  const items = [...issueItems, ...playItems]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((x) => x.xml)
     .join("\n");
   out.push({
     path: "/feed.xml",
@@ -860,7 +900,7 @@ ${flows.map((w) => `- [${w.title}](${ctx.abs(`/workflows/${w.slug}.md`)}): ${w.p
     <title>${esc(SITE.weekly.name)} · ${esc(SITE.name)}</title>
     <link>${ctx.abs("/weekly/")}</link>
     <atom:link href="${ctx.abs("/feed.xml")}" rel="self" type="application/rss+xml"/>
-    <description>${esc(SITE.weekly.promise)}</description>
+    <description>${esc(`${SITE.weekly.promise} Each new play from the playbook is here too.`)}</description>
     <language>en</language>
 ${items}
   </channel>
@@ -901,6 +941,38 @@ a.back{color:#0c0c0b}
 </xsl:template>
 </xsl:stylesheet>
 `,
+  });
+
+  // Tuesdays in a calendar, for readers without an email list to join. All
+  // day, so it lands on Tuesday wherever the reader is.
+  const fold = (line) => {
+    const parts = [];
+    for (let rest = line; rest.length; rest = rest.slice(73)) parts.push(rest.slice(0, 73));
+    return parts.join("\r\n ");
+  };
+  const icsText = (t) => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,");
+  out.push({
+    path: "/weekly.ics",
+    contents:
+      [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        `PRODID:-//${SITE.name}//${SITE.weekly.name}//EN`,
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:weekly-run@${new URL(ctx.abs("/")).hostname}`,
+        "DTSTAMP:20261129T000000Z",
+        "DTSTART;VALUE=DATE:20261201",
+        "RRULE:FREQ=WEEKLY;BYDAY=TU",
+        "TRANSP:TRANSPARENT",
+        `SUMMARY:${icsText(`${SITE.weekly.name} is out`)}`,
+        `DESCRIPTION:${icsText(`This week's play or AI workflow, the three AI changes that matter and one tip: ${ctx.abs("/weekly/")}`)}`,
+        `URL:${ctx.abs("/weekly/")}`,
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ]
+        .map(fold)
+        .join("\r\n") + "\r\n",
   });
 
   for (const i of ctx.issues) {

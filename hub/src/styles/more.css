@@ -600,6 +600,33 @@
   text-decoration: underline;
 }
 
+.wk-date a + a {
+  margin-left: 0;
+}
+
+.wk-promise {
+  max-width: 46rem;
+  margin-top: 1.1rem;
+  color: var(--ink-2);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+/* Between two Tuesdays: the digest, every two days. */
+.wk-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.9rem;
+  margin-top: clamp(1.25rem, 2.6vw, 2rem);
+  color: var(--ink-2);
+}
+
+.wk-between a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .wk-date svg {
   width: 16px;
   height: 16px;
@@ -1745,6 +1772,10 @@ a.wk-bar-ed:hover svg {
   transform: rotate(2.4deg);
 }
 
+img.ab-face {
+  object-fit: cover;
+}
+
 .ab-face {
   display: grid;
   place-items: center;
@@ -1808,9 +1839,11 @@ a.wk-bar-ed:hover svg {
   font-size: clamp(1.6rem, 2.6vw, 2.15rem);
 }
 
+/* One column per number, however many there are. */
 .ab-nums {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 1.5rem clamp(1rem, 3vw, 3rem);
   margin-top: clamp(3rem, 6vw, 5.5rem);
   padding-top: 1.5rem;
@@ -1982,6 +2015,7 @@ a.wk-bar-ed:hover svg {
 
 @media (max-width: 640px) {
   .ab-nums {
+    grid-auto-flow: row;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     padding-top: 0;

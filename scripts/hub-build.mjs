@@ -226,13 +226,17 @@ function framed(ctx, e) {
     `<meta property="og:url" content="${a(ctx.abs(e.path))}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].join("");
-  const badge = `<a href="${a(ctx.url(`/workflows/${w.slug}/`))}" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:#0c0c0b;color:#fff;font:600 12.5px/1.2 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)" aria-label="Made with the ${a(SITE.name)}. See how this was made."><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#d8ff3f;color:#141a00;font-weight:800">&#10003;</span><span>Made with the ${a(SITE.name)} <span style="opacity:.65;font-weight:500">· see how</span></span></a>`;
+  // The way back to the handbook. On a phone the page keeps a strip clear for
+  // it at the bottom, so it never sits on top of the output; the prototype,
+  // which fills exactly one screen, gives up the same strip of its height.
+  const badgeCss = `<style>.hb-badge{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px 8px 8px;border-radius:12px;background:#0c0c0b;color:#fff;font:600 12.5px/1.2 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}.hb-badge i{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px;background:#d8ff3f;color:#141a00;font-style:normal;font-weight:800}.hb-badge small{font:inherit;font-weight:500;color:#cfcfc8}@media (max-width:600px){body{padding-bottom:68px}.proto-page #root{height:calc(100vh - 68px);height:calc(100dvh - 68px)}}</style>`;
+  const badge = `<a class="hb-badge" href="${a(ctx.url(`/workflows/${w.slug}/`))}" aria-label="Made with the ${a(SITE.name)}. See how, and make your own."><i aria-hidden="true">&#10003;</i><span>Made with the ${a(SITE.name)} <small>· make your own</small></span></a>`;
   let html = e.contents;
   // The templates carry a generic title ("PRD", "Prototype"); the served page names its case.
   html = /<title>[\s\S]*?<\/title>/.test(html)
     ? html.replace(/<title>[\s\S]*?<\/title>/, `<title>${a(title)}</title>`)
     : html.replace("</head>", `<title>${a(title)}</title></head>`);
-  html = html.replace("</head>", `${head}</head>`);
+  html = html.replace("</head>", `${head}${badgeCss}</head>`);
   return html.includes("</body>") ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, `${badge}</body>`) : html + badge;
 }
 
@@ -368,6 +372,15 @@ async function main() {
   };
   ctx.workflow = (slug) => workflows.find((w) => w.slug === slug);
   ctx.skill = (name) => skills.find((s) => s.name === name);
+
+  // When each play went live, and the next one in the queue, from the play
+  // bank PLAYBOOK.md works through: "- [x] <slug> (part): ... <date>" is live,
+  // the first "- [ ] <slug> (part): <job>." without a skip mark is next.
+  const bankFile = join(ROOT, "ideas", "play-bank.md");
+  const bank = existsSync(bankFile) ? await readFile(bankFile, "utf8") : "";
+  ctx.playLaunched = Object.fromEntries([...bank.matchAll(/^- \[x\] ([a-z0-9-]+)\b.*?(\d{4}-\d{2}-\d{2})\s*$/gm)].map((m) => [m[1], m[2]]));
+  const nextPlay = /^- \[ \] [a-z0-9-]+ \(\w+\): ([^.\n]+)\.(?![^\n]*\[skip)/m.exec(bank);
+  ctx.playNext = nextPlay ? nextPlay[1][0].toUpperCase() + nextPlay[1].slice(1) : "";
 
   const routes = [];
   const emit = async (p) => {

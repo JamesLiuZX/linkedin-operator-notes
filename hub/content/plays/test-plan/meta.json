@@ -74,6 +74,7 @@
       }
     }
   },
+  "template": "test-plan-template.md",
   "benchmarks": [
     {
       "n": "1 in 3",

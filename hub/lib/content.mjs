@@ -23,7 +23,9 @@ async function ls(dir) {
 async function walk(dir, base = dir) {
   const out = [];
   for (const name of await ls(dir)) {
-    if (name.startsWith(".")) continue;
+    // Dot-files, and the compiled Python a local test run leaves behind (it is
+    // gitignored, so it must not reach the skill zips or the toolkit either).
+    if (name.startsWith(".") || name === "__pycache__" || name.endsWith(".pyc")) continue;
     const full = join(dir, name);
     const s = await stat(full);
     if (s.isDirectory()) out.push(...(await walk(full, base)));

@@ -185,7 +185,7 @@ export const JOBS = [
   { re: /\b(?:recaps?|meeting (?:notes|summar(?:y|ies))|minutes)\b/i, past: "followed up after a meeting", noun: "following up after a meeting" },
   { re: /\b(?:view[- ]only|guest link|share (?:by|via|with) (?:a )?link)\b/i, past: "showed your work to someone outside the tool", noun: "showing your work to someone outside the tool" },
   { re: /\b(?:invit\w*|teammates?|colleagues?|second person|add (?:a )?(?:member|seat|user))\b/i, past: "brought a colleague into a tool", noun: "bringing a colleague into a tool" },
-  { re: /\b(?:keep using|continue using|stop using|renew\w*|upgrad\w*|after the (?:trial|pilot)|end of the (?:trial|pilot))\b/i, past: "decided whether to keep paying for a tool", noun: "deciding whether to keep paying for a tool" },
+  { re: /\b(?:keep using|continue using|stop using|keep (?:the|your|my) (?:subscription|plan|account)|renew\w*|upgrad\w*|after the (?:trial|pilot)|end of the (?:trial|pilot))\b/i, past: "decided whether to keep paying for a tool", noun: "deciding whether to keep paying for a tool" },
   { re: /\b(?:share|sharing|send (?:it|them) on|forward\w*)\b/i, past: "passed something on to colleagues", noun: "passing things on to colleagues" },
   { re: /\b(?:remind\w*|notifications?|alerts?|nudges?)\b/i, past: "forgot something you meant to do", noun: "forgetting something you meant to do" },
   { re: /\b(?:search\w*|filters?)\b/i, past: "looked for something specific", noun: "looking for something specific" },
@@ -215,23 +215,37 @@ const FALLBACK = "Walk me through the last time you did this, step by step. What
 const CLAUSE = /\s*(?:,|;|\s(?:if|when|whenever|because|before|after|once|so that|while|unless|until|instead of|or would|or do|or is)\s).*$/i;
 const DAYS = "mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|weekends|weekdays|weeknights";
 const FREQUENCY = new RegExp(
-  String.raw`\s+(?:more often|more|less often|less|again|at all|instead|any ?more|regularly|often|every (?:week|day|month|time)|each (?:week|day|month|time)|weekly|daily|monthly|next (?:week|month|year|time)|tomorrow|in the future|later|soon|this (?:weekend|week|month|year)|one day|some ?day|yet|so far|already|until now|on (?:${DAYS}))\b`,
+  String.raw`\s+(?:more often|more|less often|less|again|at all|instead|any ?more|regularly|often|every (?:week|day|month|time)|each (?:week|day|month|time)|next (?:week|month|year|time)|tomorrow|in the future|later|soon|this (?:weekend|week|month|year)|one day|some ?day|yet|so far|already|until now|on (?:${DAYS}))\b`,
   "gi"
 );
 // What is left when only the frequency changes ("order more often"): the behaviour itself already happens.
 const CHANGE_ONLY = /\b(?:more often|more|less often|less|again|any ?more|regularly|still)\b/i;
 const STATIVE = new Set("want need like love hate prefer think believe feel know mind care agree trust mean wish hope expect imagine be see understand remember have own live belong seem rate score".split(" "));
 const LEAD_ADVERB = /^(?:also|still|really|actually|ever|never|just|even|rarely|often|usually|typically|normally|generally|always|sometimes|probably|definitely|currently)\s+/i;
-const SOLUTION_VERB = /^(?:use|try|buy|get|download|install|pay for|sign up(?: for)?|subscribe(?: to)?|switch to|pick|recommend|consider|adopt|turn on|open|value|enjoy)\b/i;
+const SOLUTION_VERB = /^(?:use|try|buy|get|download|install|pay for|sign up(?: for)?|subscribe(?: to)?|switch to|pick|recommend|consider|adopt|turn on|open|value|enjoy|join)\b/i;
 const SOLUTION_NOUN = /\b(?:button|feature|features|app|tool|option|setting|settings|version|plan|integration|widget|card|mode|product|service|solution|platform|subscription|bot|assistant|dashboard|template|reminder|notification|link|our|this|that|it|one)\b/i;
 // Things a person uses, and things a person goes through, for "Walk me through the last time you used the app".
-const USED_NOUN = /^(?:app|apps|tool|tools|feature|features|recap|recaps|plan|basket|dashboard|report|template|screen|page|button|setting|settings|export|planner|reminder|calendar|list|link|bot|assistant|widget|search|filter|integration|platform|product|service|website|site)$/i;
+const USED_NOUN = /^(?:app|apps|tool|tools|feature|features|recap|recaps|plan|basket|dashboard|report|template|screen|page|button|setting|settings|export|planner|reminder|calendar|list|link|bot|assistant|widget|search|filter|integration|platform|product|service|website|site|layout|menu|editor|view)$/i;
 const THROUGH_NOUN = /^(?:setup|checkout|onboarding|signup|sign-up|trial|invite|process|flow|tutorial|walkthrough|delivery|order)$/i;
 const useOf = (noun) => (THROUGH_NOUN.test(noun) ? `went through the ${noun.toLowerCase()}` : USED_NOUN.test(noun) ? `used the ${noun.toLowerCase()}` : "");
+// Things that happen, for "Walk me through your last weekly shop".
+const EVENT_NOUN = /^(?:shop|meeting|call|trip|visit|session|review|sprint|stand-up|standup|interview|workshop|retro)$/i;
+const eventOf = (s) => {
+  const w = words(bare(s)).map((x) => x.toLowerCase());
+  for (let i = 0; i < w.length - 1; i++) {
+    if (!/^(?:the|your|our|that|this)$/.test(w[i])) continue;
+    if (EVENT_NOUN.test(w[i + 1])) return `Walk me through your last ${w[i + 1]}. What happened?`;
+    if (EVENT_NOUN.test(w[i + 2] || "")) return `Walk me through your last ${w[i + 1]} ${w[i + 2]}. What happened?`;
+  }
+  return "";
+};
+
+// "Weekly" is an adjective inside a phrase ("the weekly summary email"), so it only goes at the end.
+const FREQUENCY_END = /\s+(?:weekly|daily|monthly|easily|quickly|every (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))$/i;
 
 /** The reusable part of a verb phrase: no trailing clause, no "more often", no leading "really". */
 function cleanVP(vp) {
-  return bare(vp).replace(CLAUSE, "").replace(FREQUENCY, "").replace(LEAD_ADVERB, "").replace(/\s+/g, " ").trim();
+  return bare(vp).replace(CLAUSE, "").replace(FREQUENCY, "").replace(FREQUENCY_END, "").replace(LEAD_ADVERB, "").replace(/\s+/g, " ").trim();
 }
 
 /** "use a reorder button" to "used a reorder button". "Your last order" becomes "an order", so "the last time" is not said twice. */
@@ -249,7 +263,12 @@ const thoughtAbout = (vp) => `Tell me about the last time you thought about ${ge
 // "Would you walk me through..." and "Could you tell me whether..." are polite requests, not hypotheticals.
 const POLITE = /\b(?:would|could|will|can)\s+you\s+(?:please\s+)?(?:mind|walk me|tell me|talk me|show me|take me|describe|say|explain)\b/i;
 const POLITE_G = new RegExp(POLITE.source, "gi");
-const unpolite = (q) => String(q).replace(POLITE_G, " ").replace(/^[\s,]*(?:whether|if)\s+/i, "").replace(/\s+/g, " ").trim();
+// "Could you tell me whether you would use it?" leaves "you would use it?"; a question that opens with "If" keeps it.
+const unpolite = (q) => {
+  const s = String(q);
+  if (!POLITE.test(s)) return s.trim();
+  return s.replace(POLITE_G, " ").replace(/^[\s,]*(?:whether|if)\s+/i, "").replace(/\s+/g, " ").trim();
+};
 
 /** The verb phrase of a future question, as written: "Would you use a reorder button?" gives "use a reorder button". */
 function futureVP(s) {
@@ -279,6 +298,14 @@ function futureRewrite(q, job) {
   let m;
   // "What would you do if the app went down?": ask what they did the last time it did.
   if ((m = /^what would you do if\s+(.+)$/i.exec(s)) && !/^(?:we|i)\b|\b(?:were|could|would|had)\b/i.test(m[1])) return `What did you do the last time ${swapAny(m[1])}?`;
+  // "What would you do with an extra hour each week?": the last time they had one.
+  if ((m = /^what would you do with\s+(.+)$/i.exec(s))) return `Tell me about the last time you had ${cleanVP(m[1])}. What did you do with it?`;
+  // "What would you have done if the tool had not existed?": what they used before it.
+  if ((m = /^what would you have (?:done|used) if\s+(.+?)\s+(?:had not|hadn't|did not|didn't|was not|wasn't|had never)\b/i.exec(s))) return `What did you use before ${m[1]}?`;
+  // "If you could change one thing about your bank, what would it be?": the last time they used it.
+  if ((m = /\bif you could (?:change|fix|improve|add|remove) (?:one thing|anything|something|one feature)(?: about (.+?))?\s*,/i.exec(s))) {
+    return m[1] ? `Tell me about the last time you used ${m[1]}, start to finish. What happened?` : LAST_USE;
+  }
   if (/\brecommend\b|\btell (?:your |a )?(?:friends?|colleagues?|others|people|anyone) about\b/i.test(s)) return RECOMMEND;
   // "Would you be interested in a free trial?": the object is a thing, not something they did.
   if (/\bwould you be (?:interested in|open to|keen on)\s+(?:a|an|the|some|any|this|that|our|your|more)\b/i.test(s)) return job ? jobQ(job) : GOT_DONE;
@@ -313,12 +340,16 @@ function futureRewrite(q, job) {
     vp = vp.replace(/^\S+\s+to\s+/i, "");
     v = words(vp)[0]?.toLowerCase() || "";
   }
+  if ((m = /^prefer\s+(.+?)\s+or\s+(.+)$/i.exec(vp))) return `Tell me about the last time you chose between ${m[1]} and ${m[2]}. What did you pick?`;
+  // "Would you ever consider switching?" is a thought already.
+  if (v === "consider" && /^consider\s+\w+ing\b/i.test(vp)) return job ? jobQ(job) : thoughtAbout(vp.replace(/^consider\s+(\w+)/i, (_, g) => baseOf(g)));
   if (!vp || STATIVE.has(v) || (words(vp).length === 1 && ["do", "go", "say", "have", "get", "be"].includes(v))) return job ? jobQ(job) : null;
   // "Would you switch to us?": the last time they changed how they do it.
   if (/^(?:switch|move|change|go over)(?:\s+to\s+(?:us|you|them|it|this))?$/i.test(vp)) return job ? jobQ(job) : CHANGED;
   if (words(vp).length === 1) {
     if (SOLUTION_VERB.test(vp) || /\b(?:what|which)\s+(?:would|will)\s+you\s+\w+$/i.test(s)) return job ? jobQ(job) : `What did you ${v} last time? Walk me through it.`;
-    return `Tell me about the last time you ${past(v)}. What did you do?`;
+    // "Would you order more often?": they already order. "Will you renew?": the job behind it.
+    return job && !CHANGE_ONLY.test(raw) ? jobQ(job) : `Tell me about the last time you ${past(v)}. What did you do?`;
   }
   if (isSolution(vp)) return job ? jobQ(job) : GOT_DONE;
   // Only the frequency changes, so the behaviour already happens: ask about the last time it did.
@@ -326,6 +357,7 @@ function futureRewrite(q, job) {
   // The behaviour may never have happened ("Would you invite your whole team if seats were free?"), so
   // ask about the job behind it, or the last time they thought about it, never as if they had done it.
   if (job) return jobQ(job);
+  if (/^(?:do|be|have|get|make)$/.test(v)) return PROBLEM;
   return thoughtAbout(vp);
 }
 
@@ -333,7 +365,7 @@ const COMPLIMENT_OBJ = /\b(?:like|love|enjoy|think of|think about|feel about|opi
 
 /** The thing a compliment question asks about: "Do you like the Tangelo app?" gives "the Tangelo app". */
 function complimentObject(q) {
-  const m = COMPLIMENT_OBJ.exec(bare(q));
+  const m = COMPLIMENT_OBJ.exec(bare(q)) || /^(?:is|was|isn't|wasn't)\s+((?:our|the|this|your)\s+\w+)\s+(?:easy|useful|helpful|good|valuable|intuitive|clear|simple)\b/i.exec(bare(q));
   if (!m) return "";
   return cleanVP(m[1]).replace(/^(?:our|my|your)\s+(?:new\s+)?/i, "the ").replace(/^this\s+/i, "the ").trim();
 }
@@ -344,15 +376,17 @@ function complimentRewrite(q, job) {
   const obj = complimentObject(q);
   if (!obj || /\b(?:idea|ideas|concept|pitch|plan|design|prototype|mock-?ups?|demo)$/i.test(obj)) return PROBLEM;
   if (/^(?:it|this|that|them|the (?:product|thing))$/i.test(obj)) return LAST_USE;
+  if (/\b(?:emails?|newsletters?|summar(?:y|ies)|messages?|posts?|updates?)$/i.test(obj)) return `Tell me about the last time you read ${obj}. What did you do next?`;
   if (!SOLUTION_NOUN.test(obj) && !USED_NOUN.test(words(obj).at(-1) || "")) return PROBLEM;
   return `Tell me about the last time you used ${obj}. What were you trying to get done?`;
 }
 
 function priceRewrite(q, job) {
   if (job) return `Think of the last time you ${job.past}. What did it cost you, in time or money?`;
+  if (/\b(?:fair|right|reasonable) price\b|\bprice (?:is )?(?:fair|reasonable|right|ok|okay)\b/i.test(q)) return "What did you last pay for something like this?";
   const m = /\b(?:for|on)\s+(.+)$/i.exec(bare(q));
   const obj = m ? cleanVP(m[1]).replace(/^(?:our|my)\s+/i, "") : "";
-  if (obj && !/^(?:it|this|that|them|one|us)$/i.test(obj) && !/\b(?:like (?:this|that|it|ours)|this|that)$/i.test(obj) && !/^(?:an?|per|each|every)\s/i.test(obj)) {
+  if (obj && !/^(?:it|this|that|them|one|us)$/i.test(obj) && !/\b(?:like (?:this|that|it|ours)|this|that)$/i.test(obj) && !/^(?:per|each|every)\s/i.test(obj)) {
     return `What did you last pay for ${obj}, if anything?`;
   }
   return "Think of the last time you had this problem. What did it cost you, in time or money?";
@@ -364,16 +398,17 @@ const UNCHOSEN = new Set([...STATIVE, ..."forget miss lose fail notice realise r
 function whyRewrite(q) {
   const s = bare(lead(q));
   let m;
+  if (/^why do you think (?:that|this|it)(?:'s| is| was| happens| happened)\b/i.test(s)) return "What happened just before that?";
   if ((m = /^why\s+(?:did not|didn't)\s+you\s+(.+)$/i.exec(s))) {
-    const [v, ...rest] = words(swapAny(cleanVP(m[1])));
+    const [v, ...rest] = words(cleanVP(m[1]));
     return `What stopped you from ${[gerund(v), ...rest].join(" ")}?`;
   }
   if ((m = /^why\s+(?:have not|haven't|has not|hasn't)\s+you\s+(.+)$/i.exec(s))) {
-    const [v, ...rest] = words(swapAny(cleanVP(m[1])));
+    const [v, ...rest] = words(cleanVP(m[1]));
     if (v) return `What has stopped you from ${[gerundOfPast(v), ...rest].join(" ")} so far?`;
   }
   if ((m = /^why\s+(?:do not|don't)\s+you\s+(.+)$/i.exec(s)) || (m = /^why not\s+(.+)$/i.exec(s))) {
-    const [v, ...rest] = words(swapAny(cleanVP(m[1])));
+    const [v, ...rest] = words(cleanVP(m[1]));
     if (v) return `What has stopped you from ${[gerund(v), ...rest].join(" ")} so far?`;
   }
   if ((m = /^why\s+(?:do|does)\s+you\s+(.+)$/i.exec(s))) {
@@ -450,9 +485,11 @@ function generalRewrite(q) {
   }
   // "How do you plan the shop?", "What do you usually buy each week?", "Walk me through a typical week."
   let t = s.replace(/^in general,?\s*/i, "").replace(GENERAL, "").replace(/\s+/g, " ").trim();
-  t = t.replace(/\b(?:a|your|the)\s+typical\s+(week|day|month|weekend)\b/i, "last $1").replace(/\b(?:a|your|the)\s+typical\s+([a-z]+)/i, "your last $1");
+  t = t.replace(/\b(?:a|your|the)\s+(?:typical|normal|average)\s+(week|day|month|weekend)\b/i, "last $1").replace(/\b(?:a|your|the)\s+(?:typical|normal|average)\s+([a-z]+)/i, "your last $1");
+  // "What's a normal week like?" becomes "What was last week like?".
+  if (/\blast\b/i.test(t)) t = t.replace(/^(what|how|who)(?:'s| is)\b/i, "$1 was");
   const asking = ASKING.test(t);
-  if (!asking && !/\b(?:do|does)\b/i.test(t)) return null;
+  if (!asking && !/\blast\b/i.test(t) && !/\b(?:do|does)\b/i.test(t)) return null;
   t = t.replace(/\b(?:do|does)\b/i, "did");
   // "What do you do when something is missing?": "the last time something was missing".
   const w = /^(.*?)\s+(?:when|whenever|if)\s+(.+)$/i.exec(t);
@@ -460,6 +497,7 @@ function generalRewrite(q) {
     const c = pastClause(w[2]);
     if (c) return `${cap1(w[1])} the last time ${c}?`;
   }
+  t = t.replace(/\bon an? (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i, (_, d) => `last ${cap1(d.toLowerCase())}`);
   let timed = /\blast\b/i.test(t);
   t = t.replace(/\b(?:each|every|a|per) (week|day|month|year|weekend)\b/i, (_, unit) => {
     timed = true;
@@ -481,8 +519,14 @@ function closedRewrite(q, job) {
   let m;
   // "Is that what you expected?" becomes "What did you expect?".
   if ((m = /^(?:is|was|isn't|wasn't)\s+(?:that|this|it)\s+(what|how|who|where|when|which)\s+you\s+(\w+)\s*(.*)$/i.exec(s))) {
-    return `${cap1(m[1].toLowerCase())} did you ${baseOfPast(m[2])}${m[3] ? ` ${m[3]}` : ""}?`;
+    const pastForm = /ed$/i.test(m[2]) || (UNPAST[m[2].toLowerCase()] && UNPAST[m[2].toLowerCase()] !== m[2].toLowerCase());
+    return `${cap1(m[1].toLowerCase())} ${pastForm ? "did" : "do"} you ${pastForm ? baseOfPast(m[2]) : m[2]}${m[3] ? ` ${m[3]}` : ""}?`;
   }
+  // "Did you pay for it yourself?" becomes "Who paid for it?".
+  if ((m = /^did\s+you\s+(\w+)\s+(.+?)\s+yourself$/i.exec(s))) return `Who ${past(m[1])} ${m[2]}?`;
+  // "Do you prefer email or Slack?": the last real choice.
+  if ((m = /^(?:do|would)\s+you\s+prefer\s+(.+?)\s+or\s+(.+)$/i.exec(s))) return `Tell me about the last time you chose between ${m[1]} and ${m[2]}. What did you pick?`;
+  if (/^(?:did|do)\s+you\s+find\s+what\s+you\s+(?:were|are)\s+looking\s+for$/i.test(s)) return "Walk me through what you looked for last time, and what you found.";
   // "Are you the person who approves new tools?" becomes "Who approves new tools?".
   if ((m = /^(?:are|were)\s+you\s+the\s+(?:person|one|people)\s+who\s+(.+)$/i.exec(s))) return `Who ${m[1]}?`;
   // "Would you say you plan ahead?" is "Do you plan ahead?".
@@ -498,8 +542,9 @@ function closedRewrite(q, job) {
     if (/^(?:like|love|enjoy|hate|mind|prefer)$/.test(v) && /^\w{3,}ing$/i.test(rest[0] || "")) return `Tell me about the last time you ${[past(baseOf(rest[0])), ...rest.slice(1)].join(" ")}. What happened?`;
     if (v === "trust" && obj) return `Tell me about the last time you used ${obj}. What did you do with ${isPlural(obj) ? "them" : "it"}?`;
     if ((v === "need" || v === "want") && obj) return `Tell me about the last time you needed ${swapAny(obj)}. What did you do?`;
+    if (v === "wish" && /^you had\s+\S/i.test(obj)) return `Tell me about the last time you needed ${obj.replace(/^you had\s+/i, "")}. What did you do?`;
     if (v === "know" && obj) return `Tell me what you know about ${obj}, and where you learned it.`;
-    if (v === "have" && /^to\s+\S/i.test(obj)) return `Tell me about the last time you had ${obj}. What happened?`;
+    if (v === "have" && /^to\s+\S/i.test(obj)) return `Tell me about the last time you had ${obj.replace(/\bevery\s+(\w+)/i, (_, n) => `${article(n)} ${n}`)}. What happened?`;
     if ((v === "have" || v === "own") && obj && !/^(?:to|got)\b/i.test(obj)) return `Tell me about your ${obj.replace(/^(?:a|an|any|some|your)\s+/i, "")}.`;
     if (!v || STATIVE.has(v)) return job ? jobQ(job) : CAME_UP;
     return `Tell me about the last time you ${pastVP(vp)}. What happened?`;
@@ -508,6 +553,7 @@ function closedRewrite(q, job) {
     const [v0, ...rest] = words(swapAny(cleanVP(m[1])));
     const v = (v0 || "").toLowerCase();
     if (!v || v === "got") return job ? jobQ(job) : CAME_UP;
+    if (job && /^(?:tried|used|seen|heard|noticed|found)$/.test(v)) return jobQ(job);
     // "Have you been using it long?": when they started.
     if (v === "been" && /ing$/i.test(rest[0] || "")) return `Tell me about when you started ${rest.join(" ").replace(/\s+(?:for\s+)?(?:long|a while|very long|for long)$/i, "")}. What was going on at the time?`;
     return `Tell me about the last time you ${[pastOfParticiple(v0, rest[0]), ...rest].join(" ")}. What happened?`;
@@ -525,6 +571,7 @@ function closedRewrite(q, job) {
   if ((m = /^(?:is|are|was|were|isn't|aren't|wasn't|weren't)\s+(?:the|your|our|this|that)\s+([a-z][\w-]*)/i.exec(s)) && useOf(m[1])) {
     return `Walk me through the last time you ${useOf(m[1])}. What happened?`;
   }
+  if (/^(?:is|are|was|were|isn't|aren't|wasn't|weren't)\b/i.test(s) && eventOf(s)) return eventOf(s);
   return FALLBACK;
 }
 
@@ -553,6 +600,11 @@ function leadingRewrite(q, job) {
     const r = closedRewrite(`Is ${m[1]}?`, null);
     if (r !== FALLBACK) return r;
   }
+  if (/^why\s+did\s+you\s+find\s+(?:it|that|this)\b/i.test(s)) return "Walk me through what happened, step by step.";
+  if (eventOf(s)) return eventOf(s);
+  if (/\brather\b/i.test(s)) return GOT_DONE;
+  // "What do you hate about the current process?": the last time they went through it.
+  if ((m = /\b(?:the|your|our)\s+(?:current\s+|old\s+|new\s+|existing\s+)?([a-z][\w-]*)\b/i.exec(s)) && useOf(m[1])) return `Walk me through the last time you ${useOf(m[1])}. What happened?`;
   return "Walk me through the last time this came up. What happened?";
 }
 
@@ -618,7 +670,8 @@ export const RULES = [
     patterns: [
       new RegExp(String.raw`^(?:(?:so|and|okay|ok|but),?\s+)?(?:do|did|don't|didn't) you (?:like|love|enjoy|prefer)\b[^?]*?\b${OBJ}`, "i"),
       new RegExp(String.raw`\bwhat (?:do|did) you (?:like|love|enjoy) (?:most |best )?about\s+${OBJ}`, "i"),
-      /\bwhat (?:do|did) you think (?:of|about)\b(?!\s+(?:when|while|before|after|if|during|whenever)\b)/i,
+      /\bwhat do you think (?:of|about)\b(?!\s+(?:when|while|before|after|if|during|whenever)\b)/i,
+      new RegExp(String.raw`\bwhat did you think (?:of|about)\s+${OBJ}`, "i"),
       /\bwhat do you think\s*\?*$|\b(?:any )?thoughts\s*\?+$/i,
       /\bhow (?:much )?do you (?:like|love)\b/i,
       new RegExp(String.raw`\bhow do you feel about\s+${OBJ}`, "i"),
@@ -696,12 +749,15 @@ export const RULES = [
       /\bhow much (?:would|will|could|might|should) (?:you|your \w+|they|the \w+|people|a \w+|an \w+|it|this|that)\s+(?:be willing to\s+)?(?:pay|spend|cost|charge)\b/i,
       /\b(?:would|will|might) you (?:be willing to |be happy to |be prepared to |consider )?(?:pay|spend)\b|\byou(?:'d| would) (?:be willing to |be happy to )?(?:pay|spend)\b/i,
       /\bwhat would you (?:pay|spend)\b|\b(?:willing|happy|prepared|ready|expect|want) to (?:pay|spend)\b/i,
+      /\b(?:would|will|might)\s+(?:your|their|the|people|anyone)\s+(?:\w+\s+)?(?:pay|spend)\b/i,
+      /\bif\s+(?:it|this|that|they|seats?|the \w+|\w+s)\s+(?:were|was|cost)\s+(?:free|cheaper|less)\b/i,
       /\bwhat (?:price (?:would|should|will|might)|would it be worth|is it worth|would you charge)\b|\b(?:would|will) (?:it|that|this) be worth\b/i,
-      /\bworth (?:paying|[$£€]|\d)|\bworth the (?:money|price|cost)\b|\bworth (?:it )?to you\b/i,
+      /\bworth (?:paying|[$\u00a3\u20ac]|\d)|\bworth the (?:money|price|cost)\b|\bworth (?:it )?to you\b/i,
       /\b(?:would|will|might)\b[^.?]*\b(?:pay|spend) (?:extra|more) for\b/i,
       /\b(?:fair|right|reasonable) price\b|\bprice (?:is )?(?:fair|reasonable|right|ok|okay)\b|\bprice should\b/i,
-      /^(?:is|isn't|was|would|will|does|do you think)\b[^?]*[$£€]\s?\d|\b(?:would|will|could|should|might)\b[^?]*[$£€]\s?\d/i,
-      /[$£€]\s?\d[^?]*\btoo (?:much|expensive|pricey)\b|\btoo (?:expensive|pricey)\b/i,
+      /^(?:is|isn't|was|would|will|does|do you think)\b[^?]*[$\u00a3\u20ac]\s?\d|\b(?:would|will|could|should|might)\b[^?]*[$\u00a3\u20ac]\s?\d/i,
+      /[$\u00a3\u20ac]\s?\d[^?]*\btoo (?:much|expensive|pricey)\b|\btoo (?:expensive|pricey)\b|\b(?:be|is|was|seem)\s+too\s+much\s*\?*$/i,
+      /\b(?:would|will|could|might)\b[^?]*\b(?:a fiver|a tenner|\d+\s*(?:pounds|dollars|euros|quid|bucks|pence|cents))\b/i,
     ],
     message: "What people say they would pay is not what they pay. Ask what the problem costs them now.",
   },
@@ -719,12 +775,14 @@ export const RULES = [
     label: "Generality",
     severity: "warn",
     patterns: [
-      /\b(?:usually|typically|typical|normally|generally|in general|always|tend to|on average|most of the time|how often|as a rule)\b/i,
+      /\b(?:usually|typically|typical|normally|generally|in general|always|tend to|on average|most of the time|how often|as a rule)\b|\b(?:a|your) (?:normal|average) (?:week|day|month|weekend|morning|evening|shop|order)\b/i,
       /\b(?:have|has|do|does|did)\s+(?:you|they|it|anyone|anybody|people)\s+ever\b/i,
       /^(?:(?:so|and),?\s+)?how do you\s+(?!(?:mean|know|spell|feel|think|say|pronounce|like)\b|find (?:it|that|this|them)\b)\w/i,
       /\bwhat do you (?:do|use|try)\s+(?:when|whenever|if)\b/i,
       /\b(?:do|does)\s+(?:you|they)\b[^?]*\b(?:every|each)\s+(?:week|day|month|time|morning|evening|night|weekend|year)\b/i,
     ],
+    // "Tell me about a week when you always seemed to run out of time" asks for one real week.
+    unless: [/^(?:(?:tell|walk|talk|take) me|what happened)\b[^?]*\b(?:(?:a|an|the|that) (?:week|day|time|month|meeting|shop|order|call) (?:when|where)|the (?:last|first|worst|best|hardest|most recent) (?:time|week|day|month|meeting|shop|order|call))\b/i],
     message: "People describe the ideal version of themselves; the last real time is more honest.",
   },
 ];
@@ -762,6 +820,14 @@ export function check(q) {
 export function rewrite(q, ids = check(q)) {
   const has = new Set(ids);
   if (!has.size) return q;
+  const out = draft(q, has);
+  // A rewrite that kept the question's own pitch or compliment ("joining our beta") is no rewrite.
+  if (has.has("double") || !out.split("\n").some((l) => RULES.some((r) => r.severity === "bad" && r.test(l)))) return out;
+  const job = jobFor(q);
+  return job ? jobQ(job) : PROBLEM;
+}
+
+function draft(q, has) {
   if (has.has("double")) {
     return splitAsks(q)
       .map((h) => {
@@ -777,13 +843,14 @@ export function rewrite(q, ids = check(q)) {
     if (r) return r;
   }
   if (has.has("compliment")) return complimentRewrite(q, job);
-  if (has.has("pitching")) return job ? jobQ(job) : PROBLEM;
+  if (has.has("pitching")) return job ? jobQ(job) : /\b(?:use|using|used|try|trying|tried)\b/i.test(q) ? LAST_USE : PROBLEM;
   if (has.has("leading")) return leadingRewrite(q, job);
   if (has.has("why")) return whyRewrite(q);
   if (has.has("general")) {
     const r = generalRewrite(q);
     if (r) return r;
   }
+  if (has.has("future")) return job ? jobQ(job) : PROBLEM;
   if (has.has("closed")) return closedRewrite(q, job);
   return job ? jobQ(job) : CAME_UP;
 }
@@ -816,7 +883,7 @@ export function forces(from, to) {
 // ("Thank them for their time.") and headings ("Warm-up") are skipped.
 const ASKS = /^(?:(?:so|and|but|okay|ok|now|then|finally|lastly),?\s+)?(?:what|what's|how|how's|why|who|who's|whom|whose|which|when|where|do|does|did|is|are|was|were|can|could|would|will|have|has|had|should|shall|am|may|might|must|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|can't|couldn't|wouldn't|won't|haven't|hasn't|shouldn't|(?:tell|walk|talk|show|take) me|(?:describe|explain) (?:how|what|why|when|where|who|your|the (?:last|first)|a time))\b/i;
 // A bullet, a number or a "Q2:" in front: "-", "*", "1.", "1)", "(a)", "#3", "2 -", "Q2:". "2.5 hours" is not a number in front.
-const MARK = /^(?:[-*•+●○◦▪‣–—]|\(?\d+(?:\.(?!\d)|\))|\d+\s+[-–—]|#\d+[.):]?|\(?[a-z]\)|q\d+[:.)])\s*/i;
+const MARK = /^(?:[-*\u2022+\u25cf\u25cb\u25e6\u25aa\u2023\u2013\u2014]|\(?\d+(?:\.(?!\d)|\))|\d+\s+[-\u2013\u2014]|#\d+[.):]?|\(?[a-z]\)|q\d+[:.)])\s*/i;
 
 /** One question per line. Blank lines, lines that start with # (but not #1), headings and notes are skipped. */
 export function parse(text, opts = {}) {

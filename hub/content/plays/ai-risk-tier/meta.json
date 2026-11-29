@@ -102,6 +102,7 @@
       }
     }
   },
+  "template": "ai-risk-tier-template.md",
   "benchmarks": [
     {
       "n": "2 Aug 2026",

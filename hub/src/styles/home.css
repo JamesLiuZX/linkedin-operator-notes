@@ -608,6 +608,11 @@
   margin-top: 0.4rem;
 }
 
+/* The two cards that share a row start their headings on the same line. */
+.catch:not(:first-child) .catch-copy {
+  align-content: start;
+}
+
 /* A rubber stamp. It lands once the card has scrolled into view. */
 .stampmark {
   display: inline-block;
@@ -956,6 +961,19 @@
   }
 }
 
+/* Side by side, the three cards share their rows, so "How it ended" and the
+   link line up across them whatever length each question is. */
+@media (min-width: 901px) {
+  .casecards {
+    grid-template-rows: repeat(6, auto);
+  }
+
+  .casecard {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+}
+
 /* -------------------------------------------------------------- install */
 
 .install-band {
@@ -1073,6 +1091,70 @@
 
 .hero-cta .btn svg {
   transform: none;
+}
+
+.hero-by + .hero-fine,
+.hero-fine + .hero-by {
+  margin-top: -0.45rem;
+}
+
+.hero-face {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+/* ----------------------------------------------------- the toolkit band */
+
+/* The toolkit once more, where a reader has just seen every play. Black, so
+   its one lime button keeps lime for the highlighter's own surfaces. */
+.home-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--r-xl);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.home-kit h2 {
+  max-width: 22ch;
+  margin-top: 0.6rem;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+}
+
+.home-kit p {
+  max-width: 40rem;
+  margin-top: 0.9rem;
+  color: #d6d6d0;
+}
+
+.home-kit .label {
+  color: var(--hi);
+}
+
+.home-kit .btn svg {
+  transform: none;
+}
+
+/* One line under the workflows for a reader who already uses an agent. */
+.wf-install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--ink-2);
+  font-size: 1.06rem;
 }
 
 /* ------------------------------------------------------ who makes this */

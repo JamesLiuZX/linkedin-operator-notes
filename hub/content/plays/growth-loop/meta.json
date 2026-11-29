@@ -59,6 +59,7 @@
       }
     }
   },
+  "template": "growth-loop-template.md",
   "benchmarks": [
     {
       "n": "20+",
