@@ -1,0 +1,59 @@
+{
+  "n": 3,
+  "date": "2026-12-01",
+  "title": "A competitor teardown you can drag and zoom",
+  "preheader": "Plus OpenAI's shutdown dates, Google's new route for agents into Gmail and skills that arrive over MCP.",
+  "hook": "Teams argue from memory about what competitors do. This week's workflow ends that argument with a board: the same journey in several products, screen by screen, with your own product under the best example at every stage.",
+  "minutes": 4,
+  "workflow": {
+    "slug": "journey-teardown",
+    "why": "Before you propose changes to a journey, you need to know what good looks like. This workflow compares how several products handle the same journey and lays it out stage by stage on a board. Every screen gets notes, every lane gets a score with a written reason, and each stage ends in the gaps worth fixing first.",
+    "steps": [
+      "Give the agent the journey and its stages, dated screens for at least three products including yours, and the one question you want answered.",
+      "It puts the legend and the scoring rubric on the board first, then lays out one lane per app per stage, with yours last.",
+      "Each screen gets three notes at most. Each lane gets five scores, and each score has a one-line reason.",
+      "A script rejects a score with no reason, a pattern seen in fewer than two apps, and a gap that names no benchmark."
+    ],
+    "prompt": "Tear down how these apps handle this journey. One lane per app per stage, my product last, and a reason beside every score.",
+    "matters": "A proposal is easier to defend when the room can see the screen it was measured against."
+  },
+  "demo": {
+    "line": "Watch it lay out four grocery apps across three stages, then drag the board, zoom it and filter the notes."
+  },
+  "things": [
+    {
+      "title": "OpenAI's shutdown dates have arrived",
+      "what": "OpenAI's deprecations page lists 30 November as the end of reusable prompt objects and Agent Builder, with Evals going read-only. Older image models are listed for 1 December, and gpt-5 and o3 for 11 December.",
+      "why": "A feature that still calls one of these stops on its date. Move prompts into your code, export your eval sets and pick replacement models. Fine-tuned models follow the same schedule as their base model.",
+      "catch": "The page does not say what happens to stored prompts or Agent Builder workflows. The notices are dated May and June, so the warning period is already spent.",
+      "source": {
+        "label": "OpenAI deprecations page",
+        "url": "https://developers.openai.com/api/docs/deprecations"
+      }
+    },
+    {
+      "title": "Google gives agents their own door into Gmail",
+      "what": "Google's Workspace MCP servers are generally available, announced on 24 November with new API terms for AI agents. From 1 February 2027, agents reach Workspace through those servers or Google's command line tool, and not through the REST APIs.",
+      "why": "If your product's agent reads a customer's Gmail, Drive or Calendar over REST, plan the move now. Google's setup guide also wants the agent on its own OAuth client, marked as an AI-powered agent.",
+      "catch": "The announcement date and the deadline come from the Cloud Security Alliance and other write-ups. The digest could read Google's setup guide but not its policy page, so check Google's terms before you schedule the work.",
+      "source": {
+        "label": "Google docs and CSA",
+        "url": "https://developers.google.com/workspace/guides/configure-mcp-servers"
+      }
+    },
+    {
+      "title": "MCP servers can now ship skills to Claude",
+      "what": "On 24 November Anthropic put Skills over MCP into public beta in Claude. A server can ship skills that update when the server does. It is on by default for Pro, Max and Ultra, and on Team once an admin enables it.",
+      "why": "A connector used to decide what an agent could reach. Now it can also change how the agent works. Choose which servers may ship skills, the way you choose who may install software.",
+      "catch": "The MCP documentation says to treat skill content as untrusted input, and the digests that identify a skill are unsigned and come from the same server as the content. Enterprise is listed as coming soon.",
+      "source": {
+        "label": "Anthropic and MCP, 24 Nov",
+        "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+      }
+    }
+  ],
+  "tip": {
+    "title": "No reason, no score",
+    "body": "When an agent rates anything, make it write one line of why beside the number. A bare score cannot be argued with. A reason can, and a reason you disagree with tells you which score to ignore."
+  }
+}

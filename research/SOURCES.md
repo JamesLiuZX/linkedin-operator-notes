@@ -636,3 +636,7 @@ The three things come from the digests of 20 and 24 Nov and are sourced in those
 | Product managers who use AI to write PRDs today | 21.5%, the top current use | same | same |
 | Interview synthesis skill changes listed in the issue | version 1.1.0, dated 22 Nov 2026, from the two test runs of 19 Nov 2026 | 22 Nov 2026 | `hub/content/workflows/interview-synthesis/meta.json` |
 
+### 2026-12-01: issue 3
+
+The three things come from the digests of 26 and 28 Nov and are sourced in those blocks above (OpenAI cut-off dates, Google Workspace MCP servers, Skills over MCP). The issue carries no "one number": no sourced figure bearing on the journey teardown was in hand, so the field was left out, as NEWSLETTER.md section 3 says.
+
