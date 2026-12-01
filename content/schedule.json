@@ -671,6 +671,25 @@
       "notes": "AI Workflow Handbook launch series (NEWSLETTER.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment. clip.mp4 is the same demo as a 4:5 video, for a repost or for X."
     },
     {
+      "id": "dg-2026-12-02-li",
+      "week": 18, "date": "2026-12-02", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-02-check-the-value-then-the-person.md",
+      "title": "AI digest: Phone agents: 98% on a benchmark, 10.5% on everyday tasks",
+      "hook": "Phone agents: 98% on a benchmark, 10.5% on everyday tasks.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-02-check-the-value-then-the-person",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-02-x",
+      "week": 18, "date": "2026-12-02", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-02-check-the-value-then-the-person.md",
+      "title": "AI digest thread: phone agents fail the step that carries a value, and AWS says its agent checkout approval does not authenticate the buyer",
+      "hook": "Phone agents reach 98% on AndroidWorld, but the best model on PhoneBench's everyday multi-app tasks solves 10.5%.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
       "id": "hb-premortem-li",
       "week": 18, "date": "2026-12-03", "time": "09:00", "channel": "linkedin",
       "kind": "atom", "pillar": "growth", "asset": "posts/hb-premortem.md",

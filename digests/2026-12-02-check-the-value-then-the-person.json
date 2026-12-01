@@ -1,0 +1,72 @@
+{
+  "slug": "2026-12-02-check-the-value-then-the-person",
+  "date": "2026-12-02",
+  "edition": "2 Dec 2026",
+  "handle": "James Liu · Market Ops Notes",
+  "cover": {
+    "headline": "Agents fumble the *value*. The approval skips the *person*.",
+    "sub": "A 30 Nov paper on where phone agents fail, AWS's new agent checkout, and two controls AWS moved outside the agent."
+  },
+  "items": [
+    {
+      "kicker": "Research",
+      "title": "Phone agents fail the step that *carries a value*",
+      "stat": "18%",
+      "statLabel": "of value-carrying steps, at most, for the best phone agents. Ordinary steps: up to 89%",
+      "what": "30 Nov: phone agents reach 98% on AndroidWorld, but the best model tested solves 10.5% of PhoneBench's 178 hard everyday tasks.",
+      "why": "The miss is carrying a number, time or name from one app into another. And 14% of audited AndroidWorld tasks accept a wrong end state.",
+      "source": "arXiv, 30 Nov",
+      "url": "https://arxiv.org/abs/2611.41383"
+    },
+    {
+      "kicker": "Payments",
+      "title": "AWS agent checkout: the approval is *not identity*",
+      "stat": "15",
+      "statLabel": "minutes an approval stays usable, once, after the buyer approves the exact merchant, items and total",
+      "what": "29 Nov: AWS let shopping agents take payment via Stripe, PayPal or Amazon Pay. The buyer approves in an AWS widget, which records a signed mandate.",
+      "why": "AWS's guide: approval \"fixes the terms of a payment. It doesn't authenticate the buyer.\" Anyone with the approval link can confirm it.",
+      "source": "AWS docs; PYMNTS, 1 Dec",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html"
+    },
+    {
+      "kicker": "Governance",
+      "title": "AWS Greenlight checks agents from *outside* the agent",
+      "stat": "1 Dec",
+      "statLabel": "AWS Greenlight entered preview. Systems of several agents come later",
+      "what": "Plain-language rules become deterministic checks, enforced by an engine outside the agent's harness that blocks any action breaking one.",
+      "why": "A rule in the prompt can be rewritten by an injection. Mortgage auditor LoanLogics plans to keep a record of why each decision passed.",
+      "source": "Amazon, 1 Dec",
+      "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+    },
+    {
+      "kicker": "Cost",
+      "title": "Bedrock caps AI spend per person, *before* the model",
+      "stat": "3",
+      "statLabel": "places a Bedrock Gateway dollar limit can sit: a user, a group or an IAM role",
+      "what": "1 Dec: Bedrock Gateway, in gated preview, sets dollar limits. Once one is reached, requests stop before they reach a model.",
+      "why": "Every limit change lands in CloudTrail. It caps model spend only, not what an agent does with tools or money. No pricing yet.",
+      "source": "Amazon, 1 Dec",
+      "url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs"
+    }
+  ],
+  "coursesTitle": "Build the *checks* yourself",
+  "courses": [
+    {
+      "platform": "Udemy",
+      "price": "Paid",
+      "title": "Build Production-Ready AI Agent on AWS with AgentCore",
+      "note": "Byline Architect@AWS. 4h 42m, rated 5.0 from 18 ratings, updated 10/2026. Labs on AgentCore Gateway, Identity and Policy.",
+      "url": "https://www.udemy.com/course/build-production-ready-ai-agent-on-aws/"
+    },
+    {
+      "platform": "YouTube",
+      "price": "Free",
+      "title": "Building AI agent harnesses with Strands Agents",
+      "note": "AWS Builder Center, 14 videos, about 2 hours, with a human-approval hook and agent evals. Posted Jul 2026, so not new.",
+      "url": "https://builder.aws.com/content/3GYPrAplMhl2IAl7jJW0yeKzXrR/building-ai-agent-harnesses-with-strands-agents-a-free-14-video-course/"
+    }
+  ],
+  "readTitle": "Name who checks the *value* and the *person*",
+  "read": "The approval checks the *total*. The rules check *actions*. The cap checks *dollars*. Only a person checks the *value*, and only you check the *person*.",
+  "takeaway": "This week: for each money step, name who checks the value and who checks the person. Neither should be the agent."
+}

@@ -262,6 +262,26 @@
       "price": "Free",
       "url": "https://www.youtube.com/watch?v=Zy7EXDONlTY",
       "why": "24 hours on single and multi-agent systems with LangChain and LangGraph, including human-in-the-loop, the pattern that pauses an agent until a person approves its next step, plus RAG, streaming and deployment. Not new (posted 30 Jul 2026), but it teaches the approval step Kenya's ODPC and Australia's ACCC ask for."
+    },
+    {
+      "added": "2026-12-02",
+      "digest": "2026-12-02-check-the-value-then-the-person",
+      "title": "[New] Build Production-Ready AI Agent on AWS with AgentCore",
+      "provider": "Architect@AWS (Udemy byline; no instructor named)",
+      "platform": "Udemy",
+      "price": "Paid",
+      "url": "https://www.udemy.com/course/build-production-ready-ai-agent-on-aws/",
+      "why": "Rated 5.0 from 18 ratings and last updated in October 2026: 4 hours 42 minutes of hands-on labs that take AgentCore's Runtime, Knowledge Base, Gateway, Memory, Identity, Policy and Browser one at a time. AgentCore is the platform AWS's new agent checkout runs on, though the listed labs do not include payments. 18 ratings is a thin sample."
+    },
+    {
+      "added": "2026-12-02",
+      "digest": "2026-12-02-check-the-value-then-the-person",
+      "title": "Building AI agent harnesses with Strands Agents",
+      "provider": "AWS Builder Center",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://builder.aws.com/content/3GYPrAplMhl2IAl7jJW0yeKzXrR/building-ai-agent-harnesses-with-strands-agents-a-free-14-video-course/",
+      "why": "14 YouTube videos, about two hours, on AWS's open-source agent framework, including hooks with a human-approval interrupt that pauses the agent before a sensitive action, and a chapter on evaluating agents. Not new (posted 15 Jul 2026), and it is AWS teaching its own tools."
     }
   ]
 }
