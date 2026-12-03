@@ -700,6 +700,25 @@
       "notes": "AI Workflow Handbook launch series (NEWSLETTER.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment. clip.mp4 is the same demo as a 4:5 video, for a repost or for X."
     },
     {
+      "id": "dg-2026-12-04-li",
+      "week": 18, "date": "2026-12-04", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-04-the-default-is-a-decision.md",
+      "title": "AI digest: One EU deadline, three AI vendors, two opposite watermark defaults",
+      "hook": "One EU deadline, three AI vendors, two opposite watermark defaults.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-04-the-default-is-a-decision",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-04-x",
+      "week": 18, "date": "2026-12-04", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-04-the-default-is-a-decision.md",
+      "title": "AI digest thread: the EU marking deadline passed, OpenAI and Mistral leave API watermarks off by default, and OpenAI switched dots on in Enterprise",
+      "hook": "On 2 Dec the EU's grace period for marking AI output ended. Anthropic marks Claude's API text; OpenAI and Mistral leave API watermarks off unless you opt in.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
       "id": "hb-decision-prd-li",
       "week": 19, "date": "2026-12-08", "time": "09:00", "channel": "linkedin",
       "kind": "atom", "pillar": "growth", "asset": "posts/hb-decision-prd.md",

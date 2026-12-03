@@ -1,0 +1,72 @@
+{
+  "slug": "2026-12-04-the-default-is-a-decision",
+  "date": "2026-12-04",
+  "edition": "4 Dec 2026",
+  "handle": "James Liu · Market Ops Notes",
+  "cover": {
+    "headline": "Four *defaults* you did not set. Make each a *decision*.",
+    "sub": "The EU marking deadline, OpenAI's default-on agents, an unnamed crypto weakness and three Copilot leaks, 2 to 3 Dec."
+  },
+  "items": [
+    {
+      "kicker": "Regulation",
+      "title": "EU marking is due. 2 of 3 API watermarks *start off*",
+      "stat": "3%",
+      "statLabel": "of worldwide turnover, or EUR 15M if higher: the EU fine cap for breaking the AI Act's transparency duties",
+      "what": "2 Dec: the EU grace period for marking AI output ended. OpenAI now marks ChatGPT text there, but its API and Mistral's stay off unless you opt in.",
+      "why": "Claude's API text is marked by default. Whether your product's text carries a mark now depends on the vendor and one setting.",
+      "source": "OpenAI, Mistral, Anthropic; Cuatrecasas",
+      "url": "https://openai.com/index/eu-text-provenance/"
+    },
+    {
+      "kicker": "Agents",
+      "title": "OpenAI switched dots agents *on by default*",
+      "stat": "14 Jan",
+      "statLabel": "billing starts for dots in ChatGPT Enterprise, where they are now on by default at no extra charge",
+      "what": "2 Dec: dots, ChatGPT's always-on agents, reached Plus, Pro and Business plans worldwide, and Enterprise workspaces got them switched on.",
+      "why": "A dot reads mail, calendar and Drive on a schedule. It asks before sending or buying. The post names no admin switch or audit log.",
+      "source": "OpenAI, 2 Dec",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    },
+    {
+      "kicker": "Security",
+      "title": "AI findings affect some crypto in use. *None named*",
+      "stat": "8",
+      "statLabel": "tech companies backed the US call to move to NIST post-quantum standards \"as soon as possible\"",
+      "what": "2 Dec: NSA, CISA and ONCD said AI labs disclosed discoveries that impact some cryptography in use, with no immediate and widespread threat.",
+      "why": "No algorithm, key size or deadline. What you can do now: list where your product uses public-key crypto and ask each vendor for its date.",
+      "source": "ONCD, NSA, CISA; OpenAI, 2 Dec",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf"
+    },
+    {
+      "kicker": "Security",
+      "title": "Copilot leaked through the services *around* it",
+      "stat": "3",
+      "statLabel": "zero-click ways an unopened email made Microsoft 365 Copilot send data out. All patched by 15 Nov",
+      "what": "3 Dec: Cato AI Labs showed each path beat Microsoft's prompt-injection classifiers, then left via Bing, a file backend or the code sandbox.",
+      "why": "None leaked in the chat window. If your assistant reads untrusted mail and private data, test every service that touches its output.",
+      "source": "Cato Networks, 3 Dec",
+      "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/"
+    }
+  ],
+  "coursesTitle": "Test your *defaults* yourself",
+  "courses": [
+    {
+      "platform": "YouTube",
+      "price": "Free",
+      "title": "AI Agent Safety: Prompt Injection & Guardrails",
+      "note": "Stanford CS329Z lecture 14 by Diyi Yang, 78 min: indirect prompt injection, sandboxing, privileged versus isolated models.",
+      "url": "https://youtu.be/svGRZtwuUs4"
+    },
+    {
+      "platform": "Udemy",
+      "price": "Paid",
+      "title": "AI Governance Specialist: EU AI Act, NIST AI RMF & ISO 42001",
+      "note": "7h 20m on one credit-scoring case. Updated 10/2026. Rated 5.0, but from a single rating and 7 students.",
+      "url": "https://www.udemy.com/course/ai-governance-specialist-eu-ai-act-nist-ai-rmf-iso-42001/"
+    }
+  ],
+  "readTitle": "Put a *name* next to every default",
+  "read": "Vendors set your *watermark*. OpenAI set your *agents*. Your libraries set your *crypto*. Microsoft set the *allowlist*. Make each one *yours*.",
+  "takeaway": "This week: list four defaults, marking, agents, crypto and output routes, and put a name next to each."
+}

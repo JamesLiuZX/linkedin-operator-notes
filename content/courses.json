@@ -282,6 +282,26 @@
       "price": "Free",
       "url": "https://builder.aws.com/content/3GYPrAplMhl2IAl7jJW0yeKzXrR/building-ai-agent-harnesses-with-strands-agents-a-free-14-video-course/",
       "why": "14 YouTube videos, about two hours, on AWS's open-source agent framework, including hooks with a human-approval interrupt that pauses the agent before a sensitive action, and a chapter on evaluating agents. Not new (posted 15 Jul 2026), and it is AWS teaching its own tools."
+    },
+    {
+      "added": "2026-12-04",
+      "digest": "2026-12-04-the-default-is-a-decision",
+      "title": "AI Agent Safety: Prompt Injection & Guardrails (Stanford CS329Z, Lecture 14)",
+      "provider": "Stanford Online, lecture by Diyi Yang (from Engineering AI Agents)",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://youtu.be/svGRZtwuUs4",
+      "why": "78 minutes on threat models for agents, indirect prompt injection, and defenses such as sandboxing, guardrails and keeping a privileged model apart from the one that reads untrusted content. It is the agent safety lecture that had slides but no video when the course was picked on 22 Nov. Details and the 1 Dec 2026 date come from Summify, a summary page that embeds the video."
+    },
+    {
+      "added": "2026-12-04",
+      "digest": "2026-12-04-the-default-is-a-decision",
+      "title": "AI Governance Specialist: EU AI Act, NIST AI RMF & ISO 42001",
+      "provider": "Udemy (the page read showed no instructor name)",
+      "platform": "Udemy",
+      "price": "Paid",
+      "url": "https://www.udemy.com/course/ai-governance-specialist-eu-ai-act-nist-ai-rmf-iso-42001/",
+      "why": "7 hours 20 minutes over 50 lectures built on one fictional credit-scoring case: risk assessment, fairness testing, vendor due diligence and audit readiness under the EU AI Act, NIST AI RMF and ISO 42001, with preparation for the IAPP AIGP exam. Updated October 2026. Its 5.0 rating comes from a single review and 7 students, so treat it as untested."
     }
   ]
 }
