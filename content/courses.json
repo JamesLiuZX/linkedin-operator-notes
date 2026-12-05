@@ -302,6 +302,16 @@
       "price": "Paid",
       "url": "https://www.udemy.com/course/ai-governance-specialist-eu-ai-act-nist-ai-rmf-iso-42001/",
       "why": "7 hours 20 minutes over 50 lectures built on one fictional credit-scoring case: risk assessment, fairness testing, vendor due diligence and audit readiness under the EU AI Act, NIST AI RMF and ISO 42001, with preparation for the IAPP AIGP exam. Updated October 2026. Its 5.0 rating comes from a single review and 7 students, so treat it as untested."
+    },
+    {
+      "added": "2026-12-06",
+      "digest": "2026-12-06-plan-on-the-date",
+      "title": "Learn Cybersecurity for Back End Developers",
+      "provider": "freeCodeCamp.org (Jonathan Hill and Rachel Johnson, who both make courses for Scrimba)",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://youtu.be/aFfeYlz90vw",
+      "why": "Five hours, published 1 Dec 2026: threat modelling with STRIDE and the OWASP Top 10, XSS, SQL injection and denial of service, input validation with Zod, sessions, JWTs and OAuth, and rate limiting. It is the back-end half of the FBI and CISA advice on AI-run attacks: rate limits, alerts on bulk reads and short-lived tokens."
     }
   ]
 }

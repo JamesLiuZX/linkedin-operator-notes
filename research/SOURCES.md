@@ -312,6 +312,31 @@ One block per digest, newest first. Each AI digest run (DIGEST.md) appends its
 block here, and every number in its post and cards traces to a row. Vendor
 claims say so in the Fact column.
 
+### 2026-12-06: plan on the date
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| Chrome: date it "intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)"; sites whose certificates chain to a P-256 CA need a new certificate, and Chrome shows a full-page interstitial after the date | 15 Mar 2027 | post published 3 Dec 2026, 22:26 UTC (06:26 SGT on 4 Dec) | [Google, Chrome Security Team](https://blog.google/security/keeping-https-connections-safe-in-chrome/) |
+| Google's advice to operators | replacement from a CA without an ECDSA P-256 key, "ideally one that is CNSA 1.0 compliant"; move server keys off P-256; adopt hybrid ML-KEM key agreement (X25519MLKEM768); Merkle Tree Certificate availability "very early next year" | 3 Dec 2026 | same |
+| Certificates issued last month that contained a P-256-derived public key (CTLogs.dev data cited by Netwrix CTO Avesta Hojjati; counts all P-256 keys in certificates, not only CA keys) | "a little more than half" of "hundreds of millions" | Nov 2026, reported 4 Dec 2026 | [Reuters (Raphael Satter) via The Star](https://www.thestar.com.my/tech/tech-news/2026/12/05/google-mozilla-move-to-ditch-widely-used-cryptographic-standard-after-nsa-warning) |
+| Certificate authorities that use P-256, tracked by CTLogs.dev | more than 60 | same | same |
+| Mozilla's cutoff for P-256 certificates | none given ("was not providing a cutoff") | 4 Dec 2026 | same |
+| Nadim Kobeissi, Symbolic Software, to Reuters | "None of this indicates that they believe there's a practical break of P-256 today." | 4 Dec 2026 | same |
+| Prominent sites with P-256 CA keys in their chains (BleepingComputer's own check) | Google, Cloudflare, OpenAI, ChatGPT, xAI, Grok, Anthropic's API, the FBI | 4 Dec 2026 | [BleepingComputer](https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/) |
+| Firefox TLS handshakes already protected by post-quantum key exchange (Mozilla's figure as gHacks reports it; Mozilla's own post did not load for this run) | 52%; post-quantum TLS supported since Oct 2024; P-384 preferred where X25519MLKEM768 is unavailable | reported 3 Dec 2026 | [gHacks](https://www.ghacks.net/2026/12/03/firefox-speeds-up-post-quantum-plans-after-nsa-and-tech-giants-warn-about-ai-code-breaking/) |
+| OpenAI and Anthropic joint statement (vendor statement): weaknesses found "while testing unreleased models", "in the underlying mathematics", NIST post-quantum standards unaffected, not "an immediate threat to the public", methods not published | published 5 Dec 2026 | Dec 2026 | [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/), [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) |
+| Their own migration (vendor commitment) | "from several years out to the first half of 2027", critical systems earlier | H1 2027 | same |
+| NSA announcement the statement refers to | 2 Dec 2026 | Dec 2026 | same |
+| DoorDash: discovered that "unauthorized actors used automated AI tools to gain access"; vulnerability closed; no passwords, payment card or full bank account information accessed (company notice; no count, no exact dates) | November 2026 | Nov 2026 | [DoorDash, customers](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident), [DoorDash, Dashers](https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident) |
+| DoorDash access window, citing DoorDash's notice | 22 Oct to 25 Nov 2026, which is 34 days | reported 3 and 4 Dec 2026 | [BleepingComputer, 3 Dec 2026](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/), [SecurityWeek, 4 Dec 2026](https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/) |
+| Countries of affected DoorDash users | US, Australia, Canada, New Zealand | 4 Dec 2026 | [SecurityWeek](https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/) |
+| FBI public service announcement widening its ARTEX warning to the whole class of AI attack tools and adding law enforcement as a target (the PSA itself did not load for this run) | 5 Dec 2026; earlier FLASH on ARTEX 13 Nov 2026 | Nov to Dec 2026 | [The Hacker News, 5 Dec 2026](https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html) |
+| Agentic offensive frameworks named by CISA (ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI) | 5 | as of Nov 2026 | same |
+| NYDFS request for information on consumer-facing agentic AI, to regulated entities and interested stakeholders (information only, no new requirement) | letter dated 3 Dec 2026; 26 questions in five groups | Dec 2026 | [NYDFS](https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI) |
+| NYDFS response deadline | 16 Feb 2027, by email to innovation@dfs.ny.gov | same | same |
+| freeCodeCamp, Learn Cybersecurity for Back End Developers (Jonathan Hill and Rachel Johnson, Scrimba) | 5 hours, published 1 Dec 2026 | Dec 2026 | [freeCodeCamp](https://www.freecodecamp.org/news/learn-cybersecurity-for-back-end-developers/) |
+| Udemy course pages tried for a pick (post-quantum, PKI and TLS, AI agent security) | 24 tried, 12 failed to load, none of the 12 that loaded showed both a rating of 4.4 or more and an update since 7 Oct 2026 | 6 Dec 2026 | this run |
+
 ### 2026-12-04: the default is a decision
 
 | Fact | Number | Window | Source |

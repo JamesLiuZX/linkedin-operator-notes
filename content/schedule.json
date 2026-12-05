@@ -719,6 +719,25 @@
       "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
     },
     {
+      "id": "dg-2026-12-06-li",
+      "week": 18, "date": "2026-12-06", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-06-plan-on-the-date.md",
+      "title": "AI digest: Chrome plans to distrust P-256 CA keys from 15 Mar 2027",
+      "hook": "Chrome plans to distrust P-256 CA keys from 15 Mar 2027.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-06-plan-on-the-date",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-06-x",
+      "week": 18, "date": "2026-12-06", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-06-plan-on-the-date.md",
+      "title": "AI digest thread: Chrome set 15 Mar 2027 to stop trusting P-256 CA keys, and OpenAI and Anthropic said AI found crypto weaknesses without naming an algorithm",
+      "hook": "Chrome plans to stop trusting CA keys on ECDSA P-256 from 15 Mar 2027. Sites whose chain uses one get a full-page warning.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
       "id": "hb-decision-prd-li",
       "week": 19, "date": "2026-12-08", "time": "09:00", "channel": "linkedin",
       "kind": "atom", "pillar": "growth", "asset": "posts/hb-decision-prd.md",
