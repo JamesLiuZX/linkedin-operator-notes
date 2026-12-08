@@ -748,6 +748,25 @@
       "notes": "AI Workflow Handbook launch series (NEWSLETTER.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment. clip.mp4 is the same demo as a 4:5 video, for a repost or for X."
     },
     {
+      "id": "dg-2026-12-08-li",
+      "week": 19, "date": "2026-12-08", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-08-your-agent-runs-on-rented-parts.md",
+      "title": "AI digest: Custom GPTs stop on 11 Dec. Pipedream stopped on 4 Dec",
+      "hook": "Custom GPTs stop on 11 Dec. Pipedream stopped on 4 Dec.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-08-your-agent-runs-on-rented-parts",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-08-x",
+      "week": 19, "date": "2026-12-08", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-08-your-agent-runs-on-rented-parts.md",
+      "title": "AI digest thread: custom GPTs stop on 11 Dec, Pipedream went dark after API keys were stolen, and three more rented parts of an agent that moved",
+      "hook": "Custom GPTs stop running on 11 Dec. Pipedream, a connector for AI agents, stopped on 4 Dec after attackers took API keys.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
       "id": "hb-flagged-prototype-li",
       "week": 19, "date": "2026-12-10", "time": "09:00", "channel": "linkedin",
       "kind": "atom", "pillar": "growth", "asset": "posts/hb-flagged-prototype.md",

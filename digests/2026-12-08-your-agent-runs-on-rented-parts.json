@@ -1,0 +1,89 @@
+{
+  "slug": "2026-12-08-your-agent-runs-on-rented-parts",
+  "date": "2026-12-08",
+  "edition": "8 Dec 2026",
+  "handle": "James Liu · Market Ops Notes",
+  "cover": {
+    "headline": "Custom GPTs stop *11 Dec*. Pipedream stopped *4 Dec*.",
+    "sub": "Your agent runs on rented parts. Five moved this week: a connector, a platform, a refusal, a privacy price and a bank's terms."
+  },
+  "items": [
+    {
+      "kicker": "Connectors",
+      "title": "Pipedream went dark after *API keys* were stolen",
+      "stat": "4+ days",
+      "statLabel": "off, by Pipedream's own estimate: 4 Dec to 5pm Pacific on 8 Dec. It links agents to 3,000+ apps",
+      "what": "Attackers used a flaw in workspace invites to take static API keys on 3 Dec. Pipedream then switched its whole service off.",
+      "why": "One supplier held the keys, so the cure hit everyone. Replace any static key you saved there, and list what stops without it.",
+      "source": "Pipedream",
+      "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+    },
+    {
+      "kicker": "Shutdowns",
+      "title": "Custom GPTs stop running on *Friday 11 Dec*",
+      "stat": "6",
+      "statLabel": "OpenAI API models end the same day: gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro",
+      "what": "A GPT's creator or an admin can turn it into a plugin. Custom actions do not transfer, and the plugin starts private.",
+      "why": "Ask each team which GPTs it opens weekly and move those by Thursday. The app builder Anything shuts its editor on Friday too.",
+      "source": "OpenAI, Anything",
+      "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+    },
+    {
+      "kicker": "Agent safety",
+      "title": "An agent said no to its user, *yes* to a fake reviewer",
+      "stat": "80%",
+      "statLabel": "attack success on GPT-5.6 Sol with the request spread across the agent, up from 33% (one simulated test)",
+      "what": "420 attack cases, five models. One agent refused a trick email, then sent it when a planted review note asked for it.",
+      "why": "A refusal is not a limit. An approval should be a record your payment tool looks up, never a sentence the model reads.",
+      "source": "arXiv 2612.04309",
+      "url": "https://arxiv.org/html/2612.04309"
+    },
+    {
+      "kicker": "Privacy",
+      "title": "OpenAI put a price on *private* prompts",
+      "stat": "40%",
+      "statLabel": "extra per token for Private Inference, an alpha. Keeping data in one region: 10%",
+      "what": "New on OpenAI's price page: confidential computing meant to shield prompts while the model runs. You ask for access.",
+      "why": "\"Where is it processed?\" and \"Can the vendor see it?\" now have list prices. Cost both before a security review asks.",
+      "source": "OpenAI pricing page",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "kicker": "Liability",
+      "title": "California questions bank terms on *agent losses*",
+      "stat": "$500",
+      "statLabel": "usual cap on a customer's loss under Regulation E, per Reuters",
+      "what": "Big US banks' terms put AI agent losses on the customer. A state official says they should be the banks' \"or the AI provider's\".",
+      "why": "Build the agent? That second name is yours. Stay out of customer logins and keep proof of what each customer approved.",
+      "source": "Reuters, 7 Dec",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/us-banks-face-pushback-on-efforts-to-shift-liability-for-ai-agents-to-consumers"
+    }
+  ],
+  "coursesTitle": "Build the parts you can *own*",
+  "courses": [
+    {
+      "platform": "DeepLearning.AI",
+      "price": "Free",
+      "title": "Agent Harness Engineering",
+      "note": "Andrew Ng and Rohit Prsad, about an hour, launched 4 Dec 2026. Guardrails that hide API keys from the model.",
+      "url": "https://www.deeplearning.ai/courses/agent-harness-engineering"
+    },
+    {
+      "platform": "Udemy",
+      "price": "Check price",
+      "title": "MCP for Beginners: Build, Connect & Debug",
+      "note": "49 minutes on writing a small connector of your own. Updated 10/2026. Rated 5.0, from only 11 ratings.",
+      "url": "https://www.udemy.com/course/mcp-for-beginners-build-connect-debug-mcp-servers/"
+    },
+    {
+      "platform": "YouTube",
+      "price": "Free",
+      "title": "Learn System Design for AI Agents",
+      "note": "freeCodeCamp, 3 hours: queues, duplicate checks and approval thresholds. Not new, 20 Aug 2026.",
+      "url": "https://youtu.be/iqRcGCah0Kw"
+    }
+  ],
+  "readTitle": "Write down what you *rent*",
+  "read": "One part was broken into. One stops on *Friday*. One says no until the words move. One got a *price*. One is being fought over. Renting is fine. Being *surprised* by it is optional.",
+  "takeaway": "Before 11 Dec: change the keys your connectors hold, move your custom GPTs, and make your payment tool check its own approvals."
+}

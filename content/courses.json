@@ -312,6 +312,36 @@
       "price": "Free",
       "url": "https://youtu.be/aFfeYlz90vw",
       "why": "Five hours, published 1 Dec 2026: threat modelling with STRIDE and the OWASP Top 10, XSS, SQL injection and denial of service, input validation with Zod, sessions, JWTs and OAuth, and rate limiting. It is the back-end half of the FBI and CISA advice on AI-run attacks: rate limits, alerts on bulk reads and short-lived tokens."
+    },
+    {
+      "added": "2026-12-08",
+      "digest": "2026-12-08-your-agent-runs-on-rented-parts",
+      "title": "Agent Harness Engineering",
+      "provider": "DeepLearning.AI, taught by Andrew Ng and Rohit Prsad",
+      "platform": "Other",
+      "price": "Free",
+      "url": "https://www.deeplearning.ai/courses/agent-harness-engineering",
+      "why": "About an hour, launched 4 Dec 2026: build a small agent and its guardrails, including one that hides API keys from the model and one that asks before a confidential file moves. Free to enrol; a certificate needs the paid plan."
+    },
+    {
+      "added": "2026-12-08",
+      "digest": "2026-12-08-your-agent-runs-on-rented-parts",
+      "title": "MCP for Beginners: Build, Connect & Debug MCP Servers",
+      "provider": "Udemy (the page read showed no instructor name)",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/mcp-for-beginners-build-connect-debug-mcp-servers/",
+      "why": "49 minutes and 14 lectures on writing a small connector of your own in TypeScript, starting read-only and with as little access as it needs. Updated October 2026. Rated 5.0, but from only 11 ratings and 105 students, and the page read showed no price."
+    },
+    {
+      "added": "2026-12-08",
+      "digest": "2026-12-08-your-agent-runs-on-rented-parts",
+      "title": "Learn System Design for AI Agents: Build a Production-Ready Multi-Agent PR Reviewer",
+      "provider": "freeCodeCamp.org, course by Ayush Singh",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://youtu.be/iqRcGCah0Kw",
+      "why": "Three hours on the plumbing that keeps an agent upright when something it calls is late, repeated or wrong: verified webhooks, duplicate checks, queues, independent verifier agents and approval thresholds. Not new (posted 20 Aug 2026)."
     }
   ]
 }

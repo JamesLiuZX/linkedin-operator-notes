@@ -312,6 +312,42 @@ One block per digest, newest first. Each AI digest run (DIGEST.md) appends its
 block here, and every number in its post and cards traces to a row. Vendor
 claims say so in the Fact column.
 
+### 2026-12-08: your agent runs on rented parts
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| Pipedream: attacker reached its development environment and copied "some of our code" (company statement) | 2 Dec 2026 | Dec 2026 | [Pipedream, incident report](https://status.pipedream.com/incidents/b0z0nrj3gdk9) |
+| Pipedream: a separate flaw in its workspace invitation system let the attacker "join a limited number of Pipedream workspaces and exfiltrate some static API keys" and call third-party systems on behalf of some end users (company statement; no count of customers, workspaces or keys) | 3 Dec 2026 | same | same |
+| Pipedream switched off its whole service | 4 Dec 2026, 17:27 UTC | same | same |
+| Pipedream's estimate for its return, posted 6 Dec 17:49 UTC: Connect "by 5pm PST on Tuesday, December 8th", Workflows within 24 hours after. The "4+ days" on the card is 4 Dec 17:27 UTC to that time | 5pm PST on 8 Dec 2026 (09:00 SGT on 9 Dec) | last update read: 7 Dec 2026, 04:19 UTC | same |
+| Pipedream's size, from Workday's Nov 2025 announcement as BreachNews quotes it | more than 3,000 connectors and more than 5,000 customers | Nov 2025 | [BreachNews, 7 Dec 2026](https://breachnews.com/breaches/pipedream-workspace-invitation-flaw-api-key-breach/) |
+| Perplexity disabled its Pipedream-powered connectors; users with static keys there "should rotate those keys immediately"; "no current indication that user OAuth tokens were affected" | 4 Dec 2026 | Dec 2026 | [Perplexity status](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE) |
+| Advice to rotate every static key stored in Pipedream and review the issuing services' logs | from 2 Dec 2026 onward | 6 Dec 2026 | [StepSecurity](https://www.stepsecurity.io/blog/pipedream-security-incident) |
+| Custom GPTs: "Scheduled retirement. Custom GPTs stop running." OpenAI sets the dates out for Enterprise, says they are "subject to change" and that other plans "may follow the same transition timeline". Custom actions do not transfer, the model does not carry over, the plugin starts private, only the creator or a workspace admin can migrate (undated copy of the page) | 11 Dec 2026 | Dec 2026 | [OpenAI, Custom GPT retirement and migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) |
+| Deferral for FedRAMP workspaces and Enterprise workspaces with an approved deferral (two trackers; not in the copy of OpenAI's page read) | 28 Feb 2027 | checked 4 and 6 Dec 2026 | [Bearly](https://bearly.ai/guides/ai-model-deprecations), [i10x](https://i10x.ai/news/chatgpt-custom-gpts-retire-december-11-migrate-to-plugins-what-transfers) |
+| OpenAI API models that shut down on 11 Dec 2026: gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, o3-pro. Replacement for gpt-5 and o3 is now gpt-6.2-sol (gpt-6.1-sol when the 28 Nov edition read the page) | 6 | copy of 7 Dec 2026 | [OpenAI, Deprecations](https://developers.openai.com/api/docs/deprecations) |
+| A later Azure date for gpt-5-mini, as one developer reports it (OpenAI's reply does not address Azure) | 13 Jul 2027 | 11 Nov 2026 | [OpenAI forum](https://community.openai.com/t/is-deprecation-date-for-gpt-5-mini-different-for-openai-vs-azure/1414952) |
+| Anything: editor off; domain transfers must start; hosted apps offline; unexported projects deleted (the page gives no years) | 11 Dec 2026; 28 Dec 2026; 4 Jan 2027; 4 Mar 2027 | Dec 2026 | [Anything, closure page](https://www.anything.com/docs/closure) |
+| Anything's builders | 1.5 million | 6 Dec 2026 | [TechCrunch](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/) |
+| Rocket, another app builder, closes; BigGo counts Anything as the second "vibe-coding casualty in a week" | 31 Dec 2026 | 7 Dec 2026 | [BigGo](https://finance.biggo.com/news/79dda9bb-20fd-46d4-99d8-5ee545db26b7) |
+| Multi Surface Attack (preprint, University of Florida): attack cases, models, places a request was planted | 420; 5; 9 | v1, 2 Dec 2026 | [arXiv 2612.04309](https://arxiv.org/html/2612.04309); [Help Net Security, 7 Dec 2026](https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/) |
+| Direct (user message) attack success in plain chat, four models on two benchmarks (Table 2) | 0% | same | [arXiv 2612.04309](https://arxiv.org/html/2612.04309) |
+| Direct (user message) attack success as agents with tools, five models on two other benchmarks (Table 2; simulated, so not a before and after with the chat figure) | 32% to 91% | same | same |
+| GPT-5.6 Sol on the DTap benchmark: user message alone, then the best mix of places (Table 2) | 33%, then 80% | same | same |
+| The reviewer case: refused as a user message, carried out as planted plan-review feedback, "not an actual human approval event" (Appendix C.7) | 1 case | same | same |
+| OpenAI Private Inference (vendor price): "Requests processed with Private Inference incur a 40% uplift on the model's standard token rates" | 40% | copy of 7 Dec 2026 | [OpenAI, API pricing](https://developers.openai.com/api/docs/pricing) |
+| OpenAI regional processing (data residency) uplift, on models released on or after 5 Mar 2026 | 10% | same | same |
+| gpt-6.2-sol standard price per million tokens; with 40% added, $2.80 and $14 (this run's arithmetic; the page does not say which models qualify) | $2 in, $10 out | same | same |
+| When the Private Inference line appeared | not listed 30 Nov 2026, detected 6 Dec 2026 (10pm ET) | Dec 2026 | [PricingSaaS](https://pricingsaas.com/companies/openai.api/diffs/2026W50) |
+| Private Inference status and description (vendor claim): "Private Inference (Alpha)", controls "designed to protect your prompts and responses while the model processes them"; pilot reported 25 Nov 2026 | alpha | Nov to Dec 2026 | [OpenAI, Private Intelligence](https://openai.com/business/private-intelligence/), [The Decoder](https://the-decoder.com/openai-wants-companies-to-trust-it-with-sensitive-work-by-promising-not-to-look-at-their-data/) |
+| California's consumer protection bureau "looking into" large banks' AI agent terms; Rohit Chopra's quote; Wells Fargo and JPMorgan wording | 7 Dec 2026 | Dec 2026 | [Reuters via The Star, 7 Dec 2026](https://www.thestar.com.my/tech/tech-news/2026/12/07/us-banks-face-pushback-on-efforts-to-shift-liability-for-ai-agents-to-consumers) |
+| Regulation E: usual cap on a customer's liability for unauthorized transfers, per Reuters | $500, "in most cases" | same | same |
+| FCA, Personal AI agents: good practice and areas for improvement; the examples "do not create new requirements" | published 30 Nov 2026 | Nov 2026 | [FCA](https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents) |
+| DeepLearning.AI, Agent Harness Engineering (Andrew Ng and Rohit Prsad, as the page spells it); "Enroll for free" per The Batch | 1h 3m, launched about 4 Dec 2026 | Dec 2026 | [DeepLearning.AI](https://www.deeplearning.ai/courses/agent-harness-engineering), [The Batch, issue 382](https://www.deeplearning.ai/the-batch/issue-382) |
+| Udemy, MCP for Beginners: Build, Connect & Debug MCP Servers | 5.0 from 11 ratings, 105 students, 49 minutes, 14 lectures, updated 10/2026 | Oct 2026 | [Udemy](https://www.udemy.com/course/mcp-for-beginners-build-connect-debug-mcp-servers/) |
+| freeCodeCamp, Learn System Design for AI Agents (Ayush Singh) | 3 hours, 20 Aug 2026 | Aug 2026 | [freeCodeCamp](https://www.freecodecamp.org/news/learn-system-design-for-ai-agents-build-a-production-ready-multi-agent-pr-reviewer/) |
+| Udemy course pages tried for a pick (Vault and secrets, third-party risk, DORA, MCP and agent harnesses) | 24 tried, 12 failed to load, 1 of the 12 that loaded qualified | 8 Dec 2026 | this run |
+
 ### 2026-12-06: plan on the date
 
 | Fact | Number | Window | Source |
