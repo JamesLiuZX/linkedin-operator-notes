@@ -748,3 +748,11 @@ The three things come from the digests of 20 and 24 Nov and are sourced in those
 
 The three things come from the digests of 26 and 28 Nov and are sourced in those blocks above (OpenAI cut-off dates, Google Workspace MCP servers, Skills over MCP). The issue carries no "one number": no sourced figure bearing on the journey teardown was in hand, so the field was left out, as NEWSLETTER.md section 3 says.
 
+### 2026-12-08: issue 4
+
+The three things come from the digests of 4 and 8 Dec and are sourced in those blocks above (custom GPT retirement, Article 50(2) marking and the vendors' defaults, Pipedream). The number repeats a row of the 2026-11-18 block.
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| Product managers who use AI to write PRDs today | 21.5%, the top current use | survey of 1,750 tech workers, published Dec 2025 | [Lenny Rachitsky and Noam Segal](https://lennysnewsletter.com/p/ai-tools-are-overdelivering-results) |
+

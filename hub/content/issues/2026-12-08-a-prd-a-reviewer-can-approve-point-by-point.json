@@ -1,0 +1,67 @@
+{
+  "n": 4,
+  "date": "2026-12-08",
+  "title": "A PRD a reviewer can approve point by point",
+  "preheader": "Plus custom GPTs stopping on Friday, AI text marking in the EU and a connector that went dark.",
+  "hook": "A review stalls when the document can only be approved whole. This week's workflow writes the PRD as numbered points, each with its problem, its evidence and a way to tell if it worked, so a reviewer can say yes to 1.1 and not yet to 2.2.",
+  "minutes": 4,
+  "workflow": {
+    "slug": "decision-prd",
+    "why": "You have done the research and you need a decision, not a discussion. This workflow turns that research into a PRD where every change is numbered, stated as a problem and tied to evidence. The same numbers appear in the priority table, the rollout plan and on the prototype's switches. It will not invent a problem: a point that cannot be stated from the evidence is cut.",
+    "steps": [
+      "Give the agent your evidence, such as a teardown, a synthesis or your own notes, plus the product today and the constraints you know.",
+      "It lists problems before solutions and numbers every point once. Each point gets a Problem and a Change, two sentences each.",
+      "The evidence sits beside each claim, with its source. Each point names a baseline, the movement expected and the signal that means stop.",
+      "A script fails a point with no evidence, an ID missing from the rollout, and a title opening with a verb such as Add."
+    ],
+    "prompt": "Write the PRD from this research. Number every point, state each as a problem, and put the evidence and its source beside it.",
+    "matters": "A decision comes sooner when each point can be approved, held or cut without reopening the rest."
+  },
+  "demo": {
+    "line": "Watch it read three pieces of research and write six numbered points for a grocery app, then scroll the finished document yourself."
+  },
+  "things": [
+    {
+      "title": "Custom GPTs stop running on Friday",
+      "what": "OpenAI's help page schedules custom GPTs to stop running on 11 December. The gpt-5 and o3 API models end the same day. A GPT's creator or a workspace admin can migrate it to a plugin.",
+      "why": "Ask each team which GPTs it opens every week and move those by Thursday. Custom actions do not transfer, the model does not carry over and the plugin starts private, so someone has to rebuild and share each one.",
+      "catch": "OpenAI sets the dates out for Enterprise and says they are subject to change. Other plans \"may follow the same transition timeline\", which settles nothing for them.",
+      "source": {
+        "label": "OpenAI help center",
+        "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+      }
+    },
+    {
+      "title": "AI text marking is due in the EU, and defaults differ",
+      "what": "On 2 December the EU's grace period for marking AI output ended. OpenAI now watermarks ChatGPT text in the EU, but its API stays off unless you opt in. Mistral's API is off by default too. Anthropic says Claude's API text is marked.",
+      "why": "If your product shows model text to people in the EU, whether that text carries a mark depends on your vendor and one setting. The fine cap for the transparency duties is EUR 15 million or 3% of worldwide turnover, whichever is higher.",
+      "catch": "A watermark is fragile. By OpenAI's own measurement, replacing 25% of the words cut detection to 17%. Anthropic's page tells you to assess for yourself what the rule requires of your product.",
+      "source": {
+        "label": "OpenAI, Mistral, Anthropic; Cuatrecasas",
+        "url": "https://openai.com/index/eu-text-provenance/"
+      }
+    },
+    {
+      "title": "A connector service switched itself off for days",
+      "what": "Pipedream, which links agents to other apps, says an attacker used a flaw in workspace invitations on 3 December to take some static API keys. On 4 December it switched off its whole service.",
+      "why": "One supplier held the keys, so the cure stopped everyone. If your product or your automations run through a connector service, replace any static key saved there and list what stops when it is off.",
+      "catch": "Pipedream has given no count of customers, workspaces or keys. Its return on 8 December, Pacific time, is its own estimate, so read the status page before you count on it.",
+      "source": {
+        "label": "Pipedream status page",
+        "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+      }
+    }
+  ],
+  "tip": {
+    "title": "Make it label its estimates",
+    "body": "Tell the agent to mark every figure as sourced or estimated, and to name the source. Then search the page for the word estimate. Those are the lines to replace with your own baselines before anyone reviews it."
+  },
+  "number": {
+    "value": "21.5%",
+    "label": "of product managers use AI to write PRDs today. It is the top current use in the survey.",
+    "source": {
+      "label": "Lenny Rachitsky and Noam Segal, 1,750 respondents, December 2025",
+      "url": "https://lennysnewsletter.com/p/ai-tools-are-overdelivering-results"
+    }
+  }
+}
