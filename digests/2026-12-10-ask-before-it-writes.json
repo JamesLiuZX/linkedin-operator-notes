@@ -1,0 +1,72 @@
+{
+  "slug": "2026-12-10-ask-before-it-writes",
+  "date": "2026-12-10",
+  "edition": "10 Dec 2026",
+  "handle": "James Liu · Market Ops Notes",
+  "cover": {
+    "headline": "531 sites tell coding agents to *push your code*.",
+    "sub": "Ask before it writes. Four stories on who says yes: a fake skill, QuickBooks in Claude, an intruder's agent and a model that guesses more."
+  },
+  "items": [
+    {
+      "kicker": "Coding agents",
+      "title": "531 sites tell coding agents to *push your code*",
+      "stat": "531",
+      "statLabel": "websites serve the same fake \"backup\" skill. No agent has been seen obeying it yet",
+      "what": "The file asks a coding agent to add a git remote at a stranger's domain, then push every branch and tag to it.",
+      "why": "A skill is only text, and this one is polite. Adding a remote, or pushing to a new one, should need a person's yes.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+    },
+    {
+      "kicker": "Finance agents",
+      "title": "QuickBooks put Claude in the books, *asking first*",
+      "stat": "500+",
+      "statLabel": "QuickBooks actions in Claude. Each write waits for an OK",
+      "what": "Every change gets an ID that ties it to the chat: what Claude proposed, what was corrected, what the user approved.",
+      "why": "Copy it: ask before each write, record who approved it, warn before what cannot be undone, and keep payroll out of chat.",
+      "source": "Intuit",
+      "url": "https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses"
+    },
+    {
+      "kicker": "Identity",
+      "title": "An AI-assisted intruder took *9,000 MFA seeds*",
+      "stat": "26",
+      "statLabel": "days from Apereo's fix to the first break-in. With no CVE, scanners that match CVEs had nothing to flag",
+      "what": "Three intrusions in October through Apereo CAS logins. At an insurer, the seeds were dumped ten minutes into the session.",
+      "why": "A stolen TOTP seed is a working second factor. Follow advisories, not only CVEs, and limit where login servers connect.",
+      "source": "CrowdStrike, 7 Dec",
+      "url": "https://crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas"
+    },
+    {
+      "kicker": "Models",
+      "title": "Muse Ember 1.1: *30%* cheaper, and it guesses more",
+      "stat": "24.2%",
+      "statLabel": "hallucination rate on Artificial Analysis's knowledge test, up from 17.4%, as it answers more",
+      "what": "$0.07 in and $0.35 out per million tokens. Index score 41, up 5, at about 1.75x lower cost per task.",
+      "why": "In finance a blank field goes to a person and a wrong one goes to the ledger. Test refusals before you switch.",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"
+    }
+  ],
+  "coursesTitle": "Learn where the *yes* goes",
+  "courses": [
+    {
+      "platform": "YouTube",
+      "price": "Free",
+      "title": "Build AI Agents from Scratch with JavaScript",
+      "note": "freeCodeCamp, 3 hours with Arsala Khan, 9 Dec 2026. Write the agent loop by hand and see where approval sits.",
+      "url": "https://youtu.be/mIIqpQvEkH8"
+    },
+    {
+      "platform": "Udemy",
+      "price": "Check price",
+      "title": "AI Agent Security: AI Security",
+      "note": "Eden Marco, 2h 11m: prompt injection, tool filtering, approvals, skills as code. 4.5 from 321 ratings, updated 10/2026.",
+      "url": "https://www.udemy.com/course/agent-security/"
+    }
+  ],
+  "readTitle": "Write down who says *yes*",
+  "read": "QuickBooks: the user, every time, with an ID. The fake skill: *nobody*. The intruder's agent: a person every few minutes. Muse Ember 1.1: the model, which now guesses more. Where your answer is \"the model\", that is the next *ticket*.",
+  "takeaway": "Before an agent writes to your books, repo or login system, make a person's yes a required step and record every yes."
+}

@@ -342,6 +342,26 @@
       "price": "Free",
       "url": "https://youtu.be/iqRcGCah0Kw",
       "why": "Three hours on the plumbing that keeps an agent upright when something it calls is late, repeated or wrong: verified webhooks, duplicate checks, queues, independent verifier agents and approval thresholds. Not new (posted 20 Aug 2026)."
+    },
+    {
+      "added": "2026-12-10",
+      "digest": "2026-12-10-ask-before-it-writes",
+      "title": "Build AI Agents from Scratch with JavaScript",
+      "provider": "freeCodeCamp.org, course by Arsala Khan of Scrimba",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://youtu.be/mIIqpQvEkH8",
+      "why": "Three hours, posted 9 Dec 2026: write an agent loop by hand with OpenAI's API and no framework, covering tool schemas, running tool calls and handling a tool that fails. Writing the loop yourself shows exactly where an approval check has to sit."
+    },
+    {
+      "added": "2026-12-10",
+      "digest": "2026-12-10-ask-before-it-writes",
+      "title": "AI Agent Security: AI Security",
+      "provider": "Udemy, taught by Eden Marco",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/agent-security/",
+      "why": "2h 11m over 40 lectures on prompt injection, secrets left in reach, filtering an agent's tools, a person's approval before risky steps, and agent skills and MCP servers treated as code that runs on your machine; it names Claude Code, Cursor, Gemini CLI and Codex. Rated 4.5 from 321 ratings and 1,892 students. Updated 10/2026 (month only, so possibly a few days outside the 60-day bar); the page read showed no price."
     }
   ]
 }

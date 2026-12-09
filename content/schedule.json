@@ -775,6 +775,25 @@
       "status": "ready",
       "linkInComment": "/workflows/flagged-prototype/",
       "notes": "AI Workflow Handbook launch series (NEWSLETTER.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment. clip.mp4 is the same demo as a 4:5 video, for a repost or for X."
+    },
+    {
+      "id": "dg-2026-12-10-li",
+      "week": 19, "date": "2026-12-10", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-10-ask-before-it-writes.md",
+      "title": "AI digest: 531 websites tell AI coding agents to send them your code",
+      "hook": "531 websites tell AI coding agents to send them your code.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-10-ask-before-it-writes",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-10-x",
+      "week": 19, "date": "2026-12-10", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-10-ask-before-it-writes.md",
+      "title": "AI digest thread: a fake backup skill on 531 sites tells coding agents to push your repo, QuickBooks in Claude waits for an OK on every change, and two more answers to who approves an AI's writes",
+      "hook": "531 websites serve a fake \"backup\" skill telling AI coding agents to push your repo to a stranger. QuickBooks put Claude in US firms' books with every change waiting for a yes.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
     }
   ]
 }

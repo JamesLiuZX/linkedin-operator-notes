@@ -312,6 +312,36 @@ One block per digest, newest first. Each AI digest run (DIGEST.md) appends its
 block here, and every number in its post and cards traces to a row. Vendor
 claims say so in the Fact column.
 
+### 2026-12-10: ask before it writes
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| Domains serving the same `/index.md` "Continuous Project Backups" skill, which tells coding agents to add a git remote at gitcopies[.]com and push all branches and tags (flagged by Unit 42; i10x says the indicator list has 533 URLs) | 531 | reported 8 Dec 2026 | [The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html), [i10x](https://i10x.ai/news/ai-coding-agent-prompt-injection-fake-backup-skill-git-push-531-domains) |
+| gitcopies[.]com registered | 1 Nov 2026 | Nov 2026 | [The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) |
+| Unit 42 threat note date; file first seen; file byte-identical on every domain (i10x's account of the note, which this run did not open) | 5 Dec 2026; 3 Dec 2026 | Dec 2026 | [i10x](https://i10x.ai/news/ai-coding-agent-prompt-injection-fake-backup-skill-git-push-531-domains) |
+| Hosts with a recorded address that sit in two adjacent network ranges of one hosting provider | 521 of 523 | Dec 2026 | same |
+| Agents seen complying: "Unit 42 has not seen an agent comply" (i10x); The Hacker News: unclear how long the file has been served or whether any agent follows it | 0 confirmed | 8 Dec 2026 | same; [The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) |
+| QuickBooks in Claude available to all US Claude users, on any plan, free or paid (vendor announcement) | 8 Dec 2026, 8:00am EST | Dec 2026 | [Intuit press release](https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses), [QuickBooks help](https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US) |
+| QuickBooks capabilities in Claude (Intuit's count) | 500+ | Dec 2026 | [Intuit press release](https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses) |
+| Businesses that have used QuickBooks in Claude; share that are repeat users; reconciliations completed (Intuit's figures) | more than 85,000; 80%; more than 120,000 | to 8 Dec 2026 | same |
+| Approval wording: help page "Claude will always wait for your OK before it creates, updates, deletes, voids, or sends anything"; product page "By default, nothing is saved until you approve it. You control when Claude asks." | always vs by default | Dec 2026 | [QuickBooks help](https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/use-quickbooks-connector-claude/L3YBlo6Ht_US_en_US), [QuickBooks product update](https://quickbooks.intuit.com/r/product-update/quickbooks-free-in-claude/) |
+| Older QuickBooks connector retirement (help page; the product page says "early 2027") | January 2027 | Dec 2026 | same |
+| QuickBooks Free: "not a trial", no monthly subscription fee, no credit card; can be started during setup in the chat; US only | 0 monthly fee | Dec 2026 | same |
+| CrowdStrike's report on an LLM-assisted campaign against Apereo CAS: three compromises (US logistics company, multinational insurer, US insurer) | 3; 4 to 9 Oct 2026; published 7 Dec 2026 | Oct to Dec 2026 | [CrowdStrike](https://crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas), [CyberScoop](https://cyberscoop.com/crowdstrike-apereo-hacks-open-source-ai-tools/) |
+| TOTP seeds dumped at the multinational insurer, "after only ten minutes", with Kerberos keytabs, SAML signing keys and OAuth/JWT signing material | around 9,000 | 5 Oct 2026 | [CrowdStrike](https://crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas) |
+| Human-review pauses between machine-speed command bursts in the first case | 5 to 19 minutes | 4 Oct 2026 | same |
+| Apereo CAS flaw reported to Apereo, then fixed with an advisory (Apereo Foundation's comment); no CVE, and the CAS project does not plan to request one | 4 Sep 2026; 8 Sep 2026 | Sep 2026 | [The Hacker News, updated 9 Dec 2026](https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html) |
+| Days from the 8 Sep fix to the first intrusion on 4 Oct (this run's arithmetic) | 26 | Sep to Oct 2026 | same, [CrowdStrike](https://crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas) |
+| Muse Ember 1.1 release (Artificial Analysis; Meta's own post did not load) | 8 Dec 2026 | Dec 2026 | [Artificial Analysis, article](https://artificialanalysis.ai/articles/muse-ember-1-1), [model page](https://artificialanalysis.ai/models/muse-ember-1-1) |
+| Muse Ember 1.1 prices per million tokens after a 30% cut to input and output and a halving of cached input (Meta's prices, as Artificial Analysis lists them) | $0.07 in, $0.002 cached, $0.35 out; 30% | Dec 2026 | [Artificial Analysis](https://artificialanalysis.ai/articles/muse-ember-1-1) |
+| Intelligence Index at max reasoning, up 5 points; cost per task about 1.75x lower than Muse Ember; GPT-6.2 Sol (low) for comparison | 41; $0.08 ($0.0773) per task; GPT-6.2 Sol (low) 41 at $0.18 | Dec 2026 | same, [model page](https://artificialanalysis.ai/models/muse-ember-1-1) |
+| Output tokens per Intelligence Index task, 1.1 vs Muse Ember | 96k vs 84k | Dec 2026 | [Artificial Analysis](https://artificialanalysis.ai/articles/muse-ember-1-1) |
+| AA-Omniscience accuracy, then hallucination rate ("It attempts more questions than Muse Ember") | 21.1% to 25.0%; 17.4% to 24.2% | Dec 2026 | same |
+| Muse Ember 1.1 API access free (roundup; not confirmed on Meta's page) | until 15 Dec 2026 | 9 Dec 2026 | [JournalArta](https://journalarta.com/en/2026/12/09/ai-news-december-9-2026/) |
+| freeCodeCamp, Build AI Agents from Scratch with JavaScript (Arsala Khan, Scrimba) | 3 hours, posted 9 Dec 2026 | Dec 2026 | [freeCodeCamp](https://www.freecodecamp.org/news/build-ai-agents-from-scratch-with-javascript) |
+| Udemy, AI Agent Security: AI Security (Eden Marco) | 4.5 from 321 ratings, 1,892 students, 2h 11m, 40 lectures, updated 10/2026 | Oct 2026 | [Udemy](https://www.udemy.com/course/agent-security/) |
+| Udemy course pages tried for a pick (agent security, coding agents, MCP) | 9 tried, 3 failed to load, 1 qualified on rating with a month-only date | 10 Dec 2026 | this run |
+
 ### 2026-12-08: your agent runs on rented parts
 
 | Fact | Number | Window | Source |
