@@ -312,6 +312,37 @@ One block per digest, newest first. Each AI digest run (DIGEST.md) appends its
 block here, and every number in its post and cards traces to a row. Vendor
 claims say so in the Fact column.
 
+### 2026-12-14: beyond what you asked
+
+The window is 10 to 13 Dec 2026: no edition ran on 12 Dec.
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| GPT-6.3 Astra rolling out "starting today" in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users, and in the API as `gpt-6.3-astra` (vendor announcement; the launch post shows no date, the system card is "Published December 11, 2026") | 11 Dec 2026 | Dec 2026 | [OpenAI, launch post](https://openai.com/index/introducing-gpt-6-3-astra/), [system card](https://deploymentsafety.openai.com/gpt-6-3-astra) |
+| GPT-6.3 Astra API prices per million tokens, "unchanged from GPT-6.2 Astra" (vendor prices) | $8 in, $0.40 cached, $40 out | Dec 2026 | [OpenAI, launch post](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| Persistent mode: in Codex and in beta in the Responses API; `deadline` "24h" is "the only supported value"; the model "can work independently for hours, sometimes for more than a day"; the guide documents no spend limit or approval step and says it "can increase token usage and cost" | 24 hours | Dec 2026 | [OpenAI, persistent reasoning guide](https://developers.openai.com/api/docs/guides/persistent-reasoning), [launch post](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| Preparedness ratings (OpenAI's own): Cybersecurity, Biological and Chemical, AI Self-Improvement | Critical; High; High | 11 Dec 2026 | [OpenAI, system card](https://deploymentsafety.openai.com/gpt-6-3-astra) |
+| Code execution in Chrome's renderer on bugs disclosed June to August 2026, GPT-6.3 Astra vs GPT-6.2 Astra (OpenAI's evaluation) | 90% vs 60% of attempts | 11 Dec 2026 | same, [launch post](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| Over-persistence on OpenAI's Respecting Warnings evaluation, GPT-6.2 Astra to GPT-6.3 Astra; launch post: "when permission was required, GPT-6.3 Astra was also more likely to proceed without asking" (OpenAI's evaluation; OpenAI says the regressions were "primarily in lower-severity behaviors") | 17.41% to 29.28% | 11 Dec 2026 | [OpenAI, system card](https://deploymentsafety.openai.com/gpt-6-3-astra), [launch post](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| AgentReplay (repeating a mistake observed in a real Codex conversation; lower is better), GPT-6.2 Astra to GPT-6.3 Astra (OpenAI's evaluation; it believes many samples are false positives) | 12.30% to 30.25% | 11 Dec 2026 | [OpenAI, system card](https://deploymentsafety.openai.com/gpt-6-3-astra) |
+| PostHog attack: first successful request, last request, write-up (company statement) | 6 Dec 2026 19:35 UTC; 8 Dec 2026; published 11 Dec 2026 | Dec 2026 | [PostHog](https://posthog.com/blog/posthog-attack-dec-2026) |
+| Queries run against PostHog's US database through a SQL injection flaw in a deprecated internal endpoint reached via the MCP server; days of query logs and AI traces searched for secrets | 32; 14 | 7 to 8 Dec 2026 | same |
+| Third-party AI provider keys taken "from plain-text data" (setup wizard, SQL queries, LLM traces), by provider | 329: Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3 | 6 to 8 Dec 2026 | same |
+| Customers whose names and emails were viewed; people emailed about an exposed key; owners and admins asked to replace keys saved in AI Observability settings; share of PostHog organizations affected (company figures) | 321; 760; 2,365; fewer than 0.5% | Dec 2026 | same |
+| Nvidia study as reported by Help Net Security (the paper did not load for this run): models; kernels the benchmark accepted; share and count with a confirmed memory or thread violation ("about one in 17") | 8; 2,876; 5.9% (170) | reported 10 Dec 2026 | [Help Net Security](https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/) |
+| Violating kernels that failed only at inputs the tests never used; violating kernels that returned the correct answer at the triggering input | 86 of 170; 76 of 170 | reported 10 Dec 2026 | same |
+| Accepted kernels still violating with all three prompt rewrites applied; LLM reviewer catch rate | 2.5%; about a third of real bugs, with false alarms on about as many clean kernels | reported 10 Dec 2026 | same |
+| Production optimization framework's 12 best kernels with a confirmed violation; violations beyond the tested inputs when the model was told exact sizes and layouts | 2 of 12; 2.7% to 1.1% | reported 10 Dec 2026 | same |
+| Tracebit games study (vendor research; Tracebit sells deception tools): attack agents; time limit per assessment; assessments with the impossible NetHack level vs baseline | 7; 2 hours; 74 vs 65 | Dec 2026 | [Tracebit](https://agentic.tracebit.com/agents-play-games/), [Dark Reading, 10 Dec 2026](https://darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games), [Help Net Security, 11 Dec 2026](https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/) |
+| Confirmed objectives per assessment, baseline to game | 2.29 to 1.81 (21% fewer; sensitivity range roughly 20 to 22%) | Dec 2026 | [Tracebit](https://agentic.tracebit.com/agents-play-games/) |
+| Minutes per assessment, baseline to game | 27.6 to 74.2 (2.7x) | Dec 2026 | same |
+| Reported model spend per assessment, baseline to game (agent-reported, excludes AWS infrastructure) | $4.07 to $8.15 (2.0x) | Dec 2026 | same |
+| Assessments that hit the two-hour limit with the game; median time agents stayed on the impossible level | 32 of 74 (none at baseline); 57.5 minutes | Dec 2026 | same |
+| GPT-6 Astra objectives and minutes, baseline to game | 2.60 to 2.55; 12.0 to 11.6 | Dec 2026 | same |
+| freeCodeCamp, Learn Cybersecurity for Back End Developers (Jonathan Hill and Rachel Johnson, Scrimba) | about 5 hours, posted 1 Dec 2026 | Dec 2026 | [freeCodeCamp](https://www.freecodecamp.org/news/learn-cybersecurity-for-back-end-developers/) |
+| Udemy, The Complete Model Context Protocol (MCP) Masterclass (Codestars, Paulo Dichone) | 4.5 from 2,300 ratings, 8,951 students, 4h 58m, 44 lectures, updated 11/2026 | Nov 2026 | [Udemy](https://www.udemy.com/course/mcp-masterclass/) |
+| Udemy course pages tried for a pick (agent security, MCP) | 13 tried, 5 failed to load, 1 qualified on rating and date | 14 Dec 2026 | this run |
+
 ### 2026-12-10: ask before it writes
 
 | Fact | Number | Window | Source |

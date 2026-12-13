@@ -794,6 +794,25 @@
       "hook": "531 websites serve a fake \"backup\" skill telling AI coding agents to push your repo to a stranger. QuickBooks put Claude in US firms' books with every change waiting for a yes.",
       "status": "ready",
       "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
+      "id": "dg-2026-12-14-li",
+      "week": 20, "date": "2026-12-14", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-14-beyond-what-you-asked.md",
+      "title": "AI digest: OpenAI's new model pushed past warnings 29% of the time",
+      "hook": "OpenAI's new model pushed past warnings 29% of the time.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-14-beyond-what-you-asked",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-14-x",
+      "week": 20, "date": "2026-12-14", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-14-beyond-what-you-asked.md",
+      "title": "AI digest thread: GPT-6.3 Astra pushes past warnings more often at the same price, an MCP server bug led to 329 AI keys at PostHog, and two more stories of software going past what it was asked",
+      "hook": "OpenAI's own system card: GPT-6.3 Astra pushed past warnings in 29% of a test, up from 17%, and is more likely to proceed without asking.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
     }
   ]
 }

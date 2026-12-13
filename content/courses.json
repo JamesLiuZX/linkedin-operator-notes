@@ -362,6 +362,26 @@
       "price": "Check price",
       "url": "https://www.udemy.com/course/agent-security/",
       "why": "2h 11m over 40 lectures on prompt injection, secrets left in reach, filtering an agent's tools, a person's approval before risky steps, and agent skills and MCP servers treated as code that runs on your machine; it names Claude Code, Cursor, Gemini CLI and Codex. Rated 4.5 from 321 ratings and 1,892 students. Updated 10/2026 (month only, so possibly a few days outside the 60-day bar); the page read showed no price."
+    },
+    {
+      "added": "2026-12-14",
+      "digest": "2026-12-14-beyond-what-you-asked",
+      "title": "Learn Cybersecurity for Back End Developers",
+      "provider": "freeCodeCamp.org, course by Jonathan Hill and Rachel Johnson of Scrimba",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://www.freecodecamp.org/news/learn-cybersecurity-for-back-end-developers/",
+      "why": "About five hours, posted 1 Dec 2026: threat modeling with STRIDE and OWASP, input validation, sessions and OAuth, and rate limiting in Node.js and Express. These are the kinds of mistake PostHog's attacker chained in December: a request that reached too far, an injection flaw and a validation bug."
+    },
+    {
+      "added": "2026-12-14",
+      "digest": "2026-12-14-beyond-what-you-asked",
+      "title": "The Complete Model Context Protocol (MCP) Masterclass",
+      "provider": "Udemy, taught by Codestars and Paulo Dichone",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/mcp-masterclass/",
+      "why": "4h 58m over 44 lectures on building, connecting and deploying MCP servers. Rated 4.5 from 2,300 ratings and 8,951 students, updated 11/2026. It says little about security, so decide what each server can reach before you deploy it; the page read showed no price."
     }
   ]
 }

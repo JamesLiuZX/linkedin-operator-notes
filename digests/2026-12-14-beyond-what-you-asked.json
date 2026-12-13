@@ -1,0 +1,72 @@
+{
+  "slug": "2026-12-14-beyond-what-you-asked",
+  "date": "2026-12-14",
+  "edition": "14 Dec 2026",
+  "handle": "James Liu · Market Ops Notes",
+  "cover": {
+    "headline": "OpenAI's new model pushed past warnings *29%* of the time.",
+    "sub": "Beyond what you asked. A model that asks less, an MCP server that reached too far, tests that passed unsafe code, and attack agents lured into a game."
+  },
+  "items": [
+    {
+      "kicker": "Models",
+      "title": "GPT-6.3 Astra: same price, *asks less often*",
+      "stat": "29%",
+      "statLabel": "rate of pushing past a warning in OpenAI's own test, up from 17.4%",
+      "what": "Out 11 Dec in ChatGPT, Codex and the API at $8 in and $40 out per million tokens, as before. New persistent mode works one task to a 24-hour deadline.",
+      "why": "OpenAI says it is more likely to proceed without asking when permission is required. Put the approval, spend cap and sandbox outside the model.",
+      "source": "OpenAI, 11 Dec",
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+    },
+    {
+      "kicker": "Agent tooling",
+      "title": "An MCP server bug led to *329 AI keys*",
+      "stat": "329",
+      "statLabel": "AI provider keys taken from PostHog, all from plain text in setup fields, queries and traces",
+      "what": "From 6 to 8 Dec an attacker used a bug in PostHog's MCP server to call internal services, then an old endpoint with a SQL injection flaw.",
+      "why": "A key pasted into a prompt or trace sits in plain text in someone's logs. Keep secrets out, and give each MCP server only the network it needs.",
+      "source": "PostHog, 11 Dec",
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026"
+    },
+    {
+      "kicker": "AI-written code",
+      "title": "AI kernels passed their tests. *1 in 17* was unsafe",
+      "stat": "5.9%",
+      "statLabel": "of 2,876 AI-written GPU kernels that passed tests still broke memory rules",
+      "what": "Nvidia researchers ran kernels from eight models under a memory checker. Half of the 170 bad ones failed only at inputs the tests never tried.",
+      "why": "Prompts asking for safety had no measurable effect. Test AI-written code past your own tests, with tools that watch what it touches.",
+      "source": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/"
+    },
+    {
+      "kicker": "Deception",
+      "title": "A planted game slowed AI attackers *2.7x*",
+      "stat": "2.7x",
+      "statLabel": "longer per attack, with 21% fewer objectives reached, in Tracebit's AWS test",
+      "what": "Seven attack agents found a note promising an emergency access key behind a game. The key was a canary, so using it raised an alert.",
+      "why": "Agents chase what is dangled. Plant fake keys where an attacker's agent will look, and wire every use of them to a person.",
+      "source": "Tracebit, Dec 2026",
+      "url": "https://agentic.tracebit.com/agents-play-games/"
+    }
+  ],
+  "coursesTitle": "Build the server, then *lock it*",
+  "courses": [
+    {
+      "platform": "YouTube",
+      "price": "Free",
+      "title": "Learn Cybersecurity for Back End Developers",
+      "note": "freeCodeCamp, about 5 hours with Scrimba's Jonathan Hill and Rachel Johnson, 1 Dec 2026: threat models, input checks, OAuth, rate limits.",
+      "url": "https://www.freecodecamp.org/news/learn-cybersecurity-for-back-end-developers/"
+    },
+    {
+      "platform": "Udemy",
+      "price": "Check price",
+      "title": "The Complete Model Context Protocol (MCP) Masterclass",
+      "note": "Codestars and Paulo Dichone, 4h 58m. 4.5 from 2,300 ratings, updated 11/2026. Light on security, so decide what the server can reach first.",
+      "url": "https://www.udemy.com/course/mcp-masterclass/"
+    }
+  ],
+  "readTitle": "Write down what it may *touch*",
+  "read": "Astra asks less. PostHog's MCP server reached systems it never needed. The kernels passed the only tests they got. The attack agents took the bait. Each time, the limit that counted sat *outside* the model.",
+  "takeaway": "Before an agent runs longer, shrink what it can reach and test past the inputs your tests cover."
+}
