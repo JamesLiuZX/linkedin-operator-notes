@@ -382,6 +382,26 @@
       "price": "Check price",
       "url": "https://www.udemy.com/course/mcp-masterclass/",
       "why": "4h 58m over 44 lectures on building, connecting and deploying MCP servers. Rated 4.5 from 2,300 ratings and 8,951 students, updated 11/2026. It says little about security, so decide what each server can reach before you deploy it; the page read showed no price."
+    },
+    {
+      "added": "2026-12-16",
+      "digest": "2026-12-16-your-next-user-is-an-agent",
+      "title": "Building Computer Use Agents (CUA), lesson 15 of AI Agents for Beginners",
+      "provider": "Microsoft, free course published on GitHub",
+      "platform": "Other",
+      "price": "Free",
+      "url": "https://microsoft.github.io/ai-agents-for-beginners/15-browser-use/",
+      "why": "Builds a browser agent with Browser Use, Playwright and Azure OpenAI that finds the cheapest Stockholm stay on Airbnb, then sets the guardrails Skydive and the Gemini agent leave to you: an explicit approval step before forms, messages or purchases; no passwords, payment details or session cookies in the model's context; page text treated as untrusted; a dedicated browser profile limited to the task's domains; and budgets with stop conditions. Not new: the page shows no date, and it is a written lesson with a notebook, not a video."
+    },
+    {
+      "added": "2026-12-16",
+      "digest": "2026-12-16-your-next-user-is-an-agent",
+      "title": "Complete AI Agents & Agentic AI Engineering Course",
+      "provider": "Udemy, taught by Matheus Stangherlin",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/complete-ai-agents-agentic-ai-engineering-course/",
+      "why": "17h 26m over 67 lectures on building agents in Python with the OpenAI Agents SDK, including lectures on adding a human approval step. Rated 4.7 from 67 ratings and 411 students, updated 12/2026. Browser and computer use and agent security are listed as planned, not yet taught; the page read showed no price."
     }
   ]
 }

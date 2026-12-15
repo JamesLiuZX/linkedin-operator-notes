@@ -1,0 +1,72 @@
+{
+  "slug": "2026-12-16-your-next-user-is-an-agent",
+  "date": "2026-12-16",
+  "edition": "16 Dec 2026",
+  "handle": "James Liu · Market Ops Notes",
+  "cover": {
+    "headline": "An AI agent backdoored *81* government servers in 13 hours.",
+    "sub": "Your next user is an agent. One reacts 17x faster on a Mac, one calls and pays, one needs WhatsApp, and one got in a day after the patch."
+  },
+  "items": [
+    {
+      "kicker": "Security",
+      "title": "An attack agent got into *81 servers* in 13 hours",
+      "stat": "81",
+      "statLabel": "US government servers with working web shells, by the attacker's own logs",
+      "what": "Microsoft fixed the NemesIIS flaw in IIS on 8 Dec. Infrawatch says an AI agent was in about a day later and ran 928 tasks in 13 hours.",
+      "why": "Patch internet-facing servers within a day and restart them. Rotate ASP.NET machine keys, and look for .aspx files you did not put there.",
+      "source": "Infrawatch, 11 Dec",
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+    },
+    {
+      "kicker": "Computer use",
+      "title": "Skydive reacts *17x faster* on a Mac",
+      "stat": "17x",
+      "statLabel": "faster response than ChatGPT's old computer use, in OpenAI's own test",
+      "what": "Out 14 Dec in ChatGPT for macOS on Pro and Business Premium. It watches a live feed of your desktop and clicks and types as you talk.",
+      "why": "It pauses a few seconds before sending a message or deleting files. Put the yes for payments and account changes in your own product.",
+      "source": "OpenAI, 14 Dec",
+      "url": "https://openai.com/index/meet-skydive/"
+    },
+    {
+      "kicker": "Agents",
+      "title": "Gemini agent phones, books and *pays*",
+      "stat": "Free",
+      "statLabel": "in the US, Canada, Australia and South Korea, on five platforms",
+      "what": "Out 14 Dec. It runs errands in the background, calls businesses, signs in with saved passwords and checks out with Google Pay in the US.",
+      "why": "Purchases and messages wait for a tap or a spoken yes. Decide what your phone line and checkout do when the caller is an agent.",
+      "source": "Google, 14 Dec",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+    },
+    {
+      "kicker": "Regulation",
+      "title": "UK orders WhatsApp kept *open to agents*",
+      "stat": "5 days",
+      "statLabel": "from opening the investigation on 9 Dec to interim measures on 14 Dec",
+      "what": "The CMA ordered Meta to let rival AI agents message UK WhatsApp users on terms no worse than other businesses had on 8 Dec.",
+      "why": "A platform can switch your channel off. Keep a second channel your customers already use, and own your opt-ins and history.",
+      "source": "CMA, 14 Dec",
+      "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk"
+    }
+  ],
+  "coursesTitle": "Build the agent, then *fence it*",
+  "courses": [
+    {
+      "platform": "Other",
+      "price": "Free",
+      "title": "Building Computer Use Agents (CUA)",
+      "note": "Microsoft's AI Agents for Beginners, lesson 15 of 18: a browser agent, then rules for approvals, secrets and sandboxes. Undated, not a video.",
+      "url": "https://microsoft.github.io/ai-agents-for-beginners/15-browser-use/"
+    },
+    {
+      "platform": "Udemy",
+      "price": "Check price",
+      "title": "Complete AI Agents & Agentic AI Engineering Course",
+      "note": "Matheus Stangherlin, 17h 26m. 4.7 from 67 ratings, updated 12/2026. Python and the OpenAI Agents SDK, with human approval steps.",
+      "url": "https://www.udemy.com/course/complete-ai-agents-agentic-ai-engineering-course/"
+    }
+  ],
+  "readTitle": "Put the yes on *your side*",
+  "read": "Skydive pauses for a few seconds. Gemini waits for a tap. Both checks live inside the agent, and your product sees neither. The attacker's agent asked no one. Keep the yes that counts *outside* the agent.",
+  "takeaway": "Assume the next session on your product is an agent, and keep the yes that matters on your side."
+}
