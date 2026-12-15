@@ -817,3 +817,16 @@ The three things come from the digests of 4 and 8 Dec and are sourced in those b
 |---|---|---|---|
 | Product managers who use AI to write PRDs today | 21.5%, the top current use | survey of 1,750 tech workers, published Dec 2025 | [Lenny Rachitsky and Noam Segal](https://lennysnewsletter.com/p/ai-tools-are-overdelivering-results) |
 
+### 2026-12-15: issue 5 and its post
+
+The three things come from the digests of 10 and 14 Dec and are sourced in those blocks above (GPT-6.3 Astra, QuickBooks in Claude, Muse Ember 1.1). The issue carries no "one number": no sourced figure bearing on the experiment readout was in hand. Everything about Vireo is invented and is labelled as invented in the post. These rows are the facts the post `posts/wk-2026-12-15-experiment-readout.md` states about the test run.
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| Vireo test dates and length (invented test) | 5 to 18 Oct 2026, 14 days planned and run | 19 Nov 2026 | `skills/experiment-readout/examples/vireo/readout.json` |
+| Group sizes against a planned 50/50 split | 31,204 and 28,975 hosts | same | same |
+| Hosts who shared a recap within 24 hours | 19.0% to 27.0%, up 8.0 points; both guardrails held | same | same |
+| Sample ratio threshold and decision | p = 0.001; the test's p is about 1e-19; Rule 1, do not trust | same | same |
+| Checker result on the fresh run | 6 of 6 scripted checks passed; a six sentence summary passed | 19 Nov 2026 | `skills/experiment-readout/examples/vireo/RUN.md` |
+| Instruction to name a remark that points at a cause | in version 1.1.0, dated 22 Nov 2026 | 22 Nov 2026 | `skills/experiment-readout/SKILL.md`, `hub/content/workflows/experiment-readout/meta.json` |
+
