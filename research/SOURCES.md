@@ -334,7 +334,7 @@ The window is 16 and 17 Dec 2026. OpenAI's research is dated 15 Dec and appears 
 | Justice Department to Politico: it "suffered a breach" of a "legacy system that was being decommissioned", with "no significant service disruptions to report at this point"; Forbes and Gambit Security, via Engadget: a system for emergency communications to federal employees, and stolen data on federal law enforcement staff "including their phone numbers and texts" | reported 16 Dec 2026 | Dec 2026 | [Engadget](https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/) |
 | DeepLearning.AI with Ora, Adapting Web Applications for AI Agents (the page states no price; a certificate needs PRO) | 2h 14m, 10 video lessons, updated 12 Dec 2026 | read 18 Dec 2026 | [DeepLearning.AI](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents) |
 | Udemy, AI Security: OWASP Top 10 for Agentic AI Systems (Firstlink Consulting) | 4.5 from 120 ratings, 897 students, 3h 10m, 56 lectures, updated 11/2026 | Dec 2026 | [Udemy](https://www.udemy.com/course/owasp-agentic-security-top-10/) |
-| Udemy agent security pages tried for a pick; free course pages tried (freeCodeCamp, DeepLearning.AI) | 5 tried, 5 loaded, 1 qualified on rating and date; 7 tried, 4 already picked by YouTube link, 2 older than 2026, 1 updated 12 Dec 2026 | 18 Dec 2026 | this run |
+| Udemy agent security pages tried for a pick; free course pages tried (freeCodeCamp, DeepLearning.AI) | Udemy: 5 tried, 5 loaded, 1 qualified on rating and date. Free: 9 tried; 5 link videos already picked, 2 date from 2025, 1 last updated Jul 2026, 1 updated 12 Dec 2026 | 18 Dec 2026 | this run |
 
 ### 2026-12-16: your next user is an agent
 
