@@ -842,6 +842,25 @@
       "hook": "Infrawatch: an attacker's AI agent backdoored 81 US government servers in 13 hours, about a day after Microsoft's patch.",
       "status": "ready",
       "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
+      "id": "dg-2026-12-18-li",
+      "week": 20, "date": "2026-12-18", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-18-what-you-left-running.md",
+      "title": "AI digest: Google agreed to pay $1 billion over a Gemini default",
+      "hook": "Google agreed to pay $1 billion over a Gemini default.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-18-what-you-left-running",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-18-x",
+      "week": 20, "date": "2026-12-18", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-18-what-you-left-running.md",
+      "title": "AI digest thread: Google's record $1 billion Gemini default, planted packages behind dead skill links, a cyber model that found 140 Chrome bugs, and a Justice Department system breached on its way to retirement",
+      "hook": "The FTC says Google switched Gemini on by default for kids under 13, and Google agreed to a record $1 billion penalty.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
     }
   ]
 }

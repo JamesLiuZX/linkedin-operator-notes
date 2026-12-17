@@ -402,6 +402,26 @@
       "price": "Check price",
       "url": "https://www.udemy.com/course/complete-ai-agents-agentic-ai-engineering-course/",
       "why": "17h 26m over 67 lectures on building agents in Python with the OpenAI Agents SDK, including lectures on adding a human approval step. Rated 4.7 from 67 ratings and 411 students, updated 12/2026. Browser and computer use and agent security are listed as planned, not yet taught; the page read showed no price."
+    },
+    {
+      "added": "2026-12-18",
+      "digest": "2026-12-18-what-you-left-running",
+      "title": "Adapting Web Applications for AI Agents",
+      "provider": "DeepLearning.AI with Ora, taught by Assaf Elovic and Liad Yosef",
+      "platform": "Other",
+      "price": "Check price",
+      "url": "https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents",
+      "why": "2h 14m over 10 video lessons, updated 12 Dec 2026, with guests Andrew Qu of Vercel, who created the skills.sh directory, and Dominic Farolino of Google, an editor of the WebMCP spec. It covers why agents fail on a site, how they choose a product, skills that teach an agent to use it, trust and payments, and human approval through MCP Apps, including how an app can confirm an agent may act for a user. It does not cover vetting the packages a skill installs. The page states no price, and a certificate needs PRO."
+    },
+    {
+      "added": "2026-12-18",
+      "digest": "2026-12-18-what-you-left-running",
+      "title": "AI Security: OWASP Top 10 for Agentic AI Systems",
+      "provider": "Udemy, by Firstlink Consulting",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/owasp-agentic-security-top-10/",
+      "why": "3h 10m over 56 lectures that walk through OWASP's ten risks for agentic applications, ASI01 to ASI10, with scenarios and defence designs for each. ASI04 covers the agent supply chain, including provenance, integrity and source pinning, and ASI03 covers identity and privilege abuse. Rated 4.5 from 120 ratings and 897 students, updated 11/2026; the page read showed no price."
     }
   ]
 }
