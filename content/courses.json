@@ -422,6 +422,26 @@
       "price": "Check price",
       "url": "https://www.udemy.com/course/owasp-agentic-security-top-10/",
       "why": "3h 10m over 56 lectures that walk through OWASP's ten risks for agentic applications, ASI01 to ASI10, with scenarios and defence designs for each. ASI04 covers the agent supply chain, including provenance, integrity and source pinning, and ASI03 covers identity and privilege abuse. Rated 4.5 from 120 ratings and 897 students, updated 11/2026; the page read showed no price."
+    },
+    {
+      "added": "2026-12-20",
+      "digest": "2026-12-20-instructions-you-did-not-write",
+      "title": "AI Agents for Beginners",
+      "provider": "freeCodeCamp, by Beau Carnes, made with a grant from Oxylabs",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://www.freecodecamp.org/news/ai-agents-for-beginners-from-architecture-to-a-working-sales-lead-enrichment-agent/",
+      "why": "A free 43-minute video published on 3 Dec 2026: the parts of an agent (a model, instructions, memory and tools in a loop), why plain HTTP requests fail on sites that render with JavaScript or block bots, and one sales lead research agent built twice, in n8n and in Python, with Oxylabs' search and scraping tools. Its reliability tips include capping iterations and keeping a human in the loop. It does not cover what an agent should do when a page it reads gives it orders."
+    },
+    {
+      "added": "2026-12-20",
+      "digest": "2026-12-20-instructions-you-did-not-write",
+      "title": "AI Security Bootcamp-Guardrails,LLM Gateways,Observability",
+      "provider": "Udemy, by KRISHAI Technologies",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/ai-security-bootcamp-guardrailsllm-gatewaysobservability/",
+      "why": "82h 14m over 276 lectures in 32 sections on guardrails, LLM gateways, observability, evaluation and red teaming, including prompt injection and human-in-the-loop middleware. Rated 4.6 from 506 ratings and 9,048 students, updated 11/2026. At that length it is a reference rather than an evening; the page read showed no price."
     }
   ]
 }

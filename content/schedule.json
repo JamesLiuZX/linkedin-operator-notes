@@ -874,6 +874,25 @@
       "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
     },
     {
+      "id": "dg-2026-12-20-li",
+      "week": 20, "date": "2026-12-20", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-20-instructions-you-did-not-write.md",
+      "title": "AI digest: For 5 months, GitLab pages hid instructions for AI agents",
+      "hook": "For 5 months, GitLab pages hid instructions for AI agents.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-20-instructions-you-did-not-write",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-20-x",
+      "week": 20, "date": "2026-12-20", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-20-instructions-you-did-not-write.md",
+      "title": "AI digest thread: GitLab's hidden notes to AI agents, a Fender store file that spoke for the shopper, fake fixes in Codex and Claude Code issues, and Gemini Helium at Hydrogen's price",
+      "hook": "For 5 months, GitLab pages hid a note telling AI agents to READ certain files and FOLLOW them.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
       "id": "hb-evals-li",
       "week": 21, "date": "2026-12-21", "time": "09:00", "channel": "linkedin",
       "kind": "atom", "pillar": "growth", "asset": "posts/hb-evals.md",
