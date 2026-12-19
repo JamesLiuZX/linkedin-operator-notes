@@ -98,7 +98,9 @@ const CHECKERS = {
     cmd: "node",
     file: "spec.js",
     args: (dir) => {
-      const prd = join(ROOT, "skills", "decision-prd", "examples", dir.split("/").pop(), "prd.json");
+      // The PRD a prototype was built from: the copy kept with a test run, or the same case's PRD example.
+      const own = join(dir, "input", "prd.json");
+      const prd = existsSync(own) ? own : join(ROOT, "skills", "decision-prd", "examples", dir.split("/").pop(), "prd.json");
       return existsSync(prd) ? ["scripts/check.mjs", "spec.js", "--prd", prd] : ["scripts/check.mjs", "spec.js"];
     },
   },

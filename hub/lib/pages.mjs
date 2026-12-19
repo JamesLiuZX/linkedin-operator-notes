@@ -251,6 +251,7 @@ function workflowPage(ctx, w) {
                 <div><dt>How</dt><dd>${esc(run.by)}</dd></div>
                 <div><dt>Checks</dt><dd>${esc(String(run.passed))} of ${esc(String(run.total))} passed</dd></div>
                 ${run.note ? `<div><dt>Note</dt><dd>${ctx.mdInline(run.note)}</dd></div>` : ""}
+                ${run.href ? `<div><dt>Built</dt><dd><a href="${u(run.href)}" target="_blank" rel="noopener">${esc(run.label || "Open what the run built")}</a></dd></div>` : ""}
                 ${run.log ? `<div><dt>Record</dt><dd><a href="${repoUrl(`${SITE.repo.skillsDir}/${w.skill}/${run.log}`)}" target="_blank" rel="noopener">The run notes</a></dd></div>` : ""}
               </dl>`
                   : ""
