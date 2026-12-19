@@ -32,6 +32,9 @@ node evals/grade.mjs                  # grades the newest folder; writes summary
 node evals/check.mjs                  # part of npm run check
 ```
 
+`--model <name>` runs both arms on another model. Give such a run its own
+folder (`--out evals/results/<date>-<label>`) and grade that folder.
+
 `run.mjs` gives every run an empty home folder, so no other plugin or skill can
 reach the `without` arm. That needs a login that does not live in your home
 folder, such as `ANTHROPIC_API_KEY`. Otherwise pass `--home <folder>` with a

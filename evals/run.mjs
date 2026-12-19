@@ -17,6 +17,7 @@
 //   node evals/run.mjs                       every case, 3 runs per arm
 //   node evals/run.mjs --case sorrel-split --runs 3 -j 2
 //   node evals/run.mjs --home ~              use your own login (see README)
+//   node evals/run.mjs --model <name> --out evals/results/<date>-<label>
 //
 // Output: evals/results/<date>/<case>/<arm>-<n>/ with the final reply, the
 // files the agent wrote, and a list of its steps. Then run evals/grade.mjs.
@@ -53,6 +54,8 @@ const CLAUDE_VERSION = (() => {
 const TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep", "Skill"];
 const TIMEOUT_MS = Number(opt("--timeout", 20 * 60)) * 1000;
 const MAX_TURNS = String(opt("--max-turns", 60));
+// Both arms use this model when given; otherwise Claude Code's default.
+const MODEL = opt("--model", null);
 
 // The plugin under test is a copy of skills/, so a run cannot wander from the
 // plugin folder into this repository (and into these cases and their graders).
@@ -116,6 +119,7 @@ async function runOne({ c, arm, n }) {
     "--allowedTools", ...TOOLS,
     "--strict-mcp-config",
   ];
+  if (MODEL) argv.push("--model", MODEL);
   if (arm === "with") argv.push("--plugin-dir", PLUGIN);
 
   const env = { ...process.env, HOME: home };

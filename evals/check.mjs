@@ -47,7 +47,7 @@ expect("synthesis: a word-for-word quote passes", [exact.pass, exact.quotes], [t
 
 console.log("evals: published results match a fresh grade");
 const results = join(HERE, "results");
-for (const d of existsSync(results) ? readdirSync(results).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)) : []) {
+for (const d of existsSync(results) ? readdirSync(results).filter((x) => /^\d{4}-\d{2}-\d{2}/.test(x)) : []) {
   const stored = JSON.parse(readFileSync(join(results, d, "summary.json"), "utf8"));
   const fresh = gradeFolder(join(results, d));
   const pick = (s) => ({ table: s.table, runs: s.runs.map((r) => [r.case, r.arm, r.run, r.pass]) });
