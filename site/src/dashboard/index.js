@@ -12,6 +12,7 @@ import { byPath } from "../content.js";
 import { absolutizeLinks, xThreadTweets } from "@lib/linkedin.mjs";
 import { toThread, articleCanonicalUrl } from "@lib/transform.mjs";
 import { demoBySlug } from "../demos/index.js";
+import { postingPlan } from "@lib/posting.mjs";
 import { statRow, meter, esc, fmt } from "../viz/charts.js";
 
 const KIND_LABEL = {
@@ -150,6 +151,21 @@ export function renderDashboard(mountEl, { basePath = "" } = {}) {
 
   const weeks = [...new Set(visible.map((r) => r.week))].sort((a, b) => a - b);
 
+  // What the next posting session posts: James's drain order and per-session
+  // cap (schedule.json "posting", scripts/lib/posting.mjs). A row the gate
+  // would refuse, or one with nothing to copy, is held rather than posted.
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const plan = postingPlan(schedule, {
+    now: today,
+    held: (e) => {
+      const r = byId.get(e.id);
+      if (!r?.item) return "no file";
+      if (r.quality?.fails) return "fails the gate";
+      if (!r.copy) return "nothing to copy";
+      return null;
+    },
+  });
+
   const chip = (group, value, label, count) =>
     `<button class="filter-chip${filters[group] === value ? " on" : ""}"
        data-group="${group}" data-value="${value}">${esc(label)}${
@@ -166,6 +182,8 @@ export function renderDashboard(mountEl, { basePath = "" } = {}) {
       <h1>${schedule.weeks} weeks, ${rows.length} slots</h1>
       <p>Every row is joined to a real file and scored by the same analyzer CI runs. A green score means it would survive <code>npm run content:check</code> today.</p>
     </header>
+
+    ${sessionPanel(plan, byId, basePath)}
 
     ${statRow([
       {
@@ -285,6 +303,49 @@ export function renderDashboard(mountEl, { basePath = "" } = {}) {
   );
 }
 
+/** The "This session" panel: the rows a posting session posts, in order, and
+ * one line on why everything else that is due waits. The browser posting
+ * prompt (BROWSER-POSTING.md) tells the agent to post exactly these rows. */
+function sessionPanel(plan, byId, basePath) {
+  const laneLabel = Object.fromEntries(plan.policy.lanes.map((l) => [l.id, l.label]));
+  const cap = plan.policy.perSession;
+  const count = (list, ch) => list.filter((r) => r.channel === ch).length;
+  const summary = (list) =>
+    ["linkedin", "x", "site"]
+      .map((ch) => [ch, count(list, ch)])
+      .filter(([, n]) => n)
+      .map(([ch, n]) => `${n} ${schedule.channels[ch]?.label || ch}`)
+      .join(", ") || "none";
+  const waitingLanes = plan.policy.lanes
+    .map((l) => [l, plan.waiting.filter((r) => r.lane === l.id)])
+    .filter(([, list]) => list.length)
+    .map(([l, list]) => `${esc(l.label)} ${summary(list)}`)
+    .join("; ");
+
+  const items = plan.session
+    .map((s, i) => {
+      const r = byId.get(s.id);
+      return `<li><div class="session-lane mono">${i + 1}. ${esc(laneLabel[s.lane] || s.lane)}</div>${slotCard(r, basePath)}</li>`;
+    })
+    .join("");
+
+  return `
+    <section class="session" id="this-session" aria-labelledby="this-session-h">
+      <h2 id="this-session-h">This session</h2>
+      ${
+        plan.session.length
+          ? `<p>Post these ${plan.session.length} row${plan.session.length > 1 ? "s" : ""}, top to bottom, and nothing else. A session posts at most ${cap.linkedin} LinkedIn post and ${cap.x} X threads; the rest wait for the next one.</p>
+             <ol class="session-list">${items}</ol>`
+          : `<p><strong>Nothing is due.</strong> Stop here and report "nothing due".</p>`
+      }
+      <p class="dash-note">Waiting for later sessions: ${waitingLanes || "none"}.
+        Stale, never posted (digests more than ${esc(String(plan.policy.lanes.find((l) => l.id === "digest")?.staleAfterDays ?? "-"))} days past their date): ${summary(plan.stale)}.
+        Parked until James re-dates or drops them (dated before ${esc(plan.policy.parkedBefore || "-")}): ${summary(plan.parked)}.
+        Held by the gate: ${plan.held.length ? plan.held.map((r) => `${esc(r.title)} (${esc(r.why)})`).join(", ") : "none"}.
+        Order decided by James on ${esc(schedule.posting?.decided || "-")}: the handbook launch first, then the weekly issues, then fresh digests.</p>
+    </section>`;
+}
+
 /** The copy affordance for a row, shaped by its channel. Nothing here writes
  * anything: it hands back exactly the text a human, or a browser-driven
  * agent acting on a human's behalf, would need to paste, and nothing more. */
@@ -347,7 +408,7 @@ function slotCard(r, basePath) {
       <span class="tag">${esc(KIND_LABEL[r.kind] || r.kind)}</span>
       <span class="tag">${esc(r.pillar)}</span>
       <span class="tag status tone-${STATUS_TONE[r.status] || ""}">${esc(r.status)}</span>
-      ${q ? `<span class="tag score tone-${tone}" title="${esc(q.checks.filter((c) => c.status !== "pass").map((c) => c.label).join(", ") || "all checks pass")}">${q.score}/100</span>` : `<span class="tag score empty">no file</span>`}
+      ${q ? `<span class="tag score tone-${tone}" title="${esc(q.checks.filter((c) => c.status !== "pass").map((c) => c.label).join(", ") || "all checks pass")}">${q.score}/100</span>` : `<span class="tag score empty">${r.item ? "not scored" : "no file"}</span>`}
     </div>
     ${
       q && q.fails

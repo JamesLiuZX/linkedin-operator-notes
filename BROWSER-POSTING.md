@@ -70,25 +70,30 @@ paraphrase.
 SITE = https://jamesliuzx.github.io/linkedin-operator-notes
 REPO = https://github.com/JamesLiuZX/linkedin-operator-notes (branch: master)
 
-## Step 1: Build the queue
+## Step 1: Read this session's rows
 
-Open SITE/dashboard. It lists every scheduled post, each scored by the same
-quality gate the site's CI runs. For every row, in the order they appear,
-check:
+Open SITE/dashboard. At the top is a panel titled "This session". It lists
+the rows to post now, already chosen by the rule James set on 19 Dec 2026:
+at most one LinkedIn post and two X threads a session, the handbook launch
+first, then the weekly issues, then digests that are still fresh. Older rows
+wait on purpose. The panel's last line says why each one waits.
 
-  - Does the row's date look due (today or earlier)? Rows dated in the future
-    are not due yet, skip them.
+Post exactly the rows in that panel, top to bottom, and nothing else. Do not
+pick rows from the weekly grid below it, even if they look due. For each row
+in the panel, check:
+
   - Does the row show a red score, a "would fail the gate" badge, or a bulleted
     list of failures under the title? If yes, this row is INELIGIBLE. Skip it,
     do not post it, do not try to fix the text yourself.
-  - Is the row's status chip "ready" or "scheduled"? If it says "idea",
-    "drafted", or "published", skip it. "published" means this exact row was
-    already handled in an earlier session.
+  - Is the row's status chip "ready" or "scheduled"? If not, skip it.
+  - Open content/schedule.json on REPO (master) and find the row's id. If its
+    "status" already says "published", skip it: an earlier session posted it
+    and the dashboard has not redeployed yet (that takes a few minutes).
 
-Build an ordered list of eligible rows, oldest date first. If nothing is
-eligible, stop here and report "nothing due" — do not invent something to post.
+If the panel says "Nothing is due", stop here and report "nothing due". Do not
+invent something to post.
 
-## Step 2: Post each eligible row, oldest first
+## Step 2: Post each row, in the panel's order
 
 For each row, look at its channel pill (LinkedIn / X / Site) and follow the
 matching procedure. Do not mix procedures.
@@ -101,10 +106,12 @@ matching procedure. Do not mix procedures.
 2. Go to linkedin.com, start a new post, paste. Confirm before posting that
    nothing pasted as a literal asterisk, pound sign, or markdown artifact — if
    it did, stop and report it rather than editing the paste by hand.
-   AI digest rows (DIGEST.md) also show a "carousel.pdf" link. Download it,
-   then in the composer choose "Add a document", upload the PDF and use the
-   row's title as the document title. If the upload fails, stop and report it
-   rather than posting the text without its carousel.
+   If the row shows a "carousel.pdf" link (AI digest rows and the handbook
+   launch rows), download it, then in the composer choose "Add a document",
+   upload the PDF and use the row's title as the document title. If the upload
+   fails, stop and report it rather than posting the text without its
+   carousel. A "clip.mp4" link is not used on LinkedIn: one attachment a post,
+   and the carousel is it.
 3. Publish the post.
 4. Immediately click "Copy first comment" on the same row (skip this if the
    row has no such button). Open the post you just published, add the first
@@ -193,10 +200,12 @@ giving up the manual trigger:
 
 - **A phone reminder**, 3x a week, that just says "run the posting session."
   The lowest-tech option and the one least likely to silently stop working.
-- **Batch it.** The queue naturally holds multiple due rows if you skip a few
-  days, since Step 1 builds the whole eligible list, oldest first, in one
-  pass. Missing Monday does not mean losing Monday's post, it means Thursday's
-  session posts both.
+- **Skipped days are fine.** Nothing is lost by missing a day: the next
+  session posts the next row in James's order. A session never posts more
+  than one LinkedIn post and two X threads, however many rows are due, so a
+  long gap cannot turn into a burst. The order and the caps live in the
+  "posting" block of `content/schedule.json` (James, 19 Dec 2026), and
+  `npm run schedule:check` prints what the next session will post.
 
 If you later want a truly unattended version, the missing piece is a scheduler
 that can open Chrome, not the content pipeline; that pipeline (this dashboard,

@@ -16,6 +16,17 @@
     "site": { "label": "Site", "note": "Canonical. Publishes first, everything else points here." },
     "substack": { "label": "Substack", "note": "Monthly. Bundle, do not glue." }
   },
+  "posting": {
+    "$comment": "James, 19 Dec 2026, when 41 LinkedIn and 28 X rows were due at once: drain the backlog launch first. A session posts at most perSession rows per channel. Lanes go in this order: the handbook launch in its planned order, then the weekly issues, then digests newest first while they are under staleAfterDays old. Rows dated before parkedBefore wait until James re-dates or drops them. A due row in no lane goes last, oldest first. scripts/lib/posting.mjs is the only code that reads this block; the dashboard's This session panel and the API publisher both use it.",
+    "decided": "2026-12-19",
+    "perSession": { "linkedin": 1, "x": 2, "site": 1 },
+    "parkedBefore": "2026-11-01",
+    "lanes": [
+      { "id": "launch", "label": "Handbook launch", "assetPrefix": "posts/hb-", "order": "date" },
+      { "id": "weekly", "label": "Weekly Run", "assetPrefix": "posts/wk-", "order": "date" },
+      { "id": "digest", "label": "AI digest", "assetPrefix": "posts/dg-", "order": "newest", "staleAfterDays": 14 }
+    ]
+  },
   "entries": [
     {
       "id": "w1-site",

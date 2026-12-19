@@ -28,6 +28,7 @@ import { publishToTwitter } from "./platforms/twitter.mjs";
 import { publishToMedium } from "./platforms/medium.mjs";
 import { publishToSubstack } from "./platforms/substack.mjs";
 import { publishToLinkedIn } from "./platforms/linkedin.mjs";
+import { publisherQueue } from "../lib/posting.mjs";
 
 const PLATFORMS = {
   twitter: publishToTwitter,
@@ -234,8 +235,24 @@ async function main() {
     queue = [item];
     log(`\nPublishing immediately: ${nowSlug}${dryRun ? " (dry-run)" : ""}\n`);
   } else if (scheduled) {
-    queue = findDueItems(items);
-    log(`\nScheduled publish run${dryRun ? " (dry-run)" : ""}: ${queue.length} item(s) due\n`);
+    // James's posting rule (content/schedule.json "posting", 19 Dec 2026):
+    // items dated before parkedBefore wait for him, and one run posts at most
+    // perSession.x items, so arming the X keys cannot empty the backlog at once.
+    const due = findDueItems(items);
+    const schedule = JSON.parse(
+      readFileSync(new URL("../../content/schedule.json", import.meta.url), "utf8")
+    );
+    const plan = publisherQueue(due, schedule);
+    queue = plan.queue;
+    log(
+      `\nScheduled publish run${dryRun ? " (dry-run)" : ""}: ${due.length} item(s) due, ${queue.length} in this run\n`
+    );
+    if (plan.parked.length)
+      log(
+        `  parked until James re-dates or drops them (dated before ${schedule.posting?.parkedBefore}): ${plan.parked.map((i) => i.slug).join(", ")}`
+      );
+    if (plan.waiting.length)
+      log(`  waiting for a later run: ${plan.waiting.map((i) => i.slug).join(", ")}`);
   } else {
     log(`
 Cross-post publisher

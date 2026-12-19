@@ -26,6 +26,7 @@ import { parseFrontmatter } from "./lib/frontmatter.mjs";
 // same analyze() + resolveSource() npm run content:check uses is what makes
 // "would fail the gate" here mean the same thing it means everywhere else.
 import { analyze, resolveSource } from "./content-check.mjs";
+import { postingPlan } from "./lib/posting.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const warnOnly = process.argv.includes("--warn-only");
@@ -150,10 +151,48 @@ const mixLines = Object.entries(schedule.targetMix)
     return `    ${ok ? "ok  " : "under"} ${kind}: ${actual}/${target}`;
   });
 
+// James's posting rule (19 Dec 2026). Check the block is well formed and that
+// the plan keeps its promises: no channel over its cap, nothing parked or stale
+// ever in a session. Then print what the next posting session would post.
+const posting = schedule.posting;
+if (!posting) {
+  err("posting", "no posting block: the drain order James chose on 19 Dec 2026 is missing");
+} else {
+  for (const [ch, n] of Object.entries(posting.perSession || {})) {
+    if (!KNOWN_CHANNELS.has(ch)) err("posting", `perSession names unknown channel "${ch}"`);
+    if (!Number.isInteger(n) || n < 0) err("posting", `perSession.${ch} must be a whole number`);
+  }
+  if (posting.parkedBefore && !/^\d{4}-\d{2}-\d{2}$/.test(posting.parkedBefore))
+    err("posting", "parkedBefore must be a YYYY-MM-DD date");
+  const laneIds = new Set();
+  for (const l of posting.lanes || []) {
+    if (!l.id || !l.assetPrefix) err("posting", "every lane needs an id and an assetPrefix");
+    if (laneIds.has(l.id)) err("posting", `lane id "${l.id}" is used twice`);
+    laneIds.add(l.id);
+    if (!["date", "newest"].includes(l.order || "date")) err("posting", `lane ${l.id}: order is date or newest`);
+  }
+}
+const plan = postingPlan(schedule, { now: new Date() });
+const perCh = {};
+for (const r of plan.session) perCh[r.channel] = (perCh[r.channel] || 0) + 1;
+for (const [ch, n] of Object.entries(perCh)) {
+  if (n > (plan.policy.perSession[ch] ?? 1)) err("posting", `the plan puts ${n} ${ch} rows in one session`);
+}
+const inSession = new Set(plan.session.map((r) => r.id));
+for (const r of [...plan.parked, ...plan.stale]) {
+  if (inSession.has(r.id)) err("posting", `${r.id} is parked or stale but in the session`);
+}
+
 console.log(`\nschedule: ${schedule.entries.length} slots across ${schedule.weeks} weeks`);
 console.log(`  assets scored: ${scored}, of which failing the gate: ${gateFails}`);
 console.log(`  mix, weeks 1-4:`);
 console.log(mixLines.join("\n"));
+console.log(`  next posting session (James's rule, 19 Dec 2026):`);
+for (const r of plan.session) console.log(`    ${r.channel.padEnd(8)} ${r.date}  ${r.title}`);
+if (!plan.session.length) console.log("    nothing due");
+console.log(
+  `    then waiting ${plan.waiting.length}, stale ${plan.stale.length}, parked ${plan.parked.length}`
+);
 
 if (warnings.length) {
   console.log(`\n${C.yellow}warnings (${warnings.length})${C.off}`);

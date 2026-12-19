@@ -80,7 +80,12 @@ Rules for every session:
   cross-project queue, priorities, autopilot loop, human-only blockers,
   weekly status log. Read and log there; the local file is a pointer stub.
   This CLAUDE.md stays for repo-specific doctrine.
-- `content/schedule.json` — the posting queue (single source of truth).
+- `content/schedule.json` — the posting queue (single source of truth). Its
+  `posting` block is James's drain rule (19 Dec 2026): at most one LinkedIn
+  post and two X posts a session; the handbook launch first, then weekly
+  issues, then digests under 14 days old; rows dated before 1 Nov wait for
+  him. `scripts/lib/posting.mjs` applies it for the dashboard's "This session"
+  panel and the API publisher. Change it only on James's word.
 - `BROWSER-POSTING.md` — the Cowork/browser-agent posting prompt. Posting to
   LinkedIn/X/Medium/Substack happens through it, on James's logged-in browser.
 - `PUBLISHING.md` / `DEPLOY.md` — API cross-post pipeline and site deploys.

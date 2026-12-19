@@ -54,7 +54,9 @@ const out = {};
 for (const [dir, kind] of [['articles', 'article'], ['posts', 'post']]) {
   let files = [];
   try { files = await readdir(join(ROOT, dir)); } catch { continue; }
-  for (const f of files.filter((x) => /^\d.*\.md$/.test(x))) {
+  // Every piece the dashboard can schedule, not only the numbered ones: the
+  // handbook (hb-), weekly (wk-) and digest (dg-) posts were showing "no file".
+  for (const f of files.filter((x) => x.endsWith(".md") && x.toLowerCase() !== "readme.md")) {
     const raw = await readFile(join(ROOT, dir, f), 'utf8');
     const { data } = parseFrontmatter(raw);
     const slug = data.slug || f.replace(/\.md$/, '');
