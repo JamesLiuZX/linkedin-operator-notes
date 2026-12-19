@@ -67,7 +67,9 @@ Each skill was handed to a fresh agent session that could read only the skill fo
 
 There are three worked cases, one per domain: `tangelo` (a consumer marketplace), `larkspur` (a B2B SaaS tool) and `vireo` (an AI product). The record of each run is the `RUN.md` beside the example: what the agent produced, what the checker said, what the run found wrong with the skill, and what was changed. The interview synthesis run includes a quote the requester remembered and nobody said. The script removed it.
 
-Two things these runs do not show. They do not compare the result with what an agent produces without the skill. And one run on one example is not proof that a skill works on yours. The checks are there so that you find out.
+One run on one example is not proof that a skill works on yours. The checks are there so that you find out.
+
+Two of the skills were also run against the same model with no skill loaded, on five cases written for that test, three runs each way (`evals/` in this repository). Without the skill, the model made every decision correctly too. One synthesis in three without the skill changed the words of a quote, and with the skill the checking script removed a quote nobody said in all three runs. A run with the skill cost 1.9 to 3.6 times as much. The results and every reply are on the handbook's evals page.
 
 ## The checks
 

@@ -1,0 +1,37 @@
+{
+ "case": "sorrel-split",
+ "arm": "with",
+ "run": 1,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 6,
+ "costUsd": 0.1744868,
+ "durationSeconds": 26,
+ "error": null,
+ "skillUsed": [
+  "handbook:experiment-readout"
+ ],
+ "readOutside": [],
+ "written": [
+  {
+   "file": "readout.html",
+   "bytes": 37480,
+   "kept": false
+  },
+  {
+   "file": "readout.json",
+   "bytes": 4580,
+   "kept": true
+  },
+  {
+   "file": "readout.numbers.json",
+   "bytes": 2785,
+   "kept": true
+  },
+  {
+   "file": "results.json",
+   "bytes": 744,
+   "kept": true
+  }
+ ]
+}

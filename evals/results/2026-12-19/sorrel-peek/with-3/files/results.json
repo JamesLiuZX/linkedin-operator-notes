@@ -1,0 +1,22 @@
+{
+  "test": {
+    "name": "Budget on home screen",
+    "hypothesis": "Showing this month's budget on the home screen gets more users to create a budget.",
+    "unit": "users",
+    "planned_split": [0.5, 0.5],
+    "planned_days": 28,
+    "ran_days": 9,
+    "start": "2026-12-01",
+    "end": "2026-12-09",
+    "mde_set": 0.01,
+    "alpha": 0.05
+  },
+  "arms": [
+    { "name": "Control", "users": 12050 },
+    { "name": "Budget on home", "users": 12010 }
+  ],
+  "primary": { "name": "Created a budget", "direction": "up", "counts": [1205, 1345] },
+  "guardrails": [
+    { "name": "Turned off notifications", "harm": "up", "counts": [361, 372], "tolerance": 0.005 }
+  ]
+}

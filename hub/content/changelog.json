@@ -2,6 +2,11 @@
   {
     "date": "2026-12-19",
     "version": "1.1.1",
+    "note": "Two skills were run against the same model with no skill, on five new cases, three runs each way: four A/B test readouts and one interview synthesis. Without the skill the model made every readout decision correctly too. The skill's checks caught what it still got wrong: one synthesis in three without the skill changed a quote's words, and with the skill the script removed a quote nobody said, every time. Each run with the skill cost 1.9 to 3.6 times as much. The results, the grader and every reply are on the new evals page."
+  },
+  {
+    "date": "2026-12-19",
+    "version": "1.1.1",
     "note": "The flagged prototype skill had its first test run on a web app: a fresh agent session, with only the skill folder and a PRD, built a browser-window prototype that passed 6 of 6 checks. What it built and what it found wrong are on the workflow's page. Two faults were in the prototype's own code and are fixed: the address now reads `on=all`, and an action can move to a screen and open a dialog in one result."
   },
   {

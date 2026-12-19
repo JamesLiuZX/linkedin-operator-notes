@@ -1,0 +1,14 @@
+{
+ "case": "sorrel-split",
+ "arm": "without",
+ "run": 2,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 1,
+ "costUsd": 0.0734852,
+ "durationSeconds": 24,
+ "error": null,
+ "skillUsed": [],
+ "readOutside": [],
+ "written": []
+}

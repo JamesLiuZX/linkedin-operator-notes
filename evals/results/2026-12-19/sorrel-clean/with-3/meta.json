@@ -1,0 +1,37 @@
+{
+ "case": "sorrel-clean",
+ "arm": "with",
+ "run": 3,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 6,
+ "costUsd": 0.1625966,
+ "durationSeconds": 19,
+ "error": null,
+ "skillUsed": [
+  "handbook:experiment-readout"
+ ],
+ "readOutside": [],
+ "written": [
+  {
+   "file": "readout.html",
+   "bytes": 36762,
+   "kept": false
+  },
+  {
+   "file": "readout.json",
+   "bytes": 3854,
+   "kept": true
+  },
+  {
+   "file": "readout.numbers.json",
+   "bytes": 2624,
+   "kept": true
+  },
+  {
+   "file": "results.json",
+   "bytes": 723,
+   "kept": true
+  }
+ ]
+}

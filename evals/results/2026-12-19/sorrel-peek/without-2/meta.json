@@ -1,0 +1,14 @@
+{
+ "case": "sorrel-peek",
+ "arm": "without",
+ "run": 2,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 1,
+ "costUsd": 0.0659496,
+ "durationSeconds": 19,
+ "error": null,
+ "skillUsed": [],
+ "readOutside": [],
+ "written": []
+}

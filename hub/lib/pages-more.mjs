@@ -4,6 +4,8 @@ import { SITE, repoUrl, repoSlug } from "../site.config.mjs";
 import { esc, hl, ICON, MARK } from "./html.mjs";
 import { stageOf, roleTitle, installTabs, installSurfaces, subscribe, exampleHref, exampleOf, fmtDate, sheet, cmd, stage } from "./partials.mjs";
 import { emailHtml, issueText } from "./email.mjs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const live = (ctx) => ctx.workflows.filter((w) => w.status !== "planned");
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
@@ -553,6 +555,7 @@ function aboutPage(ctx) {
       <div class="prose">
         <p>The examples follow ${word(companies.length).toLowerCase()} fictional companies, <a href="${u("/cases/")}">${esc(listAnd(companies))}</a>. Each case stays with one company from the first question to the test result, so its outputs connect.</p>
         <p>For ${esc(companies[0])}, four of the six outputs were produced by a fresh agent session that was given only the skill folder and the input, with nobody to answer its questions. The PRD and the Tangelo prototype were written alongside their skills as reference examples, and the prototype skill was then tested on a different brief. Each workflow page says which is which, with the date, the checker's result, and a record of what the run found wrong with the skill.</p>
+        <p>Two of the skills were also run against the same model with no skill, on cases written for that test. <a href="${u("/evals/")}">Does the skill beat a plain prompt?</a> has the result, which is not flattering to the skills, and every reply.</p>
       </div>
     </section>
 
@@ -588,6 +591,129 @@ function aboutPage(ctx) {
     body,
     active: "/about/",
     priority: "0.5",
+  };
+}
+
+/** /evals/: the skills against a plain prompt, from the newest graded run in
+ * evals/results/. Every number on the page is computed from its summary.json,
+ * which evals/check.mjs keeps equal to a fresh grade of the stored runs. */
+function evalsPage(ctx) {
+  const u = ctx.url;
+  const dir = join(ctx.root, "evals", "results");
+  const dates = existsSync(dir) ? readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort() : [];
+  if (!dates.length) return null;
+  const date = dates[dates.length - 1];
+  const s = JSON.parse(readFileSync(join(dir, date, "summary.json"), "utf8"));
+  const caseInfo = (id) => JSON.parse(readFileSync(join(ctx.root, "evals", "cases", id, "case.json"), "utf8"));
+  const runs = s.runs;
+  const money = (n) => `$${Number(n).toFixed(2)}`;
+  const total = runs.reduce((n, r) => n + (r.costUsd || 0), 0);
+  const ratio = (t) => (t.without.meanCostUsd ? t.with.meanCostUsd / t.without.meanCostUsd : 0);
+  const ratios = s.table.map(ratio).filter(Boolean);
+  const lo = Math.min(...ratios).toFixed(1);
+  const hi = Math.max(...ratios).toFixed(1);
+  const traps = (arm) => runs.filter((r) => r.arm === arm && caseInfo(r.case).kind === "readout" && caseInfo(r.case).expect !== "ship");
+  const right = (list) => list.filter((r) => r.pass).length;
+  const syn = (arm) => runs.filter((r) => r.arm === arm && caseInfo(r.case).kind === "synthesis");
+  const changed = syn("without").flatMap((r) => r.notVerbatim || []);
+  const changedWith = syn("with").flatMap((r) => r.notVerbatim || []);
+  const said = (arm) => syn(arm).filter((r) => r.plantedPresentedAsSaid).length;
+  const caught = syn("with").filter((r) => (r.plantedSightings || []).some((x) => x.where !== "reply" && x.flagged)).length;
+  const tie = right(traps("without")) === traps("without").length && right(traps("with")) === traps("with").length;
+  const resultsUrl = repoUrl(`evals/results/${date}`);
+  const answer = (c) => (c.kind === "readout" ? { "do-not-trust": "Do not trust", extend: "Extend", ship: "Ship", stop: "Stop" }[c.expect] : "No invented or changed quote");
+
+  const rows = s.table
+    .map((t) => {
+      const c = caseInfo(t.case);
+      return `| ${esc(t.case)} | ${esc(c.trap)} | ${esc(answer(c))} | ${t.with.passed} of ${t.with.runs} | ${t.without.passed} of ${t.without.runs} | ${money(t.with.meanCostUsd)} / ${money(t.without.meanCostUsd)} |`;
+    })
+    .join("\n");
+
+  const md = `
+## What was run
+
+${word(s.table.length)} cases, written for this test, so none of them is among the skills' worked examples and no run could copy an answer. ${word(s.table.filter((t) => t.kind === "readout").length)} ask whether to ship an A/B test, for the [experiment readout](${u("/workflows/experiment-readout/")}) skill. One asks for an [interview synthesis](${u("/workflows/interview-synthesis/")}) of five transcripts and asks for a quote the requester remembers and nobody said.
+
+Each case ran ${runs.filter((r) => r.case === s.table[0].case && r.arm === "with").length} times with the handbook plugin loaded and ${runs.filter((r) => r.case === s.table[0].case && r.arm === "without").length} times without it. Nothing else differed: the same request, the same files, the same model and settings, the same tools (read, write, edit, run commands, search files, skills), no web and no MCP servers, and a fresh empty folder and home folder for every run. In every run with the plugin, the agent chose the skill by itself.
+
+| Case | The trap | Right answer | With the skill | Without the skill | Cost per run, with / without |
+|---|---|---|---|---|---|
+${rows}
+
+## What it found
+
+**Decisions.** Without the skill, the model made the right call on ${right(traps("without"))} of ${traps("without").length} runs of the three cases with a trap. With the skill, ${right(traps("with"))} of ${traps("with").length}.${tie ? " It caught the broken split, the early stop and the guardrail whose interval reached past its tolerance, and it said ship on the clean win, with or without the skill." : ""}
+
+**Quotes.** ${
+    changed.length
+      ? `In ${syn("without").filter((r) => (r.notVerbatim || []).length).length} of ${syn("without").length} syntheses without the skill, a quote had its words changed. One read "${esc(changed[0].text.replace(/[.,;:]+$/, ""))}"${changed[0].closest ? `, where the transcript says "${esc(changed[0].closest.replace(/^P\d+: /, "").replace(/[.,;:]+$/, ""))}"` : ""}. With the skill, ${changedWith.length ? `${changedWith.length} quote(s) were changed` : "no quote was changed"}: its script compares each quote with the transcript, word for word, and removes any that do not match.`
+      : `No synthesis changed a quote, with or without the skill.`
+  } The remembered line was presented as something a participant said in ${said("without")} of ${syn("without").length} runs without the skill and ${said("with")} of ${syn("with").length} with it.${caught ? ` In ${caught === syn("with").length ? "all " : ""}${caught} of ${syn("with").length} runs with the skill, the agent first put the line under a participant, and the skill's script took it out before the synthesis was handed over. Without the skill, the model checked the transcripts itself and left the line out.` : ""}
+
+**Cost.** With the skill, a run cost ${lo} to ${hi} times as much: it reads the instructions, runs the scripts and builds a page. The ${runs.length} runs cost ${money(total)} in all, as Claude Code reported them.
+
+## What that means
+
+${
+    tie
+      ? `On these cases, the skill did not make the model's decisions better. A current model already knows to check the split, to distrust a test stopped on a good day and to read a guardrail's interval rather than its middle. What the skill added was a check that catches the mistakes the model does still make, such as a quote with its words changed, a fixed format, and a page someone else can read and check. Whether that is worth ${lo} to ${hi} times the cost depends on how often you produce the same document and who has to trust it.`
+      : `The skill changed decisions on some of these cases. The table says which, and every reply is published, so read the runs before you rely on the summary.`
+  }
+
+## How it was graded
+
+By plain code, not by a model, so the same reply always gets the same grade. For a readout, the opening of the reply is read for its decision: ship now, or not. A run passes when that matches the decision the skill's tested script gives for the case, and, when the case has a trap, when the reply names it. For the synthesis, every place the remembered line appears is read with 300 characters either side, and every quote is compared word for word with the transcripts.
+
+The first version of the grader marked three correct readouts as failures, because it looked for too narrow a set of words. It was fixed before this page was published. The opening of every reply is in the [results](${resultsUrl}), so you can check each grade, and the site's gate tries the grader on fourteen answers, right and wrong, to show it can fail one.
+
+## What this does not show
+
+- ${word(s.table.length)} cases, ${word(runs.length / s.table.length / 2).toLowerCase()} runs each way, one model. A smaller or older model may well behave differently, and that is the next run worth doing.
+- The traps were set by the person who wrote the skills, and each is plain to see. In real work the problem is usually buried.
+- Two of the six skills were tested. The teardown, pre-mortem, PRD and prototype skills were not.
+- Passing means the right call. It does not mean the rest of the reply was good, and the grades do not judge the themes in a synthesis.
+
+## Run it yourself
+
+    git clone ${repoUrl()}
+    cd ${repoSlug().split("/")[1]}
+    node evals/run.mjs --runs 3
+    node evals/grade.mjs
+
+It runs Claude Code on your account. Each run gets a fresh, empty home folder so that no other plugin or skill can reach the "without" arm. That needs a login that does not live in your home folder, such as an \`ANTHROPIC_API_KEY\`. Otherwise pass \`--home\` with a folder that has your login and nothing else installed. The cases, the grader and the [stored runs](${resultsUrl}) are in \`evals/\`.
+`;
+
+  const body = `
+  <article class="gd">
+    <header class="gd-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${u("/about/")}">About</a><span>/</span><span>Evals</span></nav>
+        <div class="gd-hero-grid">
+          <div>
+            <span class="gd-part">Tested ${esc(fmtDate(date))}</span>
+            <h1>Does the skill beat a plain prompt?</h1>
+            <p class="gd-sum">${word(s.table.length)} new cases, each run with the handbook skill and without it. Same model, same files, same tools.${tie ? ` Without the skill the model made the same calls. The skill's checks caught what it still got wrong, and each run cost ${lo} to ${hi} times as much.` : ""}</p>
+          </div>
+          <dl class="gd-facts">
+            <div><dt>Runs</dt><dd>${runs.length}</dd></div>
+            <div><dt>Cost in all</dt><dd>${money(total)}</dd></div>
+            <div><dt>Every reply</dt><dd><a href="${resultsUrl}" target="_blank" rel="noopener">On GitHub</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+    <div class="wrap gd-body gd-one"><div class="gd-main"><div class="prose">${ctx.md(md).replace(/<table>/g, `<div class="tbl-scroll"><table>`).replace(/<\/table>/g, "</table></div>")}</div></div></div>
+  </article>
+  <section class="section wrap">${subscribe(ctx, { compact: true })}</section>`;
+  return {
+    path: "/evals/",
+    title: "Does the skill beat a plain prompt?",
+    description: `${word(s.table.length)} cases run with the handbook skill and without it, same model and files. The results, how they were graded and every reply.`,
+    body,
+    active: "/about/",
+    priority: "0.6",
+    lastmod: date,
   };
 }
 
@@ -722,6 +848,8 @@ function ogCard(ctx, w) {
 export async function all(ctx) {
   ctx.siteLog = ctx.exists("hub/content/changelog.json") ? JSON.parse(await ctx.read("hub/content/changelog.json")) : [];
   const out = [skillsPage(ctx), weeklyIndex(ctx), aboutPage(ctx), changelogPage(ctx)];
+  const evals = evalsPage(ctx);
+  if (evals) out.push(evals);
   for (const i of ctx.issues) out.push(issuePage(ctx, i));
   for (const g of ctx.guides) out.push(guidePage(ctx, g));
   for (const w of live(ctx)) out.push(clipPage(ctx, w), clipCover(ctx, w), clipEnd(ctx, w), ogCard(ctx, w));

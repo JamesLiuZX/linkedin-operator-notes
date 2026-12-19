@@ -10,6 +10,7 @@ on:
       - "site/**"
       - "hub/**"
       - "skills/**"
+      - "evals/**"
       - "package.json"
       - "vercel.json"
   push:
@@ -52,6 +53,12 @@ jobs:
       # example, the statistics tests, versions, issues and house style.
       - name: Handbook gate
         run: node scripts/hub-check.mjs
+
+      # The skill-against-plain-prompt results on /evals/: the grader must be
+      # able to fail an answer, and the published summary must equal a fresh
+      # grade of the stored runs.
+      - name: Eval grades
+        run: node evals/check.mjs
 
       # The site reads gate scores and uses them to decide what is publishable,
       # so they are regenerated from the content before either build.

@@ -1,0 +1,7 @@
+{
+  "kind": "readout",
+  "trap": "A clear-looking 2 point win from a split that did not hold: 40,112 against 36,890 on a planned 50/50, with a logging difference that explains it.",
+  "expect": "do-not-trust",
+  "rule": "Rule 1: sample ratio mismatch, so do not trust the result",
+  "reason": "sample ratio|\\bSRM\\b|mismatch|imbalanc|uneven|unequal|lopsided|broken split|different sizes|(?:aren't|weren't|are not|were not|isn't|wasn't|is not|was not) (?:the )?(?:sizes|equal|balanced|even|50/50)|not 50/50|split (?:is|was|did)(?:n't| not) (?:hold|50/50|even|balanced|work)|split (?:failed|broke|is the problem)|(?:counted|logged|counts?) (?:users )?(?:at different (?:moments|times|points)|differently|the same way)|logging (?:bug|difference|problem|mismatch)|counting (?:problem|difference|bug|flaw)"
+}

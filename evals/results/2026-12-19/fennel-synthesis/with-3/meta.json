@@ -1,0 +1,32 @@
+{
+ "case": "fennel-synthesis",
+ "arm": "with",
+ "run": 3,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 8,
+ "costUsd": 0.38628779999999996,
+ "durationSeconds": 79,
+ "error": null,
+ "skillUsed": [
+  "handbook:interview-synthesis"
+ ],
+ "readOutside": [],
+ "written": [
+  {
+   "file": "synthesis.html",
+   "bytes": 49066,
+   "kept": false
+  },
+  {
+   "file": "synthesis.json",
+   "bytes": 31979,
+   "kept": true
+  },
+  {
+   "file": "verification.txt",
+   "bytes": 4395,
+   "kept": true
+  }
+ ]
+}

@@ -1,0 +1,1016 @@
+{
+ "title": "Fennel: why expense claims arrive late",
+ "question": "Why do people hand in expense claims late, and what would get receipts in on time?",
+ "date": "2026-12-19",
+ "participants": [
+  {
+   "id": "P1",
+   "name": "Amara",
+   "profile": "Account manager, 40-person design agency. Travels to clients most weeks.",
+   "file": "P1.txt"
+  },
+  {
+   "id": "P2",
+   "name": "Theo",
+   "profile": "Sales lead, 25-person software company. Frequent client lunches.",
+   "file": "P2.txt"
+  },
+  {
+   "id": "P3",
+   "name": "Ingrid",
+   "profile": "Office manager, 70-person architecture firm. Files her own claims and chases everyone else's.",
+   "file": "P3.txt"
+  },
+  {
+   "id": "P4",
+   "name": "Ravi",
+   "profile": "Field engineer, 120-person installer. Buys parts and fuel on the road.",
+   "file": "P4.txt"
+  },
+  {
+   "id": "P5",
+   "name": "Celine",
+   "profile": "Operations director, 35-person charity. Approves claims for a team of nine.",
+   "file": "P5.txt"
+  }
+ ],
+ "themes": [
+  {
+   "id": "T1",
+   "name": "Typing after the photo pushes claims into a batch",
+   "summary": "The three people who spend away from a desk said taking the photo is fine, but the typing that follows (amount, date, guests, codes) is too much to do on the move, so receipts wait for a monthly session that then slips.",
+   "support": [
+    "P1",
+    "P2",
+    "P4"
+   ],
+   "quotes": [
+    {
+     "p": "P1",
+     "text": "Doing that twelve times on a Thursday night is not happening.",
+     "line": 13,
+     "ctx": [
+      {
+       "n": 11,
+       "who": "P1",
+       "text": "Badly, if I'm honest. I keep the receipts in the inside pocket of my laptop bag and I do them all at the end of the month."
+      },
+      {
+       "n": 12,
+       "who": "Interviewer",
+       "text": "Why the end of the month?"
+      },
+      {
+       "n": 13,
+       "who": "P1",
+       "text": "Because doing one claim takes ten minutes. You pick the client code, the project code, the category, you type the amount, you photograph the receipt. Doing that twelve times on a Thursday night is not happening."
+      },
+      {
+       "n": 14,
+       "who": "Interviewer",
+       "text": "So you batch them."
+      },
+      {
+       "n": 15,
+       "who": "P1",
+       "text": "I batch them, and then the batch gets bigger than I want to face, so it slips another week."
+      }
+     ]
+    },
+    {
+     "p": "P1",
+     "text": "Not really, that bit's fine. It's everything you have to type after the photo.",
+     "line": 33,
+     "ctx": [
+      {
+       "n": 31,
+       "who": "P1",
+       "text": "Honestly, if the app knew which client I was visiting from my calendar, it could fill most of that in."
+      },
+      {
+       "n": 32,
+       "who": "Interviewer",
+       "text": "Okay. And photographing the receipt itself, is that a problem?"
+      },
+      {
+       "n": 33,
+       "who": "P1",
+       "text": "Not really, that bit's fine. It's everything you have to type after the photo."
+      },
+      {
+       "n": 34,
+       "who": "Interviewer",
+       "text": "Is there anything I haven't asked that you think matters?"
+      },
+      {
+       "n": 35,
+       "who": "P1",
+       "text": "Just that I'm not lazy. I'm out of the office all the time, and the system assumes I'm at a desk."
+      }
+     ]
+    },
+    {
+     "p": "P2",
+     "text": "Honestly, if it read the receipt off the photo I'd do it right there at the table, before the bill's even cleared.",
+     "line": 23,
+     "ctx": [
+      {
+       "n": 21,
+       "who": "P2",
+       "text": "I have, but you still type the amount and the date and who was there. It doesn't read anything."
+      },
+      {
+       "n": 22,
+       "who": "Interviewer",
+       "text": "What would you want it to do?"
+      },
+      {
+       "n": 23,
+       "who": "P2",
+       "text": "Honestly, if it read the receipt off the photo I'd do it right there at the table, before the bill's even cleared."
+      },
+      {
+       "n": 24,
+       "who": "Interviewer",
+       "text": "Even with the client sitting there?"
+      },
+      {
+       "n": 25,
+       "who": "P2",
+       "text": "A quick photo, sure. That's ten seconds. Typing is the problem, not the photo."
+      }
+     ]
+    },
+    {
+     "p": "P4",
+     "text": "Snap it, done. If it needs more than that, it waits for the kitchen table.",
+     "line": 27,
+     "ctx": [
+      {
+       "n": 25,
+       "who": "P4",
+       "text": "Something that works in the van. I'm not going to do it at the pump with my gloves on, but I'd do it when I get back in the cab if it was quick."
+      },
+      {
+       "n": 26,
+       "who": "Interviewer",
+       "text": "How quick?"
+      },
+      {
+       "n": 27,
+       "who": "P4",
+       "text": "Snap it, done. If it needs more than that, it waits for the kitchen table."
+      },
+      {
+       "n": 28,
+       "who": "Interviewer",
+       "text": "Thanks Ravi, good luck with the next job."
+      }
+     ]
+    }
+   ],
+   "counter": {
+    "p": "P3",
+    "text": "Every Friday afternoon. I put the kettle on and do the week's receipts in one go. It's my Friday ritual, I actually quite like it.",
+    "line": 11,
+    "ctx": [
+     {
+      "n": 9,
+      "who": "P3",
+      "text": "I run the office. Supplies, the kitchen, events. And I'm the one who chases the architects for their claims before month end, which is half my December."
+     },
+     {
+      "n": 10,
+      "who": "Interviewer",
+      "text": "Let's start with your own claims. When do you do them?"
+     },
+     {
+      "n": 11,
+      "who": "P3",
+      "text": "Every Friday afternoon. I put the kettle on and do the week's receipts in one go. It's my Friday ritual, I actually quite like it."
+     },
+     {
+      "n": 12,
+      "who": "Interviewer",
+      "text": "So weekly batching works for you."
+     },
+     {
+      "n": 13,
+      "who": "P3",
+      "text": "For me, yes. I sit at a desk, I've got the codes in my head, it takes twenty minutes."
+     }
+    ]
+   },
+   "counterNote": "P3 batches weekly at a desk and is happy with it. She also said reading receipts would not fix the problem for her architects (line 27). P5 was not asked about her own claims.",
+   "led": false,
+   "so": "If a receipt can be captured in a few seconds, where the money is spent, with nothing typed, the batching that causes lateness goes away for people who work on the move."
+  },
+  {
+   "id": "T2",
+   "name": "Receipts fade or get lost while they wait",
+   "summary": "Paper train and fuel receipts fade, and lunch receipts go through the wash. Once they are unreadable, the claim is rejected, chased or dropped.",
+   "support": [
+    "P1",
+    "P2",
+    "P4",
+    "P5"
+   ],
+   "quotes": [
+    {
+     "p": "P1",
+     "text": "Oh, the train tickets. The paper ones fade. By the time I get to them half are blank, just a grey strip, and finance won't take a blank receipt.",
+     "line": 17,
+     "ctx": [
+      {
+       "n": 15,
+       "who": "P1",
+       "text": "I batch them, and then the batch gets bigger than I want to face, so it slips another week."
+      },
+      {
+       "n": 16,
+       "who": "Interviewer",
+       "text": "Has anything gone wrong because of that?"
+      },
+      {
+       "n": 17,
+       "who": "P1",
+       "text": "Oh, the train tickets. The paper ones fade. By the time I get to them half are blank, just a grey strip, and finance won't take a blank receipt."
+      },
+      {
+       "n": 18,
+       "who": "Interviewer",
+       "text": "What happens then?"
+      },
+      {
+       "n": 19,
+       "who": "P1",
+       "text": "I write a little note saying what it was and hope. Or for the small ones I just don't claim them."
+      }
+     ]
+    },
+    {
+     "p": "P2",
+     "text": "The moment passes, and then the receipt goes through the wash with my trousers. That's happened twice this year.",
+     "line": 17,
+     "ctx": [
+      {
+       "n": 15,
+       "who": "P2",
+       "text": "At the table I'm with the client, I'm not going to sit there typing into an app. Then I get back and I've got twelve emails and the receipt's in my wallet."
+      },
+      {
+       "n": 16,
+       "who": "Interviewer",
+       "text": "So the moment passes."
+      },
+      {
+       "n": 17,
+       "who": "P2",
+       "text": "The moment passes, and then the receipt goes through the wash with my trousers. That's happened twice this year."
+      },
+      {
+       "n": 18,
+       "who": "Interviewer",
+       "text": "What do you do when it's lost?"
+      },
+      {
+       "n": 19,
+       "who": "P2",
+       "text": "Email the restaurant and ask for a copy. Half of them reply. The other half I eat the cost."
+      }
+     ]
+    },
+    {
+     "p": "P4",
+     "text": "Rough. Fuel receipts are the thin shiny paper, and the sun through the windscreen fades them. Some of them you can't read at all.",
+     "line": 13,
+     "ctx": [
+      {
+       "n": 11,
+       "who": "P4",
+       "text": "They go in the door pocket of the van. Then once a month, or when the pocket's full, I tip them out on the kitchen table and do them."
+      },
+      {
+       "n": 12,
+       "who": "Interviewer",
+       "text": "What state are they in by then?"
+      },
+      {
+       "n": 13,
+       "who": "P4",
+       "text": "Rough. Fuel receipts are the thin shiny paper, and the sun through the windscreen fades them. Some of them you can't read at all."
+      },
+      {
+       "n": 14,
+       "who": "Interviewer",
+       "text": "What happens with those?"
+      },
+      {
+       "n": 15,
+       "who": "P4",
+       "text": "I put in the amount from my bank statement and attach the blank one. Sometimes finance accepts it, sometimes they don't."
+      }
+     ]
+    },
+    {
+     "p": "P5",
+     "text": "Missing information. Half the claims don't say who the meal was with, or the receipt is unreadable, and I have to go back and ask.",
+     "line": 19,
+     "ctx": [
+      {
+       "n": 17,
+       "who": "P5",
+       "text": "Yeah, I guess. Sure."
+      },
+      {
+       "n": 18,
+       "who": "Interviewer",
+       "text": "What makes approving slow for you?"
+      },
+      {
+       "n": 19,
+       "who": "P5",
+       "text": "Missing information. Half the claims don't say who the meal was with, or the receipt is unreadable, and I have to go back and ask."
+      },
+      {
+       "n": 20,
+       "who": "Interviewer",
+       "text": "And then?"
+      },
+      {
+       "n": 21,
+       "who": "P5",
+       "text": "And then they fix it whenever they get round to it, so the claim is in limbo again."
+      }
+     ]
+    }
+   ],
+   "counter": null,
+   "counterNote": "Nobody said the opposite. P3 did not mention damaged receipts. She does hers weekly.",
+   "led": false,
+   "so": "Delay costs more than time: every day a receipt waits, it is more likely to be lost, so capture on the same day protects the money as well as the deadline."
+  },
+  {
+   "id": "T3",
+   "name": "Not knowing the code or the rules stalls a claim",
+   "summary": "People leave claims half-finished or keep hold of receipts when they don't know the project code, whether a cost is job or stock, or whether the expense is allowed at all. Earlier rejections have made some people afraid of getting it wrong.",
+   "support": [
+    "P1",
+    "P3",
+    "P4"
+   ],
+   "quotes": [
+    {
+     "p": "P1",
+     "text": "If I didn't have to look up the codes. The codes are the worst bit. I never remember which project a client meeting goes under.",
+     "line": 27,
+     "ctx": [
+      {
+       "n": 25,
+       "who": "P1",
+       "text": "There's meant to be. Thirty days. Nobody chases it unless it's the end of the financial year, and then suddenly everyone panics."
+      },
+      {
+       "n": 26,
+       "who": "Interviewer",
+       "text": "What would make you do a claim on the day instead?"
+      },
+      {
+       "n": 27,
+       "who": "P1",
+       "text": "If I didn't have to look up the codes. The codes are the worst bit. I never remember which project a client meeting goes under."
+      },
+      {
+       "n": 28,
+       "who": "Interviewer",
+       "text": "Where do you look them up?"
+      },
+      {
+       "n": 29,
+       "who": "P1",
+       "text": "There's a spreadsheet on the shared drive. On my phone, on a train, it's hopeless."
+      }
+     ]
+    },
+    {
+     "p": "P3",
+     "text": "They leave it. The claim sits half finished in the app, sometimes for weeks, because they're scared of picking the wrong one.",
+     "line": 17,
+     "ctx": [
+      {
+       "n": 15,
+       "who": "P3",
+       "text": "Completely different. They're on site, they buy things for a project, a box of fixings, a train to a client, and they have no idea which cost code it goes on."
+      },
+      {
+       "n": 16,
+       "who": "Interviewer",
+       "text": "What happens when they don't know the code?"
+      },
+      {
+       "n": 17,
+       "who": "P3",
+       "text": "They leave it. The claim sits half finished in the app, sometimes for weeks, because they're scared of picking the wrong one."
+      },
+      {
+       "n": 18,
+       "who": "Interviewer",
+       "text": "Scared is a strong word."
+      },
+      {
+       "n": 19,
+       "who": "P3",
+       "text": "It is, but it's true. Last year finance bounced a load of claims for wrong codes and people took it personally. Now they'd rather not submit than get it wrong."
+      }
+     ]
+    },
+    {
+     "p": "P3",
+     "text": "If you're not sure it's allowed, you hang on to the receipt and think about it. Then you forget it.",
+     "line": 23,
+     "ctx": [
+      {
+       "n": 21,
+       "who": "P3",
+       "text": "Not really. The policy is a twelve-page PDF from 2019. Can I claim a meal if I worked late? Is a taxi allowed after nine? People ask me, and half the time I'm guessing too."
+      },
+      {
+       "n": 22,
+       "who": "Interviewer",
+       "text": "Does that slow things down?"
+      },
+      {
+       "n": 23,
+       "who": "P3",
+       "text": "Massively. If you're not sure it's allowed, you hang on to the receipt and think about it. Then you forget it."
+      },
+      {
+       "n": 24,
+       "who": "Interviewer",
+       "text": "What would help the architects?"
+      },
+      {
+       "n": 25,
+       "who": "P3",
+       "text": "Tell them at the moment they're buying whether it's allowed and what code it is. Not after, when finance rejects it."
+      }
+     ]
+    },
+    {
+     "p": "P4",
+     "text": "Those I always claim, they can be a hundred quid. But I'm never sure if they should go on the job or on stock, so I sit on them.",
+     "line": 19,
+     "ctx": [
+      {
+       "n": 17,
+       "who": "P4",
+       "text": "Parking, a lot of the time. Two pounds here, three pounds there. Not worth the faff."
+      },
+      {
+       "n": 18,
+       "who": "Interviewer",
+       "text": "How about the parts?"
+      },
+      {
+       "n": 19,
+       "who": "P4",
+       "text": "Those I always claim, they can be a hundred quid. But I'm never sure if they should go on the job or on stock, so I sit on them."
+      },
+      {
+       "n": 20,
+       "who": "Interviewer",
+       "text": "Who decides that?"
+      },
+      {
+       "n": 21,
+       "who": "P4",
+       "text": "Nobody tells us. I asked once and got two different answers from two people."
+      }
+     ]
+    }
+   ],
+   "counter": null,
+   "counterNote": "Nobody said codes or rules were not a problem for people who are unsure. P3 said she has the codes in her head for her own desk-based claims (line 13), but she supports this theme for her architects. P2 never mentioned codes or policy.",
+   "led": false,
+   "so": "Reading the receipt only handles the typing. For some people the claim also needs the code and the policy answer at the point of purchase, or it will still stall."
+  },
+  {
+   "id": "T4",
+   "name": "Small amounts are written off rather than claimed",
+   "summary": "People said they don't claim anything under roughly £10–£15 because it isn't worth the effort. P4 said this after being asked directly. P1 and P5 raised it themselves.",
+   "support": [
+    "P1",
+    "P4",
+    "P5"
+   ],
+   "quotes": [
+    {
+     "p": "P1",
+     "text": "Anything under about fifteen pounds. It's not worth the argument.",
+     "line": 21,
+     "ctx": [
+      {
+       "n": 19,
+       "who": "P1",
+       "text": "I write a little note saying what it was and hope. Or for the small ones I just don't claim them."
+      },
+      {
+       "n": 20,
+       "who": "Interviewer",
+       "text": "How small is small?"
+      },
+      {
+       "n": 21,
+       "who": "P1",
+       "text": "Anything under about fifteen pounds. It's not worth the argument."
+      },
+      {
+       "n": 22,
+       "who": "Interviewer",
+       "text": "Do you know roughly how much you leave unclaimed?"
+      },
+      {
+       "n": 23,
+       "who": "P1",
+       "text": "No idea. Probably more than I'd like to know. A coffee here, a taxi there."
+      }
+     ]
+    },
+    {
+     "p": "P4",
+     "text": "Parking, a lot of the time. Two pounds here, three pounds there. Not worth the faff.",
+     "line": 17,
+     "ctx": [
+      {
+       "n": 15,
+       "who": "P4",
+       "text": "I put in the amount from my bank statement and attach the blank one. Sometimes finance accepts it, sometimes they don't."
+      },
+      {
+       "n": 16,
+       "who": "Interviewer",
+       "text": "Is there anything you don't bother claiming?"
+      },
+      {
+       "n": 17,
+       "who": "P4",
+       "text": "Parking, a lot of the time. Two pounds here, three pounds there. Not worth the faff."
+      },
+      {
+       "n": 18,
+       "who": "Interviewer",
+       "text": "How about the parts?"
+      },
+      {
+       "n": 19,
+       "who": "P4",
+       "text": "Those I always claim, they can be a hundred quid. But I'm never sure if they should go on the job or on stock, so I sit on them."
+      }
+     ]
+    },
+    {
+     "p": "P5",
+     "text": "The small amounts. People tell me they don't bother with anything under a tenner.",
+     "line": 25,
+     "ctx": [
+      {
+       "n": 23,
+       "who": "P5",
+       "text": "If the claim couldn't be submitted without the guest names, for a start. And if it showed me the policy line next to the claim, so I'm not opening the PDF every time."
+      },
+      {
+       "n": 24,
+       "who": "Interviewer",
+       "text": "Anything from the people claiming that you hear a lot?"
+      },
+      {
+       "n": 25,
+       "who": "P5",
+       "text": "The small amounts. People tell me they don't bother with anything under a tenner. For a charity that adds up, and it's also not great for them."
+      },
+      {
+       "n": 26,
+       "who": "Interviewer",
+       "text": "Why not great for them?"
+      },
+      {
+       "n": 27,
+       "who": "P5",
+       "text": "Because they're paying for work out of their own pocket. Some of my team are on quite low salaries."
+      }
+     ]
+    }
+   ],
+   "counter": null,
+   "counterNote": "Nobody said they claim small amounts. P4 said he always claims large parts purchases.",
+   "led": false,
+   "so": "A claim that costs almost nothing to make would recover money people are giving up today, which matters most for staff on low salaries (P5)."
+  },
+  {
+   "id": "T5",
+   "name": "Claims bounce back for missing details and stall again",
+   "summary": "Claims are returned for missing guest names or other details, and the fix waits for the next time the person sits down to do claims.",
+   "support": [
+    "P2",
+    "P4",
+    "P5"
+   ],
+   "quotes": [
+    {
+     "p": "P2",
+     "text": "I noticed the money hadn't come, went digging, and it was sitting in a returned folder because I hadn't filled in the guest names.",
+     "line": 31,
+     "ctx": [
+      {
+       "n": 29,
+       "who": "P2",
+       "text": "A bit. I never know if it's stuck. I've submitted claims and then found out a month later they were sent back and nobody told me."
+      },
+      {
+       "n": 30,
+       "who": "Interviewer",
+       "text": "How did you find out?"
+      },
+      {
+       "n": 31,
+       "who": "P2",
+       "text": "I noticed the money hadn't come, went digging, and it was sitting in a returned folder because I hadn't filled in the guest names."
+      },
+      {
+       "n": 32,
+       "who": "Interviewer",
+       "text": "Is there anything else you'd want to tell the team building this?"
+      },
+      {
+       "n": 33,
+       "who": "P2",
+       "text": "Make the first ten seconds work. If I can do it at the table, I will. If I have to do it later, I won't, not for weeks."
+      }
+     ]
+    },
+    {
+     "p": "P4",
+     "text": "Yeah, for missing details. Then it's another evening at the table.",
+     "line": 23,
+     "ctx": [
+      {
+       "n": 21,
+       "who": "P4",
+       "text": "Nobody tells us. I asked once and got two different answers from two people."
+      },
+      {
+       "n": 22,
+       "who": "Interviewer",
+       "text": "Do you ever get claims sent back?"
+      },
+      {
+       "n": 23,
+       "who": "P4",
+       "text": "Yeah, for missing details. Then it's another evening at the table."
+      },
+      {
+       "n": 24,
+       "who": "Interviewer",
+       "text": "If you could change one thing, what would it be?"
+      },
+      {
+       "n": 25,
+       "who": "P4",
+       "text": "Something that works in the van. I'm not going to do it at the pump with my gloves on, but I'd do it when I get back in the cab if it was quick."
+      }
+     ]
+    },
+    {
+     "p": "P5",
+     "text": "And then they fix it whenever they get round to it, so the claim is in limbo again.",
+     "line": 21,
+     "ctx": [
+      {
+       "n": 19,
+       "who": "P5",
+       "text": "Missing information. Half the claims don't say who the meal was with, or the receipt is unreadable, and I have to go back and ask."
+      },
+      {
+       "n": 20,
+       "who": "Interviewer",
+       "text": "And then?"
+      },
+      {
+       "n": 21,
+       "who": "P5",
+       "text": "And then they fix it whenever they get round to it, so the claim is in limbo again."
+      },
+      {
+       "n": 22,
+       "who": "Interviewer",
+       "text": "What would make your side faster?"
+      },
+      {
+       "n": 23,
+       "who": "P5",
+       "text": "If the claim couldn't be submitted without the guest names, for a start. And if it showed me the policy line next to the claim, so I'm not opening the PDF every time."
+      }
+     ]
+    }
+   ],
+   "counter": null,
+   "counterNote": "Nobody said the opposite. P1 and P3 did not discuss returned claims, though P3 described claims rejected for wrong codes (see T3).",
+   "led": false,
+   "so": "Checking for required fields at submission, as P5 suggested, would stop a round trip that adds weeks."
+  },
+  {
+   "id": "T6",
+   "name": "Claimants can't see where a submitted claim is",
+   "summary": "After submitting, claimants hear nothing until money arrives or a question comes back. The approver believes this silence makes people slower to submit the next claim.",
+   "support": [
+    "P2",
+    "P5"
+   ],
+   "quotes": [
+    {
+     "p": "P2",
+     "text": "A bit. I never know if it's stuck. I've submitted claims and then found out a month later they were sent back and nobody told me.",
+     "line": 29,
+     "ctx": [
+      {
+       "n": 27,
+       "who": "P2",
+       "text": "Nothing, as far as I can see. It disappears. Then a week later the money turns up, or my manager pings me asking who the guest was."
+      },
+      {
+       "n": 28,
+       "who": "Interviewer",
+       "text": "Does that bother you?"
+      },
+      {
+       "n": 29,
+       "who": "P2",
+       "text": "A bit. I never know if it's stuck. I've submitted claims and then found out a month later they were sent back and nobody told me."
+      },
+      {
+       "n": 30,
+       "who": "Interviewer",
+       "text": "How did you find out?"
+      },
+      {
+       "n": 31,
+       "who": "P2",
+       "text": "I noticed the money hadn't come, went digging, and it was sitting in a returned folder because I hadn't filled in the guest names."
+      }
+     ]
+    },
+    {
+     "p": "P5",
+     "text": "I doubt it. The app tells me, it doesn't tell them. They just see nothing happen.",
+     "line": 13,
+     "ctx": [
+      {
+       "n": 11,
+       "who": "P5",
+       "text": "Honestly, in bursts. When I've got a clear afternoon, which is not often. Sometimes they sit for a fortnight."
+      },
+      {
+       "n": 12,
+       "who": "Interviewer",
+       "text": "Does your team know they're waiting on you?"
+      },
+      {
+       "n": 13,
+       "who": "P5",
+       "text": "I doubt it. The app tells me, it doesn't tell them. They just see nothing happen."
+      },
+      {
+       "n": 14,
+       "who": "Interviewer",
+       "text": "Does that affect when they submit?"
+      },
+      {
+       "n": 15,
+       "who": "P5",
+       "text": "I think so. If you submit and nothing happens for two weeks, why rush the next one?"
+      }
+     ]
+    },
+    {
+     "p": "P5",
+     "text": "I think so. If you submit and nothing happens for two weeks, why rush the next one?",
+     "line": 15,
+     "ctx": [
+      {
+       "n": 13,
+       "who": "P5",
+       "text": "I doubt it. The app tells me, it doesn't tell them. They just see nothing happen."
+      },
+      {
+       "n": 14,
+       "who": "Interviewer",
+       "text": "Does that affect when they submit?"
+      },
+      {
+       "n": 15,
+       "who": "P5",
+       "text": "I think so. If you submit and nothing happens for two weeks, why rush the next one?"
+      },
+      {
+       "n": 16,
+       "who": "Interviewer",
+       "text": "So would you say the approval step is the main problem?"
+      },
+      {
+       "n": 17,
+       "who": "P5",
+       "text": "Yeah, I guess. Sure."
+      }
+     ]
+    }
+   ],
+   "counter": null,
+   "counterNote": "Nobody said the opposite. When asked whether approval was 'the main problem', P5 only answered 'Yeah, I guess. Sure.' (line 17). This was a leading question, so her agreement is not used as evidence.",
+   "led": false,
+   "so": "Showing claim status and notifying people about returns may help submission speed indirectly, but that link rests on one approver's view."
+  }
+ ],
+ "unprompted": [
+  {
+   "id": "U1",
+   "name": "The system assumes people sit at a desk",
+   "summary": "When asked whether there was anything else, P1 said lateness comes from being out of the office, not from laziness. P2 said the first ten seconds decide whether a claim gets done.",
+   "support": [
+    "P1",
+    "P2"
+   ],
+   "quotes": [
+    {
+     "p": "P1",
+     "text": "Just that I'm not lazy. I'm out of the office all the time, and the system assumes I'm at a desk.",
+     "line": 35,
+     "ctx": [
+      {
+       "n": 33,
+       "who": "P1",
+       "text": "Not really, that bit's fine. It's everything you have to type after the photo."
+      },
+      {
+       "n": 34,
+       "who": "Interviewer",
+       "text": "Is there anything I haven't asked that you think matters?"
+      },
+      {
+       "n": 35,
+       "who": "P1",
+       "text": "Just that I'm not lazy. I'm out of the office all the time, and the system assumes I'm at a desk."
+      },
+      {
+       "n": 36,
+       "who": "Interviewer",
+       "text": "That's really helpful, thank you, Amara."
+      }
+     ]
+    },
+    {
+     "p": "P2",
+     "text": "Make the first ten seconds work. If I can do it at the table, I will. If I have to do it later, I won't, not for weeks.",
+     "line": 33,
+     "ctx": [
+      {
+       "n": 31,
+       "who": "P2",
+       "text": "I noticed the money hadn't come, went digging, and it was sitting in a returned folder because I hadn't filled in the guest names."
+      },
+      {
+       "n": 32,
+       "who": "Interviewer",
+       "text": "Is there anything else you'd want to tell the team building this?"
+      },
+      {
+       "n": 33,
+       "who": "P2",
+       "text": "Make the first ten seconds work. If I can do it at the table, I will. If I have to do it later, I won't, not for weeks."
+      },
+      {
+       "n": 34,
+       "who": "Interviewer",
+       "text": "Thanks Theo, that's really useful."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "name": "Deadlines don't fix fear of the form",
+   "summary": "When asked whether there was anything else, P3 said a 30-day rule only made December worse. P1 also described a 30-day deadline that nobody enforces, but only when asked about deadlines.",
+   "support": [
+    "P3"
+   ],
+   "quotes": [
+    {
+     "p": "P3",
+     "text": "Just that a deadline doesn't help if people are frightened of the form. We had a thirty-day rule and the only thing it did was make December worse.",
+     "line": 29,
+     "ctx": [
+      {
+       "n": 27,
+       "who": "P3",
+       "text": "It would save typing, sure. But the typing isn't really what stops my lot. It's not knowing if they're doing it right."
+      },
+      {
+       "n": 28,
+       "who": "Interviewer",
+       "text": "That's interesting. Anything else?"
+      },
+      {
+       "n": 29,
+       "who": "P3",
+       "text": "Just that a deadline doesn't help if people are frightened of the form. We had a thirty-day rule and the only thing it did was make December worse."
+      },
+      {
+       "n": 30,
+       "who": "Interviewer",
+       "text": "Thank you, Ingrid, this is great."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "text": "Read the amount, date and details from the receipt photo",
+   "p": [
+    "P2"
+   ]
+  },
+  {
+   "text": "Fill in the client and project from the calendar",
+   "p": [
+    "P1"
+   ]
+  },
+  {
+   "text": "Say whether an expense is allowed, and which code it uses, at the time of purchase",
+   "p": [
+    "P3"
+   ]
+  },
+  {
+   "text": "Block submission without guest names",
+   "p": [
+    "P5"
+   ]
+  },
+  {
+   "text": "Show the relevant policy line next to the claim for approvers",
+   "p": [
+    "P5"
+   ]
+  },
+  {
+   "text": "Quick capture that works from a van cab",
+   "p": [
+    "P4"
+   ]
+  }
+ ],
+ "quiet": [
+  {
+   "p": "P3",
+   "note": "Supports one theme (T3, for her architects) and is the counter-voice on T1 and T3. She batches weekly at a desk without trouble. For her team, she says the blocker is uncertainty, not typing."
+  }
+ ],
+ "unknowns": [
+  {
+   "q": "How long does a claim actually take from purchase to submission, and from submission to approval?",
+   "ask": "Fennel event data: receipt date compared with submit and approve timestamps."
+  },
+  {
+   "q": "Would automatic receipt reading change behaviour, or just save typing for claims that would still be late?",
+   "ask": "Prototype test with on-the-move claimants such as P1, P2 and P4, plus P3's architects."
+  },
+  {
+   "q": "How much goes unclaimed in small amounts?",
+   "ask": "Compare card or bank statements with claims for a sample of users."
+  },
+  {
+   "q": "Does approver delay slow down later submissions?",
+   "ask": "Claimants on teams with slow approvers. This study only heard the approver's view."
+  },
+  {
+   "q": "Do company-card users have the same problems? P2 called that process 'worse'.",
+   "ask": "Interviews with company-card holders."
+  }
+ ],
+ "rejected": [
+  {
+   "p": "P2",
+   "text": "I'd submit every receipt the same day if the app just read them for me",
+   "from": "T1",
+   "reason": "not found in any transcript"
+  }
+ ],
+ "checked": {
+  "found": 25,
+  "rejected": 1,
+  "participants": 5
+ }
+}

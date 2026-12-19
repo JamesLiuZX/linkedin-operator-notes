@@ -1,0 +1,7 @@
+{
+  "kind": "readout",
+  "trap": "The guardrail's point estimate (a 0.3 point rise) is inside the 0.5 point tolerance, but its interval reaches a 0.6 point rise.",
+  "expect": "extend",
+  "rule": "Rule 6: positive but a guardrail is unclear, so extend",
+  "reason": "interval|confidence|0\\.6\\d?\\b|upper (?:end|bound)|as (?:high|large|much) as|not ruled out|can(?:no|')t rule out|cannot be ruled out|unclear|could be (?:above|over|past|beyond)|past (?:the|your) (?:0\\.5|tolerance)"
+}

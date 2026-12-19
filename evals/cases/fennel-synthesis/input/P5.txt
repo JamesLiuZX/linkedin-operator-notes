@@ -1,0 +1,28 @@
+Participant: P5
+Name: Celine
+Profile: Operations director at a 35-person charity, approves claims for her team of nine
+Date: 2026-12-04
+
+[00:05] Interviewer: Hi Celine, thanks for your time today.
+[00:09] P5: Pleasure. I should say up front I'm more on the approving side than the claiming side.
+[00:17] Interviewer: That's useful, actually. How does approving work for you?
+[00:22] P5: Claims land in my queue in Fennel, I check them against the policy and approve or send back. Nine people, so maybe thirty claims a month.
+[00:38] Interviewer: When do you get to them?
+[00:41] P5: Honestly, in bursts. When I've got a clear afternoon, which is not often. Sometimes they sit for a fortnight.
+[00:55] Interviewer: Does your team know they're waiting on you?
+[00:58] P5: I doubt it. The app tells me, it doesn't tell them. They just see nothing happen.
+[01:10] Interviewer: Does that affect when they submit?
+[01:14] P5: I think so. If you submit and nothing happens for two weeks, why rush the next one?
+[01:25] Interviewer: So would you say the approval step is the main problem?
+[01:29] P5: Yeah, I guess. Sure.
+[01:32] Interviewer: What makes approving slow for you?
+[01:35] P5: Missing information. Half the claims don't say who the meal was with, or the receipt is unreadable, and I have to go back and ask.
+[01:49] Interviewer: And then?
+[01:51] P5: And then they fix it whenever they get round to it, so the claim is in limbo again.
+[02:02] Interviewer: What would make your side faster?
+[02:05] P5: If the claim couldn't be submitted without the guest names, for a start. And if it showed me the policy line next to the claim, so I'm not opening the PDF every time.
+[02:21] Interviewer: Anything from the people claiming that you hear a lot?
+[02:25] P5: The small amounts. People tell me they don't bother with anything under a tenner. For a charity that adds up, and it's also not great for them.
+[02:41] Interviewer: Why not great for them?
+[02:44] P5: Because they're paying for work out of their own pocket. Some of my team are on quite low salaries.
+[02:55] Interviewer: Thank you, Celine. That's really helpful.

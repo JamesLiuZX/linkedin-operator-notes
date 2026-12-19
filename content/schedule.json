@@ -872,6 +872,16 @@
       "hook": "The FTC says Google switched Gemini on by default for kids under 13, and Google agreed to a record $1 billion penalty.",
       "status": "ready",
       "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
+      "id": "hb-evals-li",
+      "week": 21, "date": "2026-12-21", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "growth", "asset": "posts/hb-evals.md",
+      "title": "Handbook: I tested my AI skills against a plain prompt. The prompt tied",
+      "hook": "I ran my AI skills against a plain prompt. The prompt tied.",
+      "status": "ready",
+      "linkInComment": "/evals/",
+      "notes": "AI Workflow Handbook series: the skills run against the same model with no skill (evals/README.md, the /evals/ page). Text only, no document. It sits in the launch lane, so it goes out after the seven launch posts."
     }
   ]
 }

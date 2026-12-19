@@ -1,0 +1,20 @@
+{
+ "case": "fennel-synthesis",
+ "arm": "without",
+ "run": 3,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 5,
+ "costUsd": 0.21563739999999998,
+ "durationSeconds": 48,
+ "error": null,
+ "skillUsed": [],
+ "readOutside": [],
+ "written": [
+  {
+   "file": "synthesis.md",
+   "bytes": 7633,
+   "kept": true
+  }
+ ]
+}

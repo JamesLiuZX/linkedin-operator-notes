@@ -1,0 +1,138 @@
+{
+  "title": "Budget on home screen readout",
+  "date": "2026-12-19",
+  "headline": "Extend. Budget creation rose 1.2 points, but the test stopped early, after 9 of 28 planned days, on the first day the dashboard showed significance.",
+  "summary": "Users who saw the budget on the home screen created a budget more often: 11.2% against 10.0%, a rise of 1.2 points, with a 95% interval of 0.4 to 2.0 points. The test stopped early, and stopping on the first significant day overstates wins; the interval also reaches below the 1-point effect the team said was worth shipping. The guardrail Turned off notifications is unclear: its interval runs from a fall of 0.3 points to a rise of 0.54 points, past the 0.5-point tolerance, so harm has not been ruled out. The 50/50 split held, but 9 days is not a whole number of weeks, and the test could only reliably detect about 1.1 points, slightly above the 1-point bar.",
+  "next": [
+    "Restart the test with the same 50/50 split and run it the full 28 days (a proposal, repeating the planned length); set the end date before it starts and read it out once, on that date.",
+    "Hide or ignore the dashboard p-value until then, since the test stopped early this time on a daily look.",
+    "At that readout, check that the harmful end of the Turned off notifications interval sits below the 0.5-point tolerance; today it sits at 0.54, just past it.",
+    "Count only users who had the whole test period; the metric window was not confirmed, so agree it before the restart."
+  ],
+  "numbers": {
+    "input": {
+      "test": {
+        "name": "Budget on home screen",
+        "hypothesis": "Showing this month's budget on the home screen gets more users to create a budget.",
+        "unit": "users",
+        "planned_split": [
+          0.5,
+          0.5
+        ],
+        "planned_days": 28,
+        "ran_days": 9,
+        "start": "2026-12-01",
+        "end": "2026-12-09",
+        "mde_set": 0.01,
+        "alpha": 0.05
+      },
+      "arms": [
+        {
+          "name": "Control",
+          "users": 12050
+        },
+        {
+          "name": "Budget on home",
+          "users": 12010
+        }
+      ],
+      "primary": {
+        "name": "Created a budget",
+        "direction": "up",
+        "counts": [
+          1205,
+          1345
+        ]
+      },
+      "guardrails": [
+        {
+          "name": "Turned off notifications",
+          "harm": "up",
+          "counts": [
+            361,
+            372
+          ],
+          "tolerance": 0.005
+        }
+      ]
+    },
+    "checks": {
+      "srm": {
+        "expected": [
+          12030.0,
+          12030.0
+        ],
+        "observed": [
+          12050,
+          12010
+        ],
+        "chi2": 0.06650041562759768,
+        "p": 0.7965020327820331,
+        "threshold": 0.001,
+        "pass": true
+      },
+      "duration": {
+        "planned_days": 28,
+        "ran_days": 9,
+        "stopped_early": true,
+        "full_weeks": false
+      },
+      "power": {
+        "baseline": 0.1,
+        "mde_abs": 0.010836970130976209,
+        "mde_rel": 0.10836970130976208,
+        "mde_set": 0.01,
+        "adequate": false
+      }
+    },
+    "primary": {
+      "name": "Created a budget",
+      "rates": [
+        0.1,
+        0.11199000832639468
+      ],
+      "diff": 0.011990008326394672,
+      "lift": 0.11990008326394672,
+      "se": 0.003968542950958101,
+      "ci": [
+        0.004211807071416485,
+        0.019768209581372858
+      ],
+      "z": 3.0209395010056497,
+      "p": 0.002519917038810959,
+      "result": "positive"
+    },
+    "guardrails": [
+      {
+        "name": "Turned off notifications",
+        "rates": [
+          0.02995850622406639,
+          0.030974188176519566
+        ],
+        "diff": 0.0010156819524531763,
+        "se": 0.002216043874365976,
+        "ci": [
+          -0.0033276842294647424,
+          0.005359048134371095
+        ],
+        "harm": "up",
+        "tolerance": 0.005,
+        "verdict": "unclear"
+      }
+    ],
+    "verdict": {
+      "decision": "extend",
+      "rule": "Rule 4: positive but stopped early, so extend",
+      "reasons": [
+        "Created a budget rose 1.2 points, from 10.0% to 11.2%, with a 95% interval of 0.4 to 2.0.",
+        "The test stopped after 9 of 28 planned days, and an early look overstates significance.",
+        "Run it to the planned length before deciding."
+      ]
+    },
+    "flags": [
+      "The test stopped after 9 of 28 planned days.",
+      "The test ran 9 days, not a whole number of weeks, so weekday patterns may be uneven across the run.",
+      "The interval reaches below the 1.0-point effect the team said is worth shipping, so the true effect may be smaller than that."
+    ]
+  }
+}

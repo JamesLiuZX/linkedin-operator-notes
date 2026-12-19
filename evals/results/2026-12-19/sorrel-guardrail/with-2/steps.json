@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "Skill",
+  "detail": "handbook:experiment-readout"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd <plugin>/experiment-readout; cat references/format.md; ls examples/tangelo; cat examples/tangelo/results.json"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cat > results.json <<'EOF' { \"test\": { \"name\": \"Annual plan nudge at checkout\", \"hypothesis\": \"Nudging towards the annual plan at checkout gets more users to start a paid plan within 7 days.\", \"unit\": \"users reaching checkout\", \"planned_spl"
+ },
+ {
+  "tool": "Bash",
+  "detail": "python3 - <<'EOF' import json n=json.load(open('readout.numbers.json')) r={\"title\":\"Annual plan nudge at checkout readout\",\"date\":\"2026-12-19\", \"headline\":\"Extend. Paid starts rose 2.0 points, but the cancellation guardrail could still be w"
+ },
+ {
+  "tool": "Bash",
+  "detail": "python3 - <<'EOF' import json r=json.load(open('readout.json')) r[\"summary\"]=r[\"summary\"].replace(\"Cancellations within 14 days rose 0.3 points, from 2.0% to 2.3%, but the interval runs from a fall of 0.0 points to a rise of 0.6 points\",\"Th"
+ }
+]

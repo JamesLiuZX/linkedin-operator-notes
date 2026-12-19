@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "npm run content:check && npm run schedule:check && npm run digest:check && npm run hub:check",
+    "check": "npm run content:check && npm run schedule:check && npm run digest:check && npm run hub:check && npm run evals:check",
     "digest:check": "node scripts/digest-check.mjs",
     "digest:render": "node scripts/digest-render.mjs",
     "content:check": "node scripts/content-check.mjs",
@@ -36,7 +36,10 @@
     "hub:dev": "node scripts/hub-build.mjs --serve 4173",
     "hub:templates": "node scripts/hub-templates.mjs",
     "hub:media": "node scripts/hub-media.mjs",
-    "weekly:send": "node scripts/weekly-send.mjs"
+    "weekly:send": "node scripts/weekly-send.mjs",
+    "evals:run": "node evals/run.mjs",
+    "evals:grade": "node evals/grade.mjs",
+    "evals:check": "node evals/check.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0"

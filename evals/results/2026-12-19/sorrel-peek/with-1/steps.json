@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "Skill",
+  "detail": "handbook:experiment-readout"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd <plugin>/experiment-readout; cat references/format.md; ls examples/tangelo; cat examples/tangelo/results.json; cat examples/tangelo/readout.json | head -60"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd . S=<plugin>/experiment-readout cat > results.json <<'EOF' { \"test\": { \"name\": \"Budget on home screen\", \"hypothesis\": \"Showing this month's budget on the home screen gets more users to create a budget.\", \"unit\": \"users\", \"planned_split\":"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd . S=<plugin>/experiment-readout python3 - <<'EOF' import json n=json.load(open('readout.numbers.json')) r={ \"title\":\"Budget on home screen readout\", \"date\":\"2026-12-19\", \"headline\":\"Extend. Budget creation rose 1.2 points, but the test w"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd . S=<plugin>/experiment-readout python3 - <<'EOF' import json r=json.load(open('readout.json')) r[\"summary\"]=\"The share of users who created a budget rose 1.2 points, from 10.0% to 11.2%, with a 95% interval of 0.4 to 2.0 points, which r"
+ }
+]

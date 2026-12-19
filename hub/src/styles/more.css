@@ -1558,6 +1558,12 @@ a.wk-bar-ed:hover svg {
   min-width: 0;
 }
 
+/* A guide-shaped page with no side column, for wide tables (/evals/). */
+.gd-body.gd-one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 980px;
+}
+
 .gd-rail {
   position: sticky;
   top: calc(var(--nav-h) + 1.5rem);
@@ -2187,4 +2193,14 @@ a.chg-tag:hover {
   .chg-row p {
     grid-column: 1 / -1;
   }
+}
+
+/* Wide tables scroll sideways on phones instead of squeezing every column. */
+.tbl-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tbl-scroll table {
+  min-width: 760px;
 }

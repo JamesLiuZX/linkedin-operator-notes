@@ -11,6 +11,8 @@ on:
       # The AI Workflow Handbook: its pages, its skills and its weekly issues.
       - "hub/**"
       - "skills/**"
+      # The /evals/ page reads the newest evals/results/*/summary.json.
+      - "evals/**"
   # Lets the site be deployed from a feature branch before it merges.
   workflow_dispatch:
 

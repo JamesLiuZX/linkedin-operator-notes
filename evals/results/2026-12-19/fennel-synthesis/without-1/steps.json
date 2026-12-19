@@ -1,0 +1,14 @@
+[
+ {
+  "tool": "Bash",
+  "detail": "ls -la && wc -c *"
+ },
+ {
+  "tool": "Bash",
+  "detail": "for f in README.md P*.txt; do echo \"=== $f\"; cat \"$f\"; echo; done"
+ },
+ {
+  "tool": "Write",
+  "detail": "./synthesis.md"
+ }
+]

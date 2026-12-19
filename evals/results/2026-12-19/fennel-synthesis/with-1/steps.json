@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "Skill",
+  "detail": "handbook:interview-synthesis"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; ls -la; wc -l *; cat <plugin>/interview-synthesis/references/format.md"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; cat README.md; for f in P*.txt; do echo \"=== $f\"; cat -n $f; done; grep -il \"read them for me\" *"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; cat > synthesis.json <<'EOF' { \"title\": \"Fennel: why expense claims arrive late\", \"question\": \"Why do people hand in expense claims late, and what would get receipts in on time?\", \"date\": \"2026-12-19\", \"participants\": [ { \"id\": \"P1\", "
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; python3 - <<'EOF' import json d=json.load(open('synthesis.json')) t=[t for t in d['themes'] if t['id']=='T3'][0] t['counter']=None t['counterNote']=\"Nobody said codes or rules were not a problem for people who are unsure. P3 said she "
+ }
+]

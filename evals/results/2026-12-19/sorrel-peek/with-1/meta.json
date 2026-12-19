@@ -1,0 +1,37 @@
+{
+ "case": "sorrel-peek",
+ "arm": "with",
+ "run": 1,
+ "date": "2026-12-19",
+ "claudeCode": "2.1.353",
+ "turns": 7,
+ "costUsd": 0.2320562,
+ "durationSeconds": 36,
+ "error": null,
+ "skillUsed": [
+  "handbook:experiment-readout"
+ ],
+ "readOutside": [],
+ "written": [
+  {
+   "file": "readout.html",
+   "bytes": 37630,
+   "kept": false
+  },
+  {
+   "file": "readout.json",
+   "bytes": 4737,
+   "kept": true
+  },
+  {
+   "file": "readout.numbers.json",
+   "bytes": 2919,
+   "kept": true
+  },
+  {
+   "file": "results.json",
+   "bytes": 668,
+   "kept": true
+  }
+ ]
+}

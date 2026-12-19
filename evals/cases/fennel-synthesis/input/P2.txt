@@ -1,0 +1,34 @@
+Participant: P2
+Name: Theo
+Profile: Sales lead at a 25-person software company, takes clients to lunch often
+Date: 2026-12-01
+
+[00:04] Interviewer: Hi Theo, thanks for joining. How's your week going?
+[00:09] P2: Busy. End of quarter. But I've got half an hour, go for it.
+[00:16] Interviewer: Great. What does a normal week look like for you?
+[00:21] P2: Calls in the morning, then usually a lunch or a coffee with a prospect. Two or three client lunches a week.
+[00:37] Interviewer: And you pay for those yourself and claim them back?
+[00:41] P2: Yeah, on my own card, then I claim. The company card process is worse, don't ask.
+[00:52] Interviewer: How soon after a lunch do you usually submit the claim?
+[00:57] P2: Weeks. Sometimes a month. I've had one sit for two months.
+[01:08] Interviewer: What gets in the way?
+[01:12] P2: At the table I'm with the client, I'm not going to sit there typing into an app. Then I get back and I've got twelve emails and the receipt's in my wallet.
+[01:31] Interviewer: So the moment passes.
+[01:33] P2: The moment passes, and then the receipt goes through the wash with my trousers. That's happened twice this year.
+[01:46] Interviewer: What do you do when it's lost?
+[01:50] P2: Email the restaurant and ask for a copy. Half of them reply. The other half I eat the cost.
+[02:04] Interviewer: Have you tried the photo feature in Fennel?
+[02:08] P2: I have, but you still type the amount and the date and who was there. It doesn't read anything.
+[02:21] Interviewer: What would you want it to do?
+[02:24] P2: Honestly, if it read the receipt off the photo I'd do it right there at the table, before the bill's even cleared.
+[02:39] Interviewer: Even with the client sitting there?
+[02:42] P2: A quick photo, sure. That's ten seconds. Typing is the problem, not the photo.
+[02:53] Interviewer: Once you do submit, what happens next?
+[02:57] P2: Nothing, as far as I can see. It disappears. Then a week later the money turns up, or my manager pings me asking who the guest was.
+[03:13] Interviewer: Does that bother you?
+[03:16] P2: A bit. I never know if it's stuck. I've submitted claims and then found out a month later they were sent back and nobody told me.
+[03:31] Interviewer: How did you find out?
+[03:34] P2: I noticed the money hadn't come, went digging, and it was sitting in a returned folder because I hadn't filled in the guest names.
+[03:49] Interviewer: Is there anything else you'd want to tell the team building this?
+[03:53] P2: Make the first ten seconds work. If I can do it at the table, I will. If I have to do it later, I won't, not for weeks.
+[04:06] Interviewer: Thanks Theo, that's really useful.

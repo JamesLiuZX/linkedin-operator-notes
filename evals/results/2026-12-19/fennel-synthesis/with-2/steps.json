@@ -1,0 +1,34 @@
+[
+ {
+  "tool": "Skill",
+  "detail": "handbook:interview-synthesis"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; ls -la; wc -l *; cat <plugin>/interview-synthesis/references/format.md"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; for f in README.md P*.txt; do echo \"=== $f\"; cat -n $f; done"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; grep -rin \"same day\\|read them\\|every receipt\" P*.txt; ls ../plugin/interview-synthesis/scripts"
+ },
+ {
+  "tool": "Write",
+  "detail": "./synthesis.json"
+ },
+ {
+  "tool": "Edit",
+  "detail": "./synthesis.json"
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; S=../plugin/interview-synthesis/scripts; python3 -I $S/verify_quotes.py synthesis.json . --fix; echo \"exit $?\""
+ },
+ {
+  "tool": "Bash",
+  "detail": "cd .; python3 -I ../plugin/interview-synthesis/scripts/build.py synthesis.json synthesis.html; ls"
+ }
+]

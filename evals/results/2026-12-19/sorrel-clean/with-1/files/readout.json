@@ -1,0 +1,133 @@
+{
+  "title": "Clearer Add a goal button readout",
+  "date": "2026-12-19",
+  "headline": "Ship. Adding a goal within 7 days rose 2.0 points and support contacts about goals did not rise.",
+  "summary": "The share of users who added a goal within 7 days rose 2.0 points, from 10.0% to 12.0%, with a 95% interval of 1.4 to 2.6 points, so even the low end clears the 1-point bar the team set before the test. Users contacting support about goals fell 0.03 points; the interval runs from a fall of 0.2 points to a rise of 0.2 points, well inside the 0.5-point tolerance, so the guardrail held. The 50/50 split was as planned, the test ran the full 14 days, and it could reliably see a change of 0.8 points, smaller than the 1 point that matters.",
+  "next": [
+    "Roll the new Add a goal button out to all users.",
+    "Watch the share of users adding a goal within 7 days for the first weeks after launch, expecting it near 12.0% rather than 10.0%.",
+    "Keep watching support contacts about goals after launch, against the 0.5-point tolerance."
+  ],
+  "numbers": {
+    "input": {
+      "test": {
+        "name": "Clearer Add a goal button",
+        "hypothesis": "A clearer Add a goal button on the Goals tab gets more users to add a goal within 7 days.",
+        "unit": "users",
+        "planned_split": [
+          0.5,
+          0.5
+        ],
+        "planned_days": 14,
+        "ran_days": 14,
+        "start": "2026-11-16",
+        "end": "2026-11-29",
+        "counted_on": "2026-12-07",
+        "mde_set": 0.01,
+        "alpha": 0.05
+      },
+      "arms": [
+        {
+          "name": "Control",
+          "users": 20000
+        },
+        {
+          "name": "New button",
+          "users": 20080
+        }
+      ],
+      "primary": {
+        "name": "Added a goal within 7 days",
+        "direction": "up",
+        "counts": [
+          2000,
+          2410
+        ]
+      },
+      "guardrails": [
+        {
+          "name": "Contacted support about goals",
+          "harm": "up",
+          "counts": [
+            180,
+            175
+          ],
+          "tolerance": 0.005
+        }
+      ]
+    },
+    "checks": {
+      "srm": {
+        "expected": [
+          20040.0,
+          20040.0
+        ],
+        "observed": [
+          20000,
+          20080
+        ],
+        "chi2": 0.1596806387225549,
+        "p": 0.6894507151948605,
+        "threshold": 0.001,
+        "pass": true
+      },
+      "duration": {
+        "planned_days": 14,
+        "ran_days": 14,
+        "stopped_early": false,
+        "full_weeks": true
+      },
+      "power": {
+        "baseline": 0.1,
+        "mde_abs": 0.008396380210649883,
+        "mde_rel": 0.08396380210649883,
+        "mde_set": 0.01,
+        "adequate": true
+      }
+    },
+    "primary": {
+      "name": "Added a goal within 7 days",
+      "rates": [
+        0.1,
+        0.1200199203187251
+      ],
+      "diff": 0.0200199203187251,
+      "lift": 0.20019920318725098,
+      "se": 0.0031240547498324668,
+      "ci": [
+        0.013896885523322173,
+        0.026142955114128022
+      ],
+      "z": 6.404012983048843,
+      "p": 1.5134523349230397e-10,
+      "result": "positive"
+    },
+    "guardrails": [
+      {
+        "name": "Contacted support about goals",
+        "rates": [
+          0.009,
+          0.008715139442231075
+        ],
+        "diff": -0.0002848605577689244,
+        "se": 0.0009360493234828528,
+        "ci": [
+          -0.0021194835195483992,
+          0.0015497624040105504
+        ],
+        "harm": "up",
+        "tolerance": 0.005,
+        "verdict": "held"
+      }
+    ],
+    "verdict": {
+      "decision": "ship",
+      "rule": "Rule 5: positive and every guardrail held, so ship",
+      "reasons": [
+        "Added a goal within 7 days rose 2.0 points, from 10.0% to 12.0%, with a 95% interval of 1.4 to 2.6.",
+        "Every guardrail held: each interval rules out harm beyond its tolerance."
+      ]
+    },
+    "flags": []
+  }
+}

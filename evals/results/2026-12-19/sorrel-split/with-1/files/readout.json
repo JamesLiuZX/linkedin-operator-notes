@@ -1,0 +1,135 @@
+{
+  "title": "Onboarding checklist readout",
+  "date": "2026-12-19",
+  "headline": "Do not trust. The arms came out at 40,112 and 36,890 users against a planned 50/50 split, so the apparent 2.0 point rise in bank linking cannot be taken as real.",
+  "summary": "The test was meant to split new sign-ups 50/50, but the checklist arm is missing thousands of users, far more than chance allows. Engineering's note is the likely cause: the checklist arm only logs a user once the checklist finishes animating, while control logs everyone on app open, so users who left before the animation finished are probably missing from the checklist arm only. Those are the users least likely to link a bank account and perhaps most likely to delete, which would push both the bank-linking rise and the steady deletion guardrail in the checklist's favour. Until both arms count users at the same moment, neither result can be read.",
+  "next": [
+    "Ask engineering to confirm the cause: compare assignment logs with exposure logs and count checklist-arm users who were assigned but never logged.",
+    "If assignment-time records exist for both arms, recount both metrics from assignment (every user assigned, whether or not they saw the checklist) and read the test again from those counts.",
+    "Otherwise, change logging so both arms log at the same point (assignment or app open), then rerun for the planned 14 days, read once at the end, with counts taken after the last user's 7-day window has closed.",
+    "Do not ship on this result."
+  ],
+  "numbers": {
+    "input": {
+      "test": {
+        "name": "Onboarding checklist",
+        "hypothesis": "A three-step checklist on the first screen gets more new users to link a bank account within 7 days.",
+        "unit": "new sign-ups",
+        "planned_split": [
+          0.5,
+          0.5
+        ],
+        "planned_days": 14,
+        "ran_days": 14,
+        "start": "2026-11-02",
+        "end": "2026-11-15",
+        "counted_on": "2026-11-23",
+        "mde_set": 0.01,
+        "alpha": 0.05
+      },
+      "arms": [
+        {
+          "name": "Control",
+          "users": 40112
+        },
+        {
+          "name": "Checklist",
+          "users": 36890
+        }
+      ],
+      "primary": {
+        "name": "Linked a bank account within 7 days",
+        "direction": "up",
+        "counts": [
+          3610,
+          4059
+        ]
+      },
+      "guardrails": [
+        {
+          "name": "Deleted account within 7 days",
+          "harm": "up",
+          "counts": [
+            802,
+            701
+          ],
+          "tolerance": 0.005
+        }
+      ]
+    },
+    "checks": {
+      "srm": {
+        "expected": [
+          38501.0,
+          38501.0
+        ],
+        "observed": [
+          40112,
+          36890
+        ],
+        "chi2": 134.81836835406872,
+        "p": 3.6179714684920036e-31,
+        "threshold": 0.001,
+        "pass": false
+      },
+      "duration": {
+        "planned_days": 14,
+        "ran_days": 14,
+        "stopped_early": false,
+        "full_weeks": true
+      },
+      "power": {
+        "baseline": 0.08999800558436379,
+        "mde_abs": 0.005783636219582599,
+        "mde_rel": 0.06426404876451446,
+        "mde_set": 0.01,
+        "adequate": true
+      }
+    },
+    "primary": {
+      "name": "Linked a bank account within 7 days",
+      "rates": [
+        0.08999800558436379,
+        0.11002981837896449
+      ],
+      "diff": 0.0200318127946007,
+      "lift": 0.22258063014321974,
+      "se": 0.00216707369923474,
+      "ci": [
+        0.015784426392256624,
+        0.024279199196944778
+      ],
+      "z": 9.27306654768964,
+      "p": 1.808695112208488e-20,
+      "result": "positive"
+    },
+    "guardrails": [
+      {
+        "name": "Deleted account within 7 days",
+        "rates": [
+          0.019994016753091343,
+          0.01900243968555164
+        ],
+        "diff": -0.0009915770675397034,
+        "se": 0.0009969007631443825,
+        "ci": [
+          -0.002945466659463189,
+          0.000962312524383782
+        ],
+        "harm": "up",
+        "tolerance": 0.005,
+        "verdict": "held"
+      }
+    ],
+    "verdict": {
+      "decision": "do-not-trust",
+      "rule": "Rule 1: sample ratio mismatch, so do not trust the result",
+      "reasons": [
+        "Arm sizes are 40,112 and 36,890 against a planned 50/50 split, and a gap that large happens by chance with p below 0.0001.",
+        "Assignment is broken, so no metric in this test can be trusted.",
+        "Fix how users are assigned and rerun the test."
+      ]
+    },
+    "flags": []
+  }
+}
