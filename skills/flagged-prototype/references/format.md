@@ -110,6 +110,8 @@ An action may return any of these, all optional:
 | `{ close: true }` | Closes the open sheet or dialog |
 | `{ sheet: "name", k: "key" }` | Opens a sheet or dialog |
 
+Results combine. A `toast` shows with anything. `go` or `jump` together with `sheet` moves first and opens the sheet on arrival. `close` is ignored when the result also moves, because moving closes the sheet.
+
 An action may change `ctx.data`. `api.reset()` restores the data and `api.jump("home")` opens a screen with its path. If a sheet is open and the action does not close it, it is drawn again with the new data.
 
 ## Sheets and dialogs
@@ -130,7 +132,7 @@ A change inside a sheet or dialog counts. The checker draws every sheet that a s
 | `preset` | yes | Replaces all switches with this preset's set. Must be a preset ID. Applied before `flag` and `off` in the same step |
 | `screen` | yes | Jumps to this screen. A step with `screen` and no `sheet` closes any open sheet or dialog |
 | `tap` | yes | A CSS selector for the control the walk "presses". The handbook's replay moves a pointer to it. It does not click it, so also set what the click would do (`screen`, `sheet`, `set`) |
-| `set` | yes | An object laid over the spec's starting `state()`. Use it to say "the link has been copied" without replaying the clicks. It accumulates |
+| `set` | yes | An object laid over the spec's starting `state()`. Use it to say "the link has been copied" without replaying the clicks. It accumulates, and each step is rebuilt from the starting state, so stepping back undoes it |
 | `sheet` | yes | `{ name, k }` shows that sheet or dialog. `null` closes it. `k` is optional |
 | `spot` | yes | A selector to ring. Defaults to the element marked with `ctx.flag` for this step's `flag` |
 
@@ -144,7 +146,7 @@ Nothing here needs anything from the spec except where noted.
 
 - **Compare.** A divider across the screen: today (everything off) on the left, the current switches on the right. It is only honest if a screen with everything off is the real product today.
 - **Review.** Each switch row has Approve, Hold and Cut, a tally, and "Copy the review" as plain text.
-- **State in the address.** `#screen?on=1.1,2.1&yes=1.1&hold=2.1&no=3.1&compare=1`.
+- **State in the address.** `#screen?on=1.1,2.1&yes=1.1&hold=2.1&no=3.1&compare=1`. `on=all` turns every switch on.
 - **Keys.** `1` to `9` toggle switches in panel order. `0` turns all off. `C` compare. `T` tour. `P` pins. Arrow keys step the tour, or move the divider in compare. `Escape` closes.
 
 ## The phone kit

@@ -5,7 +5,7 @@ license: MIT
 compatibility: The prototype itself needs only a browser. scripts/build.mjs and scripts/check.mjs need Node 18 or later. Without Node, paste the spec into assets/template.html by hand and apply references/quality-bar.md by reading.
 metadata:
   author: James Liu
-  version: "1.1.0"
+  version: "1.1.1"
   homepage: https://jamesliuzx.github.io/linkedin-operator-notes/workflows/flagged-prototype/
 ---
 
@@ -31,15 +31,15 @@ You write one thing: a **spec**, a JavaScript module that describes the screens 
 
 1. **Choose the frame and the journey.** A phone app gets `frame: "phone"`, a web app gets `frame: "desktop"`. Then pick the three to six screens a reviewer walks through, in order, and write them as `journey`.
 2. **Draw today first.** Build every screen as it is today, with all switches off, using the kit classes (`p-` for a phone, `d-` for a window). Use realistic, clearly made-up data and keep it in one `state()` function.
-3. **Add one switch per change.** For each: the ID from the PRD, a label of a few words, a note of one or two sentences saying what changes and why, and the screens it touches.
-4. **Branch the screens on the switches.** Wrap each addition in `ctx.on("1.1")`. Give the added element `ctx.flag("1.1")` so it animates in, and `ctx.pin("1.1")` so it carries its number. When a switch replaces something, render the old version when it is off.
+3. **Add one switch per change.** For each: the ID from the PRD, a label of a few words, a note of one or two sentences saying what changes and why, and the screens it touches. List only the screens the switch changes by itself. If it needs another switch to show, say so in the note.
+4. **Branch the screens on the switches.** Wrap each addition in `ctx.on("1.1")`. Give the added element `ctx.flag("1.1")` so it animates in, and `ctx.pin("1.1")` so it carries its number. When a switch replaces something, render the old version when it is off. If a whole screen exists only with a switch on, its off version shows what the PRD says happens today, or says in one line that the screen does not exist yet and offers the way back. Keep such a screen out of `journey`. When two pins would touch, give one of them `pin left` or `pin inline`.
 5. **Leave open values open.** Where the PRD has not decided a price, date or limit, draw `<span class="d-slot">price</span>` (in a window) or say it is undecided (on a phone). Do not invent it.
 6. **Make every control answer.** A control on the journey navigates or acts. Anything else carries `data-toast-text` saying what it would do: "Opens saved payment methods." No dead taps.
 7. **Make the journey finishable** with every switch off, with every switch on, and under each preset. If today's product has a dead end that a change fixes, keep the dead end and give it today's way out.
-8. **Add presets:** Today (nothing on), the first release (the IDs in the first rollout row), Everything. Add `paths` so each screen can be opened directly.
+8. **Add presets:** Today (nothing on), the first release (the IDs in the first rollout row), Everything. If the rollout has more stages, add a preset for each. Add `paths` so each screen can be opened directly.
 9. **Write the tour.** Six to twelve steps that a reviewer could follow cold. Step one shows today. Then one change per step, with a `say` of a sentence. Use `tap`, `set` and `sheet` to reach controls and dialogs. Fields are in [references/format.md](references/format.md).
 10. **Label what is made up.** Set `legal` to one or two sentences: it is a concept, and which data is illustrative. Put a short line on the first screen too.
-11. **Check.** Run `node scripts/check.mjs spec.js --prd prd.json`, or without `--prd` when the changes did not come from a `prd.json`. Fix every failure. Read the warnings.
+11. **Check.** Run `node scripts/check.mjs spec.js --prd prd.json`, or without `--prd` when the changes did not come from a `prd.json`. Fix every failure. Read the warnings. What each check is for is in [references/quality-bar.md](references/quality-bar.md).
 12. **Build.** Run `node scripts/build.mjs spec.js prototype.html`. Without Node, copy `assets/template.html`, replace everything between `SPEC START` and `SPEC END` with the spec, and change `export default` to `const spec =`.
 
 ## Rules that keep it honest

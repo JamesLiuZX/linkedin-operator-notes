@@ -504,12 +504,16 @@ export function createPrototype(root, spec, opts = {}) {
         state.lastOn = null;
         state.spot = null;
         if (res?.toast) toast(res.toast);
-        if (res?.go) return go(res.go);
-        if (res?.jump) return jump(res.jump);
-        if (res?.close) closeSheet();
-        render({ keepScroll: true });
+        // Moving to another screen closes whatever was open. A sheet named in the same result opens on arrival.
+        const moved = Boolean(res?.go || res?.jump);
+        if (res?.go) go(res.go);
+        else if (res?.jump) jump(res.jump);
+        else {
+          if (res?.close) closeSheet();
+          render({ keepScroll: true });
+        }
         if (res?.sheet) openSheet(res.sheet, res.k);
-        else if (state.sheet && !res?.close) openSheet(state.sheet.name, state.sheet.k);
+        else if (!moved && state.sheet && !res?.close) openSheet(state.sheet.name, state.sheet.k);
       }
     },
     { signal: off.signal }
@@ -637,7 +641,8 @@ export function createPrototype(root, spec, opts = {}) {
     if (spec.screens[m[1]]) state.stack = [...(spec.paths?.[m[1]] || [m[1]])];
     const q = new URLSearchParams(m[2] || "");
     const want = (q.get("on") || "").split(",");
-    for (const id of ids) state.on[id] = want.includes(id);
+    // on=all is every switch, so a link to the whole proposal does not have to list them.
+    for (const id of ids) state.on[id] = want.includes("all") || want.includes(id);
     state.review = {};
     for (const [v] of VERDICTS) for (const id of (q.get(v) || "").split(",")) if (ids.includes(id)) state.review[id] = v;
     state.compare = q.get("compare") === "1";
