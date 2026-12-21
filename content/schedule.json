@@ -901,6 +901,25 @@
       "status": "ready",
       "linkInComment": "/evals/",
       "notes": "AI Workflow Handbook series: the skills run against the same model with no skill (evals/README.md, the /evals/ page). Text only, no document. It sits in the launch lane, so it goes out after the seven launch posts."
+    },
+    {
+      "id": "dg-2026-12-22-li",
+      "week": 21, "date": "2026-12-22", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "agents", "asset": "posts/dg-2026-12-22-what-you-took-on-trust.md",
+      "title": "AI digest: Claude 5.6 kept its price and dropped its schema guarantee",
+      "hook": "Claude 5.6 kept its price and dropped its schema guarantee.",
+      "status": "ready",
+      "linkInComment": "/digest/2026-12-22-what-you-took-on-trust",
+      "notes": "AI digest (DIGEST.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment."
+    },
+    {
+      "id": "dg-2026-12-22-x",
+      "week": 21, "date": "2026-12-22", "time": "21:00", "channel": "x",
+      "kind": "thread", "pillar": "agents", "asset": "posts/dg-2026-12-22-what-you-took-on-trust.md",
+      "title": "AI digest thread: Claude 5.6's dropped schema guarantee, OpenAI's application-only GPT-6.2 Cyber and GPT-Ada, 9,100 fake agent skills on skills.sh, and OpenAI's EIM1 agents that set their own goals",
+      "hook": "Claude 5.6 kept the 5.5 token prices and dropped one promise: structured outputs no longer guarantee a schema match.",
+      "status": "ready",
+      "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
     }
   ]
 }

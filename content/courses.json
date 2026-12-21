@@ -442,6 +442,26 @@
       "price": "Check price",
       "url": "https://www.udemy.com/course/ai-security-bootcamp-guardrailsllm-gatewaysobservability/",
       "why": "82h 14m over 276 lectures in 32 sections on guardrails, LLM gateways, observability, evaluation and red teaming, including prompt injection and human-in-the-loop middleware. Rated 4.6 from 506 ratings and 9,048 students, updated 11/2026. At that length it is a reference rather than an evening; the page read showed no price."
+    },
+    {
+      "added": "2026-12-22",
+      "digest": "2026-12-22-what-you-took-on-trust",
+      "title": "Thinking with AI (Stanford CS193T)",
+      "provider": "Stanford, taught by Cynthia Bailey, free on the Stanford Online YouTube channel",
+      "platform": "YouTube",
+      "price": "Free",
+      "url": "https://news.stanford.edu/stories/2026/12/thinking-with-ai-course-cynthia-bailey",
+      "why": "Eight lectures of about an hour each, opened to everyone on 16 Dec 2026, with slides and weekly assignments on the course site. It starts with how models work, then covers prompting, retrieval, agents, vibe coding, token budgets and designing workflows. No prerequisites, so it suits the people on a team who use AI daily without a model of how it works. It does not cover checking what an agent installs or returns."
+    },
+    {
+      "added": "2026-12-22",
+      "digest": "2026-12-22-what-you-took-on-trust",
+      "title": "Claude Code Crash Course for Software Developers",
+      "provider": "Udemy, by Eden Marco",
+      "platform": "Udemy",
+      "price": "Check price",
+      "url": "https://www.udemy.com/course/claudecode/",
+      "why": "10h 16m over 113 lectures in 19 sections. Its plugins lecture stresses reviewing a plugin's source code before installing it, and other lectures cover allowed tools and the permission prompt for MCP servers. Rated 4.4 from 4,306 ratings and 40,788 students, updated 12/2026. About half the curriculum was visible, and validating structured output was not among it; the page read showed no price."
     }
   ]
 }
