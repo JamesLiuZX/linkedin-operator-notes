@@ -940,3 +940,18 @@ The three things come from the digests of 10 and 14 Dec and are sourced in those
 | Checker result on the fresh run | 6 of 6 scripted checks passed; a six sentence summary passed | 19 Nov 2026 | `skills/experiment-readout/examples/vireo/RUN.md` |
 | Instruction to name a remark that points at a cause | in version 1.1.0, dated 22 Nov 2026 | 22 Nov 2026 | `skills/experiment-readout/SKILL.md`, `hub/content/workflows/experiment-readout/meta.json` |
 
+### 2026-12-22: issue 6 and its post
+
+The three things come from the digests of 18 and 22 Dec and are sourced in those blocks above (Claude Opus 5.6 and Sonnet 5.6, the FTC order on Gemini, JFrog on skills.sh). The issue carries no "one number": the survey figures on prototyping were used in issue 1 and no other sourced figure was in hand. Everything about Larkspur is invented and is labelled as invented in the post. These rows are the facts the post `posts/wk-2026-12-22-flagged-prototype.md` states about the test run.
+
+| Fact | Number | Window | Source |
+|---|---|---|---|
+| What the fresh run built | 5 screens, 6 switches, a tour of 10 steps, in a browser window | 19 Dec 2026 | `skills/flagged-prototype/examples/larkspur-run/RUN.md` |
+| Checker runs | 4, each passing 6 of 6 scripted checks; 6 warnings on the first run, none by the third | same | same |
+| Screenshots the run looked at | 4, at 1440 by 900; it did not click through every dialog, preset or the tour | same | same |
+| Faults named in the post | an address with `on=all` opened with every switch off; two pins overlapped on the guest page; a screen that exists only with a switch on had no rule for its off version | same | same |
+| Fixes | `on=all` is read as every switch; an action can move to a screen and open a dialog in one result; instructions cover switch-only screens and touching pins | version 1.1.1, 19 Dec 2026 | same, and `hub/content/workflows/flagged-prototype/meta.json` |
+| Open values | the PRD leaves price and billing start open; the prototype shows labelled gaps | same | `skills/flagged-prototype/examples/larkspur-run/RUN.md` |
+
+The post gives no count of the faults the run listed. `RUN.md` has 11 bullets under "What the run found wrong with the skill", while the 1.1.1 changelog and the 2026-12-19 row above say nine.
+

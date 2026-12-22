@@ -920,6 +920,16 @@
       "hook": "Claude 5.6 kept the 5.5 token prices and dropped one promise: structured outputs no longer guarantee a schema match.",
       "status": "ready",
       "notes": "AI digest (DIGEST.md). Attach cover.png to tweet 1. Tweets come from the post's X thread section."
+    },
+    {
+      "id": "wk-2026-12-22-flagged-prototype-li",
+      "week": 21, "date": "2026-12-22", "time": "09:00", "channel": "linkedin",
+      "kind": "atom", "pillar": "growth", "asset": "posts/wk-2026-12-22-flagged-prototype.md",
+      "title": "Handbook: 6 of 6 checks passed. The link still opened wrong",
+      "hook": "6 of 6 checks passed. The link still opened wrong.",
+      "status": "ready",
+      "linkInComment": "/workflows/flagged-prototype/",
+      "notes": "AI Workflow Handbook, Weekly Run issue 6 (NEWSLETTER.md). Post as a LinkedIn document: attach carousel.pdf from the row's media links, paste the body, then the first comment. clip.mp4 is the same demo as a 4:5 video, for a repost or for X."
     }
   ]
 }
