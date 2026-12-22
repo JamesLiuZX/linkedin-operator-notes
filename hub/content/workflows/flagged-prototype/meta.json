@@ -146,7 +146,7 @@
     {
       "version": "1.1.1",
       "date": "2026-12-19",
-      "note": "A fresh agent session built a browser-window prototype from the Larkspur PRD with only the skill folder: 6 of 6 checks, and the two values the PRD leaves open stayed open. It also listed nine faults. Fixed: the address reads `on=all`, an action can move to a screen and open a dialog in one result, and the instructions cover presets for later rollout stages, screens that exist only with a switch on, and pins that touch."
+      "note": "A fresh agent session built a browser-window prototype from the Larkspur PRD with only the skill folder: 6 of 6 checks, and the two values the PRD leaves open stayed open. It also listed eleven things it found wrong or unclear. Fixed: the address reads `on=all`, an action can move to a screen and open a dialog in one result, and the instructions cover presets for later rollout stages, screens that exist only with a switch on, and pins that touch."
     },
     {
       "version": "1.1.0",
@@ -225,7 +225,7 @@
         "by": "The example on this page was built by hand as a reference. On 19 December a fresh agent session, given only the skill folder and the same PRD, built its own.",
         "passed": 6,
         "total": 6,
-        "note": "The run's prototype passed 6 of 6 checks on its first run of the checker and kept the price and the billing date as open slots, as the PRD does. It is plainer than the hand-built one: five screens drawn from the kit alone. It listed nine faults in the skill, and most are fixed in 1.1.1.",
+        "note": "The run's prototype passed 6 of 6 checks on its first run of the checker and kept the price and the billing date as open slots, as the PRD does. It is plainer than the hand-built one: five screens drawn from the kit alone. It listed eleven things it found wrong or unclear in the skill, and nine of them are dealt with in 1.1.1.",
         "href": "/examples/larkspur-run/flagged-prototype.html",
         "label": "Open what the run built",
         "log": "examples/larkspur-run/RUN.md"
