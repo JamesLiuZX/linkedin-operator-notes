@@ -1,0 +1,87 @@
+{
+ "slug": "pick-the-restaurant",
+ "job": "pick the restaurant",
+ "release": "launch",
+ "prop": "plate",
+ "table": "ochre",
+ "per": 100,
+ "of": 846,
+ "counts": {
+  "good": 26,
+  "mixed": 61,
+  "bad": 13
+ },
+ "tally": {
+  "good": "220",
+  "mixed": "518",
+  "bad": "846 - 220 - 518"
+ },
+ "key": {
+  "good": "right place, and it showed how it knew",
+  "mixed": "right place, but it left out the files it used",
+  "bad": "something else was wrong"
+ },
+ "look": "Here are 100 dinner tips. Nearly all of them name the right place.",
+ "short": "26 in 100 passed every check.",
+ "finding": "Nearly every try named the right restaurant. Only 26 in 100 also showed how it knew.",
+ "do": "Ask for the answer and the evidence in two separate boxes. If the second is empty, send it back.",
+ "scale": "1 plate is 1 try in every 100",
+ "story": "The AI had 180 messy files and one question: where should we eat tonight? It was asked to name the files behind its choice. In 846 tries, 828 picked the right place. But 518 failed for one reason only. They did not name the files.",
+ "catch": "This is one dinner and one test, and the AI only wrote a note. An AI did the grading, too.",
+ "size": "846 tries at one request, by 19 AI models in different agent software, strong and weak together. Nine checks on each try.",
+ "counted": {
+  "by": "The OpenClaw Foundation, by its own test, with Parsewave and other partners.",
+  "short": "ShellBench",
+  "sells": "The foundation maintains one of the five agent tools in the test. Its donors include OpenAI, which makes the AI that graded.",
+  "on": "2026-12-03",
+  "models": "All 19 models in the test, counted together."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "828 of 846 attempts chose the correct venue, 220 passed all nine checks, and 518 failed solely on source naming",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "They cannot tell us which records an agent read or why a particular record was omitted.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "We report 84,600 attempts across 19 models, five agent harnesses, and three effort settings."
+  },
+  {
+   "source": 0,
+   "line": "a two-sentence request and 180 files."
+  }
+ ],
+ "sources": [
+  {
+   "who": "ShellBench authors",
+   "title": "ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks",
+   "url": "https://arxiv.org/html/2611.32946v2",
+   "on": "2026-12-03"
+  },
+  {
+   "who": "OpenClaw Foundation",
+   "title": "Introducing the OpenClaw Foundation",
+   "url": "https://openclaw.ai/blog/introducing-openclaw-foundation",
+   "on": "2026-07-08"
+  }
+ ],
+ "history": [
+  {
+   "on": "2026-12-03",
+   "what": "Second version of the test: 828, 220 and 518 of 846.",
+   "url": "https://arxiv.org/html/2611.32946v2"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true,
+ "post": {
+  "linkedin": "828 of 846 tries picked the right restaurant. Only 220 passed the test.\n\nThe request was simple: pick one dinner spot from 180 messy files, and name the files you used.\n\nThe AI nearly always picked well. But 518 tries failed for one reason only. They did not show how they knew.\n\nThat is a small thing at dinner. It is a big thing when the answer goes to your boss.\n\nAsk for the answer and the evidence in two separate boxes. If the second box is empty, send it back.\n\nThe catch: one request, one test, and an AI did the grading.",
+  "x": "828 of 846 AI tries picked the right restaurant.\nOnly 220 passed every check.\n\nMost of the rest never said which files they used. Ask for the answer and the evidence in two separate boxes."
+ }
+}

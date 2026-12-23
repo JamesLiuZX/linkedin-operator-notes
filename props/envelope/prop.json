@@ -1,0 +1,54 @@
+{
+ "name": "envelope",
+ "one": "envelope",
+ "many": "envelopes",
+ "table": "moss",
+ "cell_cm": 20.0,
+ "cell": 192,
+ "w": 194,
+ "h": 190,
+ "cols": 6,
+ "ox": 92.33,
+ "oy": 97.52,
+ "says": "Meant for one person. Once it is open it cannot be shut again.",
+ "good_for": [
+  "secrets",
+  "private data",
+  "messages",
+  "anything read by the wrong person"
+ ],
+ "words": {
+  "good": "sealed",
+  "bad": "opened"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  16.7,
+  13.5,
+  1.2
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "phone",
+ "one": "phone",
+ "many": "phones",
+ "table": "moss",
+ "cell_cm": 17.4,
+ "cell": 192,
+ "w": 194,
+ "h": 198,
+ "cols": 6,
+ "ox": 95.97,
+ "oy": 96.73,
+ "says": "It does everything until it is dropped.",
+ "good_for": [
+  "doing things on a phone",
+  "apps and errands",
+  "being let into your messages"
+ ],
+ "words": {
+  "good": "working",
+  "bad": "smashed"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  8.4,
+  15.3,
+  1.0
+ ]
+}

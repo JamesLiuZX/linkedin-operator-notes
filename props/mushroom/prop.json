@@ -1,0 +1,53 @@
+{
+ "name": "mushroom",
+ "one": "mushroom",
+ "many": "mushrooms",
+ "table": "moss",
+ "cell_cm": 7.2,
+ "cell": 192,
+ "w": 352,
+ "h": 302,
+ "cols": 6,
+ "ox": 92.22,
+ "oy": 93.64,
+ "says": "It looks fine on the shelf. One kind is not.",
+ "good_for": [
+  "something that looks fine and is not",
+  "advice that can hurt somebody",
+  "food and health"
+ ],
+ "words": {
+  "good": "safe",
+  "bad": "poisonous"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  5.4,
+  5.3,
+  4.7
+ ]
+}

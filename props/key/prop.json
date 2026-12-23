@@ -1,0 +1,55 @@
+{
+ "name": "key",
+ "one": "key",
+ "many": "keys",
+ "table": "moss",
+ "cell_cm": 5.5,
+ "cell": 192,
+ "w": 220,
+ "h": 212,
+ "cols": 6,
+ "ox": 102.65,
+ "oy": 102.63,
+ "says": "It worked yesterday. Now half of it is in the lock.",
+ "good_for": [
+  "a count of stolen or lost keys",
+  "access and logins",
+  "locked out"
+ ],
+ "words": {
+  "good": "whole",
+  "bad": "snapped"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "bad": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ]
+ },
+ "size_cm": [
+  4.7,
+  4.7,
+  0.3
+ ]
+}

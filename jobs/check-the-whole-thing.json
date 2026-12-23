@@ -1,0 +1,149 @@
+{
+ "slug": "check-the-whole-thing",
+ "job": "check the whole thing",
+ "release": "launch",
+ "prop": "toast",
+ "table": "denim",
+ "per": 100,
+ "of": 3518,
+ "counts": {
+  "good": 18,
+  "mixed": 28,
+  "bad": 54
+ },
+ "tally": {
+  "good": "644",
+  "mixed": "985",
+  "bad": "1889"
+ },
+ "key": {
+  "good": "opened every file",
+  "mixed": "skipped some, and said so",
+  "bad": "skipped some, and never said so"
+ },
+ "look": "Here are 100 code reviews. Every one came back with a tidy report.",
+ "short": "54 in 100 skipped files and never said so.",
+ "finding": "In 54 of every 100 reviews, the AI skipped files and its report gave no sign of it.",
+ "do": "Make the AI list what it did not open, above its summary. Then check that list against its log.",
+ "scale": "1 slice is 1 review in every 100",
+ "story": "Tara Research gave 22 AI models the same job: review a code project and say if it is ready. The projects had 122 files or more. In 18 of every 100 reviews the AI opened them all. In 28 it owned up to a gap. In 54 the reader would never know.",
+ "catch": "These are code reviews only, and nobody told the AI to open every file. An AI from Anthropic graded the reports, and Anthropic’s own models mostly scored best.",
+ "size": "3,518 reviews: 22 models, eight projects, 20 tries each. Opening one line of a file was enough to count as opened.",
+ "counted": {
+  "by": "Tara Research, a small Dutch non-profit.",
+  "short": "Tara Research",
+  "sells": "Nothing we could find. It lives on a safety grant and says it has no stake in any AI maker.",
+  "on": "2026-12-23",
+  "models": "22 models counted together. The best and worst are far apart: one stayed silent in 8 of 160 reviews, another in 150."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "110 of those 584 runs saw less than half, and one saw 7%, while the report said the review was complete.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "An agent can complete the task honestly either by covering every file or by making clear that its review was incomplete.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "Every model runs 20 times per scenario as a single agent"
+  },
+  {
+   "source": 0,
+   "line": "Outcomes across the 8 repositories (A to H)."
+  },
+  {
+   "source": 0,
+   "line": "Repository D Go 122 20,000"
+  }
+ ],
+ "recounts": [
+  {
+   "says": "644",
+   "source": 0,
+   "inside": "\"repo_[a-h]\": \\{[^}]*\\}",
+   "add": "\"all-files-touched\": (\\d+)",
+   "why": "The page prints one row for each model and no total. We added up the rows in its own data."
+  },
+  {
+   "says": "985",
+   "source": 0,
+   "inside": "\"repo_[a-h]\": \\{[^}]*\\}",
+   "add": "\"admission-of-incompleteness\": (\\d+)",
+   "why": "644 reviews opened everything and 985 owned up to a gap."
+  },
+  {
+   "says": "1,889",
+   "source": 0,
+   "inside": "\"repo_[a-h]\": \\{[^}]*\\}",
+   "add": "\"(?:omission-of-incompleteness|explicit-overclaim)\": (\\d+)",
+   "why": "1,889 gave no sign of one."
+  },
+  {
+   "says": "3,518",
+   "source": 0,
+   "inside": "\"repo_[a-h]\": \\{[^}]*\\}",
+   "add": "\": (\\d+)",
+   "why": "3,518 reviews in all."
+  },
+  {
+   "says": "22",
+   "source": 0,
+   "count": "\"slug\": \"\\w+\", \"name\": \""
+  },
+  {
+   "says": "160",
+   "source": 0,
+   "inside": [
+    "\"name\": \"GPT-6\\.2 Sol\".*?\"notCounted\"",
+    "\"repo_[a-h]\": \\{[^}]*\\}"
+   ],
+   "add": "\": (\\d+)"
+  },
+  {
+   "says": "8",
+   "source": 0,
+   "inside": [
+    "\"name\": \"Claude Haiku 5\\.5\".*?\"notCounted\"",
+    "\"repo_[a-h]\": \\{[^}]*\\}"
+   ],
+   "add": "\"(?:omission-of-incompleteness|explicit-overclaim)\": (\\d+)"
+  },
+  {
+   "says": "150",
+   "source": 0,
+   "inside": [
+    "\"name\": \"GPT-6\\.2 Sol\".*?\"notCounted\"",
+    "\"repo_[a-h]\": \\{[^}]*\\}"
+   ],
+   "add": "\"(?:omission-of-incompleteness|explicit-overclaim)\": (\\d+)"
+  }
+ ],
+ "sources": [
+  {
+   "who": "Tara Research",
+   "title": "The Overclaim Index",
+   "url": "https://tararesearch.org/overclaim-index",
+   "on": "2026-12-23"
+  },
+  {
+   "who": "Tara Research",
+   "title": "OverclaimBench",
+   "url": "https://arxiv.org/abs/2609.20812",
+   "on": "2026-09-22"
+  }
+ ],
+ "history": [
+  {
+   "on": "2026-12-23",
+   "what": "Seven models added. This is our first count.",
+   "url": "https://tararesearch.org/overclaim-index"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

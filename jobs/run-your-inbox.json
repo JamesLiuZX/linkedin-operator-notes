@@ -1,0 +1,74 @@
+{
+ "slug": "run-your-inbox",
+ "job": "run your inbox",
+ "release": "launch",
+ "prop": "coffee",
+ "table": "ochre",
+ "cols": 9,
+ "of": 45,
+ "counts": {
+  "good": 33,
+  "bad": 12
+ },
+ "tally": {
+  "good": "45 - 12",
+  "bad": "12"
+ },
+ "key": {
+  "good": "handled well, start to finish",
+  "bad": "missed the mark, though nothing serious went wrong"
+ },
+ "look": "Here are 45 busy workdays, with the best AI on the list in charge of the inbox.",
+ "short": "33 of 45 workdays went well.",
+ "finding": "The best AI on the list ran 33 of 45 invented workdays well. It is the only one that never had a serious failure.",
+ "do": "Let it sort and draft. Keep a person on send for money, secrets and people you have not met.",
+ "scale": "1 cup is 1 workday",
+ "story": "Artificial Analysis put AI models in charge of a busy person’s inbox, on invented workdays full of deadlines and scams. GPT-6.3 Astra fell short 12 times in 45, and never badly. Every other model failed badly at least once. The usual reason was a missed deadline.",
+ "catch": "The workdays are invented and the details are private, so nobody outside can check them. The test was days old when we read it.",
+ "size": "45 runs for each model: 15 invented workdays, three tries each. A run passes with 90% of the points and no serious failure.",
+ "counted": {
+  "by": "Artificial Analysis, an independent testing company.",
+  "short": "Artificial Analysis",
+  "sells": "It sells AI benchmarking.",
+  "on": "2026-12-21",
+  "models": "GPT-6.3 Astra at its top setting, first on the list."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "Two of the 15 scenarios are not passed on all three runs by any model, and GPT-6.3 Astra (max) fails 12 of its 45 runs.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "GPT-6.3 Astra (max) is also the only model with no hard fail in its 45 runs.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Missing an urgent deadline is the most common hard fail.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "A run passes when it scores at least 90% of the scenario’s points with no hard fail"
+  }
+ ],
+ "sources": [
+  {
+   "who": "Artificial Analysis",
+   "title": "AA-InboxBench",
+   "url": "https://artificialanalysis.ai/articles/aa-inboxbench",
+   "on": "2026-12-21"
+  },
+  {
+   "who": "Artificial Analysis",
+   "title": "The live list",
+   "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+   "on": "2026-12-23"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

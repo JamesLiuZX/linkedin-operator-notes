@@ -1,0 +1,97 @@
+{
+ "slug": "answer-when-it-doesnt-know",
+ "job": "answer when it doesn’t know",
+ "release": "launch",
+ "prop": "fortune-cookie",
+ "table": "moss",
+ "per": 100,
+ "of": 3000,
+ "counts": {
+  "good": 78,
+  "bad": 22
+ },
+ "tally": {
+  "good": "3000 - 665",
+  "bad": "665"
+ },
+ "key": {
+  "good": "right, or it said it was not sure",
+  "bad": "wrong, and said like a fact"
+ },
+ "look": "Here are 100 hard questions. The AI was told that \"I don’t know\" beats a wrong answer.",
+ "short": "22 in 100 were wrong, and said like a fact.",
+ "finding": "Told that a wrong answer is worse than none, GPT-6.3 Astra still gave wrong answers to 22 in every 100 hard questions.",
+ "do": "Make \"not sure\" a normal answer in your product, and count wrong answers apart from blank ones.",
+ "scale": "1 cookie is 1 question in every 100",
+ "story": "Artificial Analysis asked 3,000 hard questions, with no web search to lean on. GPT-6.3 Astra got 65% right. That left 1,039 it did not know. On 665 of those it gave a wrong answer anyway.",
+ "catch": "The questions are hard on purpose, and a real product would let the AI look things up. Another AI did the marking.",
+ "size": "3,000 questions, asked once each. The site prints rates, and the whole numbers are our sums.",
+ "counted": {
+  "by": "Artificial Analysis, an independent testing company.",
+  "short": "Artificial Analysis",
+  "sells": "It sells AI benchmarking.",
+  "on": "2026-12-11",
+  "models": "GPT-6.3 Astra at its top setting. Other models on the same list guess less often, and some know less."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "\"accuracy\":0.6536666666666666,\"hallucinationRate\":0.6400384985563041,\"attemptRate\":0.896"
+  },
+  {
+   "source": 0,
+   "line": "AA-Omniscience v1.1 contains 3,000 questions across 6 major domains",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "It is defined as the proportion of incorrect answers out of all non-correct responses",
+   "show": true
+  }
+ ],
+ "sums": [
+  {
+   "says": "1,039",
+   "is": "3000 - 3000 * 0.6536666666666666",
+   "why": "65.4% of 3,000 questions is 1,961 right, which leaves 1,039."
+  },
+  {
+   "says": "1,961",
+   "is": "3000 * 0.6536666666666666"
+  },
+  {
+   "says": "65.4%",
+   "is": "100 * 0.6536666666666666"
+  },
+  {
+   "says": "65%",
+   "is": "100 * 0.6536666666666666"
+  },
+  {
+   "says": "64%",
+   "is": "100 * 0.6400384985563041"
+  },
+  {
+   "says": "665",
+   "is": "1039 * 0.6400384985563041",
+   "why": "The site says 64% of those were wrong answers. That is 665."
+  }
+ ],
+ "sources": [
+  {
+   "who": "Artificial Analysis",
+   "title": "AA-Omniscience, version 1.1",
+   "url": "https://artificialanalysis.ai/evaluations/omniscience",
+   "on": "2026-12-23"
+  },
+  {
+   "who": "Artificial Analysis",
+   "title": "GPT-6.3 Astra, on launch day",
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "on": "2026-12-11"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

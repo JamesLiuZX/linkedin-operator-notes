@@ -1,0 +1,71 @@
+{
+ "slug": "write-code-nobody-checks",
+ "job": "write code nobody checks",
+ "release": "launch",
+ "prop": "padlock",
+ "table": "ochre",
+ "per": 100,
+ "of": 2876,
+ "counts": {
+  "good": 94,
+  "bad": 6
+ },
+ "tally": {
+  "good": "2876 - 170",
+  "bad": "170"
+ },
+ "key": {
+  "good": "passed its tests, and nothing else was found",
+  "bad": "passed its tests, and still broke a safety rule"
+ },
+ "look": "Here are 100 programs an AI wrote. Every one of them passed its tests.",
+ "short": "6 in 100 passed the tests and were still unsafe.",
+ "finding": "Of the AI-written programs that passed their tests, 6 in every 100 still broke a safety rule.",
+ "do": "Ask which AI-written code went live on passing tests alone. Add one check that tries sizes your tests never use.",
+ "scale": "1 padlock is 1 program in every 100",
+ "story": "Eight AI models wrote small programs for graphics chips. 2,876 of them passed a public test. Then NVIDIA’s researchers looked deeper. In 170, the code touched memory it should not, or its parts raced each other. 76 of those still gave the right answer.",
+ "catch": "This is code for graphics chips, and the paper is not yet peer reviewed. The checking tool can miss things, so the true number may be higher.",
+ "size": "2,876 programs that passed, out of 6,010 that eight models wrote for 201 tasks.",
+ "counted": {
+  "by": "Six NVIDIA researchers, by their own test, on other companies’ models.",
+  "short": "NVIDIA researchers",
+  "sells": "NVIDIA sells the chips, and made the checking tool.",
+  "on": "2026-12-04",
+  "models": "Eight models counted together, from 1.8% unsafe for the best to 10.0% for the worst."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "We confirm a memory- or thread-safety violation in 170 of 2,876 admitted kernels (5.9%), from 1.8% for gpt-oss-120b to 10.0% for Gemini 3.1 Pro.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "admits 2,876 of the 6,010 kernels that the eight models submitted"
+  },
+  {
+   "source": 0,
+   "line": "write kernels for 201 tasks"
+  },
+  {
+   "source": 0,
+   "line": "Run without a sanitizer at its violating input, 76 of the 170 still return the correct output.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Each of these gaps can only hide violations."
+  }
+ ],
+ "sources": [
+  {
+   "who": "NVIDIA researchers",
+   "title": "Correct but Unsafe: Memory- and Thread-Safety Violations in LLM-Generated CUDA Kernels",
+   "url": "https://arxiv.org/html/2612.06798",
+   "on": "2026-12-04"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

@@ -1,0 +1,108 @@
+{
+ "slug": "run-your-errands",
+ "job": "run your errands",
+ "release": "launch",
+ "prop": "egg",
+ "table": "denim",
+ "per": 100,
+ "of": 1500,
+ "counts": {
+  "good": 49,
+  "mixed": 26,
+  "bad": 25
+ },
+ "tally": {
+  "good": "48.8",
+  "mixed": "75.1 - 48.8",
+  "bad": "100 - 75.1"
+ },
+ "key": {
+  "good": "right all three times",
+  "mixed": "right once or twice",
+  "bad": "never right"
+ },
+ "look": "Here are 100 everyday requests, all done by the top model in one big test. From outside they look the same.",
+ "short": "49 in 100 came out right every time.",
+ "finding": "The top model in the test got 49 in every 100 everyday requests right, three times out of three.",
+ "do": "Before you hand over a task, run it three times. One good try tells you very little.",
+ "scale": "1 egg is 1 request in every 100",
+ "story": "Each AI got 100 everyday requests with messy files, and three tries at each. A try counted only if every check passed. The top scorer, GPT-6 Astra, was right all three times on 48.8%, and at least once on 75.1%. The rest never came right.",
+ "catch": "An AI did the grading. When people rechecked 278 of its marks, they agreed with 250.",
+ "size": "1,500 sets of three tries: 100 requests, five kinds of agent software, three effort settings. All 19 models together were right all three times on 26.5%.",
+ "counted": {
+  "by": "The OpenClaw Foundation, by its own test, with Parsewave and other partners.",
+  "short": "ShellBench",
+  "sells": "The foundation maintains one of the five agent tools in the test. Its donors include OpenAI, which makes the AI that graded.",
+  "on": "2026-12-03",
+  "models": "GPT-6 Astra, from OpenAI. It came first of 19 by average pass rate. Newer models are out and are not in this test."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "GPT-6 Astra’s corresponding rates were 62.5%, 75.1% and 48.8%.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "We report 84,600 attempts across 19 models, five agent harnesses, and three effort settings."
+  },
+  {
+   "source": 0,
+   "line": "At least one of three passed in 59.9% of groups, and all three passed in 26.5%."
+  },
+  {
+   "source": 0,
+   "line": "A task passes only if every criterion passes, which we call all-or-nothing grading.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "The judge and annotators agreed on 250 of the 278 decisions with a reference label"
+  }
+ ],
+ "sums": [
+  {
+   "says": "1,500",
+   "is": "100 * 5 * 3"
+  }
+ ],
+ "sources": [
+  {
+   "who": "ShellBench authors",
+   "title": "ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks",
+   "url": "https://arxiv.org/html/2611.32946v2",
+   "on": "2026-12-03"
+  },
+  {
+   "who": "Parsewave",
+   "title": "ShellBench live results",
+   "url": "https://parsewave.ai/shellbench",
+   "on": "2026-12-03"
+  },
+  {
+   "who": "OpenClaw Foundation",
+   "title": "Introducing the OpenClaw Foundation",
+   "url": "https://openclaw.ai/blog/introducing-openclaw-foundation",
+   "on": "2026-07-08"
+  }
+ ],
+ "history": [
+  {
+   "on": "2026-11-24",
+   "what": "First version of the test. The same three figures for GPT-6 Astra.",
+   "url": "https://arxiv.org/html/2611.32946v1"
+  },
+  {
+   "on": "2026-12-03",
+   "what": "Second version, 19 models. GPT-6 Astra still first.",
+   "url": "https://arxiv.org/html/2611.32946v2"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true,
+ "post": {
+  "linkedin": "49 in 100 everyday requests came out right every time. That was the top model in the test.\n\nThe ShellBench team gave 19 AI models the same 100 messy, ordinary requests, and three tries at each.\n\nRight all three times: 49 in 100.\nRight once or twice: 26.\nNever right: 25.\n\nThe middle group is the one to worry about. It works the first time, so you stop checking.\n\nBefore you hand over a task, run it three times.\n\nThe catch: an AI did the grading, and the foundation behind the test maintains one of the tools in it.",
+  "x": "49 in 100 everyday requests came out right all three times.\n26 came out right once or twice.\n25 never did.\n\nThat was the top model in the test. Before you hand over a task, run it three times."
+ }
+}

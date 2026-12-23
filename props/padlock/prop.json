@@ -1,0 +1,53 @@
+{
+ "name": "padlock",
+ "one": "padlock",
+ "many": "padlocks",
+ "table": "denim",
+ "cell_cm": 7.5,
+ "cell": 192,
+ "w": 252,
+ "h": 234,
+ "cols": 6,
+ "ox": 100.71,
+ "oy": 107.69,
+ "says": "A lock is a promise. Somebody brought bolt cutters.",
+ "good_for": [
+  "security",
+  "permissions",
+  "safe or unsafe code"
+ ],
+ "words": {
+  "good": "locked",
+  "bad": "cut"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  4.4,
+  5.9,
+  1.9
+ ]
+}

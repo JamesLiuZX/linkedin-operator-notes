@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>cupboard</title>
+<link rel="stylesheet" href="site.css">
+<style>body { overflow: hidden } #c { position: absolute; right: 0; top: 0; width: auto; height: 900px } #strip { position: absolute; top: 0; height: 900px; width: 44px; border-block-width: 0 } #say { position: absolute; left: 56px; top: 52px; font: 400 128px/.98 var(--say); letter-spacing: -.014em } #foot { position: absolute; left: 56px; bottom: 46px; font: 500 25px/1.35 var(--tell); white-space: pre-line }</style>
+<div id="say"></div><div id="strip" class="strip up"></div><canvas id="c"></canvas><div id="foot"></div>
+<script type="module">
+import { Table, loadProp, dice } from './table.js';
+// One of everything, side by side on one table: whole on the left of each pair of rows, spoilt where it can be
+async function lay({ names, w, h, cols, table = 'chalk' }) {
+  const rows = Math.ceil(h / w * cols), cell = w / cols, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), roll = dice('cupboard' + names.length);
+  const base = document.createElement('canvas'), any = await loadProp('/props/', names[0]), T = new Table(base, { prop: any, counts: { good: 1 }, table, seed: 'cupboard', cols, rows }); T.size(w); g.drawImage(T.floor, 0, 0, w, h);
+  const pile = []; while (pile.length < cols * rows) pile.push(...names.slice().sort(() => roll() - .5));
+  const list = []; for (let i = 0; i < cols * rows; i++) { let k = i; while (k < pile.length - 1 && (list[i - 1]?.name === pile[k] || list[i - cols]?.name === pile[k])) k++; [pile[i], pile[k]] = [pile[k], pile[i]]; list.push({ name: pile[i], bad: roll() < .42 }); }
+  const one = []; for (const [i, t] of list.entries()) { const P = await loadProp('/props/', t.name), s = document.createElement('canvas'), n = { good: t.bad ? 0 : 1, bad: t.bad ? 1 : 0, mixed: 0 }; const U = new Table(s, { prop: P, counts: n, table, seed: t.name + i, cols: 1 }); one.push({ P, id: U.things[0].is, x: (i % cols + .42) * cell, y: (Math.floor(i / cols) + .43) * cell }); U.size(8); U.draw('last'); }
+  const sh = document.createElement('canvas'); sh.width = w; sh.height = h; const x = sh.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'darken';
+  for (const o of one) { const k = cell / o.P.cell * .94, u = (o.id % o.P.cols) * o.P.w, v = Math.floor(o.id / o.P.cols) * o.P.h; x.drawImage(o.P.tint.get(table), u / 2, v / 2, o.P.w / 2, o.P.h / 2, o.x - o.P.ox * k, o.y - o.P.oy * k, o.P.w * k, o.P.h * k); }
+  g.globalCompositeOperation = 'multiply'; g.drawImage(sh, 0, 0); g.globalCompositeOperation = 'source-over'; g.imageSmoothingQuality = 'high';
+  for (const o of one) { const k = cell / o.P.cell * .94, u = (o.id % o.P.cols) * o.P.w, v = Math.floor(o.id / o.P.cols) * o.P.h; g.drawImage(o.P.sheet, u, v, o.P.w, o.P.h, o.x - o.P.ox * k, o.y - o.P.oy * k, o.P.w * k, o.P.h * k); }
+  return c;
+}
+window.lay = async (a) => (await lay(a)).toDataURL('image/webp', .82);
+window.card = async ({ names, ask, line, by }) => {
+  const c = await lay({ names, w: 900, h: 900, cols: 6 }); c.id = 'c'; document.getElementById('c').replaceWith(c); document.getElementById('strip').style.right = '900px';
+  document.getElementById('say').innerHTML = ask.replace(/^(Would you) (.*)$/, '$1<br>$2') + '<br><b>____?</b>'; document.getElementById('foot').textContent = line.replace(', counted', ',\ncounted') + '\nBy ' + by; await document.fonts.ready;
+};
+window.ready = true;
+</script>

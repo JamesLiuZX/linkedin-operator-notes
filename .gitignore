@@ -22,3 +22,8 @@ site/.vite/
 site/src/gate-scores.json
 __pycache__/
 *.pyc
+
+# the new press
+dist/
+__pycache__/
+*.pyc

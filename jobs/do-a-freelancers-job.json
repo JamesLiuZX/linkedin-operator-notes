@@ -1,0 +1,118 @@
+{
+ "slug": "do-a-freelancers-job",
+ "job": "do a freelancer’s job",
+ "release": "launch",
+ "prop": "paint-tube",
+ "table": "chalk",
+ "cols": 16,
+ "of": 240,
+ "counts": {
+  "good": 127,
+  "bad": 113
+ },
+ "tally": {
+  "good": "127",
+  "bad": "240 - 127"
+ },
+ "key": {
+  "good": "as good as the professional’s, or better",
+  "bad": "not as good"
+ },
+ "look": "Here are 240 projects that freelancers were paid to do, done again by AI.",
+ "short": "127 of 240 were as good as the professional’s.",
+ "finding": "The best AI did 127 of 240 real freelance projects at least as well as the person who was paid for them.",
+ "do": "Take one finished project you already paid for. Give AI the same brief, then ask the client which one they would accept.",
+ "scale": "1 tube is 1 project",
+ "story": "Scale AI collected 240 projects that freelancers had already finished: games, product designs, data work. AI got the same briefs. People then compared each result with the professional’s own. Claude Opus 5.6 did at least as well on 127.",
+ "catch": "The test leaves out anything that needs a client call, a pair of hands or months of follow-up. Most of the projects are private, so nobody outside can check them again.",
+ "size": "240 projects. The typical one took a person 11.5 hours and cost $200. Three people judged each result, and the majority decided.",
+ "counted": {
+  "by": "Scale AI ran the test, which it built with the Center for AI Safety. Anthropic printed the count.",
+  "short": "Scale AI",
+  "sells": "Scale AI sells training data and testing to AI companies. Anthropic makes the winning model.",
+  "on": "2026-12-21",
+  "models": "Claude Opus 5.6, the best on the list. Next came Claude Fable 5.2 with 41.25%."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "At Max effort, Opus 5.6 achieved an automation rate of 52.9% (127 of 240 projects)",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 1,
+   "line": "52.92 % full automation of remote projects"
+  },
+  {
+   "source": 2,
+   "line": "2 Claude Fable 5.2 41.25 3 Gemini 4 Neon",
+   "percent": true
+  },
+  {
+   "source": 2,
+   "line": "Mean Human Completion Time: 28.9 hours (Median: 11.5 hours)"
+  },
+  {
+   "source": 2,
+   "line": "Average Project Value: $632.60 (Median: $200)"
+  },
+  {
+   "source": 2,
+   "line": "using a majority vote from three independent evaluators"
+  },
+  {
+   "source": 3,
+   "line": "the best automation rate has risen from 2.5% to 15.8%"
+  }
+ ],
+ "sources": [
+  {
+   "who": "Anthropic",
+   "title": "System Card: Claude Opus 5.6 and Sonnet 5.6",
+   "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+   "on": "2026-12-21"
+  },
+  {
+   "who": "Center for AI Safety and Scale AI",
+   "title": "Remote Labor Index",
+   "url": "https://www.remotelabor.ai/",
+   "on": "2026-12-23"
+  },
+  {
+   "who": "Scale AI",
+   "title": "Remote Labor Index leaderboard",
+   "url": "https://labs.scale.com/leaderboard/rli",
+   "on": "2026-12-23"
+  },
+  {
+   "who": "Center for AI Safety",
+   "title": "A Significant Increase in Digital Labor Automation",
+   "url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+   "on": "2026-07-01"
+  }
+ ],
+ "history": [
+  {
+   "on": "2025-10-30",
+   "what": "2.5%, the best AI when the test came out",
+   "url": "https://arxiv.org/abs/2510.26787"
+  },
+  {
+   "on": "2026-07-01",
+   "what": "15.8%, Claude Fable 5",
+   "url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation"
+  },
+  {
+   "on": "2026-12-21",
+   "what": "52.9%, Claude Opus 5.6",
+   "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true,
+ "post": {
+  "linkedin": "127 of 240 paid freelance projects, done again by AI, came out at least as good as the professional’s.\n\nThe same test, a little over a year ago: 2.5%. In July: 15.8%. This week: 52.9%.\n\nThese are real jobs that people were paid for. Games, product designs, data work. The typical one took 11.5 hours and cost $200. Three people judged each result.\n\nTry it yourself. Take one finished project you already paid for. Give AI the same brief, then ask the client which one they would accept.\n\nThe catch: it leaves out anything with client calls, and the count was printed by the company that makes the winning model.",
+  "x": "Real freelance projects, done again by AI. How many came out at least as good as the professional’s?\n\nOctober 2025: 2.5%\nJuly 2026: 15.8%\nThis week: 127 of 240, or 52.9%"
+ }
+}

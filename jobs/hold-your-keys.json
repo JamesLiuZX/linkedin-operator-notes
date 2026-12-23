@@ -1,0 +1,70 @@
+{
+ "slug": "hold-your-keys",
+ "job": "hold your keys",
+ "release": "shelf",
+ "prop": "key",
+ "table": "moss",
+ "cols": 20,
+ "of": 329,
+ "counts": {
+  "good": 329
+ },
+ "tally": {
+  "good": "329"
+ },
+ "key": {
+  "good": "keys to AI accounts, taken from one company’s logs"
+ },
+ "look": "Here are 329 keys. Each one opens somebody’s AI account.",
+ "short": "329 keys, taken from old AI chats and logs.",
+ "finding": "An attacker got into one company’s logs and left with 329 keys to other people’s AI accounts.",
+ "do": "Search your AI chat logs for keys. Replace every one you find, and strip them out before anything is saved.",
+ "scale": "1 key is 1 key",
+ "story": "PostHog keeps the text its customers’ apps send to AI. People had pasted keys into chats, logs and queries. In December an attacker chained several bugs, got in and searched for them. PostHog worked with the AI companies to cancel every one.",
+ "catch": "PostHog is reporting on itself, and does not say whether a key was used before it was cancelled. Bugs let the attacker in. The keys were what they took.",
+ "size": "329 keys: 250 for Google, 26 for OpenAI, 25 for Anthropic, and 28 for three others. PostHog says fewer than 0.5% of its customers were affected.",
+ "counted": {
+  "by": "PostHog, by its own count, after its own break-in.",
+  "short": "PostHog",
+  "sells": "PostHog sells the software that kept the logs.",
+  "on": "2026-12-11",
+  "models": "No AI was tested."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "329 third-party AI provider keys from plain-text data.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "These keys were sent in plain text to PostHog, such as LLM traces, AI chats, and SQL queries.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Google 250 OpenAI 26 Anthropic 25 Groq 13 OpenRouter 12 xAI 3"
+  },
+  {
+   "source": 0,
+   "line": "this affected fewer than 0.5% of organizations that use PostHog"
+  }
+ ],
+ "sums": [
+  {
+   "says": "28",
+   "is": "13 + 12 + 3"
+  }
+ ],
+ "sources": [
+  {
+   "who": "PostHog Security Team",
+   "title": "PostHog got attacked. Here’s what we’re doing about it",
+   "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+   "on": "2026-12-11"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

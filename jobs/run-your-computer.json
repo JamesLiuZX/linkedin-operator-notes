@@ -1,0 +1,88 @@
+{
+ "slug": "run-your-computer",
+ "job": "run your computer",
+ "release": "launch",
+ "prop": "toy-car",
+ "table": "chalk",
+ "cols": 12,
+ "of": 108,
+ "counts": {
+  "good": 48,
+  "bad": 60
+ },
+ "tally": {
+  "good": "48",
+  "bad": "108 - 48"
+ },
+ "key": {
+  "good": "finished, every check passed",
+  "bad": "not finished"
+ },
+ "look": "Here are 108 long computer jobs, each tried once by an AI.",
+ "short": "48 of 108 long computer jobs got finished.",
+ "finding": "An AI at the keyboard fully finished 48 of 108 long computer jobs. Its average mark was 83%.",
+ "do": "Write down five checks for \"done\" before you start. Let AI work on a copy, then count the checks it missed.",
+ "scale": "1 car is 1 job",
+ "story": "NVIDIA gave its AI agent 108 long jobs across ordinary programs. The typical one keeps a skilled person busy for about 1.6 hours. The agent got one try at each. It fully finished 48. Many of the others came close, which is why the average mark looks so good.",
+ "catch": "NVIDIA tested its own agent, though on a public test it did not write. Others have since reported higher scores, also from their own tests.",
+ "size": "108 jobs, one try each. A job counts only if every check passes.",
+ "counted": {
+  "by": "NVIDIA, by its own test, on a public benchmark led by a University of Hong Kong lab.",
+  "short": "NVIDIA",
+  "sells": "NVIDIA sells AI chips and software. The agent is an open research project.",
+  "on": "2026-12-17",
+  "models": "NVIDIA’s agent, running Claude Opus 5.5."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "NOCA fully completed 48 of 108 tasks.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "NOCA ranked first by mean partial score (83.0%) and achieved 44.4% full success on 108 tasks"
+  },
+  {
+   "source": 0,
+   "line": "Every task received one attempt, without best-of-N selection.",
+   "show": true
+  },
+  {
+   "source": 1,
+   "line": "takes human users a median of about 1.6 hours to complete"
+  },
+  {
+   "source": 0,
+   "line": "used Claude Opus 5.5 for every agent role"
+  }
+ ],
+ "sources": [
+  {
+   "who": "NVIDIA",
+   "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+   "url": "https://arxiv.org/pdf/2612.29645",
+   "on": "2026-12-17"
+  },
+  {
+   "who": "XLANG Lab, University of Hong Kong",
+   "title": "OSWorld 2.0",
+   "url": "https://osworld-v2.xlang.ai/",
+   "on": "2026-12-23"
+  }
+ ],
+ "history": [
+  {
+   "on": "2026-12-17",
+   "what": "48 of 108, NVIDIA’s agent",
+   "url": "https://arxiv.org/abs/2612.29645"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true,
+ "post": {
+  "linkedin": "48 of 108 long computer jobs got finished. The average mark was 83%.\n\nBoth numbers are true, and they are about the same AI.\n\nNVIDIA gave its agent 108 jobs in ordinary programs. The typical one takes a skilled person about 1.6 hours. One try each, and a job counts only if every check passes.\n\nThe average says it nearly got there. The count says 60 of the jobs still needed somebody to finish them.\n\nBefore you start, write down five checks for \"done\". Let AI work on a copy, then count the checks it missed.\n\nThe catch: NVIDIA tested its own agent.",
+  "x": "An AI at the keyboard, 108 long computer jobs.\n\nAverage mark: 83%\nJobs actually finished: 48\n\nWhen someone shows you an average, ask how many got finished."
+ }
+}

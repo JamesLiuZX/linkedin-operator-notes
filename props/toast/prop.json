@@ -1,0 +1,62 @@
+{
+ "name": "toast",
+ "one": "slice of toast",
+ "many": "slices of toast",
+ "table": "denim",
+ "cell_cm": 12.6,
+ "cell": 192,
+ "w": 230,
+ "h": 222,
+ "cols": 6,
+ "ox": 96.19,
+ "oy": 98.57,
+ "says": "Left alone too long.",
+ "good_for": [
+  "a job left running with nobody watching",
+  "overdone",
+  "a result with a half-ruined middle"
+ ],
+ "words": {
+  "good": "golden",
+  "mixed": "scorched",
+  "bad": "burnt"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "mixed": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "bad": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ]
+ },
+ "size_cm": [
+  11.0,
+  11.1,
+  2.0
+ ]
+}

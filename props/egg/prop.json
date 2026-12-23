@@ -1,0 +1,63 @@
+{
+ "name": "egg",
+ "one": "egg",
+ "many": "eggs",
+ "table": "denim",
+ "cell_cm": 9.0,
+ "cell": 192,
+ "w": 308,
+ "h": 268,
+ "cols": 6,
+ "ox": 113.97,
+ "oy": 98.43,
+ "says": "Easy to break, hard to put back.",
+ "good_for": [
+  "a rate with a middle state",
+  "errands",
+  "anything fragile"
+ ],
+ "words": {
+  "good": "whole",
+  "mixed": "cracked",
+  "bad": "broken"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "mixed": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "bad": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ]
+ },
+ "size_cm": [
+  4.7,
+  5.4,
+  4.4
+ ]
+}

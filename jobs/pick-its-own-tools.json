@@ -1,0 +1,85 @@
+{
+ "slug": "pick-its-own-tools",
+ "job": "pick its own tools",
+ "release": "launch",
+ "prop": "mushroom",
+ "table": "moss",
+ "per": 100,
+ "of": 9844,
+ "counts": {
+  "good": 71,
+  "bad": 29
+ },
+ "tally": {
+  "good": "9844 - 1668 - 1200",
+  "bad": "1668 + 1200"
+ },
+ "key": {
+  "good": "name looked normal. Nobody opened these",
+  "bad": "name matched a password-stealing campaign"
+ },
+ "look": "Here are 100 add-ons an AI could pick up from one popular list.",
+ "short": "29 in 100 matched a malware campaign.",
+ "finding": "On one popular list of add-ons for AI agents, about 29 in every 100 had names that matched a malware campaign.",
+ "do": "List every add-on your AI agents have installed, and where it came from. Allow new ones only when a person says yes.",
+ "scale": "1 mushroom is 1 add-on in every 100",
+ "story": "Coding agents can install skills: small add-ons with instructions inside. On 21 December, JFrog counted one directory’s most popular list. About 2,870 of its 9,844 skills fit the names of a campaign that fetches a password stealer. A bad rating did not take them off the list.",
+ "catch": "Sorted by name only, on one list, on one day. JFrog opened several hundred and the rest rests on the pattern. Nobody has counted how many people were hit.",
+ "size": "9,844 skills on the Hot list of skills.sh, at 12:46 UTC on 21 December. JFrog opened the code behind 349 of the projects.",
+ "noted": "JFrog has updated its post several times since. New fakes kept arriving after the first ones were taken down.",
+ "counted": {
+  "by": "JFrog Security Research, by its own count of a public directory.",
+  "short": "JFrog",
+  "sells": "JFrog sells a scanner for exactly this.",
+  "on": "2026-12-21",
+  "models": "No AI was tested. These are add-ons for coding agents."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "*.surge.sh hosts 1,668 32 campaign GitHub *-kit repositories with 12 skills each 1,200 100 campaign"
+  },
+  {
+   "source": 0,
+   "line": "A malicious rating changed nothing visible: the skills were still listed and ranked.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "We confirmed the dropper in 349 of these repositories"
+  },
+  {
+   "source": 0,
+   "line": "At 12:46 UTC it held 9,844 distinct skills"
+  }
+ ],
+ "sums": [
+  {
+   "says": "2,868",
+   "is": "1668 + 1200",
+   "why": "JFrog’s rows, 1,668 and 1,200, add up to 2,868. It prints \"about 2,870\"."
+  }
+ ],
+ "sources": [
+  {
+   "who": "JFrog Security Research",
+   "title": "LeaderboardCoup",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "on": "2026-12-21"
+  },
+  {
+   "who": "Vercel, which runs the directory",
+   "title": "Malicious agent skills listed on skills.sh",
+   "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+   "on": "2026-12-21"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}
