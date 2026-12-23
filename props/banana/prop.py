@@ -293,7 +293,7 @@ def rind(T, age):
     at = w.node('VectorMath', props={'operation': 'ADD'}, i0=w.node('TexCoord', 3), i1=seed)
     t, ridge = w.value('t'), w.value('ridge')
     rnd = w.node('ObjectInfo', 5)
-    c = w.mix(w.ramp(w.noise(at, .55, 5, .6), .38, .64), lin('#E6AE1E'), lin('#CE8D14'))
+    c = w.mix(w.ramp(w.noise(at, .55, 5, .6), .38, .64), lin('#E8B322'), lin('#D19516'))
     c = w.mix(w.ramp(w.noise(at, 2.6, 4, .6), .45, .68, 0, .26), c, lin('#ECC24C'))
     c = w.mix(w.ramp(rnd, 0, 1, 0, .22), c, lin('#C6A326'))
     c = w.mix(w.ramp(t, .24, .11, 0, .62), c, lin('#A7A03A'))
@@ -328,8 +328,8 @@ def pith(T):
     fibre = w.node('CombineXYZ', i0=w.math('MULTIPLY', along, .35), i1=w.math('MULTIPLY', across, 5.5), i2=seed)
     at = w.node('VectorMath', props={'operation': 'ADD'}, i0=w.node('TexCoord', 3), i1=w.node('CombineXYZ', i0=seed, i1=0, i2=0))
     f = w.noise(fibre, 1.5, 4, .6)
-    c = w.mix(w.ramp(f, .36, .64), lin('#F6EBCB'), lin('#E2CE98'))
-    c = w.mix(w.ramp(w.noise(at, .7, 4), .42, .66, 0, .40), c, lin('#E8D49C'))
+    c = w.mix(w.ramp(f, .36, .64), lin('#F4E2AA'), lin('#D9BC74'))
+    c = w.mix(w.ramp(w.noise(at, .7, 4), .42, .66, 0, .45), c, lin('#E3C97F'))
     c = w.mix(w.ramp(w.math('ADD', edge, w.math('MULTIPLY', w.math('SUBTRACT', w.noise(at, 2.2, 5), .5), 1.1)), .80, 1.08, 0, .85), c, lin('#A97C3E'))
     n = w.math('ADD', w.noise(at, .62, 6, .62), w.math('MULTIPLY', w.math('SUBTRACT', f, .5), .22))
     c = w.mix(w.ramp(n, .556, .612, 0, .82), c, lin('#9C6A33'))
@@ -340,7 +340,7 @@ def pith(T):
 
 def setup(T):
     k = dict(fresh=rind(T, 0), old=rind(T, 1), pith=pith(T), torn=T.mat('#B48A4A', rough=.8, spec=.2, var=.10, hue=.01, mottle=.35, mscale=2.5),
-             thread=T.mat('#E6D5A0', rough=.7, spec=.2, var=.10, hue=.01, mottle=.15, mscale=2))
+             thread=T.mat('#E9D184', rough=.7, spec=.2, var=.10, hue=.01, mottle=.15, mscale=2))
     prof = [(0, .36), (.35, .38), (.7, .52), (1.0, .72), (1.3, .86), (1.5, .86), (1.62, .78)]
     k['cup'] = T.lathe([(r, z - .06) for r, z in prof], 40)
     n = len(k['cup'].vertices)

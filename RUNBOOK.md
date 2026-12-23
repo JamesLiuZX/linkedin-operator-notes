@@ -94,9 +94,44 @@ number in every sentence. **Fix the job, never the gate.** If the count cannot
 be read from the page, use `recounts` (see `check-the-whole-thing`) or drop the story.
 
 Then ask a **second reader**: one subagent that sees only the job file and the
-page. Ask it to try to prove a sentence wrong: is good really good, is the total
-the right total, is something left out that would change a fair mind, would the
-people who counted complain? Fix what it finds. If it says do not publish, do not.
+pages. Its job is to prove a sentence wrong, not to praise. This step is not
+optional: when four readers checked the first 21 jobs, all of which had passed
+the gate, 20 needed a change. Give it this list. Each line is a mistake that
+was really made.
+
+- **The wrong unit.** 45 tries were called 45 days. 480 tries were called 480
+  emails. Ask of every number: how many of *what*?
+- **A failed check told as harm done.** "Waved a wrong bill through" was said of
+  tries that had handed in nothing, in a test where no money moved. Use the
+  count without the empty ones, and say "would have".
+- **A sentence that stops too early.** "Has shipped fixes for many" was true.
+  The next line on the page said none was fully fixed. Read on for a paragraph.
+- **One kind told as the whole.** "Repair jobs" were 7 of 45 tasks.
+- **Partly counted as fully.** If the page keeps "in part" apart, so do we.
+- **Good that is not so good.** 18 in 100 of the passes had done something unsafe on the way.
+- **An interest left out.** Who pays them, who made the judge, who is on the list and helped to count?
+- **The mild doubt told, the big one left out.** What would the people who counted warn about first? What would a rival?
+- **An older page.** Is there a later version, a follow-up or a correction?
+
+Then ask it to read the job once more as **a stranger**, someone who runs a shop
+and has never heard of any of these names. It names each spot where it had to go
+back and read again. What a stranger tripped on last time:
+
+- **An answer that does not answer.** "26 in 100 passed every check" hid that 98
+  had picked the right restaurant. `short` stands alone on a card and in a list:
+  who did what, how many of what.
+- **"Failed the check."** What check? Say what it did.
+- **A name with no face.** Not "JFrog counted", but "a security company called
+  JFrog counted". The same for a test, a tool and a list.
+- **Shop words.** Ticket, agent, log, payload, "by its own test", "chained".
+- **A label that cannot follow its number.** Every `key` is printed straight
+  after one: "94 passed, and nothing else was found".
+- **A `scale` that miscounts.** If a good one is a pair of mittens, say "1 pair".
+- **One maker picked out.** Show the AI that came first, or all of them
+  together. Never one because it looks bad.
+
+Then fix what it finds, check its quotes with `--live`, and run the gate again.
+If it says do not publish, do not.
 
 ```bash
 node press/media.mjs <slug>

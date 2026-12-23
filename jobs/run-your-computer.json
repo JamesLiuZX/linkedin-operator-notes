@@ -19,19 +19,19 @@
   "bad": "missed at least one check"
  },
  "look": "Here are 108 long computer jobs, each tried once by an AI.",
- "short": "48 of 108 long computer jobs got finished.",
- "finding": "An AI at the keyboard fully finished 48 of 108 long computer jobs. Its average mark was 83%.",
+ "short": "Average mark: 83%. Jobs fully finished: 48 of 108.",
+ "finding": "An AI at the keyboard finished 48 of 108 long computer jobs. It came close on many others, so its average mark was 83%.",
  "do": "Write down five checks for \"done\" before you start. Let AI work on a copy, then count the checks it missed.",
  "scale": "1 car is 1 job",
- "story": "NVIDIA gave its AI agent 108 long jobs across ordinary programs. The typical one keeps a skilled person busy for about 1.6 hours. The agent got one try at each. It fully finished 48. Many of the others came close, which is why the average mark looks so good.",
+ "story": "NVIDIA gave its AI agent 108 long jobs across ordinary programs, like filling in a purchase order from chat messages and a spreadsheet. The typical one keeps a skilled person busy for about 1.6 hours. The agent got one try at each. It fully finished 48. Many of the others came close, which is why the average mark looks so good.",
  "catch": "NVIDIA tested its own agent, though on a public test it did not write. Others have since reported higher scores, also from their own tests.",
  "size": "108 jobs, one try each. A job counts only if every check passes. NVIDIA blames its agent for 35 of the 60 misses. In the rest, it says, the work was right or nearly right, or the task was unclear.",
  "counted": {
-  "by": "NVIDIA, by its own test, on a public benchmark led by a University of Hong Kong lab.",
+  "by": "NVIDIA, trying its own agent on a public test led by a University of Hong Kong lab.",
   "short": "NVIDIA",
   "sells": "NVIDIA sells AI chips and software. The agent is an open research project.",
   "on": "2026-12-17",
-  "models": "NVIDIA’s agent, running Claude Opus 5.5."
+  "models": "NVIDIA built the agent. The AI inside it is Claude Opus 5.5, from Anthropic."
  },
  "facts": [
   {
@@ -64,6 +64,10 @@
   {
    "source": 0,
    "line": "output was correct or nearly correct but did not match the expected form, or the task or simulated user was ambiguous"
+  },
+  {
+   "source": 1,
+   "line": "Purchase requests and approvals arrive through a spreadsheet, finance channel, and direct messages."
   }
  ],
  "sources": [
@@ -90,7 +94,7 @@
  "checked": "2026-12-24",
  "claude": true,
  "post": {
-  "linkedin": "48 of 108 long computer jobs got finished. The average mark was 83%.\n\nBoth numbers are true, and they are about the same AI.\n\nNVIDIA gave its agent 108 jobs in ordinary programs. The typical one takes a skilled person about 1.6 hours. One try each, and a job counts only if every check passes.\n\nThe average says it nearly got there. The count says 60 of the jobs missed at least one check.\n\nBefore you start, write down five checks for \"done\". Let AI work on a copy, then count the checks it missed.\n\nThe catch: NVIDIA tested its own agent.",
+  "linkedin": "48 of 108 long computer jobs got finished. The average mark was 83%.\n\nBoth numbers are true, and they are about the same AI.\n\nNVIDIA gave its agent 108 jobs in ordinary programs, like filling in a purchase order from chat messages and a spreadsheet. The typical one takes a skilled person about 1.6 hours. One try each, and a job counts only if every check passes.\n\nThe average says it nearly got there. The count says 60 of the jobs missed at least one check.\n\nBefore you start, write down five checks for \"done\". Let AI work on a copy, then count the checks it missed.\n\nThe catch: NVIDIA tested its own agent.",
   "x": "An AI at the keyboard, 108 long computer jobs.\n\nAverage mark: 83%\nJobs actually finished: 48\n\nWhen someone shows you an average, ask how many got finished."
  }
 }

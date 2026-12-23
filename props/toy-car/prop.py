@@ -102,16 +102,15 @@ def rings(rows, a=None, b=None):
     return V, F
 
 
-def patch(f, n=6, rows=7, v=48):
-    """A rounded oblong laid on a surface. f(s, t) gives the point for s and t from -1 to 1."""
-    V, F = [f(0, 0)], []
-    for j in range(1, rows + 1):
-        V += [f(j / rows * sp(math.cos(2 * PI * i / v), 2 / n), j / rows * sp(math.sin(2 * PI * i / v), 2 / n)) for i in range(v)]
+def patch(f, n=6, rows=12, v=56):
+    """A rounded oblong laid on a surface. f(s, t) gives the point for s and t from -1 to 1, which come back as a third list."""
+    at = [(0, 0)] + [(j / rows * sp(math.cos(2 * PI * i / v), 2 / n), j / rows * sp(math.sin(2 * PI * i / v), 2 / n)) for j in range(1, rows + 1) for i in range(v)]
+    V, F = [f(*q) for q in at], []
     F += [(0, 1 + i, 1 + (i + 1) % v) for i in range(v)]
     for j in range(rows - 1):
         a = 1 + j * v
         F += [(a + i, a + v + i, a + v + (i + 1) % v, a + (i + 1) % v) for i in range(v)]
-    return V, F
+    return V, F, at
 
 
 def settle(h, stand=None):
@@ -336,8 +335,32 @@ def paint(T):
     return w.out(Base_Color=c, Metallic=w.math('MULTIPLY', gone, .30), Roughness=w.ramp(gone, 0, 1, .40, .50), Specular_IOR_Level=.42)
 
 
+def pane(T, part, kind):
+    """A window. Seats show faintly behind the front and back ones; grime gathers round the rubber."""
+    V, F, at = part
+
+    def pad(s, t, cx, cy, w, h):
+        return max(0, min(1, 3.2 * (1 - max(abs(s - cx) / w, abs(t - cy) / h) ** 2)))
+    seat = [max(pad(s, t, -.46, .12, .34, .62), pad(s, t, .46, .12, .34, .62)) if kind == 0 else pad(s, t, 0, -.05, .80, .55) if kind == 1 else 0 for s, t in at]
+    me = T.mesh(V, F, 'pane')
+    for name, v in (('seat', seat), ('edge', [max(abs(s), abs(t)) ** 13 for s, t in at])):
+        me.attributes.new(name, 'FLOAT', 'POINT').data.foreach_set('value', np.array(v, np.float32))
+    return me
+
+
+def glazing(T):
+    """Smoked plastic windows with a film of dust."""
+    w = Wire(T, 'glass')
+    at, seed = w.node('TexCoord', 3), w.math('MULTIPLY', w.node('ObjectInfo', 5), 40)
+    c = w.mix(w.math('MULTIPLY', w.node('Attribute', 2, {'attribute_name': 'seat'}), .50), lin('#181D22'), lin('#5A5046'))
+    grime = w.math('MULTIPLY', w.node('Attribute', 2, {'attribute_name': 'edge'}), w.ramp(w.noise(at, seed, 2.6, 5, .6), .40, .60, .05, .65))
+    film = w.ramp(w.noise(at, seed, 1.1, 5, .65), .46, .64, .01, .15)
+    dust = w.math('MAXIMUM', grime, film)
+    return w.out(Base_Color=w.mix(dust, c, lin('#8D8B82')), Roughness=w.ramp(dust, 0, 1, .20, .7), Specular_IOR_Level=.5)
+
+
 def setup(T):
-    k = dict(paint=paint(T), glass=T.mat('#22282E', rough=.20, spec=.5, var=.10, hue=0, mottle=.22, mscale=1.6),
+    k = dict(paint=paint(T), glass=glazing(T),
              gap=T.mat('#35120E', rough=.95, spec=0, var=.05), lamp=T.mat('#D9D2BE', rough=.25, spec=.5, var=.06),
              rear=T.mat('#6A1A15', rough=.4, spec=.4, var=.05), steel=T.mat('#A9AAA8', rough=.42, spec=.5, var=.06, hue=0, metal=.45, mottle=.12, mscale=3),
              base=T.mat('#414548', rough=.50, spec=.4, var=.10, hue=.004, metal=.25, mottle=.20, mscale=1.8, bump=.15, bscale=22),
@@ -348,7 +371,7 @@ def setup(T):
         s = Saloon(40 + i)
         (V, F), (V2, F2) = s.tub(), s.cabin()
         body = worn(T.mesh(V + V2, F + [tuple(q + len(V) for q in f) for f in F2], 'body'))
-        glass = [T.mesh(*p, 'pane') for p in s.panes()]
+        glass = [pane(T, p, j) for j, p in enumerate(s.panes())]
         k['cars'].append(dict(s=s, body=body, glass=glass, gaps=T.mesh(*s.seams(), 'gaps'), bars=[s.bumper(T, 1), s.bumper(T, -1)],
                               plate=T.flat(s.plate(), .05, bevel=.03)))
     r = WHEEL

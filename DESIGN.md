@@ -58,8 +58,8 @@ their device for less movement get the last picture.
 
 - **In every 100.** 100 things, when hundreds or thousands were counted. The
   words say "in every 100" and the page gives the true total.
-- **The true count.** Every thing on the table is a real one: 45 workdays, 329
-  keys, 1,331 buns. Use it whenever it fits. It is stronger.
+- **The true count.** Every thing on the table is a real one: 45 tries at an
+  inbox, 329 keys, 1,331 buns. Use it whenever it fits. It is stronger.
 
 ## What it never does
 

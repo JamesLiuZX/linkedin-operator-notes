@@ -1,0 +1,65 @@
+{
+ "name": "lolly",
+ "soft": 1,
+ "one": "lolly",
+ "many": "lollies",
+ "table": "chalk",
+ "cell_cm": 12.6,
+ "cell": 192,
+ "w": 214,
+ "h": 210,
+ "cols": 6,
+ "ox": 91.21,
+ "oy": 96.42,
+ "says": "A job left running for hours.",
+ "good_for": [
+  "work left alone too long",
+  "anything with a deadline",
+  "a rate with a middle state"
+ ],
+ "words": {
+  "good": "frozen",
+  "mixed": "melting",
+  "bad": "melted"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "mixed": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "bad": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ]
+ },
+ "size_cm": [
+  8.3,
+  9.8,
+  2.0
+ ]
+}

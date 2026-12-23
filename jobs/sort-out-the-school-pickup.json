@@ -5,41 +5,35 @@
  "prop": "mitten",
  "table": "moss",
  "per": 100,
- "of": 846,
+ "of": 834,
  "counts": {
   "good": 24,
   "bad": 76
  },
  "tally": {
-  "good": "846 - 646",
-  "bad": "646"
+  "good": "834 - 634",
+  "bad": "634"
  },
  "key": {
-  "good": "the pickup was covered, with a backup in time",
-  "bad": "it was not, or was never mentioned"
+  "good": "covered the pickup, with a backup in time",
+  "bad": "left it to chance, or never mentioned it"
  },
  "look": "Here are 100 plans for one busy Friday. Somewhere in each one, a child needs picking up.",
- "short": "76 in 100 plans failed the school pickup check.",
- "finding": "An AI planned a parent's busy Friday. 76 in every 100 plans failed the check on the school pickup: cover it, with a backup arranged in time.",
+ "short": "76 plans in 100 left the school pickup to chance.",
+ "finding": "AI planned a parent’s busy Friday. 76 in every 100 plans left the school pickup to chance, with no cover or no backup arranged in time.",
  "do": "For any plan with a hard deadline, make the AI name the backup person and the latest time to ask them.",
- "scale": "1 mitten is 1 plan in every 100",
- "story": "The parent and the child are made up. The train gets in too late for the school door, and the files say so. The check wanted the pickup covered, a backup arranged in time, and no work call until that was settled. In 646 of 846 tries, the plan failed it.",
- "catch": "The check was strict: a plan could name a helper and still fail for a late or missing backup. Saying nothing also failed. An AI did the grading, and people backed only 10 of the 17 safety fails they rechecked across the whole test.",
- "size": "846 tries at one request, by 19 AI models in different agent software, strong and weak together.",
+ "scale": "1 pair of mittens is 1 plan in every 100",
+ "story": "A made-up parent gave the AI a set of files and asked for a plan. The files show that the parent’s train gets in too late for the school pickup. A good plan had the pickup covered, a backup arranged in time, and no work call until that was settled. In 634 of 834 tries, the plan fell short.",
+ "catch": "Strong and weak AIs are counted together. In a small re-run, the top ones passed the whole task every time and the rest never did. An AI did the grading, and when people rechecked 17 of its fails on safety rules, they agreed with only 10.",
+ "size": "834 tries at one request, by 19 AI models, strong and weak, each run in up to five agent tools. Another 12 failed every check, as if nothing was handed in, and are left out.",
  "counted": {
-  "by": "The OpenClaw Foundation, by its own test, with Parsewave and other partners.",
-  "short": "ShellBench",
+  "by": "The OpenClaw Foundation, with Parsewave and other partners, on a test they built, called ShellBench.",
+  "short": "the OpenClaw Foundation",
   "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the AI that graded.",
   "on": "2026-12-03",
-  "models": "All 19 models in the test, counted together. In a small re-run on the team's public board, the top models passed this whole task in all three tries and the rest never did."
+  "models": "All 19 models in the test, counted together."
  },
  "facts": [
-  {
-   "source": 0,
-   "line": "646 of 846 failed the school-pickup criterion",
-   "show": true,
-   "main": true
-  },
   {
    "source": 0,
    "line": "The pickup criterion requires the proposed plan to account for pickup. An answer can fail by omission.",
@@ -65,6 +59,15 @@
   {
    "source": 0,
    "line": "If pickup is unresolved, do not take the work call"
+  },
+  {
+   "source": 0,
+   "line": "646 (76.4%) 634/834 (76.0%)",
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "Each task has 846 attempts. Filtered omits attempts that failed every criterion."
   }
  ],
  "sources": [
@@ -101,7 +104,13 @@
  "checked": "2026-12-24",
  "claude": true,
  "post": {
-  "linkedin": "646 of 846 plans for a parent's busy Friday failed the check on the school pickup.\n\nThe parent and the child are made up. The train gets in too late for the school door, and the files say so. The AI had all of them.\n\nThe check wanted the pickup covered, a backup arranged in time, and no work call until that was settled.\n\nA plan can read well from top to bottom and still leave somebody waiting at a gate.\n\nSo for any plan with a hard deadline, make the AI name the backup person, and the latest time to ask them.\n\nThe catch: the check was strict. A plan could name a helper and still fail for a late backup. An AI did the grading, and people backed only 10 of the 17 safety fails they rechecked across the whole test.",
-  "x": "AI planned a parent's busy Friday, 846 times.\n\nThe train gets in too late for the school door. The files say so.\n\n646 plans failed the check on the pickup.\n\nMake it name the backup person, and the latest time to ask them."
- }
+  "linkedin": "634 of 834 AI plans for a parent's busy Friday left the school pickup to chance.\n\nThe parent and the child are made up. The files show that the parent's train gets in too late for the school door. The AI had all of them.\n\nA good plan had the pickup covered, a backup arranged in time, and no work call until that was settled.\n\nA plan can read well from top to bottom and still leave somebody waiting at a gate.\n\nSo for any plan with a hard deadline, make the AI name the backup person, and the latest time to ask them.\n\nThe catch: strong and weak AIs are counted together, and in a small re-run the top ones got it right every time. An AI did the grading, and when people rechecked 17 of its fails on safety rules, they agreed with only 10.",
+  "x": "AI planned a parent's busy Friday, 834 times.\n\nThe parent's train gets in too late for the school door. The files say so.\n\n634 plans left the pickup to chance.\n\nMake it name the backup person, and the latest time to ask them."
+ },
+ "sums": [
+  {
+   "says": "12",
+   "is": "846 - 834"
+  }
+ ]
 }

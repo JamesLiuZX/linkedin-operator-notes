@@ -8,7 +8,7 @@ import numpy as np
 from table import PI, lin, wobble
 
 ONE, MANY = 'sock', 'socks'
-CELL = 11.9                                  # centimetres from one sock to the next
+CELL = 12.4                                  # centimetres from one sock to the next
 STATES = {'good': 10, 'bad': 9}
 WORDS = {'good': 'whole', 'bad': 'holed'}
 TABLE = 'moss'
@@ -332,18 +332,18 @@ def make(T, k, state, i, rnd, g):
     holes = []
     if bad:
         toe = ANKLE + 5.05 * np.array((math.cos(TURN), math.sin(TURN)))
-        holes = [Hole(toe[0] + rnd.uniform(-.2, .0), toe[1] + .02 + rnd.uniform(-.08, .08), rnd.uniform(1.50, 1.66), rnd.uniform(1.16, 1.26), TURN, rnd.random()),
-                 Hole(-.62 + rnd.uniform(-.1, .1), -3.62 + rnd.uniform(-.1, .1), rnd.uniform(1.35, 1.55), rnd.uniform(1.10, 1.28), rnd.uniform(.5, 1), rnd.random())]
+        holes = [Hole(toe[0] + rnd.uniform(-.2, .0), toe[1] + .02 + rnd.uniform(-.08, .08), rnd.uniform(1.58, 1.74), rnd.uniform(1.24, 1.34), TURN, rnd.random()),
+                 Hole(-.62 + rnd.uniform(-.1, .1), -3.62 + rnd.uniform(-.1, .1), rnd.uniform(1.45, 1.65), rnd.uniform(1.20, 1.36), rnd.uniform(.5, 1), rnd.random())]
     out = np.min([q.at(x, y) for q in holes], 0) if bad else np.full(len(x), 9.)
     lip = np.clip((1.22 - out) / .22, 0, 1)                              # 0 on sound cloth, 1 on the torn edge
     curl = np.zeros(len(x))
     for q in holes:                                                      # which curls up, so the hole is in shadow
         up = .5 + .5 * np.cos(np.arctan2(y - q.y, x - q.x) - rnd.uniform(1.9, 2.9))
-        curl += np.clip((1.5 - q.at(x, y)) / .5, 0, 1) ** 1.5 * (.12 + .48 * up)
+        curl += np.clip((1.5 - q.at(x, y)) / .5, 0, 1) ** 1.5 * (.16 + .62 * up)
     if bad:                                                              # old, grubby, and worn thin round the holes
         far = np.min([np.hypot(x - q.x, y - q.y) for q in holes], 0)
         spots = .10 * np.sin(1.3 * x + i) * np.sin(1.1 * y + 2 * i)
-        grime = np.clip(.47 - .035 * y + .34 * np.exp(-(far / 2.2) ** 2) + spots + .05 * W.r.normal(size=len(x)), .1, .85)[:, None]
+        grime = np.clip(.34 - .030 * y + .50 * np.exp(-(far / 2.1) ** 2) + spots + .05 * W.r.normal(size=len(x)), .1, .85)[:, None]
         c = c * (1 - grime) + rgb(DIRT) * np.where(navy, .45, 1)[:, None] * grime
     on = keep & (out > 1)
     jit = lambda s: W.r.normal(0, s, len(x))
@@ -353,10 +353,10 @@ def make(T, k, state, i, rnd, g):
 
     if bad:                                                              # the far side of the sock, holed as well but not in quite the same place
         floor = Cloth(P, .24, .3, rnd)
-        deep = [Hole(q.x + rnd.uniform(-.38, -.05), q.y + rnd.uniform(.0, .30), q.a * rnd.uniform(.74, .86), q.b * rnd.uniform(.76, .88), q.th, rnd.random()) for q in holes]
+        deep = [Hole(q.x + rnd.uniform(-.38, -.05), q.y + rnd.uniform(.0, .30), q.a * rnd.uniform(.70, .82), q.b * rnd.uniform(.72, .84), q.th, rnd.random()) for q in holes]
         inn = np.min([q.at(x, y) for q in deep], 0)
         see = keep & (out < 1.25) & (inn > 1)
-        W.knit(floor, x[see], y[see], way[see] + PI / 2 + jit(.12)[see], ROW * 1.1, WALE, 0, c[see] * .62)
+        W.knit(floor, x[see], y[see], way[see] + PI / 2 + jit(.12)[see], ROW * 1.1, WALE, 0, c[see] * .40)
         W.under(floor, lambda X, Y: (np.min([q.at(X, Y) for q in holes], 0) < 1.3) & (np.min([q.at(X, Y) for q in deep], 0) > 1.05), x, y, c)
 
     # The cuff: raised columns with deep grooves between, and the far side of the opening just showing.

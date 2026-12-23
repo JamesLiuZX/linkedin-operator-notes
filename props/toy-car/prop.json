@@ -1,5 +1,6 @@
 {
  "name": "toy-car",
+ "soft": 1,
  "one": "toy car",
  "many": "toy cars",
  "table": "chalk",

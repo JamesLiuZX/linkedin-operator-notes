@@ -1,0 +1,54 @@
+{
+ "name": "fortune-cookie",
+ "soft": 1,
+ "one": "fortune cookie",
+ "many": "fortune cookies",
+ "table": "moss",
+ "cell_cm": 8.7,
+ "cell": 192,
+ "w": 288,
+ "h": 258,
+ "cols": 6,
+ "ox": 109.46,
+ "oy": 105.75,
+ "says": "A confident answer with nothing behind it.",
+ "good_for": [
+  "made-up answers",
+  "forecasts and predictions",
+  "advice nobody checked"
+ ],
+ "words": {
+  "good": "shut",
+  "bad": "cracked"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  6.4,
+  6.9,
+  3.9
+ ]
+}

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""A plain phone, face up in a dark case. Lit and working, or dropped on one corner."""
+"""A plain phone, face up in a dark case. Lit and working, cracked and still working, or smashed."""
 import math
 import random
 
@@ -12,8 +12,8 @@ from table import PI, lin
 
 ONE, MANY = 'phone', 'phones'
 CELL = 17.4                                  # centimetres from one phone to the next
-STATES = {'good': 10, 'bad': 9}
-WORDS = {'good': 'working', 'bad': 'smashed'}
+STATES = {'good': 10, 'mixed': 6, 'bad': 9}
+WORDS = {'good': 'working', 'mixed': 'cracked', 'bad': 'smashed'}
 TABLE = 'moss'
 SAYS = 'It does everything until it is dropped.'
 GOOD_FOR = ['doing things on a phone', 'apps and errands', 'being let into your messages']
@@ -324,11 +324,11 @@ def shrink(poly):
     return out if area > .0025 else []
 
 
-def web(T, seed, hit):
+def web(T, seed, hit, gap=1.0, lost=.20):
     """The front glass as splinters round the place that took the blow, and the holes where some fell out."""
     r = random.Random(seed)
     edge = [p[:2] for p in rounded(GX + .03, GY + .03, GR, 6, 2)]
-    n = r.randint(17, 21)
+    n = r.randint(17, 21) if gap == 1 else r.randint(11, 14)      # fewer, wider cracks when the page still shows
     turn = r.uniform(0, 6.28)
 
     class Ray:
@@ -340,7 +340,7 @@ def web(T, seed, hit):
             return hit[0] + d * math.cos(q), hit[1] + d * math.sin(q)
 
     near_by = lambda far: math.exp(-(far / 1.7) ** 2)
-    rays = [Ray(turn + 2 * PI * (i + r.uniform(-.30, .30)) / n, r.choice((.012, .016, .020, .034, .046))) for i in range(n)]
+    rays = [Ray(turn + 2 * PI * (i + r.uniform(-.30, .30)) / n, gap * r.choice((.012, .016, .020, .034, .046))) for i in range(n)]
     V, F, near, holes = [], [], [], ([], [])
 
     def piece(a, b, lo, hi, w0, w1):
@@ -353,7 +353,7 @@ def web(T, seed, hit):
             return
         cx, cy = sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)
         far = math.dist((cx, cy), hit)
-        if far < 2.0 and r.random() < .20:
+        if far < 2.0 and r.random() < lost:
             k = len(holes[0])
             holes[0].extend((p[0], p[1], GLASS - .012) for p in poly)
             holes[1].append(tuple(range(k, k + len(poly))))
@@ -380,7 +380,7 @@ def web(T, seed, hit):
         while min(lo) < 15.5:
             grow = r.uniform(1.45, 2.0) if min(lo) < 1.6 else r.uniform(1.8, 3.4)
             hi = (lo[0] * grow * r.uniform(.9, 1.12), lo[1] * grow * r.uniform(.9, 1.12))
-            w1 = r.choice((.010, .014, .022, .030))
+            w1 = gap * r.choice((.010, .014, .022, .030))
             p, q = a.at(lo[0]), b.at(lo[1])
             if math.dist(p, q) > 1.25 and r.random() < .55:        # a long crack splits in two on the way
                 c = Ray((a.q + b.q) / 2 + r.uniform(-.25, .25) * (b.q - a.q), r.choice((.012, .016, .024)))
@@ -425,16 +425,16 @@ def setup(T):
     at = white.node('TexCoord', 3)
     c = white.mix(white.ramp(white.noise(at, 1.1, 4, .6), .38, .60), lin('#7F888B'), lin('#F3F3EC'))
     white.out(Base_Color=c, Roughness=.7, Specular_IOR_Level=.3)
-    return dict(case=frame(T, prof, 'case'), rubber=rubber, slab=slab(T, GX + .02, GY + .02, GR, GLASS), under=slab(T, GX + .02, GY + .02, GR, GLASS - .02),
-                screens=[lit(T, p, 1.4) for p in pages()], white=white.m, dark=T.mat('#5B6266', rough=.6, spec=.3, var=.2, hue=.02, metal=.2, mottle=.35, mscale=4),
+    return dict(case=frame(T, prof, 'case'), rubber=rubber, pages=pages(), slab=slab(T, GX + .02, GY + .02, GR, GLASS), under=slab(T, GX + .02, GY + .02, GR, GLASS - .02),
+                screens=[lit(T, p, 1.4) for p in pages()], white=white.m, dark=T.mat('#5B6266', rough=.6, spec=.3, var=.2, hue=.02, metal=.2, mottle=.35, mscale=4), deep=T.mat('#1D2023', rough=.7, spec=.2),
                 key=T.box(.16, 1.15, .24, .06), vol=T.box(.16, .95, .24, .06),
                 glass=T.mat('#DCE6E2', rough=.10, spec=.5, var=.13, hue=.01, coat=1), black=T.mat('#23262A', rough=.16, spec=.5, var=.2, hue=0, coat=1))
 
 
 def make(T, k, state, i, rnd, g):
     """Build one phone inside the group g, centred on it, lying on its back."""
-    good = state == 'good'
-    p = T.group((0, 0, 0), (0, 0, math.radians(max(-9, min(9, rnd.gauss(0, 5))) if good else rnd.uniform(9, 30) * (-1) ** i)), rnd.uniform(.985, 1.015), g)
+    good, on = state == 'good', state == 'mixed'
+    p = T.group((0, 0, 0), (0, 0, math.radians(max(-9, min(9, rnd.gauss(0, 5))) if good else rnd.uniform(*((6, 15) if on else (9, 30))) * (-1) ** i)), rnd.uniform(.985, 1.015), g)
     skin = k['rubber'][(i * 2 + (not good)) % 5]
     for d, y, m in ((1, 2.0, 'key'), (-1, 3.1, 'vol'), (-1, 1.8, 'vol')):
         T.put(k[m], skin, (d * HX, y, .36), parent=p)
@@ -452,7 +452,10 @@ def make(T, k, state, i, rnd, g):
             q = noise.noise(v.co * 1.9 + Vector((off, 0, 0)))
             v.co += Vector((-sx * .34 * f, -sy * .34 * f, (.10 * q - .06) * f * (v.co.z > .5)))
     T.put(me, skin, parent=p)
-    T.put(k['under'], k['white'], parent=p)
+    T.put(k['under'], k['deep'] if on else k['white'], parent=p)
+    if on:                                                # dropped once, and the page still shows behind the cracks
+        T.put(web(T, 170 + i, hit, 2.6, 0)[0], lit(T, k['pages'][(i * 3 + 1) % 10], 1.2, True), parent=p)
+        return
     glass, holes = web(T, 70 + i, hit)
     T.put(glass, lit(T, dying(500 + 9 * i, hit), .95, True), parent=p)
     if holes:

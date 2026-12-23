@@ -1,15 +1,16 @@
 {
  "name": "sock",
+ "soft": 1,
  "one": "sock",
  "many": "socks",
  "table": "moss",
- "cell_cm": 11.9,
+ "cell_cm": 12.4,
  "cell": 192,
- "w": 220,
- "h": 222,
+ "w": 210,
+ "h": 214,
  "cols": 6,
- "ox": 97.58,
- "oy": 105.79,
+ "ox": 95.07,
+ "oy": 99.83,
  "says": "An everyday chore, done over and over.",
  "good_for": [
   "everyday chores",
@@ -47,7 +48,7 @@
  },
  "size_cm": [
   10.5,
-  11.4,
+  11.5,
   1.7
  ]
 }

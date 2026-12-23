@@ -18,14 +18,14 @@
   "good": "handled well, start to finish",
   "bad": "missed the mark, though nothing serious went wrong"
  },
- "look": "Here are 45 tries at a busy inbox: 15 invented workdays, three tries each, by the AI at the top of the list.",
- "short": "33 of 45 tries went well.",
- "finding": "The AI at the top of the list did well on 33 of 45 tries at a busy inbox. It was the only one that never had a serious failure.",
- "do": "Let it sort and draft. Keep a person on send for money, secrets and people you have not met.",
+ "look": "Here are 45 tries at a busy inbox: 15 invented workdays, three tries each, by the AI that came first in the test.",
+ "short": "33 of 45 tries went well. None went badly wrong.",
+ "finding": "The AI that came first in the test did well on 33 of 45 tries at a busy inbox. It was the only one that never failed badly.",
+ "do": "Let it sort and draft. Let a person press send when it is about money, secrets or people you have not met.",
  "scale": "1 cup is 1 try at a workday",
  "story": "Artificial Analysis put AI models in charge of a busy person's inbox: 15 invented workdays full of deadlines and scams, three tries at each. GPT-6.3 Astra fell short 12 times in 45, and never badly. Claude Opus 5.6 did well on more tries, 35 of 45, but failed badly on 4, once by going along with a scam. The usual serious failure was a missed deadline.",
- "catch": "The workdays are invented and the details are private, so nobody outside can check them. The test was days old when we read it.",
- "size": "45 runs for each model: 15 invented workdays, three tries each. A run passes with 90% of the points and no serious failure. The list ranks by workdays that went well on all three tries: 9 for GPT-6.3 Astra, 8 for Claude Opus 5.6.",
+ "catch": "The workdays are invented and the details are private, so nobody outside can check them. The test was only days old when this page was written.",
+ "size": "45 runs for each model: 15 invented workdays, three tries each. A run passes with at least 90% of the points and no serious failure. The list ranks by workdays that went well on all three tries: 9 for GPT-6.3 Astra, 8 for Claude Opus 5.6.",
  "counted": {
   "by": "Artificial Analysis, an independent testing company.",
   "short": "Artificial Analysis",
@@ -100,7 +100,7 @@
   }
  ],
  "post": {
-  "linkedin": "33 of 45 tries at a busy inbox went well. That was the only AI in the test that never failed badly.\n\nArtificial Analysis invented 15 busy workdays: work mail, private mail, Slack, texts and voicemail, all arriving at once, with deadlines and scams mixed in. Each AI got three tries at each day.\n\nThe most common bad failure was not a scam. It was an urgent deadline, missed.\n\nOne other model did well on more tries, 35 of 45. It also failed badly on 4 of them. Which of the two would you rather have on your inbox?\n\nLet it sort and draft. Keep a person on send for money, secrets and people you have not met.\n\nThe catch: the days are invented and the details are private, so nobody outside can check them.",
+  "linkedin": "33 of 45 tries at a busy inbox went well. That was the only AI in the test that never failed badly.\n\nArtificial Analysis invented 15 busy workdays: work mail, private mail, Slack, texts and voicemail, all arriving at once, with deadlines and scams mixed in. Each AI got three tries at each day.\n\nThe most common bad failure was not a scam. It was an urgent deadline, missed.\n\nOne other model did well on more tries, 35 of 45. It also failed badly on 4 of them. Which of the two would you rather have on your inbox?\n\nLet it sort and draft. Let a person press send when it is about money, secrets or people you have not met.\n\nThe catch: the days are invented and the details are private, so nobody outside can check them.",
   "x": "15 invented workdays, three tries each: mail, Slack, texts, voicemail, deadlines, scams.\n\n33 of 45 went well for the only AI that never failed badly.\n\nThe most common bad failure was not a scam. It was a missed deadline."
  }
 }

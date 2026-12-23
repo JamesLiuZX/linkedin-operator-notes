@@ -1,15 +1,16 @@
 {
  "name": "banana",
+ "soft": 1,
  "one": "banana",
  "many": "bananas",
  "table": "denim",
- "cell_cm": 12.6,
+ "cell_cm": 11.8,
  "cell": 192,
- "w": 234,
- "h": 220,
+ "w": 248,
+ "h": 232,
  "cols": 6,
- "ox": 95.01,
- "oy": 95.01,
+ "ox": 96.23,
+ "oy": 96.23,
  "says": "Fine in the hand. A slip waiting to happen on the floor.",
  "good_for": [
   "a slip-up",
@@ -46,8 +47,8 @@
   ]
  },
  "size_cm": [
-  10.7,
-  10.7,
-  3.4
+  10.4,
+  10.5,
+  3.7
  ]
 }

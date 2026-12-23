@@ -1,15 +1,16 @@
 {
  "name": "cone",
+ "soft": 1,
  "one": "cone",
  "many": "cones",
  "table": "chalk",
- "cell_cm": 8.6,
+ "cell_cm": 8.4,
  "cell": 192,
- "w": 294,
- "h": 276,
+ "w": 298,
+ "h": 258,
  "cols": 6,
- "ox": 95.06,
- "oy": 111.1,
+ "ox": 100.08,
+ "oy": 99.48,
  "says": "A warning somebody drove past.",
  "good_for": [
   "ignored warnings",
@@ -46,8 +47,8 @@
   ]
  },
  "size_cm": [
-  5.3,
-  5.3,
+  5.4,
+  5.4,
   5.6
  ]
 }

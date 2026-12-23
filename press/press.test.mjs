@@ -2,7 +2,7 @@
 // What must never get through, and what must always work. Run with: node --test press desk
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkJob, copy } from './gate.mjs';
+import { checkJob, copy, strangers } from './gate.mjs';
 import { figures } from './numbers.mjs';
 import { line } from './slot.mjs';
 import { today } from './kit.mjs';
@@ -60,6 +60,12 @@ test('maths on a page is read once, not twice', () => assert.equal(text('in <mat
 test('a page is counted again from its own data', () => {
   const raw = '{"a":{"ok":3,"bad":4},"b":{"ok":5,"bad":6}}';
   assert.equal(recount({ raw }, { add: '"bad":(\\d+)' }), 10); assert.equal(recount({ raw }, { inside: '"b":\\{[^}]*\\}', add: '":(\\d+)' }), 11); assert.equal(recount({ raw }, { count: '"ok"' }), 2);
+});
+test('a model nobody on the page has heard of is caught, and one in the page\'s own data is not', () => {
+  const j = { ...base(), finding: 'GPT-9.9 Zed packed 23 in every 100 wrong.' }, page = { ok: true, text: line1, raw: line1 + '{"name":"GPT-9.9 Zed","wrong":46}' };
+  assert.deepEqual(strangers(j, [page]), ['gpt 9.9'], 'the number was read from the words, so the name must be in the words');
+  assert.deepEqual(strangers({ ...j, facts: [...j.facts, { source: 0, line: '"name":"GPT-9.9 Zed","wrong":46' }] }, [page]), []);
+  assert.deepEqual(strangers(j, [{ ok: false }]), [], 'a page that will not open is told elsewhere');
 });
 test('the desk finds a count and leaves a date alone', () => {
   const got = counts('In our test the agent failed 46 of 200 orders it was given to pack. The paper was updated on 24 December 2026. See page 3 of 12 for the full table of results.');

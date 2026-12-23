@@ -1,5 +1,6 @@
 {
  "name": "bun",
+ "soft": 1,
  "one": "bun",
  "many": "buns",
  "table": "denim",

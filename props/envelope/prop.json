@@ -1,5 +1,6 @@
 {
  "name": "envelope",
+ "soft": 1,
  "one": "envelope",
  "many": "envelopes",
  "table": "moss",

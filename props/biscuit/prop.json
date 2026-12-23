@@ -1,5 +1,6 @@
 {
  "name": "biscuit",
+ "soft": 1,
  "one": "biscuit",
  "many": "biscuits",
  "table": "denim",

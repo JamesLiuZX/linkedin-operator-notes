@@ -3,7 +3,6 @@
 import math
 import random
 
-import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
@@ -11,7 +10,7 @@ from mathutils.geometry import delaunay_2d_cdt
 from table import PI, lin, wobble
 
 ONE, MANY = 'cone', 'cones'
-CELL = 8.6                                   # room for the shadow, which is what shows a cone from above
+CELL = 8.4                                   # room for the shadow, which is what shows a cone from above
 STATES = {'good': 10, 'bad': 9}
 WORDS = {'good': 'standing', 'bad': 'knocked down'}
 TABLE = 'chalk'
@@ -19,7 +18,7 @@ SAYS = 'A warning somebody drove past.'
 GOOD_FOR = ['ignored warnings', 'safety rules', 'limits and guard rails']
 
 BASE, TALL, FOOT, TIP = 2.32, 5.5, 1.98, .42     # half the base, the height, and the radius at the foot and the tip
-TRACK = .98                                       # half the width of the tyre
+TRACK = 1.08                                      # half the width of the tyre
 
 
 # ---- a flat thing with a shaped top ----------------------------------------
@@ -177,25 +176,28 @@ class Skin:
 
 
 # ---- rubber ----------------------------------------------------------------------
-def tread(s):
+def tread(s, smear):
     """The print of a tyre that rolled along the x axis: five ribs cut into blocks, smudged and patchy."""
     q = s.add('SeparateXYZ')
     s.L.new(s.at, q.inputs[0])
     jog = lambda k: s.do('MULTIPLY', s.do('SUBTRACT', s.noise(k, 3), .5), .16)
     x, y = s.do('ADD', q.outputs[0], jog(2.3)), s.do('ABSOLUTE', s.do('ADD', q.outputs[1], jog(1.7)), 0)
     f = lambda slant, k, gap: s.ramp(s.do('PINGPONG', s.do('ADD', s.do('MULTIPLY', x, k), s.do('MULTIPLY', y, slant)), .5), gap - .02, gap + .09)
-    outer, inner, mid = f(1.5, 2.0, .10), f(-1.3, 2.0, .09), f(0, 1.0, .05)
+    outer, inner, mid = f(1.5, 1.9, .075), f(-1.3, 1.9, .065), f(0, 1.0, .04)
     rib = lambda a, b: s.do('MULTIPLY', s.ramp(y, a - .01, a + .05), s.ramp(y, b - .05, b + .01, 1, 0))
-    m = s.do('MAXIMUM', s.do('MULTIPLY', rib(.62, TRACK), outer), s.do('MAXIMUM', s.do('MULTIPLY', rib(.23, .55), inner), s.do('MULTIPLY', rib(-1, .16), mid)))
+    m = s.do('MAXIMUM', s.do('MULTIPLY', rib(.66, TRACK), outer), s.do('MAXIMUM', s.do('MULTIPLY', rib(.24, .60), inner), s.do('MULTIPLY', rib(-1, .18), mid)))
     m = s.do('ADD', m, s.do('MULTIPLY', s.do('SUBTRACT', s.noise(11, 5, .7), .5), 1.1))           # ragged edges
-    m = s.do('MULTIPLY', s.ramp(m, .40, .78), s.ramp(s.noise(1.1, 6, .66), .30, .58, .12, 1))        # pressed harder here than there
-    return s.do('MULTIPLY', m, s.ramp(s.do('ABSOLUTE', q.outputs[0], 0), 2.7, 3.9, 1, 0))
+    m = s.do('MULTIPLY', s.ramp(m, .40, .78), s.ramp(s.noise(1.1, 6, .66), .28, .54, .25, 1))        # pressed harder here than there
+    # The grey film a skidding tyre leaves between its blocks.
+    m = s.do('MAXIMUM', m, s.do('MULTIPLY', s.ramp(y, TRACK - .30, TRACK + .05, smear, 0), s.ramp(s.noise(3, 6, .7), .34, .60, .42, 1)))
+    return s.do('MULTIPLY', m, s.ramp(s.do('ABSOLUTE', q.outputs[0], 0), 3.0, 3.95, 1, 0))
 
 
-def rubber(T, name, a, b, dirt, scuff, hit=False):
+def rubber(T, name, a, b, dirt, scuff, pale, hit=False):
     """Road rubber: chalky, scuffed, dirtier near the ground."""
     s = Skin(T, f'{name} {a}', 'rest')
     c = s.mix(s.ramp(s.noise(.8, 5), .34, .68), a, b)
+    c = s.mix(s.do('MULTIPLY', s.add('ObjectInfo').outputs['Random'], .15 if hit else .55), c, pale)      # some have stood in the sun for years
     low = s.do('MULTIPLY', s.do('SUBTRACT', .30, s.mark('up')), .30)
     c = s.mix(s.ramp(s.do('ADD', s.noise(1.9, 8, .70), low), .50, .74, 0, .72 if hit else .60), c, dirt)
     if name != 'rubber':                                                   # rain has carried the dirt down the sides
@@ -225,7 +227,7 @@ def rubber(T, name, a, b, dirt, scuff, hit=False):
     h = s.do('ADD', s.do('MULTIPLY', s.noise(1.0, 3), .05), s.do('MULTIPLY', s.noise(15, 4, .7), .0035))
     rough = .80
     if hit:
-        m = tread(s)
+        m = tread(s, .38)
         c = s.mix(s.do('MULTIPLY', m, .93), c, '#1B1816')
         rough = s.do('SUBTRACT', .80, s.do('MULTIPLY', m, .18))
     s.plug(s.b.inputs['Base Color'], c)
@@ -241,7 +243,7 @@ def skid(T):
     s.b.inputs['Base Color'].default_value = lin('#262220')
     s.b.inputs['Roughness'].default_value = .85
     s.b.inputs['Specular IOR Level'].default_value = .1
-    s.plug(s.b.inputs['Alpha'], s.do('MULTIPLY', tread(s), s.ramp(s.noise(16, 3, .7), .30, .60, .45, .88)))
+    s.plug(s.b.inputs['Alpha'], s.do('MULTIPLY', tread(s, .86), s.ramp(s.noise(16, 3, .7), .30, .60, .72, .95)))
     return s.m
 
 
@@ -252,7 +254,8 @@ class Cone:
         s.tall, s.half, s.foot = TALL * r.uniform(.965, 1.035), BASE * r.uniform(.975, 1.02), FOOT * r.uniform(.97, 1.02)
         s.cut = r.uniform(.62, .86)                                      # how much the corners of the base are cut
         s.bands = ((1.50 + r.uniform(-.1, .1), 2.82 + r.uniform(-.1, .1)), (3.52 + r.uniform(-.08, .08), 4.42 + r.uniform(-.08, .08)))
-        s.seed = seed
+        q, far = r.uniform(0, 2 * PI), r.uniform(.12, .42)
+        s.lean, s.seed = (far * math.cos(q), far * math.sin(q)), seed
 
     def rad(s, z):
         return s.foot + (TIP - s.foot) * (z - .45) / (s.tall - .45)
@@ -298,6 +301,8 @@ class Cone:
             for key, val in (('up', P[:, 2] / H), ('inner', (q < s.rad(P[:, 2]) - .10) * (me is cone))):
                 me.attributes.new(key, 'FLOAT', 'POINT').data.foreach_set('value', np.asarray(val, np.float32))
             me.attributes.new('rest', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', P.astype(np.float32).ravel())
+            t = np.clip(P[:, 2] / H, 0, 1) ** 1.5                                       # it leans, as soft rubber does
+            shift(me, P + np.stack([s.lean[0] * t, s.lean[1] * t, 0 * t], 1))
         return cone, sleeves, base
 
 
@@ -313,12 +318,15 @@ def shift(me, P):
 
 
 def setup(T):
-    look = dict(cone=('orange', '#DE652D', '#C45322', '#7B4C36', '#EDB391'),
-                sleeve=('band', '#E2DCCD', '#CDC5B4', '#8A8070', '#F3EFE4'),
-                base=('rubber', '#393634', '#2A2826', '#6C6862', '#8B867C'))
+    look = dict(cone=('orange', '#DE622A', '#C6521F', '#7B4C36', '#EDB391', '#E58F5E'),
+                sleeve=('band', '#E4DECF', '#D2CAB9', '#8A8070', '#F3EFE4', '#D9CDB4'),
+                base=('rubber', '#3D3A37', '#2D2B29', '#7A756D', '#968F84', '#5C5750'))
     return dict(clean={k: rubber(T, *v) for k, v in look.items()}, hit={k: rubber(T, *v, hit=True) for k, v in look.items()}, skid=skid(T),
                 grit=[T.mat(c, rough=.9, spec=.1, var=.12) for c in ('#2B2724', '#C85A26', '#7C746A')],
-                print=T.sheet(7.9, TRACK * 2 + .02, 40, 10, name='stain'), bit=T.mesh([(1, 0, 0), (.2, .8, 0), (-.9, .4, 0), (-.5, -.7, 0), (.1, .1, .7)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (0, 1, 2, 3)], 'bit', smooth=False))
+                dark=T.lathe([(.36, 0), (0, .001)], 24, 'dark'), night=T.mat('#17120F', rough=1, spec=0, var=0),
+                print=T.sheet(7.9, TRACK * 2 + .06, 40, 10, name='stain'),
+                bit=T.mesh([(1, 0, 0), (.2, .8, 0), (-.9, .4, 0), (-.5, -.7, 0), (.1, .1, .7)],
+                           [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (0, 1, 2, 3)], 'bit', smooth=False))
 
 
 def make(T, k, state, i, rnd, g):
@@ -326,11 +334,12 @@ def make(T, k, state, i, rnd, g):
     if state == 'good':
         c = Cone(i)
         cone, sleeves, base = c.parts(T)
-        e = T.group((0, 0, 0), (0, 0, (i * 37 % 100) / 100 * PI / 2 * .62 - .48), 1, g)
+        e = T.group((0, 0, 0), (0, 0, PI / 2 * ((i * 37 % 100) / 100 * .8 - .4)), 1, g)
         T.put(base, k['clean']['base'], parent=e)
         T.put(cone, k['clean']['cone'], parent=e)
         for q in sleeves:
             T.put(q, k['clean']['sleeve'], parent=e)
+        T.put(k['dark'], k['night'], (c.lean[0] * .75, c.lean[1] * .75, c.tall * .84), parent=e)      # it is dark down there
         return
     c = Cone(40 + i)
     r = c.r
@@ -365,14 +374,16 @@ def make(T, k, state, i, rnd, g):
         p[:, 2] = np.maximum(z * (1 - m) + np.clip(z, 0, 1) * m * (fold + .12), z * .02)
         out.append(p)
     low = min(p[:, 2].min() for p in out)
-    mid = (np.min([p.min(0) for p in out], 0) + np.max([p.max(0) for p in out], 0)) / 2
     way = 2 * PI * ((i * 4) % 9) / 9 + rnd.uniform(-.2, .2)
-    e = T.group((0, 0, 0), (0, 0, way), 1, g)
-    e = T.group((-mid[0], -mid[1] * .55, 0), parent=e)
+    slide = rnd.uniform(-.3, .3)                                          # cone and skid together sit in the middle of their place
+    all_ = np.concatenate([p[:, :2] for p in out] + [np.array([(m * 3.75 + slide, n * TRACK) for m in (-1, 1) for n in (-1, 1)])])
+    all_ = all_ @ np.array([[math.cos(way), math.sin(way)], [-math.sin(way), math.cos(way)]])
+    mid = (all_.min(0) + all_.max(0)) / 2
+    e = T.group((-mid[0], -mid[1], 0), (0, 0, way), 1, g)
     for (me, kind), p in zip(parts, out):
         shift(me, p - (0, 0, low))
         T.put(me, k['hit'][kind], parent=e)
-    o = T.put(k['print'], k['skid'], (0, 0, .006), parent=e)
+    o = T.put(k['print'], k['skid'], (slide, 0, .006), parent=e)
     o.visible_shadow = False
     for n in range(26):                                                    # grit and crumbs of rubber
         x, y = rnd.uniform(-3.6, 3.6), rnd.gauss(0, .9)

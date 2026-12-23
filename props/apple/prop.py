@@ -225,7 +225,8 @@ def bitten(T, ap, k, seed, az, pol):
         t = step(y, -.35, .35)
         return u * t + d * (1 - t)
     even = edge
-    edge = edge * (1 + np.where(s_ > 0, .10, .045) * (teeth(edge * c * 3.8, s_ * 9) ** .6 - .6) * abs(s_) ** .5)
+    edge = edge * (1 + np.where(s_ > 0, .10, .012) * (teeth(edge * c * 3.8, s_ * 9) ** .6 - .6) * abs(s_) ** .5)
+    edge += .024 * noise(np.stack([c * 3.2, s_ * 3.2, 0 * c], -1), seed + 20) * (s_ < 0)
     edge += .010 * noise(np.stack([c * 5, s_ * 5, 0 * c], -1), seed) + .008 * noise(np.stack([c * 13, s_ * 13, 0 * c], -1), seed + 1)
 
     q = np.sin(PI / 2 * np.linspace(.004, 1, ni))[:, None]
@@ -238,17 +239,18 @@ def bitten(T, ap, k, seed, az, pol):
     bowl = r.uniform(2.0, 2.35) * (1 - qq ** 2.4) ** .58
     fade = step(q, 1.0, .88) * step(q, .30, .78) * (.75 + .6 * noise(flat * .9, seed + 8))
     meet = .12 * noise(flat * 1.7, seed + 2)
-    deep = bowl + .075 * (teeth(X, Y) - .62) * fade - .17 * np.exp(-((Y - meet) / .22) ** 2) * (1 - q ** 2) * (.6 + .8 * noise(flat * 2.3, seed + 3))
-    deep += (.17 * rough(flat * 1.5, seed + 4) + .05 * noise(flat * 6, seed + 5)) * step(q, 1, .72)
+    deep = bowl + np.where(Y > 0, .13, .02) * (teeth(X, Y) - .62) * fade - .17 * np.exp(-((Y - meet) / .22) ** 2) * (1 - q ** 2) * (.6 + .8 * noise(flat * 2.3, seed + 3))
+    facet = abs(noise(flat * np.array([.8, 1.25, 1]), seed + 4)) + .5 * abs(noise(flat * 2.1, seed + 14))            # apple flesh breaks in planes
+    deep += (.34 * (facet - .45) + .05 * noise(flat * 5, seed + 5)) * step(q, 1, .70)
     deep = np.maximum(deep, 0) * (q < 1)
     t = np.linspace(0, 1, no + 1)[1:, None] ** 1.25
     ao = edge + (PI - .01 - edge) * t
     do = np.cos(ao)[..., None] * b + np.sin(ao)[..., None] * (c[:, None] * e1 + s_[:, None] * e2)
     V = np.concatenate([ap.at(d, deep), ap.at(do)])
     # Cream, greener just under the skin, turning tan on the ridges.
-    ridge = 1 - teeth(X, Y)
+    ridge = (1 - teeth(X, Y)) * (Y > 0)
     col = mix(C('#EFD992'), C('#DDBB69'), .5 + .8 * rough(flat * 1.1, seed + 6))
-    col = mix(col, C('#C28A42'), .40 * step(ridge * fade, .5, 1.) + .5 * step(rough(flat * 1.6, seed + 7), .25, .9))
+    col = mix(col, C('#C28A42'), .35 * step(ridge * fade, .5, 1.) + .42 * step(facet, .30, .02) + .45 * step(rough(flat * 1.4, seed + 7), .25, .9))
     col = mix(col, C('#D3BC62'), step(deep, .55, .05) * .75)
     col = mix(col, C('#B9774A'), step(deep, .10, .0) * .6)
     F = rings(ni + no, nc)

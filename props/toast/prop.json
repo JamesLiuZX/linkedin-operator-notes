@@ -1,5 +1,6 @@
 {
  "name": "toast",
+ "soft": 1,
  "one": "slice of toast",
  "many": "slices of toast",
  "table": "denim",

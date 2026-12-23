@@ -3,7 +3,6 @@
 import math
 import random
 
-import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
@@ -12,6 +11,7 @@ from table import PI, lin, wobble
 
 ONE, MANY = 'key', 'keys'
 CELL = 5.5                                   # a key lies across the corners of its place, so it can fill it
+CLOSER = .91                                 # else three quarters of the picture is bare table
 STATES = {'good': 12, 'bad': 9}
 WORDS = {'good': 'whole', 'bad': 'snapped'}
 TABLE = 'moss'
@@ -19,8 +19,8 @@ SAYS = 'It worked yesterday. Now half of it is in the lock.'
 GOOD_FOR = ['a count of stolen or lost keys', 'access and logins', 'locked out']
 
 BRASS, STEEL, BRONZE = 'brass', 'steel', 'bronze'
-METAL = {BRASS: ('#DDBB74', '#80602F', '#FBEBBC', '#FFE39A'),        # face, grime, worn edge, fresh break
-         STEEL: ('#C9C9C4', '#6A6A65', '#F6F5F0', '#F4F4F0'),
+METAL = {BRASS: ('#E6C478', '#876632', '#FFF0C4', '#FFE39A'),        # face, grime, worn edge, fresh break
+         STEEL: ('#CFCFCA', '#70706B', '#F8F7F2', '#F4F4F0'),
          BRONZE: ('#A66F45', '#50331F', '#EDBB86', '#FFCB94')}
 
 
@@ -335,26 +335,22 @@ def snapped(T, k):
             loop = ring + [p for p in under if p[0] < jag[0][0] - .04] + jag + [p for p in over if p[0] < jag[-1][0] - .04]
         else:
             loop = jag[::-1] + [p for p in under if p[0] > jag[0][0] + .04] + [p for p in over if p[0] > jag[-1][0] + .04]
-        J = np.array(jag)
-        JA, JB = J[:-1], J[1:]
-        rag = random.Random(r.random())
+        J, rag = np.array(jag), random.Random(r.random())
         wide = rag.uniform(.24, .34)
 
         def torn(x, y):
-            q = away(np.stack([x, y], 1), JA, JB)
-            return q, wide * (1 + .30 * np.sin(y * 11 + side) + .12 * np.sin(y * 29))
+            """How far each point is from the break, and how wide the torn metal is there."""
+            return away(np.stack([x, y], 1), J[:-1], J[1:]), wide * (1 + .30 * np.sin(y * 11 + side) + .12 * np.sin(y * 29))
+
+        def edge(x, y):
+            return np.maximum(0, [min(k.upper(u) - v, v - k.lower(u), .3) for u, v in zip(x, y)])
 
         def top(x, y, d):
             q, w = torn(x, y)
-            old = k.top(x, y, np.where(q < .3, np.maximum(d, np.minimum(k_edge(x, y), .3)), d))
+            old = k.top(x, y, np.where(q < .3, np.maximum(d, edge(x, y)), d))              # the break itself is not rounded
             chip = np.array([rag.uniform(-.008, .008) for _ in x])
             shelf = .07 + .13 * np.clip(q / w, 0, 1) ** 1.5 + .02 * np.sin(y * 23 + x * 9) + chip
             return np.maximum(.012, np.where(q < w, np.minimum(shelf, old), old))
-
-        def k_edge(x, y):
-            hi_ = np.array([k.upper(v) for v in x])
-            lo_ = np.array([k.lower(v) for v in x])
-            return np.maximum(0, np.minimum(hi_ - y, y - lo_))
 
         def marks(x, y, d):
             q, w = torn(x, y)
@@ -367,24 +363,21 @@ def snapped(T, k):
         me = relief(T, loop, k.holes if side < 0 else [], top, k.rows()[:4] + (.14, .19, .24, .29, .34), fine=.12,
                     lines=k.lines(b=at - .33) if side < 0 else k.lines(a=at + .33), marks=marks, name='half')
         # The break is where it was forced: the last centimetre curls up off the table.
-        S, turn = rag.uniform(.8, 1.1), rag.uniform(.30, .62)
+        long, curl = rag.uniform(.8, 1.1), rag.uniform(.30, .62)
         for v in me.vertices:
-            u = ((v.co.x - at) * side)
-            if u < S and (side > 0 or v.co.x > k.xs - .1):
-                a = turn * (1 - max(0, u) / S)
-                base = S / turn * (1 - math.cos(a))
-                run = S / turn * math.sin(a)
-                x0, h = at + side * S, v.co.z
-                v.co.x = x0 - side * run + side * h * math.sin(a)
-                v.co.z = base + h * math.cos(a)
+            u, h = (v.co.x - at) * side, v.co.z
+            if u < long and (side > 0 or v.co.x > k.xs - .1):
+                a = curl * (1 - max(0, u) / long)
+                v.co.x = at + side * (long - long / curl * math.sin(a) + h * math.sin(a))
+                v.co.z = long / curl * (1 - math.cos(a)) + h * math.cos(a)
         me.update()
-        parts.append((me, [p for p in loop]))
+        parts.append((me, np.array(loop)))
     return parts, at
 
 
-def turned(P, a, at=(0, 0)):
+def turned(P, a):
     c, s = math.cos(a), math.sin(a)
-    return P @ np.array([[c, s], [-s, c]]) + at
+    return P @ np.array([[c, s], [-s, c]])
 
 
 def setup(T):
@@ -396,7 +389,8 @@ def setup(T):
     for i in range(10):
         n = r.choice((4, 5, 5, 6))
         V = [(r.uniform(.6, 1.1) * math.cos(2 * PI * j / n), r.uniform(.5, 1.0) * math.sin(2 * PI * j / n), r.uniform(-.12, .12)) for j in range(n)]
-        flakes.append(T.mesh(V + [(x * .9, y * .9, z + .4) for x, y, z in V], [tuple(range(n)), tuple(range(n, 2 * n))] + [(j, (j + 1) % n, n + (j + 1) % n, n + j) for j in range(n)], 'flake', smooth=False))
+        F = [tuple(range(n)), tuple(range(n, 2 * n))] + [(j, (j + 1) % n, n + (j + 1) % n, n + j) for j in range(n)]
+        flakes.append(T.mesh(V + [(x * .9, y * .9, z + .4) for x, y, z in V], F, 'flake', smooth=False))
     return dict(metal={m: metal(T, m) for m in METAL}, rusty={m: metal(T, m, True) for m in METAL}, dust=dust(T),
                 good=good, bad=bad, flakes=flakes, dash=T.box(.055, .15, .022, .008),
                 rust=[T.mat(c, rough=.95, spec=.05, var=.12, hue=.012, mottle=.2, mscale=6) for c in ('#6E3418', '#9C5426', '#3E2013')],
@@ -426,7 +420,8 @@ def stamp(T, k, key, mat, g, rnd):
     n = rnd.randint(3, 6)
     for i in range(n):
         if rnd.random() < .85:
-            T.put(k['dash'], mat, (.42 + rnd.uniform(-.01, .01), (i - (n - 1) / 2) * .19, .298 - key.field), (0, 0, rnd.choice((0, 0, .5, PI / 2))), (1, rnd.uniform(.6, 1), 1), g)
+            T.put(k['dash'], mat, (.42 + rnd.uniform(-.01, .01), (i - (n - 1) / 2) * .19, .298 - key.field),
+                  (0, 0, rnd.choice((0, 0, .5, PI / 2))), (1, rnd.uniform(.6, 1), 1), g)
 
 
 def make(T, k, state, i, rnd, g):
@@ -435,18 +430,19 @@ def make(T, k, state, i, rnd, g):
     if state == 'good':
         key = k['good'][i % 12]
         name = (BRASS, STEEL, BRASS, STEEL, BRONZE, BRASS, STEEL, BRASS, STEEL, BRONZE, BRASS, BRONZE)[i % 12]
+        flip = (1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 1, -1)[i % 12]          # half of them lie the other way up
         me, loop = whole(T, key)
-        P = turned(np.array(loop), turn)
+        P = turned(np.array(loop) * (1, flip), turn)
         c = (P.min(0) + P.max(0)) / 2
         e = T.group((-c[0], -c[1], 0), (0, 0, turn), 1, g)
+        e.scale = (1, flip, 1)
         T.put(me, k['metal'][name], parent=e)
         if key.kind != 'clover':
             stamp(T, k, key, k['metal'][name], e, rnd)
         return
     key = k['bad'][i % 9]
     name = (STEEL, BRASS, STEEL, BRASS, STEEL, BRONZE, STEEL, BRASS, STEEL)[i % 9]
-    (a, b), at = snapped(T, key)
-    A, B = np.array(a[1]), np.array(b[1])
+    ((bow_end, A), (tip_end, B)), at = snapped(T, key)
     mid = B.mean(0)
     best = None
     for _ in range(900):                     # push the halves apart, but keep both inside their place
@@ -463,11 +459,11 @@ def make(T, k, state, i, rnd, g):
     _, t, lean, gap, slip, both = best
     c = (both.min(0) + both.max(0)) / 2
     e = T.group((-c[0], -c[1], 0), (0, 0, t), 1, g)
-    T.put(a[0], k['rusty'][name], parent=e)
+    T.put(bow_end, k['rusty'][name], parent=e)
     if key.kind != 'clover':
         stamp(T, k, key, k['rusty'][name], e, rnd)
     off = turned(-mid[None], lean)[0] + mid + (gap, slip)
-    T.put(b[0], k['rusty'][name], (off[0], off[1], 0), (0, 0, lean), parent=e)
+    T.put(tip_end, k['rusty'][name], (off[0], off[1], 0), (0, 0, lean), parent=e)
     # What came off: a stain, flakes of rust, and a few bright splinters.
     x, y = at + .35 + gap * .4, slip * .4
     p = turned(np.array([[x, y]]), t)[0] - c
@@ -478,4 +474,5 @@ def make(T, k, state, i, rnd, g):
         s = rnd.uniform(.03, .11) * (1.5 if n < 9 else .85)
         p = turned(np.array([[x + r * math.cos(q), y + r * math.sin(q)]]), t)[0] - c
         if max(abs(p[0]), abs(p[1])) < CELL / 2 - .15:
-            T.put(rnd.choice(k['flakes']), k['chip'][name] if n % 7 == 3 else rnd.choice(k['rust']), (p[0], p[1], s * .1), (rnd.uniform(-.3, .3), rnd.uniform(-.3, .3), rnd.uniform(0, 6.28)), s, g)
+            T.put(rnd.choice(k['flakes']), k['chip'][name] if n % 7 == 3 else rnd.choice(k['rust']), (p[0], p[1], s * .1),
+                  (rnd.uniform(-.3, .3), rnd.uniform(-.3, .3), rnd.uniform(0, 6.28)), s, g)

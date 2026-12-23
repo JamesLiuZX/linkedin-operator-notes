@@ -1,15 +1,16 @@
 {
  "name": "yarn",
+ "soft": 1,
  "one": "ball of wool",
  "many": "balls of wool",
  "table": "denim",
  "cell_cm": 9.6,
  "cell": 192,
- "w": 286,
- "h": 256,
+ "w": 280,
+ "h": 250,
  "cols": 6,
- "ox": 101.63,
- "oy": 101.21,
+ "ox": 102.48,
+ "oy": 101.38,
  "says": "One long thread. Lose it once and the whole thing is a knot.",
  "good_for": [
   "a long job with many steps",
@@ -46,8 +47,8 @@
   ]
  },
  "size_cm": [
-  6.8,
-  6.6,
-  5.4
+  6.5,
+  6.4,
+  5.2
  ]
 }

@@ -1,0 +1,54 @@
+{
+ "name": "cheese",
+ "soft": 1,
+ "one": "piece of cheese",
+ "many": "pieces of cheese",
+ "table": "chalk",
+ "cell_cm": 7.2,
+ "cell": 192,
+ "w": 272,
+ "h": 260,
+ "cols": 6,
+ "ox": 97.72,
+ "oy": 97.59,
+ "says": "The free cheese is only ever in one place.",
+ "good_for": [
+  "an instruction hidden in an email",
+  "too good to be true",
+  "bait and scams"
+ ],
+ "words": {
+  "good": "free",
+  "bad": "on a trap"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  5.1,
+  5.2,
+  2.0
+ ]
+}

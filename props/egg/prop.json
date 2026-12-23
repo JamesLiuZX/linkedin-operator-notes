@@ -1,5 +1,6 @@
 {
  "name": "egg",
+ "soft": 1,
  "one": "egg",
  "many": "eggs",
  "table": "denim",

@@ -1,15 +1,16 @@
 {
  "name": "mushroom",
+ "soft": 1,
  "one": "mushroom",
  "many": "mushrooms",
  "table": "moss",
  "cell_cm": 7.2,
  "cell": 192,
  "w": 352,
- "h": 302,
+ "h": 300,
  "cols": 6,
  "ox": 92.22,
- "oy": 93.64,
+ "oy": 91.63,
  "says": "It looks fine on the shelf. One kind is not.",
  "good_for": [
   "something that looks fine and is not",

@@ -23,15 +23,15 @@
  },
  "look": "Here are everyday requests handed to the top model in one big test, three tries at each. From outside they all look the same.",
  "short": "49 in 100 came out right every time.",
- "finding": "Asked three times, the top model in the test got an everyday request right every time in only 49 of every 100 cases.",
+ "finding": "The top AI in the test was given everyday requests, three tries at each. It got all three right only 49 times in 100.",
  "do": "Before you hand over a task, run it three times. One good try is a good sign, not proof.",
  "scale": "1 egg is 1 set of three tries in every 100",
- "story": "Each AI got 100 everyday requests with messy files, and three tries at each in every set-up. A try counted only if every check passed. The top scorer, GPT-6 Astra, was right all three times in 48.8% of those sets of three, and at least once in 75.1%. In the rest it never came right.",
- "catch": "The AI that graded can pass an answer once and fail it the next time, so some of the 26 in the middle may be its doing. In 77 of the 100 requests, not naming a file could fail the whole try.",
- "size": "1,500 sets of three tries: 100 requests, five kinds of agent software, three effort settings. All 19 models together were right all three times on 26.5%. People agreed with 250 of the 278 marks they could settle.",
+ "story": "Each AI got 100 everyday requests with messy files, such as picking a restaurant or checking freight bills. It had three tries at each, in several set-ups. A try counted only if every check passed. The top scorer, GPT-6 Astra, was right all three times 48.8% of the time, and at least once 75.1% of the time. The rest of the time it was never right.",
+ "catch": "The AI that graded can pass an answer once and fail it the next time, so some of the 26 in the middle may be the grader’s doing. In 77 of the 100 requests, the AI also had to name the files it used, and leaving one out could fail the try.",
+ "size": "1,500 sets of three tries: 100 requests, five agent tools, three settings for how hard the AI thinks. All 19 models together were right all three times on 26.5%. People rechecked 278 of the marks and agreed with 250.",
  "counted": {
-  "by": "The OpenClaw Foundation, by its own test, with Parsewave and other partners.",
-  "short": "ShellBench",
+  "by": "The OpenClaw Foundation, with Parsewave and other partners, on a test they built, called ShellBench.",
+  "short": "the OpenClaw Foundation",
   "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the top model and the AI that graded.",
   "on": "2026-12-03",
   "models": "GPT-6 Astra, from OpenAI. It came first of 19 by average pass rate. Newer models are out and are not in this test."
@@ -120,7 +120,7 @@
  "checked": "2026-12-24",
  "claude": true,
  "post": {
-  "linkedin": "49 in 100 everyday requests came out right every time. That was the top model in the test.\n\nThe ShellBench team gave 19 AI models the same 100 messy, ordinary requests, and three tries at each in every set-up. This is how the top one did.\n\nRight all three times: 49 in 100.\nRight once or twice: 26.\nNever right: 25.\n\nThe middle group is the one to worry about. It can work the first time, so you stop checking.\n\nBefore you hand over a task, run it three times.\n\nThe catch: an AI did most of the grading, and the foundation behind the test maintains one of the tools in it.",
+  "linkedin": "49 in 100 everyday requests came out right every time. That was the top model in the test.\n\nThe OpenClaw Foundation gave 19 AI models the same 100 messy, ordinary requests, and three tries at each in every set-up. This is how the top one did.\n\nRight all three times: 49 in 100.\nRight once or twice: 26.\nNever right: 25.\n\nThe middle group is the one to worry about. It can work the first time, so you stop checking.\n\nBefore you hand over a task, run it three times.\n\nThe catch: an AI did most of the grading, and the foundation behind the test maintains one of the tools in it.",
   "x": "Everyday requests, three tries each, by the top model in the test. In every 100:\n\n49 came out right all three times\n26 came out right once or twice\n25 never did\n\nBefore you hand over a task, run it three times."
  }
 }

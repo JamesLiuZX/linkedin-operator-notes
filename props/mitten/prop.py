@@ -9,6 +9,7 @@ from table import PI, lin
 
 ONE, MANY = 'pair of mittens', 'pairs of mittens'
 CELL = 14.2                                  # centimetres from one pair to the next
+CLOSER = .93                                 # else three quarters of the picture is bare table
 STATES = {'good': 10, 'bad': 9}
 WORDS = {'good': 'together', 'bad': 'one missing'}
 TABLE = 'chalk'
@@ -295,7 +296,8 @@ def mitten(W, rnd, col, side):
     way = math.radians(rnd.uniform(39, 46))
     f, across = np.array((math.cos(way), math.sin(way))), np.array((-math.sin(way), math.cos(way)))
     base = np.array((1.08, rnd.uniform(3.0, 3.25)))
-    TH = Cloth(spline([tuple(base + a * f + b * across) for a, b in THUMB]), rnd.uniform(1.3, 1.5), .92, rnd, lumps=.05)
+    Q = spline([tuple(base + a * f + b * across) for a, b in THUMB])
+    TH = Cloth(Q, rnd.uniform(1.3, 1.5), .92, rnd, lumps=.05)
     jit = lambda s, n: W.r.normal(0, s, n)
 
     X, Y = np.meshgrid(np.arange(-4, 5) * WALE, RIB + (np.arange(17) + .5) * ROW)        # the hand
@@ -315,6 +317,7 @@ def mitten(W, rnd, col, side):
     c = np.tile(col, (n, 1))
     W.knit(TH, (x + jit(.012, n))[keep], (y + jit(.012, n))[keep], (way + jit(.05, n))[keep], w[keep], h[keep], 0, c[keep])
     W.under(TH, lambda X, Y: X > 1.0, x, y, c)
+    W.hem(TH, Q[(Q - base) @ f > 1.5], col, .12)
 
     ribs, pitch = 6, .585                                                                # the cuff
     X, Y = np.meshgrid((np.arange(ribs) - (ribs - 1) / 2) * pitch, (np.arange(6) + .62) * ROW)

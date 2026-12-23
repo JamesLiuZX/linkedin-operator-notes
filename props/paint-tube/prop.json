@@ -1,5 +1,6 @@
 {
  "name": "paint-tube",
+ "soft": 1,
  "one": "paint tube",
  "many": "paint tubes",
  "table": "ochre",

@@ -110,14 +110,20 @@ export function checkJob(j, { P = null, now = today() } = {}) {
   return bad;
 }
 
+/** Models named in the words that stand on none of the pages. Where a number was read from the data a page carries for its own chart, the name may stand there too. */
+export function strangers(j, pages) {
+  const data = new Set([...(j.recounts || []).map((r) => r.source), ...j.facts.filter((f) => !f.show && pages[f.source]?.ok && !holds(pages[f.source].text, f.line)).map((f) => f.source)]);
+  const all = pages.map((p, i) => (p?.ok ? norm(p.text + (data.has(i) ? ' ' + (p.raw || '') : '')) : '')).join(' ').replace(/-/g, ' ');
+  return all.trim() ? [...new Set(Object.values(copy(j)).flatMap(names))].filter((m) => !all.includes(m.replace(/^claude /, ''))) : [];
+}
+
 /** Opens each source and looks for each line, and for any sign the page was taken back. */
 export async function checkLive(j) {
   const bad = [], note = [], pages = await Promise.all(j.sources.map((s) => open(s.url)));
   pages.forEach((p, i) => { if (!p.ok) note.push(`source ${i} would not open (${p.status || p.why})`); });
   j.facts.forEach((f, i) => { const p = pages[f.source]; if (!p?.ok) { if (f.main) bad.push({ rule: 'live', why: `the main line cannot be checked: its page would not open (${p?.status || p?.why})` }); return; } if (!holds(p.text, f.line) && !(p.raw && !f.show && holds(p.raw, f.line))) bad.push({ rule: 'live', why: `line ${i} is not on the page: "${f.line.slice(0, 90)}"` }); });
   for (const r of j.recounts || []) { const p = pages[r.source]; if (!p?.ok) { bad.push({ rule: 'live', why: `"${r.says}" cannot be counted again: the page would not open` }); continue; } const v = recount(p, r); if (v !== figures(String(r.says))[0].v) bad.push({ rule: 'live', why: `the page's own data now adds up to ${v}, not ${r.says}` }); }
-  const open_ = pages.filter((p) => p.ok).map((p) => norm(p.text)).join(' ');
-  if (open_) for (const m of new Set(Object.values(copy(j)).flatMap(names))) if (!open_.replace(/-/g, ' ').includes(m.replace(/^claude /, ''))) bad.push({ rule: 'live', why: `"${m}" is not on any of its pages` });
+  for (const m of strangers(j, pages)) bad.push({ rule: 'live', why: `"${m}" is not on any of its pages` });
   const back = new Set(j.facts.filter((f) => f.main).map((f) => f.source)); for (const i of back) { const m = pages[i]?.ok && pages[i].text.match(TAKEN_BACK); if (m && !j.noted) bad.push({ rule: 'taken back', why: `source ${i} says "${pages[i].text.slice(Math.max(0, m.index - 60), m.index + 80).trim()}". Read it, then say what changed in "noted"` }); }
   return { bad, note };
 }

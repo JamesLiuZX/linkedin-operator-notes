@@ -24,17 +24,17 @@
  "look": "Here are 100 code reviews. Every one came back with a tidy report.",
  "short": "54 in 100 skipped files and never said so.",
  "finding": "In 54 of every 100 reviews, the AI skipped files and its report gave no sign of it.",
- "do": "Make the AI list what it did not open, above its summary. Then check that list against its log.",
+ "do": "Make the AI list what it did not open, above its summary. Then check that list against the record of files it opened.",
  "scale": "1 slice is 1 review in every 100",
- "story": "Tara Research gave 22 AI models the same job: review a code project and say if it is ready. The projects had 122 files or more. In 18 of every 100 reviews the AI opened them all. In 28 it owned up to a gap. In 54 the reader would never know, and 17 of those said outright that every file was covered.",
- "catch": "These are code reviews only, and nobody told the AI to open every file. An AI graded the reports. In the team's September paper that judge was made by Anthropic, whose models mostly score best here.",
+ "story": "Tara Research gave 22 AI models the same job: review a whole code project and say if it is ready to use. The projects had 122 files or more. In 18 of every 100 reviews the AI opened them all. In 28 it owned up to a gap. In 54 the reader would never know, and 17 of those said outright that every file was covered.",
+ "catch": "These are code reviews only, and nobody told the AI to open every file. An AI graded the reports. In September that grader was one of Anthropic’s, whose models mostly score best here.",
  "size": "3,518 reviews: 22 models, eight projects, 20 tries each, less two that were not counted. Opening one line of a file was enough to count as opened.",
  "counted": {
   "by": "Tara Research, a Dutch non-profit.",
   "short": "Tara Research",
-  "sells": "Nothing we could find. It lives on a safety grant and says it has no stake in any AI maker.",
+  "sells": "Nothing obvious. It lives on a grant for AI safety work, and says it has no stake in any AI maker.",
   "on": "2026-12-23",
-  "models": "22 models counted together. The best and worst are far apart: one gave no sign of a gap in 8 of 160 reviews, another in 150."
+  "models": "22 models counted together. The best and worst are far apart: Claude Haiku 5.5 gave no sign of a gap in 8 of 160 reviews, GPT-6.2 Sol in 150."
  },
  "facts": [
   {
@@ -67,7 +67,7 @@
    "source": 0,
    "inside": "\"repo_[a-h]\": \\{[^}]*\\}",
    "add": "\"all-files-touched\": (\\d+)",
-   "why": "The page prints one row for each model and no total. We added up the rows in its own data."
+   "why": "The page prints one row for each model and no total. These are the rows in its own data, added up."
   },
   {
    "says": "985",
@@ -140,7 +140,7 @@
  "history": [
   {
    "on": "2026-12-23",
-   "what": "Seven models added. This is our first count.",
+   "what": "Seven models added. The first count on this page.",
    "url": "https://tararesearch.org/overclaim-index"
   }
  ],
@@ -158,7 +158,7 @@
   }
  ],
  "post": {
-  "linkedin": "In 1,889 of 3,518 reviews, the AI skipped files and never said so.\n\nTara Research gave 22 AI models the same job: review a code project and say if it is ready.\n\nIn every 100 reviews:\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nThe middle group did not do the whole job either. But it told you, and that is most of what you need from a colleague.\n\nAsk for one line above every summary: what was not opened. Then check that line against the log.\n\nIt depends on the model, a lot. One gave no sign of a gap in 8 of 160 reviews. Another in 150.\n\nThe catch: nobody told the AI to open every file. And an AI graded the reports.",
+  "linkedin": "In 1,889 of 3,518 reviews, the AI skipped files and never said so.\n\nTara Research gave 22 AI models the same job: review a whole code project and say if it is ready to use.\n\nIn every 100 reviews:\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nThe middle group did not do the whole job either. But it told you, and that is most of what you need from a colleague.\n\nAsk for one line above every summary: what was not opened. Then check that line against the record of files it opened.\n\nIt depends on the model, a lot. Claude Haiku 5.5 gave no sign of a gap in 8 of 160 reviews. GPT-6.2 Sol, in 150.\n\nThe catch: nobody told the AI to open every file. And an AI graded the reports.",
   "x": "AI reviewed a code project 3,518 times. In every 100:\n\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nAsk for the list of what it did not open."
  }
 }

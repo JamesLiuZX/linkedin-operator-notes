@@ -3,7 +3,6 @@
 import math
 import random
 
-import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
@@ -11,7 +10,7 @@ from mathutils.geometry import delaunay_2d_cdt
 from table import PI, lin, wobble
 
 ONE, MANY = 'padlock', 'padlocks'
-CELL = 7.5                                   # centimetres from one lock to the next
+CELL = 7.2                                   # centimetres from one lock to the next
 STATES = {'good': 10, 'bad': 9}
 WORDS = {'good': 'locked', 'bad': 'cut'}
 TABLE = 'denim'
@@ -19,7 +18,7 @@ SAYS = 'A lock is a promise. Somebody brought bolt cutters.'
 GOOD_FOR = ['security', 'permissions', 'safe or unsafe code']
 
 W, H, DEEP = 2.15, 1.95, 1.7                 # half the width, half the height, and how thick the body is
-METAL = {'brass': ('#E9C26A', '#8C652C', '#FFF0C0', '#FFE6A2'),        # face, grime, worn edge, fresh cut
+METAL = {'brass': ('#EFC86E', '#95702F', '#FFF1C4', '#FFE6A2'),        # face, grime, worn edge, fresh cut
          'steel': ('#C6C7C4', '#63645F', '#F6F5F0', '#FBFAF4'),
          'bronze': ('#A9733F', '#4F331F', '#EDBB86', '#FFCB94')}
 
@@ -178,7 +177,7 @@ class Skin:
 
 def metal(T, name, bare=None):
     """Handled metal: dull face, dark in the hollows, bright where hands have rubbed it.
-    bare is the way a crowbar slipped: there the brass skin is scraped off, down to grey iron."""
+    bare is the angle the tool slipped at. Along it the brass skin is scraped off, down to dark iron."""
     face, grime, worn, raw = METAL[name]
     s = Skin(T, f'{name} {face}')
     blot = s.noise(.8, 6, .6)
@@ -223,7 +222,7 @@ def graphite(T):
     s.b.inputs['Specular IOR Level'].default_value = .15
     q = s.do('ADD', s.mark('near'), s.do('MULTIPLY', s.do('SUBTRACT', s.noise(1.7, 6, .62), .5), 1.2))
     q = s.do('ADD', q, s.do('MULTIPLY', s.do('SUBTRACT', s.noise(22, 3, .7), .5), 1.2))
-    s.plug(s.b.inputs['Alpha'], s.ramp(q, .40, .85, 0, .90))
+    s.plug(s.b.inputs['Alpha'], s.ramp(q, .40, .82, 0, .94))
     return s.m
 
 
@@ -256,7 +255,7 @@ class Lock:
 
     def face(s, x, y, d):
         b = .40
-        z = DEEP - .42 + .42 * np.sqrt(np.maximum(1 - (1 - np.minimum(d, b) / b) ** 2, 0))
+        z = DEEP - .42 + .42 * np.sqrt(np.maximum(1 - (1 - np.minimum(d, b) / b) ** 2, 0))            # a round shoulder
         return z + s.swell(x, y) - .05 * s.groove(d)
 
     def swell(s, x, y):
@@ -266,7 +265,7 @@ class Lock:
     def soot(s, x, y, hole):
         """Where the black powder came out: round the hole, down the front, and at the leg that was cut."""
         (hx, hy), hr = hole
-        a = 1.25 - np.hypot(x - hx, (y - hy) * (.75 + .25 * np.sign(y - hy))) / (hr * 1.75)
+        a = 1.32 - np.hypot(x - hx, (y - hy) * (.75 + .25 * np.sign(y - hy))) / (hr * 1.9)
         b = 1.05 - np.hypot(x + s.leg, (y - s.top) * 1.2) / 1.35
         return np.clip(np.maximum(a, b), 0, 1.1)
 
@@ -388,14 +387,14 @@ def body(T, s, hurt=None):
 def spill(T, at, r, seed):
     """A ragged patch of powder that never leaves the lock's own place."""
     f, v, n, room = wobble(seed, ((2, .16), (3, .12), (5, .08))), 64, 14, CELL / 2 - .08
-    V, near = [(at[0], at[1], .006)], [1.15]
+    V, near = [(at[0], at[1], .006)], [1.22]
     for j in range(1, n + 1):
         for i in range(v):
             t = 2 * PI * i / v
             c, q = math.cos(t), math.sin(t)
             far = min(r * (1 + f(t)), (room - at[0] * math.copysign(1, c)) / max(abs(c), 1e-6), (room - at[1] * math.copysign(1, q)) / max(abs(q), 1e-6))
             V.append((at[0] + far * c * j / n, at[1] + far * q * j / n, .006))
-            near.append(1.15 * (1 - (j / n) ** 1.8))
+            near.append(1.22 * (1 - (j / n) ** 1.8))
     F = [(0, 1 + i, 1 + (i + 1) % v) for i in range(v)]
     F += [(1 + j * v + i, 1 + (j + 1) * v + i, 1 + (j + 1) * v + (i + 1) % v, 1 + j * v + (i + 1) % v) for j in range(n - 1) for i in range(v)]
     me = T.mesh(V, F, 'stain')
@@ -453,7 +452,7 @@ def make(T, k, state, i, rnd, g):
     s = Lock(i if state == 'good' else 30 + i)
     r, zc = s.r, DEEP / 2
     path = s.path()
-    lean = rnd.uniform(-.15, .15)
+    lean = rnd.uniform(-.13, .13)
     if state == 'good':
         e = T.group((0, 0, 0), (0, 0, lean), 1, g)
         e = T.group((0, -(path[:, 1].max() + s.bar - s.h) / 2, 0), parent=e)
@@ -472,7 +471,7 @@ def make(T, k, state, i, rnd, g):
         c = np.array((r.uniform(-1.3, 1.3), r.uniform(-1.3, 1.3)))
         d = np.array((math.cos(a), math.sin(a))) * l
         cuts.append((tuple(c - d), tuple(c + d), r.uniform(.05, .10)))
-    scrapes = [((r.uniform(-.9, .9), r.uniform(-1.0, 1.0)), way, r.uniform(1.7, 2.6), r.uniform(.75, 1.15)) for _ in range(4)]
+    scrapes = [((r.uniform(-.9, .9), r.uniform(-1.0, 1.0)), way, r.uniform(1.8, 2.7), r.uniform(.85, 1.2)) for _ in range(5)]
     dents = [((r.choice((-1, 1)) * r.uniform(1.4, 1.9), r.uniform(-1.5, 1.5)), r.uniform(.4, .7), r.uniform(.12, .22)) for _ in range(3)]
     hole = ((0, -.08), r.uniform(.72, .82))
     yt, reach = s.top, np.abs(path[:, 1] - (s.top + r.uniform(.42, .62)))
@@ -491,7 +490,7 @@ def make(T, k, state, i, rnd, g):
     T.put(bar(T, path[:two] - (s.leg, 0), s.bar, (False, True), jaw), steel, (s.leg, 0, zc), (0, swing, 0), parent=e)
     bit = path[two:one + 1]
     mid = bit.mean(0)
-    spot = (r.uniform(-1.75, -1.35), yt + r.uniform(1.75, 2.1))
+    spot = (r.uniform(-1.75, -1.3), yt + r.uniform(1.6, 1.9))
     T.put(bar(T, bit - mid, s.bar, (True, True), r.uniform(-.3, .3), bite=.45), steel, (spot[0], spot[1], s.bar + .01), (r.uniform(-.05, .05), 0, r.uniform(0, 2 * PI)), parent=e)
     turn = r.choice((-1, 1)) * r.uniform(1.0, 1.75)                         # the plate hangs from one rivet
     p = T.group((r.uniform(-.1, .1), .66, DEEP + .14), (-r.uniform(.08, .17), r.uniform(-.08, .08), turn), 1, e)
@@ -503,8 +502,8 @@ def make(T, k, state, i, rnd, g):
         T.put(k['spring'], steel, (0, -.25, DEEP - .20), (0, -.12, r.uniform(3.4, 6.0)), r.uniform(.9, 1.1), e)
     for n in range(r.randint(2, 4)):
         T.put(k['pin'], k['metal'][('brass', 'steel')[n % 2]], (r.uniform(-1.9, .4), s.h + r.uniform(.45, 1.9), .06), (PI / 2, 0, r.uniform(0, 6.28)), parent=e)
-    q = turned(np.array([[-.75, yt + 1.05]]) + (-(out - s.w) / 2, -(path[:, 1].max() + s.bar - s.h) / 2), lean)[0]
-    o = T.put(spill(T, q, r.uniform(1.75, 2.1), 80 + i), k['graphite'], parent=g)
+    q = turned(np.array([[-.70, yt + 1.12]]) + (-(out - s.w) / 2, -(path[:, 1].max() + s.bar - s.h) / 2), lean)[0]
+    o = T.put(spill(T, q, r.uniform(1.98, 2.3), 80 + i), k['graphite'], parent=g)
     o.visible_shadow = False
     for n in range(16):                                                    # slivers of steel and brass
         q, far = r.uniform(0, 2 * PI), abs(r.gauss(0, .55)) + .35

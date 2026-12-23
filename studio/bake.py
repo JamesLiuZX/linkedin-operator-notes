@@ -228,7 +228,7 @@ def main():
     out = os.path.join(ROOT, 'props', a.prop)
     Image.fromarray((thing * 255).astype(np.uint8)).save(out + '/sheet.webp', quality=88, alpha_quality=95, method=6)
     grown.save(out + '/shade.webp', quality=80, method=6)
-    J = dict(name=a.prop, soft=1, one=P.ONE, many=P.MANY, table=P.TABLE, cell_cm=P.CELL, cell=px, w=bw, h=bh, cols=cols,
+    J = dict(name=a.prop, soft=1, one=P.ONE, many=P.MANY, table=P.TABLE, cell_cm=P.CELL, cell=round(px * getattr(P, 'CLOSER', 1)), w=bw, h=bh, cols=cols,
              ox=round(float(-x0 * ppc), 2), oy=round(float(y1 * ppc), 2),
              says=getattr(P, 'SAYS', ''), good_for=getattr(P, 'GOOD_FOR', []),
              words={s: P.WORDS[s] for s in order}, states={s: [k for k, (q, _) in enumerate(kinds) if q == s] for s in order},

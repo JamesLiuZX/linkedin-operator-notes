@@ -1,15 +1,16 @@
 {
  "name": "mitten",
+ "soft": 1,
  "one": "pair of mittens",
  "many": "pairs of mittens",
  "table": "chalk",
  "cell_cm": 14.2,
- "cell": 192,
- "w": 214,
- "h": 182,
+ "cell": 179,
+ "w": 212,
+ "h": 178,
  "cols": 6,
- "ox": 95.38,
- "oy": 83.11,
+ "ox": 96.35,
+ "oy": 84.68,
  "says": "Somebody small is waiting for the other half.",
  "good_for": [
   "children",
@@ -46,8 +47,8 @@
   ]
  },
  "size_cm": [
-  12.7,
-  11.5,
+  13.0,
+  11.6,
   2.3
  ]
 }

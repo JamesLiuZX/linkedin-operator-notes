@@ -1,0 +1,62 @@
+{
+ "name": "plate",
+ "soft": 1,
+ "one": "plate",
+ "many": "plates",
+ "table": "moss",
+ "cell_cm": 19.5,
+ "cell": 192,
+ "w": 218,
+ "h": 212,
+ "cols": 6,
+ "ox": 96.22,
+ "oy": 96.19,
+ "says": "Somebody dropped it.",
+ "good_for": [
+  "dinner and service",
+  "a dropped job",
+  "a rate with a middle state"
+ ],
+ "words": {
+  "good": "whole",
+  "mixed": "cracked",
+  "bad": "smashed"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mixed": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "bad": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "size_cm": [
+  17.1,
+  17.1,
+  2.2
+ ]
+}

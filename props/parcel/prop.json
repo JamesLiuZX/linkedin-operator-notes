@@ -1,0 +1,55 @@
+{
+ "name": "parcel",
+ "soft": 1,
+ "one": "parcel",
+ "many": "parcels",
+ "table": "denim",
+ "cell_cm": 21.0,
+ "cell": 192,
+ "w": 282,
+ "h": 254,
+ "cols": 6,
+ "ox": 99.82,
+ "oy": 99.2,
+ "says": "Something sent in good faith that did not survive the trip.",
+ "good_for": [
+  "freight",
+  "delivery",
+  "a bill paid wrong",
+  "orders and returns"
+ ],
+ "words": {
+  "good": "sound",
+  "bad": "crushed"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  17.7,
+  14.6,
+  7.0
+ ]
+}

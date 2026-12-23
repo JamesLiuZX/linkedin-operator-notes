@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 from table import PI, lin, wobble
 
 ONE, MANY = 'newspaper', 'newspapers'
-CELL = 30.0                                  # centimetres from one newspaper to the next
+CELL = 29.4                                  # centimetres from one newspaper to the next
 STATES = {'good': 10, 'bad': 9}
 WORDS = {'good': 'complete', 'bad': 'holed'}
 TABLE = 'denim'
@@ -139,7 +139,7 @@ def photo(seed, w, h):
 def page(seed, front):
     """One printed page. The type is strokes that look like type from across a room and spell nothing."""
     r = random.Random(seed)
-    ink, grey, stock = '#2B2724', '#A29B90', '#EBE3D0'
+    ink, grey, stock = '#2B2724', '#ACA599', '#F2EBDA'
     im = Image.new('RGB', (int(W * PX), int(H * PX)), stock)
     d = ImageDraw.Draw(im)
 
@@ -178,7 +178,7 @@ def page(seed, front):
 
     L, R, y = 1.2, W - 1.2, .8
     if front:
-        h = r.uniform(2.15, 2.6)
+        h = r.uniform(2.05, 2.45)
         bar(L, y, R - L, h, ink)
         w = r.uniform(12, 17)
         heavy(L + r.choice((.7, (R - L - w) / 2)), y + h * .22, w, h * .56, '#D8D0BD', ink)
@@ -276,8 +276,8 @@ def make(T, k, state, i, rnd, g):
         return
 
     # The hole. Each sheet tore in its own place, so they step down to the table like a quarry.
-    cx, cy = rnd.uniform(-.6, .6), rnd.uniform(-1.25, -.8)
-    rx, ry = rnd.uniform(10.5, 11.1), rnd.uniform(7.3, 7.7)
+    cx, cy = rnd.uniform(-.5, .5), rnd.uniform(-1.0, -.6)
+    rx, ry = rnd.uniform(11.2, 11.8), rnd.uniform(7.7, 8.2)
     big = np.vectorize(wobble(rnd.random(), ((2, .03), (3, .06), (4, .05), (5, .05), (7, .04))))
     rags = [rag(rnd.random(), .55 if j == 0 else .42) for j in range(6)]
     back = [0]
@@ -285,7 +285,7 @@ def make(T, k, state, i, rnd, g):
         back.append(back[-1] + rnd.uniform(.05, .30))
 
     def rim(th, j, smooth=False):
-        p = 1 / ((abs(np.cos(th)) / rx) ** 2.3 + (abs(np.sin(th)) / ry) ** 2.3) ** (1 / 2.3) * (1 + big(th))
+        p = 1 / ((abs(np.cos(th)) / rx) ** 2.6 + (abs(np.sin(th)) / ry) ** 2.6) ** (1 / 2.6) * (1 + big(th))
         return p - back[j] + (0 if smooth else rags[j](th * 50 / (2 * PI)))
 
     lift = np.vectorize(wobble(rnd.random(), ((2, .12), (3, .12), (5, .10), (8, .06))))
@@ -312,7 +312,7 @@ def make(T, k, state, i, rnd, g):
         me.update()
 
     # What was in the hole, still joined at the rim: broad flaps rolled right back, and narrow strips standing up.
-    n = rnd.randint(8, 9)
+    n = rnd.randint(7, 8)
     t0 = rnd.uniform(0, 6.28)
     for a in range(n):
         t = t0 + 2 * PI * (a + rnd.uniform(-.2, .2)) / n
@@ -325,7 +325,7 @@ def make(T, k, state, i, rnd, g):
         E = np.array([A[1], -A[0]])
         broad = sunny < .3 and a % 5 != 2
         if broad:                                           # a flap rolled right back over the page
-            base, long, turn = rnd.uniform(4.2, 7.0), rnd.uniform(5.2, 8.2), rnd.uniform(3.2, 4.7)
+            base, long, turn = rnd.uniform(3.8, 6.4), rnd.uniform(5.0, 7.8), rnd.uniform(3.4, 4.8)
         else:                                               # a strip standing up, with a long shadow into the hole
             base, long, turn = rnd.uniform(1.6, 3.4), rnd.uniform(5.0, 8.0), rnd.uniform(1.5, 2.5)
         u, v = np.meshgrid(np.linspace(-1, 1, 23), np.linspace(0, 1, 40))

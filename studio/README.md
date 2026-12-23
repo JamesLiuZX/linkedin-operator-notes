@@ -24,6 +24,7 @@ One folder, `props/<name>/`, with one file you write, `prop.py`. Copy `props/egg
 
 - `ONE`, `MANY`: the words, "egg" and "eggs"
 - `CELL`: centimetres from one thing to the next. The thing fills 65 to 85% of that, and never more than all of it
+- `CLOSER`: only if the gate says the table is too bare. `CLOSER = .93` lays the things 7% nearer to each other than they were photographed
 - `STATES`: how many different ones to bake, for example `{'good': 10, 'bad': 9}`, and `mixed` if there is an honest middle state
 - `WORDS`: one word for each state, so a caption can say "49 whole, 26 cracked, 25 broken"
 - `TABLE`: the best table for it

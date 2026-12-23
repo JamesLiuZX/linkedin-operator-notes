@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Black coffee in a white cup on a white saucer. Full, or tipped over with the coffee everywhere."""
 import math
-import random
 
-import bpy
+import bpy                                   # mathutils comes with it, so it goes first
 import numpy as np
 from mathutils import Matrix
 

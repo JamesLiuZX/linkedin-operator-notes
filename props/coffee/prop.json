@@ -1,5 +1,6 @@
 {
  "name": "coffee",
+ "soft": 1,
  "one": "coffee",
  "many": "coffees",
  "table": "chalk",
