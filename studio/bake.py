@@ -74,6 +74,24 @@ def reach(group):
     return lo, hi, np.minimum(lo[:2], slo), np.maximum(hi[:2], shi), min(low)
 
 
+def soften(k, w, h):
+    """Let each shadow fade to nothing before its tile ends, so a thing alone on a flat table has no faint oblong round it."""
+    k = k.copy()
+    n = 6
+    r = np.ones((h, w), np.float32)
+    for i in range(n):
+        f = ((i + .5) / n) ** 1.5
+        r[i, :], r[h - 1 - i, :] = np.minimum(r[i, :], f), np.minimum(r[h - 1 - i, :], f)
+        r[:, i], r[:, w - 1 - i] = np.minimum(r[:, i], f), np.minimum(r[:, w - 1 - i], f)
+    for y in range(0, k.shape[0] - h + 1, h):
+        for x in range(0, k.shape[1] - w + 1, w):
+            t = k[y:y + h, x:x + w]
+            rim = np.concatenate([t[1], t[-2], t[:, 1], t[:, -2]])
+            b = min(.12, float(np.percentile(rim, 85)))
+            k[y:y + h, x:x + w] = np.clip((t - b) / (1 - b), 0, 1) * r
+    return k
+
+
 def lab(rgb):
     """sRGB 0..1 to CIE Lab."""
     c = np.asarray(rgb, np.float64)
@@ -206,10 +224,11 @@ def main():
     grown = im
     for _ in range(4):                      # let the shadow run a little way under the thing, so no pale edge shows
         grown = Image.composite(grown.filter(ImageFilter.MaxFilter(3)), im, under)
+    grown = Image.fromarray((soften(np.asarray(grown).astype(np.float32) / 255, bw // 2, bh // 2) * 255).astype(np.uint8))
     out = os.path.join(ROOT, 'props', a.prop)
     Image.fromarray((thing * 255).astype(np.uint8)).save(out + '/sheet.webp', quality=88, alpha_quality=95, method=6)
     grown.save(out + '/shade.webp', quality=80, method=6)
-    J = dict(name=a.prop, one=P.ONE, many=P.MANY, table=P.TABLE, cell_cm=P.CELL, cell=px, w=bw, h=bh, cols=cols,
+    J = dict(name=a.prop, soft=1, one=P.ONE, many=P.MANY, table=P.TABLE, cell_cm=P.CELL, cell=px, w=bw, h=bh, cols=cols,
              ox=round(float(-x0 * ppc), 2), oy=round(float(y1 * ppc), 2),
              says=getattr(P, 'SAYS', ''), good_for=getattr(P, 'GOOD_FOR', []),
              words={s: P.WORDS[s] for s in order}, states={s: [k for k, (q, _) in enumerate(kinds) if q == s] for s in order},

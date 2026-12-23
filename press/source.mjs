@@ -8,6 +8,7 @@ import { norm } from './numbers.mjs';
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', hellip: '…', thinsp: ' ', times: '×', shy: '' };
 export const text = (html) => String(html)
+  .replace(/<(annotation(?:-xml)?)\b[\s\S]*?<\/\1>/gi, '')   // maths is written twice on arXiv pages: once to see, once for machines
   .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
   .replace(/<(br|\/p|\/div|\/li|\/h\d|\/tr|\/td|\/th|\/section|\/article)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '')
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&(\w+);/g, (m, n) => ENT[n] ?? m)

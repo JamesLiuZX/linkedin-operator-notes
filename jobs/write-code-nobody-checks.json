@@ -18,20 +18,20 @@
   "good": "passed its tests, and nothing else was found",
   "bad": "passed its tests, and still broke a safety rule"
  },
- "look": "Here are 100 programs an AI wrote. Every one of them passed its tests.",
- "short": "6 in 100 passed the tests and were still unsafe.",
- "finding": "Of the AI-written programs that passed their tests, 6 in every 100 still broke a safety rule.",
+ "look": "Here are 100 programs AI wrote for graphics chips. Every one of them passed its tests.",
+ "short": "6 in every 100 that passed their tests were still unsafe.",
+ "finding": "AI wrote programs for graphics chips. Of those that passed their tests, 6 in every 100 still broke a safety rule.",
  "do": "Ask which AI-written code went live on passing tests alone. Add one check that tries sizes your tests never use.",
  "scale": "1 padlock is 1 program in every 100",
  "story": "Eight AI models wrote small programs for graphics chips. 2,876 of them passed a public test. Then NVIDIA’s researchers looked deeper. In 170, the code touched memory it should not, or its parts raced each other. 76 of those still gave the right answer.",
- "catch": "This is code for graphics chips, and the paper is not yet peer reviewed. The checking tool can miss things, so the true number may be higher.",
+ "catch": "This is code for graphics chips, in a paper not yet peer reviewed. On a second public test of the same eight models, the rate was only 1.2%. The checking tool can miss things, so true numbers may be higher.",
  "size": "2,876 programs that passed, out of 6,010 that eight models wrote for 201 tasks.",
  "counted": {
   "by": "Six NVIDIA researchers, by their own test, on other companies’ models.",
   "short": "NVIDIA researchers",
-  "sells": "NVIDIA sells the chips, and made the checking tool.",
+  "sells": "NVIDIA sells the chips, and made both the public test and the checking tool.",
   "on": "2026-12-04",
-  "models": "Eight models counted together, from 1.8% unsafe for the best to 10.0% for the worst."
+  "models": "Eight models counted together. The unsafe share ran from 1.8% to 10.0%. The lowest came from a model that rarely passed the tests."
  },
  "facts": [
   {
@@ -56,6 +56,14 @@
   {
    "source": 0,
    "line": "Each of these gaps can only hide violations."
+  },
+  {
+   "source": 0,
+   "line": "admitted programs have a lower rate, 82 of 6,662 (1.2%)"
+  },
+  {
+   "source": 0,
+   "line": "Some open models pass the tests rarely, so their rates rest on few kernels"
   }
  ],
  "sources": [
@@ -67,5 +75,9 @@
   }
  ],
  "checked": "2026-12-24",
- "claude": true
+ "claude": true,
+ "post": {
+  "linkedin": "170 of 2,876 AI-written programs passed their tests and were still unsafe.\n\nEight AI models wrote small programs for graphics chips. These were the ones that passed. Then NVIDIA's researchers looked underneath.\n\nIn 6 of every 100, the code touched memory it should not, or its parts raced each other.\n\nHere is the part worth remembering. 76 of those 170 still gave the right answer. You could run them all week and see nothing wrong.\n\nA passed test says the answer was right that time. It does not say the program is safe.\n\nAsk which AI-written code went live on passing tests alone. Add one check that tries sizes your tests never use.\n\nThe catch: this is code for graphics chips, the paper is not yet peer reviewed, and on a second test of the same models the rate was only 1.2%.",
+  "x": "2,876 AI-written programs for graphics chips passed their tests.\n170 of them were still unsafe.\n76 of those gave the right answer anyway.\n\nA passed test says the answer was right that time. It does not say the program is safe."
+ }
 }

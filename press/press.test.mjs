@@ -55,6 +55,8 @@ test('a line must be on the page, word for word', () => {
   const page = text('<p>Of the <b>200</b> orders, 46 arrived with a wrong&nbsp;item, or about 23%.</p>');
   assert.ok(holds(page, line1)); assert.ok(!holds(page, line1.replace('46', '64')));
 });
+test('maths on a page is read once, not twice', () => assert.equal(text('in <math alttext="64"><semantics><mn>64</mn><annotation encoding="application/x-tex">64</annotation></semantics></math> of the <math alttext="122"><semantics><mn>122</mn><annotation encoding="application/x-tex">122</annotation></semantics></math> episodes'), 'in 64 of the 122 episodes'));
+
 test('a page is counted again from its own data', () => {
   const raw = '{"a":{"ok":3,"bad":4},"b":{"ok":5,"bad":6}}';
   assert.equal(recount({ raw }, { add: '"bad":(\\d+)' }), 10); assert.equal(recount({ raw }, { inside: '"b":\\{[^}]*\\}', add: '":(\\d+)' }), 11); assert.equal(recount({ raw }, { count: '"ok"' }), 2);

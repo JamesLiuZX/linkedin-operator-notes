@@ -79,7 +79,7 @@ const leads = opened.filter((x) => x?.found).map((p) => ({ ...p, score: +(p.foun
 
 // Has a number we already published moved? A page must say so two mornings running before the site mentions it.
 const before = Object.fromEntries((json('desk/leads.json', { moved: [] }).moved || []).map((m) => [m.job, m]));
-const moved = (await pool(published(), 4, async (j) => { const why = (await checkLive(j)).map((x) => x.why).filter((w) => !/would not open|answered|timed? ?out/i.test(w)); return why.length ? { job: j.slug, why, days: (before[j.slug]?.days || 0) + (before[j.slug]?.on === today(now) ? 0 : 1), on: today(now) } : null; })).filter((x) => x && !x.error);
+const moved = (await pool(published(), 4, async (j) => { const why = (await checkLive(j)).bad.map((x) => x.why).filter((w) => !/would not open|answered|timed? ?out/i.test(w)); return why.length ? { job: j.slug, why, days: (before[j.slug]?.days || 0) + (before[j.slug]?.on === today(now) ? 0 : 1), on: today(now) } : null; })).filter((x) => { if (x?.error) trouble.push(`checking what is out: ${x.error}`); return x && !x.error; });
 
 fs.writeFileSync(at('desk/leads.json'), JSON.stringify({ on: today(now), read: FEEDS.length - trouble.length, of: FEEDS.length, opened: opened.filter(Boolean).length, trouble, moved, leads }, null, 1) + '\n');
 fs.writeFileSync(at('desk/seen.json'), JSON.stringify(seen) + '\n');

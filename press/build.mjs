@@ -11,7 +11,8 @@ const write = (f, s) => { const p = path.join(out, f); fs.mkdirSync(path.dirname
 const copy = (a, b) => fs.cpSync(at(a), path.join(out, b), { recursive: true });
 
 fs.rmSync(out, { recursive: true, force: true });
-const P = props(), list = published();
+const P = props(), list = published(), moved = new Set((json('desk/leads.json', {}).moved || []).filter((m) => m.days >= 2).map((m) => m.job));
+for (const j of list) j.moved = moved.has(j.slug);   // the desk saw the source change, two mornings running
 if (!list.length) throw new Error('Nothing is published yet: press/ledger.json is empty.');
 
 for (const f of ['site.css', 'play.js', 'table.js', 'fonts']) copy(`press/web/${f}`, `web/${f}`);

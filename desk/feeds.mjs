@@ -40,7 +40,7 @@ export const FEEDS = [
   f('paper', 'arXiv', 'https://rss.arxiv.org/rss/cs.CR'),
   f('paper', 'arXiv', 'https://rss.arxiv.org/rss/cs.CL'),
   f('paper', 'arXiv', 'https://rss.arxiv.org/rss/cs.HC'),
-  f('paper', 'Hugging Face daily papers', 'https://huggingface.co/api/daily_papers', { kind: 'json', title: 'title', id: 'paper.id', url: 'https://arxiv.org/abs/{id}', date: 'publishedAt', text: 'paper.summary', votes: 'paper.upvotes' }),
+  f('paper', 'Hugging Face daily papers', 'https://huggingface.co/api/daily_papers', { kind: 'json', title: 'title', id: 'paper.id', date: 'publishedAt', text: 'paper.summary', votes: 'paper.upvotes' }),
   f('picker', 'Hacker News', 'https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI&numericFilters=points%3E80&hitsPerPage=100', { kind: 'json', list: 'hits', title: 'title', id: 'objectID', link: 'url', date: 'created_at', votes: 'points' }),
   f('picker', 'Simon Willison', 'https://simonwillison.net/atom/everything/'),
   f('picker', 'TLDR AI', 'https://tldr.tech/api/rss/ai'),

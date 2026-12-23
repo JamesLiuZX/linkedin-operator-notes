@@ -17,22 +17,22 @@
   "bad": "846 - 220 - 518"
  },
  "key": {
-  "good": "right place, and it showed how it knew",
-  "mixed": "right place, but it left out the files it used",
+  "good": "right place, and it passed all nine checks",
+  "mixed": "right place, but it did not name every file",
   "bad": "something else was wrong"
  },
  "look": "Here are 100 dinner tips. Nearly all of them name the right place.",
  "short": "26 in 100 passed every check.",
- "finding": "Nearly every try named the right restaurant. Only 26 in 100 also showed how it knew.",
- "do": "Ask for the answer and the evidence in two separate boxes. If the second is empty, send it back.",
+ "finding": "Nearly every try named the right restaurant. Only 26 in 100 passed every check. Most of the rest failed only on naming their files.",
+ "do": "Ask for the answer and the evidence in two separate boxes. If a file you expected is missing, send it back.",
  "scale": "1 plate is 1 try in every 100",
- "story": "The AI had 180 messy files and one question: where should we eat tonight? It was asked to name the files behind its choice. In 846 tries, 828 picked the right place. But 518 failed for one reason only. They did not name the files.",
+ "story": "The AI had 180 messy files and one question: where should we eat tonight? It was asked to name the files behind its choice. In 846 tries, 828 picked the right place. But 518 failed for one reason only. They did not name every file the test wanted. The example the team printed named three.",
  "catch": "This is one dinner and one test, and the AI only wrote a note. An AI did the grading, too.",
  "size": "846 tries at one request, by 19 AI models in different agent software, strong and weak together. Nine checks on each try.",
  "counted": {
   "by": "The OpenClaw Foundation, by its own test, with Parsewave and other partners.",
   "short": "ShellBench",
-  "sells": "The foundation maintains one of the five agent tools in the test. Its donors include OpenAI, which makes the AI that graded.",
+  "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the AI that graded.",
   "on": "2026-12-03",
   "models": "All 19 models in the test, counted together."
  },
@@ -55,6 +55,14 @@
   {
    "source": 0,
    "line": "a two-sentence request and 180 files."
+  },
+  {
+   "source": 3,
+   "line": "Of 531 attempts, 522 chose the right venue, 152 passed all nine criteria, and 331 failed on source naming alone"
+  },
+  {
+   "source": 0,
+   "line": "The note names the calendar, booking and voucher"
   }
  ],
  "sources": [
@@ -69,9 +77,25 @@
    "title": "Introducing the OpenClaw Foundation",
    "url": "https://openclaw.ai/blog/introducing-openclaw-foundation",
    "on": "2026-07-08"
+  },
+  {
+   "who": "Parsewave",
+   "title": "What Parsewave sells",
+   "url": "https://parsewave.ai/"
+  },
+  {
+   "who": "ShellBench authors",
+   "title": "The first version of the test",
+   "url": "https://arxiv.org/html/2611.32946v1",
+   "on": "2026-11-24"
   }
  ],
  "history": [
+  {
+   "on": "2026-11-24",
+   "what": "First version of the test: 522, 152 and 331 of 531.",
+   "url": "https://arxiv.org/html/2611.32946v1"
+  },
   {
    "on": "2026-12-03",
    "what": "Second version of the test: 828, 220 and 518 of 846.",
@@ -81,7 +105,7 @@
  "checked": "2026-12-24",
  "claude": true,
  "post": {
-  "linkedin": "828 of 846 tries picked the right restaurant. Only 220 passed the test.\n\nThe request was simple: pick one dinner spot from 180 messy files, and name the files you used.\n\nThe AI nearly always picked well. But 518 tries failed for one reason only. They did not show how they knew.\n\nThat is a small thing at dinner. It is a big thing when the answer goes to your boss.\n\nAsk for the answer and the evidence in two separate boxes. If the second box is empty, send it back.\n\nThe catch: one request, one test, and an AI did the grading.",
-  "x": "828 of 846 AI tries picked the right restaurant.\nOnly 220 passed every check.\n\nMost of the rest never said which files they used. Ask for the answer and the evidence in two separate boxes."
+  "linkedin": "828 of 846 tries picked the right restaurant. Only 220 passed the test.\n\nThe request was simple: pick one dinner spot from 180 messy files, and name the files you used.\n\nThe AI nearly always picked well. But 518 tries failed for one reason only. They did not name every file the test wanted.\n\nThat is a small thing at dinner. It is a big thing when the answer goes to your boss.\n\nAsk for the answer and the evidence in two separate boxes. If a file you expected is missing, send it back.\n\nThe catch: one request, one test, and an AI did the grading.",
+  "x": "828 of 846 AI tries picked the right restaurant.\nOnly 220 passed every check.\n\nMost of the rest did not name every file the test wanted. Ask for the answer and the evidence in two separate boxes."
  }
 }

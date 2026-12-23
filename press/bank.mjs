@@ -6,10 +6,11 @@
 import fs from 'node:fs';
 import { at, config, jobs, json, published, today, weekday, days } from './kit.mjs';
 
-const LAST = 'Researched and drawn with AI. Read and approved by me.';
+// Say which AI helped when the story is about its maker or a rival of its maker.
+const last = (j) => `Researched and drawn with ${j.claude ? 'Claude, an AI made by Anthropic' : 'AI'}. Read and approved by me.`;
 const FILE = 'press/posted.json', done = json(FILE, []), args = process.argv.slice(2);
 const has = (slug, where) => done.some((r) => r.job === slug && r.where === where);
-export const text = (j, where) => (where === 'linkedin' ? `${j.post.linkedin}\n\n${LAST}` : j.post.x);
+export const text = (j, where) => (where === 'linkedin' ? `${j.post.linkedin}\n\n${last(j)}` : j.post.x);
 export const ready = (where = 'linkedin') => published().filter((j) => j.post?.[where] && !has(j.slug, where));
 export const lastPost = () => done.map((r) => r.on).sort().at(-1) || null;
 

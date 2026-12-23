@@ -26,7 +26,7 @@ publishes them. No image generator is used anywhere.
 
 ```bash
 npm install
-npm run check                                   # 31 tests, then every job
+npm run check                                   # the tests, then every job
 node press/media.mjs run-your-errands           # needs Chrome and ffmpeg
 node press/build.mjs                            # the site, in dist/
 ```

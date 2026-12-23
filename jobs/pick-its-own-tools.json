@@ -15,18 +15,18 @@
   "bad": "1668 + 1200"
  },
  "key": {
-  "good": "name looked normal. Nobody opened these",
-  "bad": "name matched a password-stealing campaign"
+  "good": "source looked normal, but JFrog did not check it",
+  "bad": "source matched a password-stealing campaign"
  },
  "look": "Here are 100 add-ons an AI could pick up from one popular list.",
  "short": "29 in 100 matched a malware campaign.",
- "finding": "On one popular list of add-ons for AI agents, about 29 in every 100 had names that matched a malware campaign.",
+ "finding": "On one popular list of add-ons for AI agents, about 29 in every 100 came from sources that matched a malware campaign.",
  "do": "List every add-on your AI agents have installed, and where it came from. Allow new ones only when a person says yes.",
  "scale": "1 mushroom is 1 add-on in every 100",
- "story": "Coding agents can install skills: small add-ons with instructions inside. On 21 December, JFrog counted one directory’s most popular list. About 2,870 of its 9,844 skills fit the names of a campaign that fetches a password stealer. A bad rating did not take them off the list.",
- "catch": "Sorted by name only, on one list, on one day. JFrog opened several hundred and the rest rests on the pattern. Nobody has counted how many people were hit.",
- "size": "9,844 skills on the Hot list of skills.sh, at 12:46 UTC on 21 December. JFrog opened the code behind 349 of the projects.",
- "noted": "JFrog has updated its post several times since. New fakes kept arriving after the first ones were taken down.",
+ "story": "Coding agents can install skills: small add-ons with instructions inside. On 21 December, JFrog counted one directory's Hot list, which shows what is rising fastest. About 2,870 of its 9,844 skills came from sources that fit a campaign to fetch a password stealer for Windows. Many used the names of popular skills. JFrog found that a bad rating did not take them off the list.",
+ "catch": "Sorted by source name only, on one list, on one day. In the larger group JFrog opened just six add-ons. All six were bad, but the rest are not proved. It does not say how many people were hit, if any.",
+ "size": "9,844 skills on the Hot list of skills.sh, at 12:46 UTC on 21 December. Later JFrog read the code in 349 GitHub projects from the same campaign. All of them carried the malware.",
+ "noted": "By the next day, the fakes counted here were off the list or could not be installed. New ones kept arriving.",
  "counted": {
   "by": "JFrog Security Research, by its own count of a public directory.",
   "short": "JFrog",
@@ -57,6 +57,26 @@
   {
    "source": 0,
    "line": "At 12:46 UTC it held 9,844 distinct skills"
+  },
+  {
+   "source": 0,
+   "line": "We analyzed one skill per host, six in all."
+  },
+  {
+   "source": 0,
+   "line": "We sorted the sources by name pattern only"
+  },
+  {
+   "source": 0,
+   "line": "349 repositories, 4,628 skills, all carrying the loader"
+  },
+  {
+   "source": 0,
+   "line": "The surge.sh skills are no longer listed on skills.sh"
+  },
+  {
+   "source": 1,
+   "line": "under the same names as popular, legitimate skills"
   }
  ],
  "sums": [
@@ -81,5 +101,9 @@
   }
  ],
  "checked": "2026-12-24",
- "claude": true
+ "claude": true,
+ "post": {
+  "linkedin": "About 2,870 of 9,844 add-ons on one popular list for AI agents came from sources that matched a malware campaign.\n\nCoding agents can install skills: small add-ons with instructions inside. On 21 December, JFrog went through one directory's Hot list and counted.\n\nThe campaign fetches a password stealer for Windows. Many of the fakes used the names of popular skills, so the name told you nothing.\n\nThis takes a few minutes. List every add-on your AI agents have installed, and where each one came from. From now on, a person says yes to new ones.\n\nThe catch: they were sorted by source, on one list, on one day. By the next day these were off the list or could not be installed, and new ones kept arriving. JFrog also sells a scanner for exactly this.",
+  "x": "Add-ons for AI agents, one popular list, 9,844 of them.\n\nAbout 2,870 came from sources that matched a malware campaign (JFrog, 21 December).\n\nList what your agents have installed, and where it came from. Let a person say yes to new ones."
+ }
 }

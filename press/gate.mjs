@@ -4,7 +4,7 @@
 //   node press/gate.mjs --live <slug>   also opens the sources and looks for each line
 import fs from 'node:fs';
 import path from 'node:path';
-import { at, comma, config, days, jobs, json, props, published, read, STATES, today } from './kit.mjs';
+import { at, config, jobs, json, props, STATES, today } from './kit.mjs';
 import { figures, inputs, names, norm, share, sum } from './numbers.mjs';
 import { DASHES, FENCE, FIRST_PERSON, TAKEN_BACK, TIRED } from './words.mjs';
 import { holds, open, recount } from './source.mjs';
@@ -155,15 +155,15 @@ export function checkSite(root) {
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const args = process.argv.slice(2), live = args.includes('--live'), only = args.filter((a) => !a.startsWith('-')), { stamp } = await import('./media.mjs');
-  const P = props(), all = jobs(), out = new Set(published(all).map((j) => j.slug)); let fails = 0, n = 0;
+  const P = props(), all = jobs(), L = json('press/ledger.json', []); let fails = 0, n = 0, drawn = 0;
   for (const j of all) {
     if (only.length && !only.includes(j.slug)) continue; n++;
-    const bad = checkJob(j, { P }); if (P[j.prop] && (out.has(j.slug) || fs.existsSync(at('media', j.slug)))) bad.push(...checkPictures(j, stamp(j)));
+    const bad = checkJob(j, { P }); if (P[j.prop] && fs.existsSync(at('media', j.slug, 'proof.json'))) { bad.push(...checkPictures(j, stamp(j))); drawn++; }
     if (live) { const r = await checkLive(j); bad.push(...r.bad); for (const x of r.note) console.log(`  note  ${j.slug}: ${x}`); }
     console.log(`${bad.length ? 'STOP' : 'pass'}  ${j.slug}`); for (const b of bad) console.log(`      ${b.rule}: ${b.why}`); fails += bad.length;
   }
-  const L = json('press/ledger.json', []); L.forEach((r, i) => { if (!all.some((j) => j.slug === r.job)) { console.log(`STOP  ledger: ${r.job} has no job file`); fails++; } if (i && r.on < L[i - 1].on) { console.log(`STOP  ledger: ${r.on} comes after ${L[i - 1].on}`); fails++; } });
+  L.forEach((r, i) => { if (!all.some((j) => j.slug === r.job)) { console.log(`STOP  ledger: ${r.job} has no job file`); fails++; } if (i && r.on < L[i - 1].on) { console.log(`STOP  ledger: ${r.on} comes after ${L[i - 1].on}`); fails++; } });
   if (new Set(L.map((r) => r.job)).size !== L.length) { console.log('STOP  ledger: a job is in it twice'); fails++; }
   if (!only.length && fs.existsSync(at('dist'))) { const bad = checkSite(at('dist')); for (const b of bad) console.log(`STOP  site: ${b.why}`); fails += bad.length; }
-  console.log(fails ? `GATE SHUT. ${fails} things to fix.` : `GATE OPEN. ${n} jobs pass${live ? ', and their lines are on their pages' : ''}.`); process.exit(fails ? 1 : 0);
+  console.log(fails ? `GATE SHUT. ${fails} things to fix.` : `GATE OPEN. ${n} jobs pass${live ? ', and their lines are on their pages' : ''}. ${drawn} have pictures here, and those were counted.`); process.exit(fails ? 1 : 0);
 }

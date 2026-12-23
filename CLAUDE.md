@@ -64,8 +64,8 @@ Rules for every session:
    exactly what is blocked and on whom in the status log of `AUTOPILOT.md` in
    `JamesLiuZX/command`.
 2. **A post is the finish line, a page is not.** Every fresh job carries its
-   LinkedIn and X text. When James is in the chat and posts are waiting, show
-   him the next one: picture, text, nothing else to decide.
+   LinkedIn and X text. When James is in the chat and posts are waiting,
+   show the next one: picture, text, nothing else to decide.
 3. **The gate is the safety, not a human.** `npm run check` must pass before
    anything lands. A gate failure is a hard stop, never something to soften or
    bypass. Never invent a number.

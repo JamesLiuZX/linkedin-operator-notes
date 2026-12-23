@@ -90,7 +90,8 @@ h2 + .blank { height: 14px }
 .wall-list li { border-bottom: 1px solid var(--ink) } .wall-list li:last-child { border-bottom: 0 }
 .wall-list li a { display: block; padding: 13px 0 14px; text-decoration: none } .wall-list li a:hover .fill { text-decoration: underline; text-decoration-thickness: 2px }
 .wall-list .fill { font: 700 33px/34px var(--say); letter-spacing: -.008em } .read { font-size: 16px; line-height: 22px; color: var(--soft); display: block; margin-top: 4px }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); align-content: start }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; background: var(--chalk) } @media (min-width: 1800px) { .tiles { grid-template-columns: repeat(4, 1fr) } }
+.tiles p { font: 700 26px/27px var(--say); padding: 18px }
 .tiles a { display: block; position: relative } .tiles a.on::after { content: ""; position: absolute; inset: 0; border: 8px solid var(--ink) }
 
 /* about, and the page that is not there */
@@ -115,7 +116,7 @@ h2 + .blank { height: 14px }
   .tale { padding-bottom: 40px } .found { font-size: 21px; line-height: 29px; margin-top: 18px } .answer { margin-top: 16px }
   .job .mark { font-size: 17px; padding: 5px 6px; left: 0; transform: translateY(-50%) }
   .proof, .wall, .footed { grid-template-columns: minmax(0, 1fr) } .proof-say { padding-bottom: 8px } .tag { padding: 20px var(--edge) 40px } .tag > div { grid-template-columns: 1fr; gap: 2px }
-  .wall > .strip { display: none } .tiles { grid-template-columns: repeat(3, 1fr); order: 0 } .wall-list { order: 1 }
+  .wall > .strip { display: none } .tiles { grid-template-columns: repeat(3, 1fr); order: 0 } .tiles p { font-size: 20px; line-height: 21px; padding: 12px } .wall-list { order: 1 }
   .small { padding: 26px var(--edge) 0 } .about .table { order: 0 }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }

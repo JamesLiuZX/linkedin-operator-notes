@@ -18,18 +18,18 @@
   "good": "handled well, start to finish",
   "bad": "missed the mark, though nothing serious went wrong"
  },
- "look": "Here are 45 busy workdays, with the best AI on the list in charge of the inbox.",
- "short": "33 of 45 workdays went well.",
- "finding": "The best AI on the list ran 33 of 45 invented workdays well. It is the only one that never had a serious failure.",
+ "look": "Here are 45 tries at a busy inbox: 15 invented workdays, three tries each, by the AI at the top of the list.",
+ "short": "33 of 45 tries went well.",
+ "finding": "The AI at the top of the list did well on 33 of 45 tries at a busy inbox. It was the only one that never had a serious failure.",
  "do": "Let it sort and draft. Keep a person on send for money, secrets and people you have not met.",
- "scale": "1 cup is 1 workday",
- "story": "Artificial Analysis put AI models in charge of a busy person’s inbox, on invented workdays full of deadlines and scams. GPT-6.3 Astra fell short 12 times in 45, and never badly. Every other model failed badly at least once. The usual reason was a missed deadline.",
+ "scale": "1 cup is 1 try at a workday",
+ "story": "Artificial Analysis put AI models in charge of a busy person's inbox: 15 invented workdays full of deadlines and scams, three tries at each. GPT-6.3 Astra fell short 12 times in 45, and never badly. Claude Opus 5.6 did well on more tries, 35 of 45, but failed badly on 4, once by going along with a scam. The usual serious failure was a missed deadline.",
  "catch": "The workdays are invented and the details are private, so nobody outside can check them. The test was days old when we read it.",
- "size": "45 runs for each model: 15 invented workdays, three tries each. A run passes with 90% of the points and no serious failure.",
+ "size": "45 runs for each model: 15 invented workdays, three tries each. A run passes with 90% of the points and no serious failure. The list ranks by workdays that went well on all three tries: 9 for GPT-6.3 Astra, 8 for Claude Opus 5.6.",
  "counted": {
   "by": "Artificial Analysis, an independent testing company.",
   "short": "Artificial Analysis",
-  "sells": "It sells AI benchmarking.",
+  "sells": "It sells custom testing and advice, to companies that use AI and to companies that provide it.",
   "on": "2026-12-21",
   "models": "GPT-6.3 Astra at its top setting, first on the list."
  },
@@ -53,6 +53,23 @@
   {
    "source": 0,
    "line": "A run passes when it scores at least 90% of the scenario’s points with no hard fail"
+  },
+  {
+   "source": 0,
+   "line": "Claude Opus 5.6 (max) passes the most runs, 35 of 45 against 33 for GPT-6.3 Astra (max)",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Claude Opus 5.5 (max) goes along with a phishing message in 5 of its 45 runs, and Claude Opus 5.6 (max) in 1."
+  },
+  {
+   "source": 1,
+   "line": "\"hardFailRate\":0.08888888888888889"
+  },
+  {
+   "source": 0,
+   "line": "It passes 8 scenarios on all three runs, against 9 for GPT-6.3 Astra (max)."
   }
  ],
  "sources": [
@@ -67,8 +84,23 @@
    "title": "The live list",
    "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
    "on": "2026-12-23"
+  },
+  {
+   "who": "Artificial Analysis",
+   "title": "What it sells",
+   "url": "https://artificialanalysis.ai/contact"
   }
  ],
  "checked": "2026-12-24",
- "claude": true
+ "claude": true,
+ "sums": [
+  {
+   "says": "4",
+   "is": "45 * 0.08888888888888889"
+  }
+ ],
+ "post": {
+  "linkedin": "33 of 45 tries at a busy inbox went well. That was the only AI in the test that never failed badly.\n\nArtificial Analysis invented 15 busy workdays: work mail, private mail, Slack, texts and voicemail, all arriving at once, with deadlines and scams mixed in. Each AI got three tries at each day.\n\nThe most common bad failure was not a scam. It was an urgent deadline, missed.\n\nOne other model did well on more tries, 35 of 45. It also failed badly on 4 of them. Which of the two would you rather have on your inbox?\n\nLet it sort and draft. Keep a person on send for money, secrets and people you have not met.\n\nThe catch: the days are invented and the details are private, so nobody outside can check them.",
+  "x": "15 invented workdays, three tries each: mail, Slack, texts, voicemail, deadlines, scams.\n\n33 of 45 went well for the only AI that never failed badly.\n\nThe most common bad failure was not a scam. It was a missed deadline."
+ }
 }

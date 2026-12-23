@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // The pages. One block, the job, is used everywhere: the question, the strip, the table, what happened.
 import { alt, comma, config, esc, long, say, STATES } from './kit.mjs';
+import { FEEDS } from '../desk/feeds.mjs';
 
 const LABEL = `Found, written and drawn by Claude, an AI. ${config.author.name} answers for it.`;
 const read = (j) => (j.read ? `Found, written and drawn by Claude, an AI. Read and approved by ${esc(config.author.name)}, ${long(j.read)}.` : `Found, written and drawn by Claude, an AI. No person read it first. ${esc(config.author.name)} answers for it.`);
@@ -84,7 +85,7 @@ ${asking ? `<div class="before"><p class="found">${say(j.look || `Here are ${com
 <ul class="key">${STATES.filter((s) => j.counts[s]).map((s) => `<li><img src="${m}${s}.webp" width="58" height="58" alt="" loading="lazy"><b>${comma(j.counts[s])}</b><span>${say(j.key[s])}</span></li>`).join('')}</ul>
 <p class="do">${say(j.do)}</p>${asking ? `<p class="still" hidden></p>` : ''}</div>
 <p class="meta">${say(j.scale)}. Counted by <a href="${esc(j.sources[0].url)}">${say(j.counted.short)}</a>, ${long(j.counted.on)}.${first ? '' : ` <a href="${url}">How it was counted</a>`}</p>
-${first ? `<p class="meta by">${read(j)}</p>` : ''}${tail}</div>
+${j.moved ? `<p class="meta moved">The page this was counted from has changed since ${long(j.checked)}. Read it before you use this number.</p>` : ''}${first ? `<p class="meta by">${read(j)}</p>` : ''}${tail}</div>
 <div class="strip up" aria-hidden="true">${marks(j)}</div>
 <figure class="table" style="--ground:var(--${table});aspect-ratio:${cols}/${rows}"><img src="${m}table.webp" srcset="${m}table-800.webp 800w, ${m}table.webp 1600w" sizes="(min-width: 1000px) 65vw, 96vw" width="1600" height="${Math.round((1600 * rows) / cols)}" alt="${esc(alt(j, P))}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>
 </article>`;
@@ -143,7 +144,7 @@ export function jobsPage(list, P) {
 <h1><span class="ask">${say(config.ask)}</span></h1><div class="strip blank" aria-hidden="true"></div></div>
 <ol>${list.map((j) => `<li><a href="${up}${j.slug}/" data-for="${j.slug}"><span class="fill">${say(j.job)}?</span> <span class="read">${say(j.short)}</span></a></li>`).join('')}</ol></div>
 <div class="strip up" aria-hidden="true"></div>
-<div class="tiles">${list.map((j) => `<a href="${up}${j.slug}/" id="t-${j.slug}" tabindex="-1" aria-hidden="true"><img src="${up}media/${j.slug}/tile.webp" width="600" height="600" alt="" loading="lazy"></a>`).join('')}</div></div>`,
+<div class="tiles">${list.map((j) => `<a href="${up}${j.slug}/" id="t-${j.slug}" tabindex="-1" aria-hidden="true"><img src="${up}media/${j.slug}/tile.webp" width="600" height="600" alt="" loading="lazy"></a>`).join('')}<p>The next one goes here.</p></div></div>`,
   });
 }
 
@@ -154,14 +155,15 @@ export function aboutPage(P) {
     body: `<div class="job first about"><div class="head">${top(up, 'about/')}
 <h1><span class="ask">Who counts,</span> <span class="fill">and how?</span></h1><div class="strip blank" aria-hidden="true"></div></div>
 <div class="tale">
-<p class="found">Every claim about AI ends at one question: would you let it do the job? I take one job at a time, find whoever counted, and lay the tries out on a table.</p>
-<p>What went wrong is broken, burnt or spilt, so you see the answer before you read a word. One thing on the table is always a real number of tries, and the line under the picture says how many.</p>
-<h2 id="who">James Liu</h2>
-<p>I am a product owner in Singapore. I decide what software may do without asking first, so this is the question I have at work. These are my own views and my employer has no part in them. <a href="${config.author.site}">My site</a>. <a href="${config.author.linkedin}">LinkedIn</a>.</p>
+<p class="found">Every claim about AI ends at one question: would you let it do the job? This site takes one job at a time, finds whoever counted, and lays the tries out on a table.</p>
+<p>What went wrong is broken, burnt or spilt, so you see the answer before you read a word. The line under each picture says what one thing stands for, and who counted.</p>
+<h2 id="who">${esc(config.author.name)}</h2>
+<p>A product owner in Singapore, whose working day is this question: what may software do without asking first? This is a personal project. It does not speak for any employer. <a href="${config.author.site}">${new URL(config.author.site).hostname}</a>, <a href="${config.author.linkedin}">LinkedIn</a>.</p>
 <h2 id="made">How it is made</h2>
-<p>Claude, an AI made by Anthropic, reads about 180 sources a day, finds the number, writes the words and lays the table. The things on the table are modelled in Blender, one by one, and no picture here comes from an image generator. Code checks each number against the page it came from, and counts what can be seen in the finished picture. ${esc(config.author.name)} is responsible for all of it.</p>
+<p>Every morning a small program reads ${FEEDS.length} feeds, opens the pages people point at and lists every count it finds. Claude, an AI made by Anthropic, picks one, writes the words and says what goes on the table. The things on it are modelled in Blender, one by one. No picture here comes from an image generator.</p>
+<p>Then plain code opens the source again, checks each number against it word for word, draws the table and counts what can be seen in the finished picture. If anything does not fit, nothing goes out. ${esc(config.author.name)} answers for all of it.</p>
 <h2 id="rules">What a number must pass</h2>
-<ul class="rules"><li>It comes from whoever did the counting. A news story about it does not count.</li><li>The line says how many tries, who counted, when, and what they sell.</li><li>We look for corrections and newer counts, and print what we find.</li><li>We say what the count leaves out.</li><li>No shares, no coins, no medicine, no politics, no accusations against a person.</li></ul>
+<ul class="rules"><li>It comes from whoever did the counting. A news story about it does not count.</li><li>The page says how many were counted, by whom, when, and what they sell.</li><li>Every page we counted from is opened again each morning. If its numbers move, the page here says so.</li><li>We print the best reasons to doubt it.</li><li>No share prices, no coins, no medicine, no politics, no accusations against a person.</li></ul>
 <h2 id="wrong">When we are wrong</h2>
 <p>Tell us on <a href="https://github.com/JamesLiuZX/linkedin-operator-notes/issues">the issues page</a> or in a <a href="${config.author.linkedin}">message to James</a>. The page is fixed, and it says what changed and when.</p>
 <h2 id="use">Use it</h2>

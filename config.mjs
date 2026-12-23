@@ -5,7 +5,7 @@ export default {
   name: 'Would You Let AI ____?',
   line: 'What you can hand to AI, counted out on a table.',
   author: { name: 'James Liu', site: 'https://jamesliuzx.com', linkedin: 'https://www.linkedin.com/in/james-liu-zx/' },
-  origin: process.env.SITE_URL || 'https://jamesliuzx.github.io/linkedin-operator-notes',
+  origin: (process.env.SITE_URL || 'https://jamesliuzx.github.io/linkedin-operator-notes').replace(/\/+$/, ''),
   zone: 'Asia/Singapore',
   on: true,                                      // false: nothing new goes out, the site stays up
   days: ['Mon', 'Wed', 'Fri'],                   // when a new job goes out. Add 'Tue' and 'Thu' for every weekday

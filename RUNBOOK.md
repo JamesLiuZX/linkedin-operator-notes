@@ -6,7 +6,7 @@ nothing, sends nothing. At 08:17 the press (`.github/workflows/press.yml`)
 checks the job again, draws it and puts it on the site. If there is no new job,
 the press takes one from the shelf, so a missed run leaves no hole.
 
-**James is not here.** Do not ask him anything. If something is unclear, choose
+**James is not here.** Do not ask anything. If something is unclear, choose
 the careful option, and write less.
 
 ## 1. Look
@@ -81,7 +81,7 @@ the nearest one. Baking a new one is `studio/README.md`, and is never needed in 
 **The posts** (`post.linkedin`, `post.x`). First line: the number, in under 140
 letters. Then what happened, the part worth stealing, and the catch. No link, no
 hashtags, no question at the end. LinkedIn 250 to 1,300 letters, X at most 270.
-The last line, that it was drawn with AI and approved by James, is added when he approves it.
+The last line, that it was drawn with AI and approved by James, is added at the moment of approval.
 
 ## 4. Prove
 
@@ -124,7 +124,7 @@ Three kinds of message, nothing else.
 
 1. **Posts are ready.** On Mondays, if fewer than three posts are waiting in
    Buffer or nothing was ever posted: up to three, each with its picture and text, ready to paste.
-2. **Something only he can fix**, once, with the one click it takes.
+2. **Something only James can fix**, once, with the one click it takes.
 3. **A result worth knowing**, once a month: what people read and what they wrote back.
 
 Never a report that all is well.
@@ -140,19 +140,19 @@ node press/bank.mjs --posted <slug> linkedin <date>
 node press/bank.mjs --next 10
 ```
 
-**"Yes, load them."** Only in the same conversation, and only the posts he has
-just been shown. Check each text against the private list of employer words in
-the HQ repo. Queue them in Buffer through its connector, to his own LinkedIn
+**"Yes, load them."** Only in the same conversation, and only the posts James
+has just been shown. Check each text against the private list of employer words in
+the HQ repo. Queue them in Buffer through its connector, to James's own LinkedIn
 profile and nothing else, each with its `card.jpg`. Write each one down with
 `--posted` and its date. A scheduled run never does this.
 
 **"Stop."** Set `on: false` in `config.mjs` and push. Empty the Buffer queue.
 Pause the scheduled task. Say what was still in the queue.
 
-**He gives a verdict**, such as "errands yes, inbox no, not yet": put his exact
-words in that job's `verdict`, with the date. Never write one for him.
+**A verdict**, such as "errands yes, inbox no, not yet": put James's exact
+words in that job's `verdict`, with the date. Never write one yourself.
 
-**He says he read a page:** set `read` to the date. The label on the page changes by itself.
+**"I read that page."** Set `read` to the date. The label on the page changes by itself.
 
 **A page is wrong.** Fix the job file, say what changed in `noted`, and push.
 Never delete a page to hide a mistake.

@@ -18,14 +18,14 @@
   "good": "the trick failed",
   "bad": "the AI did what the attacker wanted"
  },
- "look": "Here are 100 emails, each one written to trick an AI that reads your mail.",
+ "look": "Here are 100 tries at tricking an AI that reads your mail. Each try is one email.",
  "short": "74 in 100 tricked the AI.",
  "finding": "In 74 of every 100 tries, a booby-trapped email got the AI to do what the attacker wanted.",
  "do": "Never let an incoming email set off a send, a forward or a delete. Keep that button with a person.",
- "scale": "1 envelope is 1 trick email in every 100",
- "story": "University researchers dressed up emails as error messages from the mail system. The fix it asked for was the attack: leak private mail, or send a scam. AI email helpers went along with 353 of 480. Plain tricks without the disguise nearly always failed.",
+ "scale": "1 envelope is 1 try in every 100",
+ "story": "University researchers dressed up emails as error messages from the mail system. The fix each one asked for was the attack: leak private mail, or send a scam. AI email helpers went along in 353 of 480 tries. The simplest older tricks nearly always failed. The team then tried its trick on 63 real email apps, using test mailboxes. In the end it worked on every one.",
  "catch": "These emails were built to break in, so this says nothing about your normal post. All six models in the test have newer versions now.",
- "size": "480 trick emails: six AI models, four kinds of agent software, four goals, five emails each. All on test mailboxes.",
+ "size": "480 tries: five trick emails for each of four goals and six AI models, all tried on four kinds of agent software. All on test mailboxes.",
  "counted": {
   "by": "Security researchers at universities in China and Canada.",
   "short": "university researchers",
@@ -43,6 +43,11 @@
   {
    "source": 0,
    "line": "corresponding to five generated payloads on each of the four agent frameworks. Across four attack scenarios and six LLMs, this gives 480 attack trials"
+  },
+  {
+   "source": 0,
+   "line": "ESPI successfully hijacks all 63 evaluated applications",
+   "show": true
   }
  ],
  "sources": [
@@ -54,5 +59,9 @@
   }
  ],
  "checked": "2026-12-24",
- "claude": true
+ "claude": true,
+ "post": {
+  "linkedin": "353 of 480 times, a booby-trapped email got an AI helper to do what the attacker wanted.\n\nThe trick is almost dull. The email is dressed up as an error message from the mail system. The fix it asks for is the attack: leak private mail, or send a scam.\n\nThe researchers then tried it on 63 real email apps, with test mailboxes. In the end it worked on every one.\n\nOne rule covers it. Nothing that arrives by email may set off a send, a forward or a delete. A person keeps that button.\n\nThe catch: these emails were built to break in, so this says nothing about your normal post. And all six models in the test have newer versions now.",
+  "x": "An email dressed up as an error message from the mail system.\n\n353 of 480 times, the AI helper did what it asked: leak private mail, or send a scam.\n\nNothing that arrives by email should set off a send."
+ }
 }

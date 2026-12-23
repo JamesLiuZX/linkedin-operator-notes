@@ -5,7 +5,7 @@ body { overflow: hidden; background: #fff }
 #card { position: relative; background: #fff; overflow: hidden; width: var(--w); height: var(--h) }
 #say { position: absolute; font-family: var(--say); letter-spacing: -.014em; line-height: .955; text-wrap: balance }
 #say b { font-weight: 700 } #say span { font-weight: 400 }
-#strip { position: absolute; border: calc(var(--s) * .085) solid var(--ink); background: repeating-linear-gradient(to top, var(--ink) 0 10%, #fff 10% 20%) }
+#strip { position: absolute; z-index: 1; border: calc(var(--s) * .085) solid var(--ink); background: repeating-linear-gradient(to top, var(--ink) 0 10%, #fff 10% 20%) }
 #table { position: absolute; width: auto; height: auto }
 #foot { position: absolute; display: flex; justify-content: space-between; gap: 20px; font-family: var(--tell); font-weight: 500; white-space: nowrap }
 #who { text-align: right } #who b { font-weight: 700 }
@@ -25,7 +25,9 @@ window.setup = async (j, shape) => {
   job = j; const S = SHAPES[shape], c = $('card'), n = j.counts;
   document.documentElement.style.setProperty('--w', S.w + 'px'); document.documentElement.style.setProperty('--h', S.h + 'px'); document.documentElement.style.setProperty('--s', S.s + 'px');
   await document.fonts.load('700 80px Caslon'); await document.fonts.load('400 80px Caslon'); await document.fonts.load('500 24px Gothic'); await document.fonts.load('700 24px Gothic');
-  const total = n.good + n.mixed + n.bad, cols = j.cols || 10, rows = Math.ceil(total / cols);
+  const total = n.good + n.mixed + n.bad; let cols = j.cols || 10, rows = Math.ceil(total / cols);
+  // a table wider than it is tall would push the words off a wide card, so there it stands on its end
+  if (shape === 'wide' && cols / rows > 1.1) { cols = total === cols * rows ? rows : Math.ceil(Math.sqrt(total)); rows = Math.ceil(total / cols); }
   let W, H, x, y;
   if (shape === 'tall') { W = S.w - S.s; H = Math.round(W * rows / cols); y = S.h - S.foot - H; x = S.s; }
   else { H = S.h; W = Math.round(H * cols / rows); x = S.w - W; y = 0; }
@@ -34,11 +36,12 @@ window.setup = async (j, shape) => {
   $('say').innerHTML = `<span id="q"></span> <b id="a"></b>`;
   const room = shape === 'tall' ? { left: 48, top: 26, width: S.w - 78, height: y - 46 } : { left: 56, top: 52, width: S.w - W - S.s - 100, height: S.h - 270 };
   px($('say'), { left: room.left, top: room.top, width: room.width });
+  if (shape === 'wide') { $('a').style.display = 'block'; $('say').style.lineHeight = 1; }
   window.words('all');
-  let size = shape === 'tall' ? 112 : 132; do { size -= 2; $('say').style.fontSize = size + 'px'; } while (($('say').scrollHeight > room.height || $('say').scrollWidth > room.width) && size > 40);
+  let size = shape === 'tall' ? 160 : 132; do { size -= 2; $('say').style.fontSize = size + 'px'; } while (($('say').scrollHeight > room.height || $('say').scrollWidth > room.width) && size > 40);
   $('l').textContent = j.scale; $('r').textContent = j.credit; $('name').textContent = j.name; $('by').textContent = 'by ' + j.by;
   if (shape === 'tall') { px($('foot'), { left: 48, right: 20, bottom: 13, fontSize: 24, lineHeight: '1.18' }); let f = 24; while (f > 18 && $('foot').scrollWidth > $('foot').clientWidth) $('foot').style.fontSize = --f + 'px'; }
-  else { $('a').style.display = 'block'; $('say').style.lineHeight = 1; px($('foot'), { left: 56, width: room.width, bottom: 46, fontSize: 25 }); $('foot').style.display = 'block'; $('foot').style.lineHeight = '1.35'; $('foot').style.whiteSpace = 'normal'; $('who').style.cssText = 'display:block;text-align:left;margin-top:12px'; }
+  else { px($('foot'), { left: 56, width: room.width, bottom: 46, fontSize: 25 }); $('foot').style.display = 'block'; $('foot').style.lineHeight = '1.35'; $('foot').style.whiteSpace = 'normal'; $('who').style.cssText = 'display:block;text-align:left;margin-top:12px'; }
   T = new Table($('table'), { prop: await loadProp('/props/', j.prop), counts: n, table: j.table, seed: j.slug, cols, rows });
   T.size(W); T.draw('last');
   let up = 0; for (const k of ['bad', 'mixed', 'good']) if (n[k]) { const m = document.createElement('i'); m.className = 'mark'; m.style.fontStyle = 'normal'; m.textContent = String(n[k]).replace(/\B(?=(\d{3})+(?!\d))/g, ','); if (m.textContent.length > 2) m.classList.add('far'); m.style.top = (1 - (up + n[k] / 2) / total) * 100 + '%'; $('strip').append(m); up += n[k]; }

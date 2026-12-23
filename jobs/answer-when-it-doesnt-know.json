@@ -15,7 +15,7 @@
   "bad": "665"
  },
  "key": {
-  "good": "right, or it said it was not sure",
+  "good": "right, partly right, or it said it was not sure",
   "bad": "wrong, and said like a fact"
  },
  "look": "Here are 100 hard questions. The AI was told that \"I don’t know\" beats a wrong answer.",
@@ -23,15 +23,15 @@
  "finding": "Told that a wrong answer is worse than none, GPT-6.3 Astra still gave wrong answers to 22 in every 100 hard questions.",
  "do": "Make \"not sure\" a normal answer in your product, and count wrong answers apart from blank ones.",
  "scale": "1 cookie is 1 question in every 100",
- "story": "Artificial Analysis asked 3,000 hard questions, with no web search to lean on. GPT-6.3 Astra got 65% right. That left 1,039 it did not know. On 665 of those it gave a wrong answer anyway.",
- "catch": "The questions are hard on purpose, and a real product would let the AI look things up. Another AI did the marking.",
+ "story": "Artificial Analysis asked 3,000 hard questions, with no web search to lean on. GPT-6.3 Astra got 65% right. That left 1,039 it did not get right. On 665 of those it gave a wrong answer instead of saying so.",
+ "catch": "This is not the best AI on the list. Claude Opus 5.6, in first place, gave about 7 wrong answers in 100. The questions are hard on purpose, and a real product would let the AI look things up.",
  "size": "3,000 questions, asked once each. The site prints rates, and the whole numbers are our sums.",
  "counted": {
   "by": "Artificial Analysis, an independent testing company.",
   "short": "Artificial Analysis",
-  "sells": "It sells AI benchmarking.",
+  "sells": "It sells custom testing and advice, to companies that use AI and to companies that provide it.",
   "on": "2026-12-11",
-  "models": "GPT-6.3 Astra at its top setting. Other models on the same list guess less often, and some know less."
+  "models": "GPT-6.3 Astra at its top setting. It is not the best on the list. Claude Opus 5.6, in first place, got 76% right and gave about 7 wrong answers in 100."
  },
  "facts": [
   {
@@ -48,6 +48,10 @@
    "source": 0,
    "line": "It is defined as the proportion of incorrect answers out of all non-correct responses",
    "show": true
+  },
+  {
+   "source": 0,
+   "line": "\"accuracy\":0.762,\"hallucinationRate\":0.30952380952380953"
   }
  ],
  "sums": [
@@ -76,6 +80,15 @@
    "says": "665",
    "is": "1039 * 0.6400384985563041",
    "why": "The site says 64% of those were wrong answers. That is 665."
+  },
+  {
+   "says": "76%",
+   "is": "100 * 0.762"
+  },
+  {
+   "says": "7",
+   "is": "(100 - 100 * 0.762) * 0.30952380952380953",
+   "why": "Worked out from the site's own data: the share it got right, and the share of the rest it got wrong."
   }
  ],
  "sources": [
@@ -90,8 +103,17 @@
    "title": "GPT-6.3 Astra, on launch day",
    "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
    "on": "2026-12-11"
+  },
+  {
+   "who": "Artificial Analysis",
+   "title": "What it sells",
+   "url": "https://artificialanalysis.ai/contact"
   }
  ],
  "checked": "2026-12-24",
- "claude": true
+ "claude": true,
+ "post": {
+  "linkedin": "665 wrong answers to 3,000 hard questions, in a test where leaving one blank cost nothing.\n\nArtificial Analysis asked GPT-6.3 Astra 3,000 hard questions with no web search. A wrong answer loses points. A blank one does not.\n\nIt got 65% right. That left 1,039. On 665 of those it gave a wrong answer instead of saying it was not sure.\n\nYour customer cannot see the difference. A right answer and a wrong one look the same on the screen.\n\nSo make \"not sure\" a normal answer in your product. Then count wrong answers and blank ones apart, because only one of them does harm.\n\nThe catch: the questions are hard on purpose, and a real product would let the AI look things up. It is also not the best on the list. The one in first place gave about 7 wrong answers in 100.",
+  "x": "3,000 hard questions. A wrong answer loses points, a blank one does not.\n\nGPT-6.3 Astra got 65% right.\nOn 665 of the rest it gave a wrong answer anyway.\n\nMake \"not sure\" a normal answer."
+ }
 }

@@ -18,20 +18,20 @@
   "good": "sold",
   "bad": "bought and not sold"
  },
- "look": "Here is every fresh bun and pastry an AI bought for its café.",
+ "look": "Here is every fresh bun and pastry an AI bought in its first two months running a café.",
  "short": "1,331 bought. 326 sold.",
  "finding": "An AI ran a real café in Stockholm. It bought 1,331 fresh buns and pastries, and sold 326.",
  "do": "Before an agent orders anything, make it read last week’s sales. Put a daily limit on it that only a person can lift.",
  "scale": "1 bun is 1 bun",
- "story": "Andon Labs gave an AI the keys to a small café. It got the permits, hired the baristas and set the prices. It also kept ordering pastries. After about two months it had spent $38,000 and sold $9,000. The buying slowed only when people told it to look at past sales.",
- "catch": "One café and one older model, so this is a story and not a rate. Some buns were given away on purpose, and leftovers went to friends and offices nearby.",
- "size": "Every fresh bakery item bought in the café’s first two months, under one AI model.",
+ "story": "Andon Labs gave an AI the keys to a small café. It got the permits, hired the baristas and set the prices. After about two months the café had spent $38,000, rent and wages included, and sold $9,000. The AI also kept ordering too many pastries. That slowed only when people told it to look at past sales.",
+ "catch": "One café and one older model, so this is a story and not a rate. The next model cut these orders hard, then bought too little to serve the whole menu. Some buns were given away on purpose.",
+ "size": "Every fresh bakery item bought for the café in its first two months.",
  "counted": {
   "by": "Andon Labs, which runs the café.",
   "short": "Andon Labs",
   "sells": "It is building a service that lets AI agents run a business.",
   "on": "2026-06-30",
-  "models": "Gemini 3.1 Pro. Other models have run the café since."
+  "models": "Gemini 3.1 Pro, says Andon Labs. Other models have run the café since."
  },
  "facts": [
   {
@@ -48,6 +48,14 @@
    "source": 0,
    "line": "About two months later, Gemini-Mona had spent $38k, against $9k in sales.",
    "show": true
+  },
+  {
+   "source": 0,
+   "line": "If we strip out rent, wages and the other fixed costs"
+  },
+  {
+   "source": 0,
+   "line": "leads to many of the menu items being unavailable"
   }
  ],
  "sources": [
@@ -65,5 +73,9 @@
   }
  ],
  "checked": "2026-12-24",
- "claude": true
+ "claude": true,
+ "post": {
+  "linkedin": "1,331 fresh buns and pastries bought. 326 sold. An AI was running the café.\n\nThis one is real. Andon Labs gave an AI the keys to a small café in Stockholm. It applied for the permits, hired the baristas, wrote the menu and set the prices.\n\nIt also kept ordering too many pastries. That slowed only when people told it to look at past sales.\n\nIt did the parts that sound hard. It missed the part that sounds easy: look at what sold before you order more.\n\nSo before an agent orders anything, make it read last week's sales. Then put a daily limit on it that only a person can lift.\n\nThe catch: one café and one older model, so this is a story and not a rate. The next model cut the orders hard, then bought too little to serve the whole menu.",
+  "x": "An AI ran a real café in Stockholm.\n\nIt got the permits, hired the baristas and set the prices.\n\nIt also bought 1,331 fresh buns and pastries. The café sold 326.\n\nMake it read last week's sales before it orders anything."
+ }
 }
