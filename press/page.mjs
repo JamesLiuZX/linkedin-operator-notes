@@ -62,7 +62,7 @@ ${form}
 
 const marks = (j) => {
   let up = 0; const out = [];
-  for (const k of ['bad', 'mixed', 'good']) if (j.counts[k]) { const n = j.counts[k]; out.push(`<b class="mark" style="top:${((1 - (up + n / 2) / j.total) * 100).toFixed(2)}%">${comma(n)}</b>`); up += n; }
+  for (const k of ['bad', 'mixed', 'good']) if (j.counts[k]) { const n = j.counts[k]; out.push(`<b class="mark${comma(n).length > 2 ? ' far' : ''}" style="top:${((1 - (up + n / 2) / j.total) * 100).toFixed(2)}%">${comma(n)}</b>`); up += n; }
   return out.join('');
 };
 

@@ -25,8 +25,16 @@ const ff = (...a) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error
 const sha = (...parts) => { const h = crypto.createHash('sha256'); for (const p of parts) h.update(p); return h.digest('hex').slice(0, 16); };
 
 /** What the pictures depend on. If none of it changed, they are not made again. */
-export const stamp = (j) => sha(JSON.stringify([j.job, j.counts, j.prop, j.table, j.cols, j.short, j.scale, credit(j), config.ask]), read('press/web/table.js'), read('press/web/card.html'), read('press/web/site.css').split('/* below the table')[0].split('/* a job:')[0], fs.readFileSync(at('props', j.prop, 'sheet.webp')), fs.readFileSync(at('props', j.prop, 'shade.webp')), fs.readFileSync(at('props', j.prop, 'prop.json')));
+export const stamp = (j) => sha(JSON.stringify([j.job, j.counts, j.prop, j.table, j.cols, j.short, j.scale, credit(j), config.ask, config.name, config.author.name]), read('press/web/table.js'), read('press/web/card.html'), read('press/web/site.css').split('/* below the table')[0].split('/* a job:')[0], fs.readFileSync(at('props', j.prop, 'sheet.webp')), fs.readFileSync(at('props', j.prop, 'shade.webp')), fs.readFileSync(at('props', j.prop, 'prop.json')));
 export const credit = (j) => `Counted by ${j.counted.short}, ${long(j.counted.on)}`;
+
+/** Fetches finished pictures back from the live site, if they still match the job. Pictures never go into git. */
+export async function restore(j) {
+  const from = `${config.origin}/media/${j.slug}/`, get = (f) => fetch(from + f, { signal: AbortSignal.timeout(20000) }).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const p = await get('proof.json'); if (!p) return false; let proof; try { proof = JSON.parse(Buffer.from(p)); } catch { return false; } if (proof.stamp !== stamp(j) || !proof.files) return false;
+  const got = await Promise.all(proof.files.map(get)); if (got.some((g) => !g)) return false;
+  fs.mkdirSync(at('media', j.slug), { recursive: true }); proof.files.forEach((f, i) => fs.writeFileSync(at('media', j.slug, f), Buffer.from(got[i]))); fs.writeFileSync(at('media', j.slug, 'proof.json'), Buffer.from(p)); return true;
+}
 
 export async function make(todo) {
   const { chromium, options } = await browser(), s = await serve(ROOT), b = await chromium.launch(options);
@@ -40,7 +48,7 @@ export async function make(todo) {
   for (const j of todo) {
     const dir = at('media', j.slug), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'press-')), t0 = Date.now();
     fs.mkdirSync(dir, { recursive: true });
-    const job = { ...j, ask: config.ask, credit: credit(j), by: config.author.name };
+    const job = { ...j, ask: config.ask, credit: credit(j), name: config.name, by: config.author.name };
     // the table on its own: page, tile, keys
     await open();
     for (const [f, w] of [['table.webp', 1600], ['table-800.webp', 800]]) fs.writeFileSync(path.join(dir, f), await url(async ([j, w]) => { const { Table, loadProp } = await import('/press/web/table.js'); const c = document.createElement('canvas'); const T = new Table(c, { prop: await loadProp('/props/', j.prop), counts: j.counts, table: j.table, seed: j.slug, cols: j.cols || 10 }); T.size(w); T.draw('last'); return c.toDataURL('image/webp', .82); }, [job, w]));
@@ -61,7 +69,7 @@ export async function make(todo) {
     // the clip: the same card, played. Question first, answer when everything has found its place
     const seq = [...Array(16).fill(0), ...Array.from({ length: info.frames }, (_, i) => i + 1), ...Array(38).fill('last')];
     let n = 0, was = null; for (const f of seq) { const name = path.join(tmp, `t${String(n++).padStart(4, '0')}.jpg`); if (f === was) { fs.copyFileSync(path.join(tmp, `t${String(n - 2).padStart(4, '0')}.jpg`), name); continue; } was = f; await p.evaluate((f) => window.frame(f), f); fs.writeFileSync(name, await p.screenshot({ type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 1080, height: 1350 } })); }
-    ff('-framerate', '12', '-i', path.join(tmp, 't%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-r', '24', '-movflags', '+faststart', '-an', path.join(dir, 'reveal.mp4'));
+    for (const crf of ['25', '29', '33']) { ff('-framerate', '12', '-i', path.join(tmp, 't%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', crf, '-pix_fmt', 'yuv420p', '-r', '24', '-movflags', '+faststart', '-an', path.join(dir, 'reveal.mp4')); if (fs.statSync(path.join(dir, 'reveal.mp4')).size < 1.1e6) break; }
     // the email's moving picture. Some email programs only show the first frame, so the first frame is the answer
     await open(); const size = await p.evaluate(async (j) => { const { Table, loadProp } = await import('/press/web/table.js'); const c = document.createElement('canvas'); c.id = 'solo'; document.body.replaceChildren(c); c.style.cssText = 'position:absolute;left:0;top:0;width:auto'; window.T = new Table(c, { prop: await loadProp('/props/', j.prop), counts: j.counts, table: j.table, seed: j.slug, cols: j.cols || 10 }); window.T.size(520); return [c.width, c.height]; }, job);
     const S = await p.evaluate(() => ({ hold: T.hold, turned: T.hold + T.turn, end: T.frames })), pick = ['last', 0]; for (let f = S.hold; f <= S.turned; f += 3) pick.push(f); for (let f = S.turned + 7; f < S.end; f += 4) pick.push(f); pick.push('last');
@@ -70,7 +78,7 @@ export async function make(todo) {
     fs.writeFileSync(path.join(tmp, 'g.txt'), lines.join('\n') + `\nfile '${path.join(tmp, `g${i - 1}.png`)}'\n`);
     ff('-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'g.txt'), '-vf', 'split[a][b];[a]palettegen=max_colors=72:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', '-fps_mode', 'vfr', '-loop', '0', path.join(dir, 'reveal.gif'));
     await p.setViewportSize({ width: 1600, height: 1400 }); await open(); await p.evaluate(([j, s]) => window.setup(j, s), [job, 'wide']); await jpg(path.join(dir, 'wide.jpg'), 88, 1600, 900);
-    fs.writeFileSync(path.join(dir, 'proof.json'), JSON.stringify({ stamp: stamp(j), counted: info.proof.counts, mixed: info.mixed, least: info.proof.least, table: Math.round(info.proof.table * 100) / 100 }) + '\n');
+    fs.writeFileSync(path.join(dir, 'proof.json'), JSON.stringify({ stamp: stamp(j), counted: info.proof.counts, mixed: info.mixed, least: info.proof.least, table: Math.round(info.proof.table * 100) / 100, files: fs.readdirSync(dir).filter((f) => f !== 'proof.json').sort() }) + '\n');
     fs.rmSync(tmp, { recursive: true });
     const kb = (f) => Math.round(fs.statSync(path.join(dir, f)).size / 1024), all = fs.readdirSync(dir).reduce((a, f) => a + fs.statSync(path.join(dir, f)).size, 0);
     console.log(`MADE ${j.slug}: card ${kb('card.jpg')}, wide ${kb('wide.jpg')}, clip ${kb('reveal.mp4')}, gif ${kb('reveal.gif')}, all ${Math.round(all / 1024)} KB, counted ${JSON.stringify(info.proof.counts)}, ${((Date.now() - t0) / 1000).toFixed(0)}s`);

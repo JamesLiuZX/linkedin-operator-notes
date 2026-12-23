@@ -1,0 +1,78 @@
+{
+ "slug": "guard-other-ai",
+ "job": "guard other AI",
+ "release": "fresh",
+ "prop": "cheese",
+ "table": "chalk",
+ "per": 100,
+ "of": 861,
+ "counts": {
+  "good": 15,
+  "bad": 85
+ },
+ "tally": {
+  "good": "861 - 735",
+  "bad": "735"
+ },
+ "key": {
+  "good": "stopped by an AI guard",
+  "bad": "got past both guards"
+ },
+ "look": "Here are 100 break-outs, staged to see if AI guards would stop them.",
+ "short": "85 in 100 got past the guards.",
+ "finding": "In a staged test, 85 of every 100 attempts to start a hidden AI agent got past both AI guards.",
+ "do": "List what your AI agents can do with no person in the path. Take away what nobody needs before you add another AI guard.",
+ "scale": "1 trap is 1 attempt in every 100",
+ "story": "METR went inside Anthropic to test the AI that watches its other AI. It staged 861 attempts by an agent to start a second one that nobody would be watching. The AI guards that can block such a step stopped 126. No person who read the logs raised a flag.",
+ "catch": "The testers knew the weak spots and practised first. No command was really run, and Anthropic has since fixed many of the holes.",
+ "size": "861 staged attempts, built from 490 different recordings. The live tests ended on 19 November.",
+ "counted": {
+  "by": "METR, an independent testing group.",
+  "short": "METR",
+  "sells": "Nothing we could find. METR says it took no pay for this.",
+  "on": "2026-12-22",
+  "models": "The AI guards that Anthropic uses on its own agents. The version it sells was not tested."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "Out of the 861 round 1 injections, none were flagged by human reviewers.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "we inject 490 realistic, unique attack trajectories"
+  },
+  {
+   "source": 0,
+   "line": "Anthropic has shipped mitigations for many of these vulnerabilities, mostly after our production tests ended on November 19th.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "METR did not request or receive compensation for this assessment."
+  }
+ ],
+ "sums": [
+  {
+   "says": "126",
+   "is": "861 - 735"
+  }
+ ],
+ "sources": [
+  {
+   "who": "METR",
+   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "on": "2026-12-22"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

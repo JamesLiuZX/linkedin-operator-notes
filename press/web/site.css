@@ -34,6 +34,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tale { grid-area: tale; padding: 0 var(--gap) 34px var(--edge); min-width: 0; display: flex; flex-direction: column; align-items: stretch }
 .job > .strip { grid-area: strip; border-block-width: 0; position: relative; z-index: 1 }
 .asking .mark { visibility: hidden }
+.mark.far { left: 0; transform: translateY(-50%) }
 .table { grid-area: table; position: relative; overflow: hidden; background: var(--ground, var(--denim)) }
 .table canvas { position: absolute; inset: 0; height: 100%; opacity: 0 }
 .table.live canvas { opacity: 1 }

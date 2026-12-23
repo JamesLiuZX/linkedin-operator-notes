@@ -212,12 +212,12 @@ def metal(T, name, rusty=False):
 def dust(T):
     """Rust that has fallen off: a stain in the middle, loose grains at the edge."""
     s = Skin(T, 'dust #7A4526')
-    s.plug(s.b.inputs['Base Color'], s.mix(s.ramp(s.noise(6, 5), .35, .65), '#54301B', '#935C37'))
+    s.plug(s.b.inputs['Base Color'], s.mix(s.ramp(s.noise(6, 5), .35, .65), '#4A2917', '#875130'))
     s.b.inputs['Roughness'].default_value = .95
     s.b.inputs['Specular IOR Level'].default_value = .05
     q = s.do('ADD', s.mark('near'), s.do('MULTIPLY', s.do('SUBTRACT', s.noise(2.2, 6, .6), .5), 1.1))
     q = s.do('ADD', q, s.do('MULTIPLY', s.do('SUBTRACT', s.noise(24, 3, .7), .5), 1.3))
-    s.plug(s.b.inputs['Alpha'], s.ramp(q, .40, .82, 0, .90))
+    s.plug(s.b.inputs['Alpha'], s.ramp(q, .40, .80, 0, .92))
     return s.m
 
 
@@ -360,7 +360,7 @@ def snapped(T, k):
             q, w = torn(x, y)
             m = k.marks(x, y, d)
             gone = np.hypot(x - at, y * .6)
-            m['rust'] = np.clip(1.02 - gone / (3.2 if side < 0 else 4.4), .24, 1)
+            m['rust'] = np.clip(1.06 - gone / (3.4 if side < 0 else 4.6), .26, 1)
             m['raw'] = (q < w * .98).astype(float)
             m['wear'] = m['wear'] * (q > .3)
             return m
@@ -406,14 +406,14 @@ def setup(T):
 def stain(T, at, r, seed):
     """Where the rust lay: a ragged patch that never leaves the key's own place."""
     f, v, n, room = wobble(seed, ((2, .16), (3, .12), (5, .08))), 64, 14, CELL / 2 - .06
-    V, near = [(at[0], at[1], .006)], [1.14]
+    V, near = [(at[0], at[1], .006)], [1.19]
     for j in range(1, n + 1):
         for i in range(v):
             t = 2 * PI * i / v
             c, s = math.cos(t), math.sin(t)
             far = min(r * (1 + f(t)), (room - at[0] * math.copysign(1, c)) / max(abs(c), 1e-6), (room - at[1] * math.copysign(1, s)) / max(abs(s), 1e-6))
             V.append((at[0] + far * c * j / n, at[1] + far * s * j / n, .006))
-            near.append(1.14 * (1 - (j / n) ** 1.8))
+            near.append(1.19 * (1 - (j / n) ** 1.8))
     F = [(0, 1 + i, 1 + (i + 1) % v) for i in range(v)]
     F += [(1 + j * v + i, 1 + (j + 1) * v + i, 1 + (j + 1) * v + (i + 1) % v, 1 + j * v + (i + 1) % v) for j in range(n - 1) for i in range(v)]
     me = T.mesh(V, F, 'stain')

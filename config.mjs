@@ -7,6 +7,7 @@ export default {
   author: { name: 'James Liu', site: 'https://jamesliuzx.com', linkedin: 'https://www.linkedin.com/in/james-liu-zx/' },
   origin: process.env.SITE_URL || 'https://jamesliuzx.github.io/linkedin-operator-notes',
   zone: 'Asia/Singapore',
-  days: ['Mon', 'Wed', 'Fri'],                   // when the press may put a new job on the table
+  on: true,                                      // false: nothing new goes out, the site stays up
+  days: ['Mon', 'Wed', 'Fri'],                   // when a new job goes out. Add 'Tue' and 'Thu' for every weekday
   letter: { form: '' },                          // the sign-up address from Kit. Empty: the site offers no form
 };

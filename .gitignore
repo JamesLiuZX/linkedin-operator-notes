@@ -1,29 +1,10 @@
 node_modules/
-site/node_modules/
-tools/**/node_modules/
-site/dist/
-tools/**/dist/
-site/.vite/
+dist/
+# Pictures are drawn from jobs/ and props/, or fetched back from the live site. They never go into git.
+media/
+__pycache__/
+*.pyc
 .DS_Store
 *.log
 .env
 .env.*
-!.env.example
-
-# publish state + queue are committed on purpose
-!.publish/state.json
-!.publish/medium-import-queue.jsonl
-
-# LinkedIn paste queue is generated at publish time, not source
-.publish/linkedin/
-.publish/linkedin-queue.jsonl
-
-# Generated from the content by scripts/gate-scores.mjs before every build
-site/src/gate-scores.json
-__pycache__/
-*.pyc
-
-# the new press
-dist/
-__pycache__/
-*.pyc

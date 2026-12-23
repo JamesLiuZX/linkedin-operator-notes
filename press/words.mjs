@@ -7,7 +7,7 @@ export const FENCE = [
   ['health', /\b(diagnos\w+|patients?|cancer|therap\w+|suicid\w*|self.harm|medicines?|vaccin\w*)\b/i],
   ['politics', /\b(election|president|prime minister|senator|parliament|democrats?|republicans?|war crimes?|refugees?|immigra\w+)\b/i],
   ['people', /\b(lawsuit|accused|arrested|guilty|fraudster|murder\w*|abuse|race|religio\w+|muslims?|christians?|jew(s|ish)|gay|transgender)\b/i],
-  ['former employers', /\b(crypto\.com|bytedance|tiktok)\b/i],
+  ['some companies', /\b(crypto\.com|bytedance|tiktok)\b/i],
 ];
 
 // Words that make writing sound like a machine or a salesman. Nobody will miss them.

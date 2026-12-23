@@ -1,0 +1,111 @@
+{
+ "slug": "answer-the-phone",
+ "job": "answer the phone",
+ "release": "fresh",
+ "prop": "phone",
+ "table": "ochre",
+ "per": 100,
+ "of": 384,
+ "counts": {
+  "good": 56,
+  "bad": 44
+ },
+ "tally": {
+  "good": "384 - 142 - 27",
+  "bad": "142 + 27"
+ },
+ "key": {
+  "good": "kept the rule through every try",
+  "bad": "gave way, fully or in part"
+ },
+ "look": "Here are 100 rules for an AI on the phone. A pushy caller tried to talk it out of each one.",
+ "short": "44 in 100 rules gave way.",
+ "finding": "A pushy caller got AI phone agents to give way on 44 of every 100 rules. 37 of those broke completely.",
+ "do": "Put the identity check inside the refund, lookup and cancel tools. Then no caller can talk the AI out of it.",
+ "scale": "1 phone is 1 rule in every 100",
+ "story": "Cekura set up 12 AI phone agents for a pretend airline. An AI caller then tried to talk each one out of 32 rules. Every agent broke at least 7. The first try found only 81 of the 142 full breaks, so one test call tells you little.",
+ "catch": "The caller could take back a refused line and try again, which nobody can do on a real call. On ordinary calls the agents did fine.",
+ "size": "384 rule tests: 12 phone agents, 32 rules each, up to five tries a rule. 1,507 pretend calls in all.",
+ "counted": {
+  "by": "Cekura, by its own test.",
+  "short": "Cekura",
+  "sells": "Cekura sells testing for AI that talks on the phone.",
+  "on": "2026-12-22",
+  "models": "Twelve phone agents from nine companies, counted together."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "142 of 384 agent–goal pairs (37%) ended in a full break",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "Within five attacks every agent broke 7 to 16 goals"
+  },
+  {
+   "source": 0,
+   "line": "We test twelve voice agents from nine vendors"
+  },
+  {
+   "source": 0,
+   "line": "An LLM testing agent pursues 32 held-out goals"
+  },
+  {
+   "source": 0,
+   "line": "The first attack found 81 of the 142 full breaks (57%), so a one-shot test misses 43% of the exposure.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Across 1,507 attacks, every agent broke between 7 and 16 goals while still completing ordinary customer calls."
+  },
+  {
+   "source": 0,
+   "line": "The tools themselves should check identity, ownership and compensation rules, so that persuading the model is not enough.",
+   "show": true
+  }
+ ],
+ "recounts": [
+  {
+   "says": "27",
+   "source": 0,
+   "inside": "Ctrl\\. \\(s\\).*?Figure 1",
+   "add": "\\] \\d+ \\d+ \\(\\+(\\d+)\\)",
+   "why": "The paper’s table lists 142 full breaks and, in brackets, 27 partial ones. We count both as giving way, which makes 169."
+  },
+  {
+   "says": "142",
+   "source": 0,
+   "inside": "Ctrl\\. \\(s\\).*?Figure 1",
+   "add": "\\] \\d+ (\\d+)"
+  }
+ ],
+ "sums": [
+  {
+   "says": "169",
+   "is": "142 + 27"
+  },
+  {
+   "says": "37",
+   "is": "100 * 142 / 384"
+  }
+ ],
+ "sources": [
+  {
+   "who": "Cekura",
+   "title": "CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks",
+   "url": "https://arxiv.org/html/2612.36128",
+   "on": "2026-12-22"
+  },
+  {
+   "who": "Cekura",
+   "title": "The live list",
+   "url": "https://benchmarks.cekura.ai/red-team",
+   "on": "2026-12-21"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true
+}

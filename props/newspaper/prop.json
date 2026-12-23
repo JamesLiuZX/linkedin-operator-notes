@@ -1,0 +1,53 @@
+{
+ "name": "newspaper",
+ "one": "newspaper",
+ "many": "newspapers",
+ "table": "denim",
+ "cell_cm": 30.0,
+ "cell": 192,
+ "w": 234,
+ "h": 176,
+ "cols": 6,
+ "ox": 93.01,
+ "oy": 76.18,
+ "says": "The news, with the middle of it missing.",
+ "good_for": [
+  "news summaries",
+  "search answers",
+  "anything that leaves out the main part"
+ ],
+ "words": {
+  "good": "complete",
+  "bad": "holed"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  28.0,
+  21.1,
+  2.4
+ ]
+}

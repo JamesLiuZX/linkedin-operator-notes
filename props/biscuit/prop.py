@@ -98,7 +98,7 @@ def surfaces(T):
     sugar = s.math('MULTIPLY', s.step(v, .30, .16), s.step(luck, .56, .62))
     c = s.mix(s.math('MULTIPLY', sugar, .55), c, '#FFEFC8')
     M['cookie'] = s.done(c, s.math('ADD', s.math('ADD', fine, s.math('MULTIPLY', mid, .8)), s.math('MULTIPLY', sugar, .6)), 1., var=.06, hue=.008)
-    s = Skin(T, .40, .42)
+    s = Skin(T, .55, .30)
     M['chip'] = s.done(s.ramp(s.noise(2.5, 4), [(.3, '#40302A'), (.55, '#523B31'), (.75, '#6A5044')]), s.noise(6, 3), .30, var=.10, hue=.01)
     M['bit'] = [T.mat(h, rough=.9, spec=.12, var=.08, hue=.005, mottle=.18, mscale=5, bump=.5, bscale=9) for h in ('#F3C680', '#EAC07E', '#C0936A', '#9A785A')]
     return M

@@ -6,10 +6,10 @@
  "cell_cm": 7.5,
  "cell": 192,
  "w": 252,
- "h": 234,
+ "h": 238,
  "cols": 6,
- "ox": 100.71,
- "oy": 107.69,
+ "ox": 100.35,
+ "oy": 103.76,
  "says": "A lock is a promise. Somebody brought bolt cutters.",
  "good_for": [
   "security",

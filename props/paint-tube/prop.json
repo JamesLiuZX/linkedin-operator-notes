@@ -1,0 +1,53 @@
+{
+ "name": "paint-tube",
+ "one": "paint tube",
+ "many": "paint tubes",
+ "table": "ochre",
+ "cell_cm": 10.6,
+ "cell": 192,
+ "w": 232,
+ "h": 212,
+ "cols": 6,
+ "ox": 98.15,
+ "oy": 96.21,
+ "says": "Good work comes out a little at a time.",
+ "good_for": [
+  "design work",
+  "a creative job",
+  "making pictures"
+ ],
+ "words": {
+  "good": "neat",
+  "bad": "burst"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  7.9,
+  9.0,
+  2.8
+ ]
+}

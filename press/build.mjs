@@ -18,7 +18,6 @@ for (const f of ['site.css', 'play.js', 'table.js', 'fonts']) copy(`press/web/${
 for (const name of new Set(list.map((j) => j.prop))) for (const f of ['prop.json', 'sheet.webp', 'shade.webp']) copy(`props/${name}/${f}`, `props/${name}/${f}`);
 for (const j of list) copy(`media/${j.slug}`, `media/${j.slug}`);
 for (const f of ['cupboard.webp', 'card.jpg']) if (fs.existsSync(at('media', f))) copy(`media/${f}`, `media/${f}`);
-for (const j of list) fs.rmSync(path.join(out, 'media', j.slug, 'proof.json'), { force: true });
 
 write('index.html', home(list, P));
 write('jobs/index.html', jobsPage(list, P));

@@ -1,0 +1,53 @@
+{
+ "name": "yarn",
+ "one": "ball of wool",
+ "many": "balls of wool",
+ "table": "denim",
+ "cell_cm": 9.6,
+ "cell": 192,
+ "w": 286,
+ "h": 256,
+ "cols": 6,
+ "ox": 101.63,
+ "oy": 101.21,
+ "says": "One long thread. Lose it once and the whole thing is a knot.",
+ "good_for": [
+  "a long job with many steps",
+  "projects",
+  "anything that has to be done in order"
+ ],
+ "words": {
+  "good": "wound",
+  "bad": "tangled"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  6.8,
+  6.6,
+  5.4
+ ]
+}

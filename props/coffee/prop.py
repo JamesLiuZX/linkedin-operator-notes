@@ -13,7 +13,7 @@ ONE, MANY = 'coffee', 'coffees'
 CELL = 16.6                                  # centimetres from one saucer to the next
 STATES = {'good': 10, 'bad': 9}
 WORDS = {'good': 'full', 'bad': 'spilt'}
-TABLE = 'moss'
+TABLE = 'chalk'
 SAYS = 'An accident waiting on the desk.'
 GOOD_FOR = ['mishaps at work', 'things that go wrong once in a while', 'mornings']
 
@@ -213,7 +213,7 @@ def puddle(T, seed, cx, cy, rx, ry, far, H=.20, lip=.42):
     x, y = cx + (ex - cx) * q, cy + (ey - cy) * q
     d = (1 - q) * np.hypot(ex - cx, ey - cy)
     p = np.stack([x, y, 0 * x], -1)
-    z = .006 + H * np.sqrt(1 - (1 - np.clip(d / lip, 0, 1)) ** 2) + .045 * rough(p * .42, seed + 5, 2) * step(d, 0, 1.2)
+    z = .006 + H * np.sqrt(1 - (1 - np.clip(d / lip, 0, 1)) ** 2) + .075 * noise(p * .30, seed + 5) * step(d, 0, 1.2)
     deep = step(d, 0, .85)
     col = mix(C('#7C4722'), C('#26130A'), deep ** .7)
     col = mix(col, C('#50290F'), .50 * step(rough(p * np.array([.4, .9, 1]) + .5 * noise(p * .3, seed)[..., None], seed + 1), .30, .9))
@@ -231,7 +231,7 @@ def in_saucer(T, seed, rnd):
     x, y, r = q * e * np.cos(th), q * e * np.sin(th), q * e
     d = e - r
     p = np.stack([x, y, 0 * x], -1)
-    z = np.maximum(1.0 + .035 * rough(p * .5, seed + 5, 2), saucer_top(np.minimum(r, RS - .06)) + .05 * np.sqrt(np.clip(d / .2, 0, 1)) + .012)
+    z = np.maximum(1.0 + .055 * noise(p * .34, seed + 5), saucer_top(np.minimum(r, RS - .06)) + .05 * np.sqrt(np.clip(d / .2, 0, 1)) + .012)
     col = mix(C('#7C4722'), C('#26130A'), step(d, 0, .7) ** .8)
     col = mix(col, C('#50290F'), .45 * step(rough(p * .6, seed + 1), .3, .9))
     return build(T, np.stack([x, y, z], -1), rings(34, 180, True), col, .80 + .19 * step(d, .02, .5), 'caught')
@@ -306,7 +306,7 @@ def stained(T, seed, down):
 def setup(T):
     glaze = T.mat('#F1ECE0', rough=.40, spec=.35, var=.03, hue=.006, mottle=.02, mscale=.6)
     ear = handle()
-    return dict(glaze=glaze, dirty=painted(T, 'dirty', .38, .35), brew=painted(T, 'brew', .20, .35, window=.05), wet=painted(T, 'wet', .06, .5, coat=1, wet=True, window=.30),
+    return dict(glaze=glaze, dirty=painted(T, 'dirty', .38, .35), brew=painted(T, 'brew', .20, .35, window=.05), wet=painted(T, 'wet', .06, .5, coat=1, wet=True, window=.26),
                 steel=T.mat('#CBC6BA', rough=.36, spec=.5, var=.04, metal=.72),
                 saucer=build(T, turned(SAUCER, 112), rings(len(SAUCER), 112), name='saucer'),
                 cup=build(T, turned(CUP, 96), rings(len(CUP), 96), name='cup'),

@@ -1,8 +1,8 @@
 {
  "slug": "answer-your-customers",
  "job": "answer your customers",
- "release": "launch",
- "prop": "phone",
+ "release": "fresh",
+ "prop": "yarn",
  "table": "moss",
  "of": 97,
  "counts": {
@@ -21,7 +21,7 @@
  "short": "34 of 97 were handled right every time.",
  "finding": "The top model on the list handled 34 of 97 help desk requests right all four times.",
  "do": "Take your ten most common requests and run each one four times. Hand over only the ones that come out right every time.",
- "scale": "1 phone is 1 request",
+ "scale": "1 ball of wool is 1 request",
  "story": "Sierra built a help desk for a made-up company, with 698 documents and an AI playing the customer. The top model got 97 requests, four times each. On a single try it was right about 55% of the time. Four times out of four, about 35%.",
  "catch": "It is a hard desk and the customer is a machine. The newest models have not been put on this list yet.",
  "size": "97 requests, four tries each.",

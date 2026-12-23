@@ -191,8 +191,7 @@ class Saloon:
         def ring(v, inset, z, k=1):
             cx, a, b, n = s.hoop(v, inset)
             return [(cx + k * a * sp(math.cos(q), 2 / n), k * b * sp(math.sin(q), 2 / n), z) for q in qs]
-        qs = [0]
-        cx, a, b, n = s.hoop(.5)
+        _, a, b, n = s.hoop(.5)
         qs = even(lambda q: (a * sp(math.cos(q), 2 / n), b * sp(math.sin(q), 2 / n)), 84)
         rows = [ring(v / 9, 0, s.up(v / 9)) for v in range(10)]
         z = s.up(1)
@@ -396,7 +395,7 @@ def underside(T, k, c, s, g, rnd):
         T.put(k['rivet'], k['steel'], (x, -y * .2, 0), parent=u)
     for i, n in enumerate((.92, .64, .80)):
         T.put(f['word'], k['part'], (-.72, -y - .16 + .15 * i, 0), scale=(n, 1, 1), parent=u)
-    T.put(f['rib'], k['part'], (.72, -y * 0, 0), parent=u)
+    T.put(f['rib'], k['part'], (.72, 0, 0), parent=u)
     T.put(f['rib'], k['part'], (-1.62, 0, 0), scale=(1, .8, 1), parent=u)
 
 

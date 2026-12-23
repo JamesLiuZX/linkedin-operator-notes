@@ -8,15 +8,16 @@ body { overflow: hidden; background: #fff }
 #strip { position: absolute; border: calc(var(--s) * .085) solid var(--ink); background: repeating-linear-gradient(to top, var(--ink) 0 10%, #fff 10% 20%) }
 #table { position: absolute; width: auto; height: auto }
 #foot { position: absolute; display: flex; justify-content: space-between; gap: 20px; font-family: var(--tell); font-weight: 500; white-space: nowrap }
+#who { text-align: right } #who b { font-weight: 700 }
 .mark { font-size: calc(var(--s) * .62); padding: calc(var(--s) * .16) calc(var(--s) * .14) }
 </style>
-<div id="card"><div id="say"></div><div id="strip"></div><canvas id="table"></canvas><div id="foot"><span id="l"></span><span id="r"></span></div></div>
+<div id="card"><div id="say"></div><div id="strip"></div><canvas id="table"></canvas><div id="foot"><span><span id="l"></span><br><span id="r"></span></span><span id="who"><b id="name"></b><br><span id="by"></span></span></div></div>
 <script type="module">
 import { Table, loadProp } from './table.js';
 const $ = (id) => document.getElementById(id), px = (o, v) => Object.assign(o.style, Object.fromEntries(Object.entries(v).map(([k, n]) => [k, typeof n === 'number' ? n + 'px' : n])));
 // shape: tall (LinkedIn), wide (X and link previews), post (email and the page's still)
 const SHAPES = {
-  tall: { w: 1080, h: 1350, s: 48, foot: 48 },
+  tall: { w: 1080, h: 1350, s: 48, foot: 82 },
   wide: { w: 1600, h: 900, s: 44, foot: 0 },
 };
 let T, job;
@@ -31,16 +32,16 @@ window.setup = async (j, shape) => {
   px($('table'), { left: x, top: y }); px($('strip'), { left: x - S.s, top: y, width: S.s, height: H });
   $('strip').style.borderBlockWidth = shape === 'wide' ? 0 : '';
   $('say').innerHTML = `<span id="q"></span> <b id="a"></b>`;
-  const room = shape === 'tall' ? { left: 48, top: 26, width: S.w - 78, height: y - 46 } : { left: 56, top: 52, width: S.w - W - S.s - 100, height: S.h - 210 };
+  const room = shape === 'tall' ? { left: 48, top: 26, width: S.w - 78, height: y - 46 } : { left: 56, top: 52, width: S.w - W - S.s - 100, height: S.h - 270 };
   px($('say'), { left: room.left, top: room.top, width: room.width });
   window.words('all');
   let size = shape === 'tall' ? 112 : 132; do { size -= 2; $('say').style.fontSize = size + 'px'; } while (($('say').scrollHeight > room.height || $('say').scrollWidth > room.width) && size > 40);
-  $('l').textContent = j.scale; $('r').textContent = j.credit;
-  if (shape === 'tall') px($('foot'), { left: 48, right: 20, bottom: 11, fontSize: 25, lineHeight: '1' });
-  else { $('a').style.display = 'block'; $('say').style.lineHeight = 1; px($('foot'), { left: 56, width: room.width, bottom: 46, fontSize: 25 }); $('foot').style.display = 'block'; $('foot').style.lineHeight = '1.35'; $('foot').style.whiteSpace = 'normal'; $('l').style.display = $('r').style.display = 'block'; }
+  $('l').textContent = j.scale; $('r').textContent = j.credit; $('name').textContent = j.name; $('by').textContent = 'by ' + j.by;
+  if (shape === 'tall') { px($('foot'), { left: 48, right: 20, bottom: 13, fontSize: 24, lineHeight: '1.18' }); let f = 24; while (f > 18 && $('foot').scrollWidth > $('foot').clientWidth) $('foot').style.fontSize = --f + 'px'; }
+  else { $('a').style.display = 'block'; $('say').style.lineHeight = 1; px($('foot'), { left: 56, width: room.width, bottom: 46, fontSize: 25 }); $('foot').style.display = 'block'; $('foot').style.lineHeight = '1.35'; $('foot').style.whiteSpace = 'normal'; $('who').style.cssText = 'display:block;text-align:left;margin-top:12px'; }
   T = new Table($('table'), { prop: await loadProp('/props/', j.prop), counts: n, table: j.table, seed: j.slug, cols, rows });
   T.size(W); T.draw('last');
-  let up = 0; for (const k of ['bad', 'mixed', 'good']) if (n[k]) { const m = document.createElement('i'); m.className = 'mark'; m.style.fontStyle = 'normal'; m.textContent = n[k]; m.style.top = (1 - (up + n[k] / 2) / total) * 100 + '%'; $('strip').append(m); up += n[k]; }
+  let up = 0; for (const k of ['bad', 'mixed', 'good']) if (n[k]) { const m = document.createElement('i'); m.className = 'mark'; m.style.fontStyle = 'normal'; m.textContent = String(n[k]).replace(/\B(?=(\d{3})+(?!\d))/g, ','); if (m.textContent.length > 2) m.classList.add('far'); m.style.top = (1 - (up + n[k] / 2) / total) * 100 + '%'; $('strip').append(m); up += n[k]; }
   return { frames: T.frames, turn: T.hold, done: T.sortedAt, proof: T.proof('last'), mixed: T.proof('mixed').counts };
 };
 window.words = (what) => { $('q').textContent = `${job.ask} ${job.job}?`; $('a').textContent = job.short.replace(/(\d) (in|of) (\d)/g, '$1\u00a0$2\u00a0$3'); $('a').style.visibility = what === 'all' ? '' : 'hidden'; for (const m of document.querySelectorAll('.mark')) m.style.visibility = what === 'all' ? '' : 'hidden'; };

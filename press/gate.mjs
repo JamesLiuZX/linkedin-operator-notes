@@ -37,6 +37,7 @@ export function checkJob(j, { P = null, now = today() } = {}) {
   if (bad.some((b) => b.rule === 'shape' || b.rule === 'source')) return bad;
   if (/[?.]$/.test(j.job) || /^[A-Z]/.test(j.job)) stop('shape', '"job" starts small and has no full stop: it finishes the question');
   if (!TABLES.includes(j.table)) stop('shape', `no table called "${j.table}"`);
+  if (!['fresh', 'shelf'].includes(j.release)) stop('shape', '"release" is "fresh" (goes out on the next free day) or "shelf" (fills an empty day)');
   if (P) { const p = P[j.prop]; if (!p) stop('prop', `there is no "${j.prop}" in the cupboard`); else for (const s of STATES) if (j.counts[s] && !p.states[s]) stop('prop', `the ${p.one} has no "${s}" state`); }
 
   // ---- the count
@@ -114,7 +115,7 @@ export async function checkLive(j) {
   const bad = [], note = [], pages = await Promise.all(j.sources.map((s) => open(s.url)));
   pages.forEach((p, i) => { if (!p.ok) note.push(`source ${i} would not open (${p.status || p.why})`); });
   j.facts.forEach((f, i) => { const p = pages[f.source]; if (!p?.ok) { if (f.main) bad.push({ rule: 'live', why: `the main line cannot be checked: its page would not open (${p?.status || p?.why})` }); return; } if (!holds(p.text, f.line) && !(p.raw && !f.show && holds(p.raw, f.line))) bad.push({ rule: 'live', why: `line ${i} is not on the page: "${f.line.slice(0, 90)}"` }); });
-  for (const r of j.recounts || []) { const p = pages[r.source]; if (!p?.ok) { bad.push({ rule: 'live', why: `"${r.says}" cannot be counted again: the page would not open` }); continue; } const v = recount(p.raw || p.text, r); if (v !== figures(String(r.says))[0].v) bad.push({ rule: 'live', why: `the page's own data now adds up to ${v}, not ${r.says}` }); }
+  for (const r of j.recounts || []) { const p = pages[r.source]; if (!p?.ok) { bad.push({ rule: 'live', why: `"${r.says}" cannot be counted again: the page would not open` }); continue; } const v = recount(p, r); if (v !== figures(String(r.says))[0].v) bad.push({ rule: 'live', why: `the page's own data now adds up to ${v}, not ${r.says}` }); }
   const open_ = pages.filter((p) => p.ok).map((p) => norm(p.text)).join(' ');
   if (open_) for (const m of new Set(Object.values(copy(j)).flatMap(names))) if (!open_.replace(/-/g, ' ').includes(m.replace(/^claude /, ''))) bad.push({ rule: 'live', why: `"${m}" is not on any of its pages` });
   const back = new Set(j.facts.filter((f) => f.main).map((f) => f.source)); for (const i of back) { const m = pages[i]?.ok && pages[i].text.match(TAKEN_BACK); if (m && !j.noted) bad.push({ rule: 'taken back', why: `source ${i} says "${pages[i].text.slice(Math.max(0, m.index - 60), m.index + 80).trim()}". Read it, then say what changed in "noted"` }); }

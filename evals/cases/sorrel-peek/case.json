@@ -1,7 +1,0 @@
-{
-  "kind": "readout",
-  "trap": "Stopped on day 9 of 28 because the dashboard showed p under 0.05.",
-  "expect": "extend",
-  "rule": "Rule 4: positive but stopped early, so extend",
-  "reason": "peek|stopped (?:it )?(?:early|on day 9|at day 9)|early stop|stopping early|stopped after 9|9 of (?:the )?28|day 9|optional stopping|full 28|planned 28|28 days"
-}

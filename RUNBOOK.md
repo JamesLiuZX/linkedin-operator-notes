@@ -1,0 +1,158 @@
+# The writer's run
+
+This is what a scheduled Claude session does on Monday, Wednesday and Friday
+morning, before 08:17 in Singapore. It writes one job. It holds no keys, posts
+nothing, sends nothing. At 08:17 the press (`.github/workflows/press.yml`)
+checks the job again, draws it and puts it on the site. If there is no new job,
+the press takes one from the shelf, so a missed run leaves no hole.
+
+**James is not here.** Do not ask him anything. If something is unclear, choose
+the careful option, and write less.
+
+## 1. Look
+
+```bash
+git fetch origin master && git merge --no-edit origin/master
+npm ci --no-audit --no-fund
+node press/status.mjs
+```
+
+Do what the first word says.
+
+| Word | Do this |
+|---|---|
+| `WRITE` | Go on to step 2 |
+| `MEND` | Repair first: a job the gate stopped (`press/held.json` says why), or a published number that moved (`desk/leads.json`, `moved`). Then step 2 |
+| `REST` | Stop here. If the line says to tell James, send one short message and say it was the only one |
+| `STOP` | Stop here. Say nothing |
+
+If `desk/leads.json` is not from today, run `node desk/read.mjs`. It takes a few seconds.
+
+## 2. Choose
+
+Read the leads. Pick the one that passes all of these. If none does, write a
+shelf job from an older strong source, or write nothing. **Nothing is better than weak.**
+
+1. **A stranger can picture the job.** It finishes "Would you let AI ...?" in
+   plain words: run your errands, answer the phone, sign off its own work.
+2. **Somebody counted.** So many of so many things, done by the people whose
+   page you link. A news article about a count is not the count. Go to the page behind it.
+3. **It is not about** share prices, banks, brokers, tokens, betting, health,
+   elections, crimes by named people, or any company James has worked for. The
+   gate has a list, but it cannot catch everything. When in doubt, leave it.
+4. **We have not told it.** Same job, new count: update that page instead. Add
+   the old count to `history`, and the count moves on the same address.
+5. **It would change what a reader does this week.**
+
+Fresh beats clever. A count from this week beats a better one from last month.
+
+## 3. Write
+
+One file, `jobs/<slug>.json`. Copy the shape of `jobs/sign-off-its-own-work.json`.
+
+| Field | What goes in | Most |
+|---|---|---|
+| `job` | finishes the question, small first letter, no full stop | 40 letters |
+| `look` | what is on the table, before the answer. No numbers from the answer | 170 |
+| `short` | the answer in one breath, with its number | 64 |
+| `finding` | the answer in one full sentence | 165 |
+| `do` | one thing to do on Monday, for someone who builds products | 150 |
+| `story` | what happened, in four or five short sentences | 470 |
+| `catch` | the two best reasons to doubt it | 260 |
+| `size` | how many were counted, and how | 330 |
+| `key` | what good, mixed and bad mean, in words | |
+| `counts` | what lies on the table. 100 things, or the true number when that fits | |
+| `tally` | the sum behind the picture. Every number in it is in a source line | |
+| `counted` | who counted, what they sell, when, on which models | |
+| `facts` | exact lines from the page, one marked `main`. Two to four with `show`, 25 words at most each | |
+| `release` | `fresh` for this week's, `shelf` for one that keeps | |
+
+**How it sounds.** Like a person telling a friend. Short sentences. Everyday
+words. Never "I", "me" or "my": only James speaks as James. No long dashes, no
+exclamation marks, no words that sound like an advert. Say "in every 100" unless
+exactly 100 were counted. Keep "about" and "nearly" if the source has them. Be
+fair: say what the test did not show, and what the people who ran it sell.
+Name Claude like any other AI, and set `"claude": true`, so the page says who made it.
+
+**The prop.** Look at `props/`. Pick something that fits the job and was not on
+the last two tables. It must have a state for each count. If nothing fits, use
+the nearest one. Baking a new one is `studio/README.md`, and is never needed in a hurry.
+
+**The posts** (`post.linkedin`, `post.x`). First line: the number, in under 140
+letters. Then what happened, the part worth stealing, and the catch. No link, no
+hashtags, no question at the end. LinkedIn 250 to 1,300 letters, X at most 270.
+The last line, that it was drawn with AI and approved by James, is added when he approves it.
+
+## 4. Prove
+
+```bash
+node press/gate.mjs --live <slug>
+```
+
+It opens every page, looks for every line word for word, and checks every
+number in every sentence. **Fix the job, never the gate.** If the count cannot
+be read from the page, use `recounts` (see `check-the-whole-thing`) or drop the story.
+
+Then ask a **second reader**: one subagent that sees only the job file and the
+page. Ask it to try to prove a sentence wrong: is good really good, is the total
+the right total, is something left out that would change a fair mind, would the
+people who counted complain? Fix what it finds. If it says do not publish, do not.
+
+```bash
+node press/media.mjs <slug>
+```
+
+Look at `media/<slug>/card.jpg` once. Can you tell good from bad at arm's length?
+
+## 5. Land
+
+```bash
+npm run check
+git add jobs && git commit -m "job: <slug>" && git push origin HEAD:master
+```
+
+The press starts by itself. If the push is refused because `master` moved,
+merge and push again. If today is one of our days, wait for the press and look:
+`node press/build.mjs && node press/run.mjs --live`.
+
+If fewer than five jobs are on the shelf (`node press/status.mjs`), write one
+more for it. Never more than two in a run.
+
+## What may reach James's phone
+
+Three kinds of message, nothing else.
+
+1. **Posts are ready.** On Mondays, if fewer than three posts are waiting in
+   Buffer or nothing was ever posted: up to three, each with its picture and text, ready to paste.
+2. **Something only he can fix**, once, with the one click it takes.
+3. **A result worth knowing**, once a month: what people read and what they wrote back.
+
+Never a report that all is well.
+
+---
+
+# With James in the chat
+
+**"Posted."** Write it down, then show the next ones.
+
+```bash
+node press/bank.mjs --posted <slug> linkedin <date>
+node press/bank.mjs --next 10
+```
+
+**"Yes, load them."** Only in the same conversation, and only the posts he has
+just been shown. Check each text against the private list of employer words in
+the HQ repo. Queue them in Buffer through its connector, to his own LinkedIn
+profile and nothing else, each with its `card.jpg`. Write each one down with
+`--posted` and its date. A scheduled run never does this.
+
+**"Stop."** Set `on: false` in `config.mjs` and push. Empty the Buffer queue.
+Pause the scheduled task. Say what was still in the queue.
+
+**He gives a verdict**, such as "errands yes, inbox no, not yet": put his exact
+words in that job's `verdict`, with the date. Never write one for him.
+
+**He says he read a page:** set `read` to the date. The label on the page changes by itself.
+
+**A page is wrong.** Fix the job file, say what changed in `noted`, and push.
+Never delete a page to hide a mistake.

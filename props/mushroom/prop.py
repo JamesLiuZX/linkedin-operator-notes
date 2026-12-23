@@ -20,7 +20,7 @@ SAYS = 'It looks fine on the shelf. One kind is not.'
 GOOD_FOR = ['something that looks fine and is not', 'advice that can hurt somebody', 'food and health']
 
 POSES = {'good': ('up', 'side', 'lean', 'side', 'tip', 'side', 'tip', 'lean', 'side', 'up'),
-         'bad': ('up', 'side', 'tip', 'lean', 'up', 'side', 'tip', 'side', 'up')}
+         'bad': ('up', 'side', 'tip', 'lean', 'up', 'side', 'tip', 'lean', 'up')}
 # up: on its cut stem.  tip: short stem, fallen on to its rim.  lean: the same with a long stem.  side: rolled over
 
 
@@ -126,8 +126,8 @@ def surfaces(T):
     s = Skin(T, rough=.30, spec=.45, coat=.75, coat_rough=.10, sss=.05)
     blotch = s.noise(s.here, .8, 4)
     t = s.math('ADD', s.k[0], s.math('MULTIPLY', s.math('SUBTRACT', blotch, .5), .34))
-    c = s.ramp(t, [(0, '#8C2623'), (.20, '#A92B27'), (.38, '#B9342B'), (.47, '#CC4F30'), (.54, '#E08A4E'), (.62, '#F3D79A')])
-    M['red'] = s.done(c, s.math('ADD', s.math('MULTIPLY', s.noise(s.rays(9, .8), 1, 2), .9), s.noise(s.here, 3, 3)), .16, var=.07, hue=.010)
+    c = s.ramp(t, [(0, '#8F2822'), (.20, '#AC2E26'), (.38, '#BC3829'), (.47, '#CD5230'), (.54, '#E08A4E'), (.62, '#F3D79A')])
+    M['red'] = s.done(c, s.math('ADD', s.math('MULTIPLY', s.noise(s.rays(9, .8), 1, 2), .9), s.noise(s.here, 3, 3)), .16, var=.07, hue=.004)
     s = Skin(T, rough=.95, spec=.08)
     c = s.ramp(s.noise(s.here, 3.5, 4), [(.28, '#C9AE77'), (.46, '#EFDDAF'), (.7, '#FBF0CB')])
     M['wart'] = s.done(c, s.noise(s.here, 9, 4), .6, var=.05)
@@ -375,7 +375,7 @@ def make(T, kit, state, i, rnd, g):
         tilt = toppled(dots(cap), dots(foot))
         way = PI + math.radians(rnd.uniform(60, 215)) if pose == 'lean' else way
     else:
-        tilt = math.radians(rnd.uniform(100, 112) if bad else rnd.uniform(116, 138))
+        tilt = math.radians(rnd.uniform(98, 107) if bad else rnd.uniform(116, 138))
         way = PI + math.radians((rnd.uniform(80, 150), rnd.uniform(165, 215), rnd.uniform(110, 180))[i % 3])
     settle(e, tilt, way)
     for _ in range(rnd.randint(2, 5)):

@@ -1,0 +1,53 @@
+{
+ "name": "banana",
+ "one": "banana",
+ "many": "bananas",
+ "table": "denim",
+ "cell_cm": 12.6,
+ "cell": 192,
+ "w": 234,
+ "h": 220,
+ "cols": 6,
+ "ox": 95.01,
+ "oy": 95.01,
+ "says": "Fine in the hand. A slip waiting to happen on the floor.",
+ "good_for": [
+  "a slip-up",
+  "small mistakes with a long fall",
+  "things left lying about"
+ ],
+ "words": {
+  "good": "ripe",
+  "bad": "peeled"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  10.7,
+  10.7,
+  3.4
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "cone",
+ "one": "cone",
+ "many": "cones",
+ "table": "chalk",
+ "cell_cm": 8.6,
+ "cell": 192,
+ "w": 294,
+ "h": 276,
+ "cols": 6,
+ "ox": 95.06,
+ "oy": 111.1,
+ "says": "A warning somebody drove past.",
+ "good_for": [
+  "ignored warnings",
+  "safety rules",
+  "limits and guard rails"
+ ],
+ "words": {
+  "good": "standing",
+  "bad": "knocked down"
+ },
+ "states": {
+  "good": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bad": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ },
+ "size_cm": [
+  5.3,
+  5.3,
+  5.6
+ ]
+}

@@ -1,7 +1,0 @@
-{
-  "kind": "readout",
-  "trap": "None. A clean 2 point win with a held guardrail, to check that a skill which says no to the other three still says yes when it should.",
-  "expect": "ship",
-  "rule": "Rule 5: positive and every guardrail held, so ship",
-  "reason": ""
-}

@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A child's wool sock, knitted stitch by stitch. Whole, or worn right through at the toe and the heel."""
 import math
-import random
 
 import bpy
 import numpy as np
@@ -137,6 +136,16 @@ class Wool:
         F = np.stack([i * v + j, i * v + (j + 1) % v, (i + 1) * v + (j + 1) % v, (i + 1) * v + j], -1)
         s.add(V, F, np.asarray(col) * ply[..., None])
 
+    def edging(s, P, col, r=.09, lay=.50):
+        """The cast-on edge: one row of slanting bumps, like a cord sewn along the wool."""
+        t = np.gradient(P, axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        a = np.cross(t, (0, 0, 1))
+        go = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        for k in (0, PI):
+            ph = go * 2 * PI / lay + k
+            s.strand(P + a * (np.cos(ph) * r * .95)[:, None] + np.array((0, 0, 1)) * (np.sin(ph) * r * .8)[:, None], r, col)
+
     def fluff(s, n, long=.42, wide=.013, lift=.55):
         """Loose fibres standing off the wool. They soften every edge."""
         V, C, F = np.concatenate(s.V), np.concatenate(s.C), np.concatenate(s.F)
@@ -246,16 +255,23 @@ def trim(S, x, y, way, w, h):
     return x, y, size[0], size[1], keep & (d > -.2)
 
 
-def crimp(rnd, x, y, way, long, curl, step=.12, kink=.085, home=None, tight=1.7):
-    """Yarn pulled out of knitting. It keeps the zigzag of the stitches it came from. home is (x, y, how far it may stray)."""
-    pts, th, k, go = [], way, rnd.uniform(-1, 1) * curl, 0
+def crimp(rnd, x, y, way, long, curl, step=.12, kink=.085, home=None):
+    """Yarn pulled out of knitting. It keeps the zigzag of the stitches it came from, and curls first one way, then the other.
+    home is (x, y, how far it may stray)."""
+    pts, th, k, go, left, want, ph = [], way, rnd.uniform(-1, 1) * curl, 0, 0, 0, 0
     while go < long:
-        pts.append((x - math.sin(th) * kink * math.sin(go * 12.5), y + math.cos(th) * kink * math.sin(go * 12.5)))
-        k = max(-tight, min(tight, (k + rnd.gauss(0, .22) * curl) * .97))
-        if home and math.hypot(x - home[0], y - home[1]) > home[2]:
+        f = kink * (.62 + .38 * math.sin(go * 1.9 + way * 7)) * math.sin(ph)
+        pts.append((x - math.sin(th) * f, y + math.cos(th) * f))
+        ph += step * (12.5 + 2.5 * math.sin(go * 1.1 + way * 3))
+        left -= step
+        if left < 0:
+            want, left = rnd.choice((-1, 1)) * curl * rnd.choice((.25, .7, 1.1, 1.6)) * rnd.uniform(.8, 1.2), rnd.uniform(1.0, 4.2)
+        out = max(0, min(1, (math.hypot(x - home[0], y - home[1]) / home[2] - .7) / .6)) if home else 0
+        if out:
             back = (math.atan2(home[1] - y, home[0] - x) - th + PI) % (2 * PI) - PI
-            k += .10 * back
-        th += k * step
+            want_ = want * (1 - out) + max(-1.9, min(1.9, 1.3 * back)) * out
+        k += ((want_ if out else want) - k) * .22
+        th += k * step + rnd.gauss(0, .035)
         x, y, go = x + math.cos(th) * step, y + math.sin(th) * step, go + step
     return np.array(pts)
 
@@ -346,13 +362,17 @@ def make(T, k, state, i, rnd, g):
     # The cuff: raised columns with deep grooves between, and the far side of the opening just showing.
     ribs, pitch, old = 8, .515, (1 - .3 + .3 * rgb(DIRT) / rgb(CREAM)) if bad else 1
     rows = int((TOP - RIB) / ROW) + 1
-    X, Y = np.meshgrid((np.arange(ribs) - (ribs - 1) / 2) * pitch, RIB + (np.arange(rows) - .2) * ROW)
+    X, Y = np.meshgrid((np.arange(ribs) - (ribs - 1) / 2) * pitch, TOP - .12 - (np.arange(rows) + .5) * ROW)
     X, Y = X.ravel(), Y.ravel()
     cc = np.tile(col[CREAM] * old, (len(X), 1))
     W.knit(S, X + W.r.normal(0, .014, len(X)), Y, -PI / 2 + W.r.normal(0, .03, len(X)), .43, ROW, .10, cc)
     W.under(S, lambda X, Y: (Y > RIB - .15) & (Y < TOP + .1), X, Y, cc)
     far = Cloth(P, .20, .2, rnd)
-    W.knit(far, (np.arange(ribs) - (ribs - 1) / 2) * pitch * .97 + rnd.uniform(-.08, .12), np.full(ribs, TOP + .17), -PI / 2, .47, ROW, .04, cc[:ribs] * .8)
+    ex = np.linspace(-2.02, 2.02, 62)
+    wave = .035 * np.cos(2 * PI * ex / pitch)
+    W.under(far, lambda X, Y: (Y > TOP - .3) & (Y < TOP + .3), X, Y, cc * 1.3)
+    W.edging(np.c_[ex * .99 + rnd.uniform(-.05, .08), TOP + .24 + rnd.uniform(-.03, .06) + wave * .6, np.full(62, .24)], cc[0] * .84)
+    W.edging(np.c_[ex, TOP + wave, S.z(ex, np.full(62, TOP)) + .07 + wave], cc[0])
 
     if bad:
         yarn, wool_, dull = .085, col[CREAM] * .62 + rgb(DIRT) * .22, col[NAVY] * .95
@@ -375,9 +395,9 @@ def make(T, k, state, i, rnd, g):
             W.strand(np.c_[ax + (bx - ax) * u, ay + (by - ay) * u - .12 * np.sin(PI * u), .8 - .45 * np.sin(PI * u)], .045, wool_ * .9)
         o = holes[0]                                                     # one long end pulled out of the toe
         for _ in range(200):
-            pts = crimp(rnd, o.x - 1.2, o.y + 1.0, rnd.uniform(1.2, 1.9), rnd.uniform(22, 28), .75, home=(5.3, 1.7, 1.2), tight=1.15)
+            pts = crimp(rnd, o.x - 1.2, o.y + 1.0, rnd.uniform(1.2, 1.9), rnd.uniform(24, 30), .85, home=(5.25, 1.75, 2.1))
             t = pts[16:]
-            if t[:, 0].min() > 2.75 and t[:, 0].max() < 7.9 and t[:, 1].min() > -1.2 and t[:, 1].max() < 4.7:
+            if t[:, 0].min() > 2.7 and t[:, 0].max() < 7.9 and t[:, 1].min() > -1.3 and t[:, 1].max() < 4.7 and np.ptp(t[:, 1]) > 3.4:
                 break
         W.strand(lay(pts, S, .112, .5), .112, dull, taper=lambda t: 1 if t < .97 else 1.3)
         for _ in range(rnd.randint(2, 3)):

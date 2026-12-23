@@ -41,9 +41,10 @@ const tight = (s) => norm(s).replace(/[\s"']+/g, '');
 export const holds = (page, line) => { const l = tight(line); return l.length > 11 && tight(page).includes(l); };
 /** Adds up numbers in the data a page carries for its own chart. "inside" narrows it down, one pattern or several in turn.
  *  "add" finds the numbers to add. "count" finds things to count instead. */
-export function recount(page, r) {
-  let parts = [page];
-  for (const p of [r.inside || []].flat()) parts = parts.flatMap((t) => [...t.matchAll(new RegExp(p, 'g'))].map((m) => m[0]));
+export function recount({ text: words = '', raw = '' }, r) {
+  const inside = [r.inside || []].flat(), here = inside[0] && new RegExp(inside[0]).test(words) ? words : raw || words;
+  let parts = [here];
+  for (const p of inside) parts = parts.flatMap((t) => [...t.matchAll(new RegExp(p, 'g'))].map((m) => m[0]));
   if (r.count) return parts.reduce((a, t) => a + [...t.matchAll(new RegExp(r.count, 'g'))].length, 0);
   return parts.reduce((a, t) => a + [...t.matchAll(new RegExp(r.add, 'g'))].reduce((b, m) => b + +m[1], 0), 0);
 }

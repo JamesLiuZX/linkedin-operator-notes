@@ -194,17 +194,36 @@ def metal(T, name, bare=None):
     if bare is not None:
         streak = s.do('ADD', s.do('MULTIPLY', s.noise(1, 6, .7, stretch=(1.5, 13, 1), turn=bare), .55), s.do('MULTIPLY', s.noise(2.4, 7, .7), .45))
         gone = s.ramp(s.do('ADD', s.mark('bare'), s.do('MULTIPLY', s.do('SUBTRACT', streak, .5), 1.9)), .42, .50)
-        iron = s.mix(s.ramp(s.noise(1, 4, .7, stretch=(1.6, 46, 1), turn=bare), .40, .62), '#4E4F50', '#A2A3A1')
-        iron = s.mix(s.ramp(s.noise(2.2, 6, .7), .50, .70, 0, .8), iron, '#3A2C22')
+        iron = s.mix(s.ramp(s.noise(1, 4, .7, stretch=(1.6, 46, 1), turn=bare), .40, .62), '#3D3E3F', '#8C8D8B')
+        iron = s.mix(s.ramp(s.noise(2.2, 6, .7), .50, .70, 0, .8), iron, '#33271F')
         c = s.mix(gone, c, iron)
         rough = s.do('MAXIMUM', rough, s.do('MULTIPLY', gone, .58))
         h = s.do('SUBTRACT', h, s.do('MULTIPLY', gone, s.do('ADD', .02, s.do('MULTIPLY', streak, .03))))
     new = s.mark('raw')
     c = s.mix(new, c, s.mix(s.ramp(s.noise(9, 3), .42, .66, 0, .7), raw, face))
+    rough, met = s.do('SUBTRACT', rough, s.do('MULTIPLY', new, .06)), .84
+    if bare is not None:
+        black = s.ramp(s.do('ADD', s.mark('soot'), s.do('MULTIPLY', s.do('SUBTRACT', s.noise(2.1, 8, .72), .5), 1.5)), .42, .70, 0, .93)
+        c = s.mix(s.do('MULTIPLY', black, s.do('SUBTRACT', 1, s.do('MULTIPLY', new, .55))), c, '#1D1A18')
+        rough = s.do('MAXIMUM', rough, s.do('MULTIPLY', black, .9))
+        met = s.do('MULTIPLY', met, s.do('SUBTRACT', 1, black))
     s.plug(s.b.inputs['Base Color'], c)
-    s.plug(s.b.inputs['Metallic'], .84)
-    s.plug(s.b.inputs['Roughness'], s.do('SUBTRACT', rough, s.do('MULTIPLY', new, .06)))
+    s.plug(s.b.inputs['Metallic'], met)
+    s.plug(s.b.inputs['Roughness'], rough)
     s.bump(h)
+    return s.m
+
+
+def graphite(T):
+    """The black powder a lock is packed with, and the filings, once they are on the table."""
+    s = Skin(T, 'graphite #2A2827')
+    c = s.mix(s.ramp(s.noise(5, 5), .35, .65), '#1E1C1B', '#45413D')
+    s.plug(s.b.inputs['Base Color'], s.mix(s.ramp(s.noise(30, 2), .66, .72, 0, .8), c, '#C9C6BC'))
+    s.b.inputs['Roughness'].default_value = .8
+    s.b.inputs['Specular IOR Level'].default_value = .15
+    q = s.do('ADD', s.mark('near'), s.do('MULTIPLY', s.do('SUBTRACT', s.noise(1.7, 6, .62), .5), 1.2))
+    q = s.do('ADD', q, s.do('MULTIPLY', s.do('SUBTRACT', s.noise(22, 3, .7), .5), 1.2))
+    s.plug(s.b.inputs['Alpha'], s.ramp(q, .40, .85, 0, .90))
     return s.m
 
 
@@ -243,6 +262,13 @@ class Lock:
     def swell(s, x, y):
         """The front is a shallow pillow, so the low sun shades it from one side to the other."""
         return .16 - .20 * ((x / s.w) ** 2 + (y / s.h) ** 2)
+
+    def soot(s, x, y, hole):
+        """Where the black powder came out: round the hole, down the front, and at the leg that was cut."""
+        (hx, hy), hr = hole
+        a = 1.25 - np.hypot(x - hx, (y - hy) * (.75 + .25 * np.sign(y - hy))) / (hr * 1.75)
+        b = 1.05 - np.hypot(x + s.leg, (y - s.top) * 1.2) / 1.35
+        return np.clip(np.maximum(a, b), 0, 1.1)
 
     def groove(s, d):
         return step(s.line, s.line + .03, d) * (1 - step(s.line + .07, s.line + .10, d))
@@ -331,7 +357,7 @@ def body(T, s, hurt=None):
             z = z - .075 * np.clip(1 - q * q, 0, 1) + .022 * np.exp(-((q - 1.35) / .3) ** 2)
         (hx, hy), hr = hole
         q = np.hypot(x - hx, y - hy)
-        return z - .55 * (1 - step(hr - .10, hr, q)) - .02 * (1 - step(hr, hr + .1, q))
+        return z - .60 * (1 - step(hr - .10, hr, q)) - .02 * (1 - step(hr, hr + .1, q))
 
     def marks(x, y, d):
         raw = np.zeros(len(x))
@@ -347,7 +373,7 @@ def body(T, s, hurt=None):
         q = np.hypot(x - hx, y - hy)
         ring = step(hr - .08, hr - .02, q) * (1 - step(hr + .02, hr + .10, q))
         return dict(wear=1 - step(.05, .34, d), dirt=np.maximum(s.groove(d), 1.2 * (1 - step(hr - .12, hr, q))),
-                    raw=np.maximum(raw * (q > hr), ring), bare=np.clip(bare, 0, 1.1) * (q > hr - .1))
+                    raw=np.maximum(raw * (q > hr), ring), bare=np.clip(bare, 0, 1.1) * (q > hr - .1), soot=s.soot(x, y, hole))
     lines = []
     for a, b, w in cuts:
         a, b = np.array(a), np.array(b)
@@ -357,6 +383,29 @@ def body(T, s, hurt=None):
     (hx, hy), hr = hole
     lines += [[(hx + q * math.cos(2 * PI * i / 40), hy + q * math.sin(2 * PI * i / 40)) for i in range(41)] for q in (hr - .10, hr - .05, hr, hr + .06)]
     return relief(T, s.outline(), [], top, s.rows(), fine=.12, lines=lines, marks=marks, name='body')
+
+
+def spill(T, at, r, seed):
+    """A ragged patch of powder that never leaves the lock's own place."""
+    f, v, n, room = wobble(seed, ((2, .16), (3, .12), (5, .08))), 64, 14, CELL / 2 - .08
+    V, near = [(at[0], at[1], .006)], [1.15]
+    for j in range(1, n + 1):
+        for i in range(v):
+            t = 2 * PI * i / v
+            c, q = math.cos(t), math.sin(t)
+            far = min(r * (1 + f(t)), (room - at[0] * math.copysign(1, c)) / max(abs(c), 1e-6), (room - at[1] * math.copysign(1, q)) / max(abs(q), 1e-6))
+            V.append((at[0] + far * c * j / n, at[1] + far * q * j / n, .006))
+            near.append(1.15 * (1 - (j / n) ** 1.8))
+    F = [(0, 1 + i, 1 + (i + 1) % v) for i in range(v)]
+    F += [(1 + j * v + i, 1 + (j + 1) * v + i, 1 + (j + 1) * v + (i + 1) % v, 1 + j * v + (i + 1) % v) for j in range(n - 1) for i in range(v)]
+    me = T.mesh(V, F, 'stain')
+    me.attributes.new('near', 'FLOAT', 'POINT').data.foreach_set('value', near)
+    return me
+
+
+def turned(P, a):
+    c, s = math.cos(a), math.sin(a)
+    return P @ np.array([[c, s], [-s, c]])
 
 
 def dome(r, h, n=7):
@@ -370,7 +419,11 @@ def setup(T):
         n, bend = 5, r.uniform(-.5, .5)
         V = [(j / n - .5, bend * (j / n - .5) ** 2 + m * .10 * math.sin(PI * (j + .6) / (n + 1)), .16 * r.random()) for j in range(n + 1) for m in (-1, 1)]
         slivers.append(T.mesh(V, [(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2) for j in range(n)], 'sliver', smooth=False))
-    return dict(metal={m: metal(T, m) for m in METAL}, hurt=[metal(T, 'brass', .62), metal(T, 'brass', -.55), metal(T, 'brass', .25)],
+    m = 9 * 14                                                             # a spring that jumped out
+    spring = T.tube([(1.35 * i / m, .13 * math.cos(2 * PI * i / 14), .16 + .42 * math.sin(PI * .8 * i / m) + .13 * math.sin(2 * PI * i / 14)) for i in range(m + 1)], .032, 6)
+    return dict(spring=spring, plug=T.lathe([(.36, 0), (.36, .20), (.33, .23), (0, .23)], 32, 'plug'), slot=T.box(.075, .46, .02, .005),
+                pin=T.lathe([(0, 0), (.055, .015), (.06, .05), (.06, .27), (.05, .31), (0, .32)], 12, 'pin'), graphite=graphite(T),
+                metal={m: metal(T, m) for m in METAL}, hurt=[metal(T, 'brass', .62), metal(T, 'brass', -.55), metal(T, 'brass', .25)],
                 dark=T.mat('#17120F', rough=.9, spec=.05, var=0), rivet=T.lathe(dome(.17, .12), 28, 'rivet'),
                 collar=T.lathe([(.98, 0), (1.32, 0), (1.32, .16), (1.24, .24), (.98, .24)], 36, 'collar'),
                 void=T.lathe([(.5, 0), (0, .0)], 24, 'void'), dash=T.box(.05, .15, .02, .008), slivers=slivers,
@@ -419,9 +472,9 @@ def make(T, k, state, i, rnd, g):
         c = np.array((r.uniform(-1.3, 1.3), r.uniform(-1.3, 1.3)))
         d = np.array((math.cos(a), math.sin(a))) * l
         cuts.append((tuple(c - d), tuple(c + d), r.uniform(.05, .10)))
-    scrapes = [((r.uniform(-.9, .9), r.uniform(-1.0, 1.0)), way, r.uniform(1.4, 2.3), r.uniform(.6, .95)) for _ in range(4)]
+    scrapes = [((r.uniform(-.9, .9), r.uniform(-1.0, 1.0)), way, r.uniform(1.7, 2.6), r.uniform(.75, 1.15)) for _ in range(4)]
     dents = [((r.choice((-1, 1)) * r.uniform(1.4, 1.9), r.uniform(-1.5, 1.5)), r.uniform(.4, .7), r.uniform(.12, .22)) for _ in range(3)]
-    hole = ((0, -.08), r.uniform(.56, .66))
+    hole = ((0, -.08), r.uniform(.72, .82))
     yt, reach = s.top, np.abs(path[:, 1] - (s.top + r.uniform(.42, .62)))
     left = path[:, 0] < 0
     one = int(np.argmin(np.where(left, reach, 99)))                      # the lower cut, in the left leg
@@ -440,10 +493,19 @@ def make(T, k, state, i, rnd, g):
     mid = bit.mean(0)
     spot = (r.uniform(-1.75, -1.35), yt + r.uniform(1.75, 2.1))
     T.put(bar(T, bit - mid, s.bar, (True, True), r.uniform(-.3, .3), bite=.45), steel, (spot[0], spot[1], s.bar + .01), (r.uniform(-.05, .05), 0, r.uniform(0, 2 * PI)), parent=e)
-    turn = r.choice((-1, 1)) * r.uniform(.5, 1.1)                          # the plate hangs from one rivet
+    turn = r.choice((-1, 1)) * r.uniform(1.0, 1.75)                         # the plate hangs from one rivet
     p = T.group((r.uniform(-.1, .1), .66, DEEP + .14), (-r.uniform(.08, .17), r.uniform(-.08, .08), turn), 1, e)
     T.put(plate(T, s.plate, 30 + i), trim, (0, -.75, 0), parent=p)
     T.put(k['rivet'], trim, (0, 0, .11), scale=.7, parent=p)
+    T.put(k['plug'], k['metal']['bronze'], (r.uniform(-.2, .2), -.08 + r.uniform(-.2, .1), DEEP - .46), (r.uniform(-.15, .15), r.uniform(-.15, .15), 0), parent=e)
+    T.put(k['slot'], k['dark'], (r.uniform(-.1, .1), -.12, DEEP - .22), (0, 0, r.uniform(-.8, .8)), parent=e)
+    if i % 3 != 1:
+        T.put(k['spring'], steel, (0, -.25, DEEP - .20), (0, -.12, r.uniform(3.4, 6.0)), r.uniform(.9, 1.1), e)
+    for n in range(r.randint(2, 4)):
+        T.put(k['pin'], k['metal'][('brass', 'steel')[n % 2]], (r.uniform(-1.9, .4), s.h + r.uniform(.45, 1.9), .06), (PI / 2, 0, r.uniform(0, 6.28)), parent=e)
+    q = turned(np.array([[-.75, yt + 1.05]]) + (-(out - s.w) / 2, -(path[:, 1].max() + s.bar - s.h) / 2), lean)[0]
+    o = T.put(spill(T, q, r.uniform(1.75, 2.1), 80 + i), k['graphite'], parent=g)
+    o.visible_shadow = False
     for n in range(16):                                                    # slivers of steel and brass
         q, far = r.uniform(0, 2 * PI), abs(r.gauss(0, .55)) + .35
         c = spot if n % 2 else (-s.leg, yt + .9)
