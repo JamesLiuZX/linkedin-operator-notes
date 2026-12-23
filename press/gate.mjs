@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { at, config, jobs, json, props, STATES, today } from './kit.mjs';
 import { figures, inputs, names, norm, share, sum } from './numbers.mjs';
-import { DASHES, FENCE, FIRST_PERSON, TAKEN_BACK, TIRED } from './words.mjs';
+import { DASHES, fenced, FIRST_PERSON, TAKEN_BACK, TIRED } from './words.mjs';
 import { holds, open, recount } from './source.mjs';
 
 const TABLES = ['denim', 'moss', 'ochre', 'chalk'];
@@ -78,13 +78,14 @@ export function checkJob(j, { P = null, now = today() } = {}) {
   const shown = new Set([...STATES.map((s) => n[s]), total, j.per, j.of, n.good + (n.mixed || 0), (n.mixed || 0) + (n.bad || 0)].filter((x) => x > 0));
   for (const [k, t] of Object.entries(words)) {
     for (const f of figures(t)) if (!known(f) && !(f.word && told.has(f.raw) && /^(do|post)/.test(k)) && !sums.some((s) => s.v === f.v && s.pct === f.pct) && !(shown.has(f.v) && !f.pct) && !(f.v === 1) && !(f.v === 0)) stop('figure', `${k}: "${f.raw}" is not in any line from a source, and not a sum of ones that are`);
-    const field = FENCE.find(([, re]) => re.test(t)); if (field) stop('fence', `${k}: we leave ${field[0]} alone ("${t.match(field[1])[0]}")`);
+    const field = fenced(t); if (field) stop('fence', `${k}: we leave ${field[0]} alone ("${field[1]}")`);
     if (TIRED.test(t)) stop('words', `${k}: "${t.match(TIRED)[0]}" is a tired word`);
     if (DASHES.test(t)) stop('words', `${k}: no long dashes`);
     if (FIRST_PERSON.test(t.replace(/"[^"]*"/g, ' '))) stop('words', `${k}: only James says "I"`);
     if (/!|#\w|[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(t)) stop('words', `${k}: no shouting, hashtags or emoji`);
     if (!k.startsWith('post')) for (const s of t.split(/(?<=[.?])\s+(?=[A-Z0-9])/)) if (s.split(/\s+/).length > 30) stop('words', `${k}: a sentence has ${s.split(/\s+/).length} words, the most is 30`);
   }
+  for (const s of j.sources) { const field = fenced(`${s.who} ${s.title} ${s.url}`); if (field) stop('fence', `a source: we leave ${field[0]} alone ("${field[1]}")`); }
   const main = j.facts.filter((f) => f.main), says = norm(j.finding + ' ' + j.short);
   if (!main.length) stop('source', 'mark the line that holds the main number: "main": true');
   for (const h of new Set(main.flatMap((f) => norm(f.line).match(HEDGE) || []))) if (!says.match(HEDGE)) stop('hedge', `the source says "${h}", the finding does not`);

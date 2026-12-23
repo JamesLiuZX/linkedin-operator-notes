@@ -7,7 +7,7 @@ import { FEEDS } from './feeds.mjs';
 import { counts, sentences, HUMAN } from './count.mjs';
 import { open, text } from '../press/source.mjs';
 import { checkLive } from '../press/gate.mjs';
-import { FENCE } from '../press/words.mjs';
+import { fenced } from '../press/words.mjs';
 import { at, json, published, today } from '../press/kit.mjs';
 
 const DAYS = 5, OPEN = 90, KEEP = 24, now = new Date();
@@ -67,11 +67,11 @@ lists.forEach((l, i) => {
 
 // Open the most promising first. A paper earns its place on its abstract; a page people link to earns it by the links.
 const guess = (p) => ({ counter: 9, maker: 5, paper: 0, picker: 2, press: 2 }[p.role] ?? 3) + 3 * p.by.size + Math.min(6, Math.log2(1 + p.points)) + (WORK.test(p.title) ? 2 : 0) + (HUMAN.test(p.title) ? 4 : 0) + (p.role === 'paper' ? 3 * Math.min(3, counts(p.text, 3).length) + (/\bagents?\b/i.test(p.title) ? 3 : 0) + (/\d+(\.\d+)?%/.test(p.text) ? 2 : 0) : 0);
-const all = [...pages.values()].filter((p) => !FENCE.some(([, r]) => r.test(p.title))).map((p) => ({ ...p, g: guess(p) })).sort((a, b) => b.g - a.g);
+const all = [...pages.values()].filter((p) => !fenced(p.title)).map((p) => ({ ...p, g: guess(p) })).sort((a, b) => b.g - a.g);
 const shut = (u) => { const h = new URL(u).hostname.replace(/^www\./, ''); return [...QUIET].some((q) => h.endsWith(q)); };
 const opened = await pool(all.filter((p) => !shut(p.url)).slice(0, OPEN), 10, async (p) => {
   const u = p.url.replace(/arxiv\.org\/(abs|pdf)\/(\d{4}\.\d+)(v\d+)?.*/, 'arxiv.org/html/$2'); let r = await open(u); if (!r.ok && u !== p.url) r = await open(p.url);
-  if (!r.ok) return null; const found = counts(r.text, 6).filter((c) => !FENCE.some(([, x]) => x.test(c.line))); if (!found.length || !AI.test(r.text.slice(0, 20000))) return null;
+  if (!r.ok) return null; const found = counts(r.text, 6).filter((c) => !fenced(c.line)); if (!found.length || !AI.test(r.text.slice(0, 20000))) return null;
   return { ...p, url: r.ok && u !== p.url ? u : p.url, title: p.title || sentences(r.text)[0]?.slice(0, 120), found };
 });
 const leads = opened.filter((x) => x?.found).map((p) => ({ ...p, score: +(p.found[0].v * 4 + (p.found[1]?.v || 0) + p.g).toFixed(1) })).sort((a, b) => b.score - a.score).filter((p, i, l) => l.slice(0, i).filter((q) => (q.role === 'paper') === (p.role === 'paper')).length < (p.role === 'paper' ? 9 : KEEP - 9))
