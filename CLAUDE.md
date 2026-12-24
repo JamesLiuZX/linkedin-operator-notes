@@ -100,9 +100,12 @@ Rules for every session:
 - The old site, essays, digests and handbook: `archive/linkedin-operator-notes/`
   in the HQ repo, and this repo's history at commit `fd39205`.
 
-**Scheduled tasks.** Turning one on or off is James's call. The writer's run
-follows `RUNBOOK.md`. The press on GitHub is not a scheduled Claude task: it
-runs by itself and fills empty days from the shelf.
+**Scheduled tasks.** Turning one on or off is James's call. James turned the
+writer on, on 2026-12-24: a task wakes one standing session on Monday, Wednesday
+and Friday at 05:43 Singapore time, and that session follows `RUNBOOK.md`.
+`.claude/hooks/writer-tools.sh` keeps every connector on the account out of that
+session, and out of no other. The press on GitHub is not a scheduled Claude
+task: it runs by itself and fills empty days from the shelf.
 
 ## Daily commands
 

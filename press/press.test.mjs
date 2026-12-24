@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkJob, copy, strangers } from './gate.mjs';
 import { figures } from './numbers.mjs';
-import { line } from './slot.mjs';
+import { isFresh, line } from './slot.mjs';
 import { today } from './kit.mjs';
 import { recount, holds, text } from './source.mjs';
 import { counts } from '../desk/count.mjs';
@@ -77,12 +77,16 @@ test('the day changes at midnight in Singapore, wherever the machine is', () => 
   assert.equal(today(new Date('2026-12-24T15:59:00Z')), '2026-12-24'); assert.equal(today(new Date('2026-12-24T16:01:00Z')), '2026-12-25'); assert.equal(today(new Date('2026-12-24T22:17:00Z')), '2026-12-25');
 });
 test('one job on our days, fresh before shelf, never two', () => {
-  const now = new Date('2026-12-25T00:17:00Z'), all = [job('old', { release: 'shelf' }), job('new', { checked: '2026-12-24' }), job('out')], ledger = [{ on: '2026-12-24', job: 'out' }];
+  const now = new Date('2026-12-25T00:17:00Z'), young = { counted: { ...base().counted, on: '2026-12-22' }, checked: '2026-12-24' }, all = [job('old', { release: 'shelf' }), job('new', young), job('out')], ledger = [{ on: '2026-12-24', job: 'out' }];
   assert.deepEqual(line({ now, all, ledger, rule, shelf: true }).jobs.map((j) => j.slug), ['new', 'old']);
   assert.deepEqual(line({ now, all, ledger, rule }).jobs.map((j) => j.slug), ['new']);                                                       // a push never empties the shelf
   assert.deepEqual(line({ now, all, ledger: [...ledger, { on: '2026-12-25', job: 'new' }], rule, shelf: true }).jobs, []);                    // today is taken
   assert.deepEqual(line({ now: new Date('2026-12-26T00:17:00Z'), all, ledger, rule, shelf: true }).jobs, []);                                 // Saturday
   assert.deepEqual(line({ now, all, ledger, rule: { ...rule, on: false }, shelf: true }).jobs, []);                                           // switched off
+});
+test('a new version of an old paper does not make its count fresh', () => {
+  const young = job('a', { counted: { ...base().counted, on: '2026-12-20' }, checked: '2026-12-24' }), old = job('b', { counted: { ...base().counted, on: '2026-08-30' }, checked: '2026-12-24' });
+  assert.equal(isFresh(young, '2026-12-25'), true); assert.equal(isFresh(old, '2026-12-25'), false); assert.equal(isFresh(young, '2027-01-05'), false, 'and nothing stays fresh for ever');
 });
 test('the shelf does not put the same prop on the table twice running', () => {
   const now = new Date('2026-12-25T00:17:00Z'), all = [job('a', { release: 'shelf' }), job('b', { release: 'shelf', prop: 'egg', table: 'moss' }), job('out')];

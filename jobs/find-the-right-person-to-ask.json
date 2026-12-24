@@ -1,7 +1,7 @@
 {
  "slug": "find-the-right-person-to-ask",
  "job": "find the right person to ask",
- "release": "fresh",
+ "release": "shelf",
  "prop": "lolly",
  "table": "chalk",
  "per": 100,
@@ -28,12 +28,12 @@
  "scale": "1 lolly is 1 try in every 100",
  "story": "Four OpenAI models served customers of a pretend online shop. One helper could look up a customer, another take a return. With one helper doing it all, 160 of 216 tries worked. With six, 98 did. For the two newest models, the drop could be luck. Most failed tries never got every fact they needed. Then two of these and Claude Sonnet 5 got a list of who does what. GPT-5.2, lowest with six, went from 7 of 54 tries to 41. The other two gained less, which could be luck.",
  "catch": "The helpers were AI, told never to say who else to ask. Real colleagues often would. The 18 jobs were picked because they need several helpers. Splitting the work changed almost nothing on four airline jobs, and helped on office chat jobs.",
- "size": "216 tries with six helpers: four models, 18 shop jobs, three tries each. The same again with one helper. A program checked the shop's records at the end, and an OpenAI model judged part of seven jobs. The makers fixed eight of the jobs after seeing results, then ran the tests again.",
+ "size": "216 tries with six helpers: four models, 18 shop jobs, three tries each. The same again with one helper. A program checked the shop's records, and an OpenAI model judged part of seven jobs. The makers fixed eight jobs after seeing results, then ran the tests again. The test with a list was added in December.",
  "counted": {
   "by": "Two researchers at RedMind Research, one of them also at National Taiwan University",
   "short": "RedMind Research",
   "sells": "RedMind calls itself a public benefit research group. Its two authors built the test. They used OpenAI's Codex to help plan the study, write the code, study the results and write the paper.",
-  "on": "2026-12-22",
+  "on": "2026-08-30",
   "models": "GPT-5.2, GPT-5.4, GPT-5.5 and GPT-5.6 Sol, counted together. GPT-5.5 also played every helper and customer. Claude Sonnet 5 was counted apart: 35 of 54 with six helpers, 45 with one."
  },
  "facts": [
@@ -130,7 +130,7 @@
  "checked": "2026-12-24",
  "claude": true,
  "post": {
-  "linkedin": "AI finished 160 of 216 tries at shop jobs with one helper to ask. With the same work split among six helpers, it finished 98.\n\nFour OpenAI models served customers of a pretend online shop. One helper could look up a customer, another take a return. The AI knew their names, not who did what. For the two newest models, the drop could be luck.\n\nOut of every 100 tries with six helpers:\n45 got the customer's job done\n16 had every fact, and still did not finish the job\n39 never got every fact they needed\n\nThe part worth stealing is the fix: a plain list of who can do what. GPT-5.2, the lowest with six helpers, went from 7 of 54 tries to 41. GPT-5.6 Sol and Claude Sonnet 5 gained less, and that could be luck.\n\nSo write the list before you hand over the work.\n\nThe catch: the helpers were AI too, told never to say who else to ask. Real colleagues often would. The 18 jobs were picked because they need several helpers. Splitting the work changed almost nothing on four airline jobs, and helped on office chat jobs.\n\nCounted by RedMind Research, in a paper updated on 22 December 2026.",
+  "linkedin": "AI finished 160 of 216 tries at shop jobs with one helper to ask. With the same work split among six helpers, it finished 98.\n\nFour OpenAI models served customers of a pretend online shop. One helper could look up a customer, another take a return. The AI knew their names, not who did what. For the two newest models, the drop could be luck.\n\nOut of every 100 tries with six helpers:\n45 got the customer's job done\n16 had every fact, and still did not finish the job\n39 never got every fact they needed\n\nThe part worth stealing is the fix: a plain list of who can do what. GPT-5.2, the lowest with six helpers, went from 7 of 54 tries to 41. GPT-5.6 Sol and Claude Sonnet 5 gained less, and that could be luck.\n\nSo write the list before you hand over the work.\n\nThe catch: the helpers were AI too, told never to say who else to ask. Real colleagues often would. The 18 jobs were picked because they need several helpers. Splitting the work changed almost nothing on four airline jobs, and helped on office chat jobs.\n\nCounted by RedMind Research. The count came out in August 2026, the test with the list on 22 December.",
   "x": "AI finished 160 of 216 shop tries with one helper to ask. Split the same work among six and it finished 98.\n\nA list of who does what took one AI from 7 of 54 to 41. Two others gained less.\n\nThe helpers were AI, told not to say who else to ask.\n\n(RedMind Research)"
  }
 }

@@ -146,7 +146,7 @@ On the site since 2026-12-24. Counted by Scale AI ran the test, which it built w
 
 When AI had to work out which of six helpers to ask, it finished 45 in every 100 tries. When one helper could do everything, it finished 74 in every 100.
 
-Not out yet. Counted by Two researchers at RedMind Research, one of them also at National Taiwan University 2026-12-22. Sources opened 2026-12-24.
+Not out yet. Counted by Two researchers at RedMind Research, one of them also at National Taiwan University 2026-08-30. Sources opened 2026-12-24.
 
 - "The four GPT coordinators complete 160 of 216 Retail trials in C and 98 in SD" **(the number in the picture)**
   https://arxiv.org/html/2607.02975

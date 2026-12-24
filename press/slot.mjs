@@ -2,6 +2,10 @@
 // Whose turn is it? At most one job a day, only on the days set in config.mjs, never late and never twice.
 import { config, jobs, json, today, weekday, days } from './kit.mjs';
 
+const age = (j, day) => days(j.counted.on.length === 7 ? j.counted.on + '-01' : j.counted.on, day);
+/** Fresh is about the count: out for two weeks at most, and checked in the last ten days. Anything older waits on the shelf like the rest. */
+export const isFresh = (j, day = today()) => j.release === 'fresh' && days(j.checked, day) <= 10 && age(j, day) <= 14;
+
 /**
  * The jobs that may take today's place, best first. An empty list means nothing goes out today.
  * shelf: whether a job from the shelf may fill the place. Only the morning run may do that, after the writer has had its turn.
@@ -11,8 +15,7 @@ export function line({ now = new Date(), all = jobs(), ledger = json('press/ledg
   if (rule.on === false) return { day, why: 'the press is switched off in config.mjs', jobs: [] };
   if (!rule.days.includes(weekday(day))) return { day, why: `${weekday(day)} is not one of our days`, jobs: [] };
   if (ledger.some((r) => r.on === day)) return { day, why: 'something already went out today', jobs: [] };
-  const left = all.filter((j) => !out.has(j.slug)), age = (j) => days(j.counted.on.length === 7 ? j.counted.on + '-01' : j.counted.on, day);
-  const fresh = left.filter((j) => j.release === 'fresh' && days(j.checked, day) <= 10).sort((a, b) => age(a) - age(b));
+  const left = all.filter((j) => !out.has(j.slug)), fresh = left.filter((j) => isFresh(j, day)).sort((a, b) => age(a, day) - age(b, day));
   const last = ledger.slice(-2).map((r) => all.find((j) => j.slug === r.job)).filter(Boolean);
   const same = (j) => last.filter((l) => l.prop === j.prop).length * 2 + last.filter((l) => l.table === j.table).length;
   const spare = shelf ? left.filter((j) => !fresh.includes(j)).sort((a, b) => same(a) - same(b) || a.slug.localeCompare(b.slug)) : [];

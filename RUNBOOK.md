@@ -45,6 +45,8 @@ shelf job from an older strong source, or write nothing. **Nothing is better tha
 5. **It would change what a reader does this week.**
 
 Fresh beats clever. A count from this week beats a better one from last month.
+The count has to be new, not the page: a paper updated on 22 December had shown
+the same count since August. For a paper, open its older versions and look.
 
 ## 3. Write
 
@@ -63,9 +65,9 @@ One file, `jobs/<slug>.json`. Copy the shape of `jobs/sign-off-its-own-work.json
 | `key` | what good, mixed and bad mean, in words | |
 | `counts` | what lies on the table. 100 things, or the true number when that fits | |
 | `tally` | the sum behind the picture. Every number in it is in a source line | |
-| `counted` | who counted, what they sell, when, on which models | |
+| `counted` | who counted, what they sell, on which models. `on` is the day this count first came out | |
 | `facts` | exact lines from the page, one marked `main`. Two to four with `show`, 25 words at most each | |
-| `release` | `fresh` for this week's, `shelf` for one that keeps | |
+| `release` | `fresh` if the count came out in the last two weeks, `shelf` for any other | |
 
 **How it sounds.** Like a person telling a friend. Short sentences. Everyday
 words. Never "I", "me" or "my": only James speaks as James. No long dashes, no
@@ -112,6 +114,7 @@ was really made.
 - **An interest left out.** Who pays them, who made the judge, who is on the list and helped to count?
 - **The mild doubt told, the big one left out.** What would the people who counted warn about first? What would a rival?
 - **An older page.** Is there a later version, a follow-up or a correction?
+- **An old count called new.** Does an earlier version already have the number? Then that day goes in `counted.on`.
 
 Then ask it to read the job once more as **a stranger**, someone who runs a shop
 and has never heard of any of these names. It names each spot where it had to go
@@ -142,8 +145,8 @@ Look at `media/<slug>/card.jpg` once. Can you tell good from bad at arm's length
 ## 5. Land
 
 ```bash
-npm run check
-git add jobs && git commit -m "job: <slug>" && git push origin HEAD:master
+node press/sources.mjs && npm run check
+git add jobs research && git commit -m "job: <slug>" && git push origin HEAD:master
 ```
 
 The press starts by itself. If the push is refused because `master` moved,
