@@ -1,0 +1,112 @@
+{
+ "slug": "clear-out-your-old-code",
+ "job": "clear out your old code",
+ "release": "fresh",
+ "prop": "apple",
+ "table": "denim",
+ "per": 100,
+ "of": 820,
+ "counts": {
+  "good": 9,
+  "mixed": 41,
+  "bad": 50
+ },
+ "tally": {
+  "good": "76",
+  "mixed": "336",
+  "bad": "820 - 76 - 336"
+ },
+ "key": {
+  "good": "cut all the old code the owners had cut, and nothing in doubt",
+  "mixed": "cut all of that, and also code the checker could not explain",
+  "bad": "missed some or all of that old code, or failed a safety check"
+ },
+ "look": "Here are 100 tries at tidying a software project. The AI was asked to cut the old code nobody needs, and keep what still works. Nobody told it where to look.",
+ "short": "9 in 100 tries cut the right old code and nothing in doubt.",
+ "finding": "In 9 of every 100 tries, AI cut all the old code the owners had cut, and nothing in doubt. In 41 more, it also cut code the checker could not explain.",
+ "do": "Before AI deletes anything, ask for a list of what it wants to cut and why. Cross out any cut without a good reason, then let it start.",
+ "scale": "1 apple is 1 try in every 100",
+ "story": "Five AIs each got 164 clean-up jobs, from 128 real software projects. A scoring program, the checker, held their cuts up against the old code the owners had cut. In 466 of 820 tries, the AI cut all of that. In 54 of those, it failed a safety check, such as the project's own tests. Of the other 412, 336 also cut code the checker could not explain. Finding old code was one skill. Knowing when to stop was another.",
+ "catch": "The AI was told to cut as much as it safely could. A cut the checker could not explain is not proof of harm: some were good, some broke things. The list came from one past clean-up, so it can miss old code. The safety check let some broken work through.",
+ "size": "820 tries: five AIs, 164 clean-up jobs from 128 projects, the first try of each. All were in one computer language, Python. The jobs were picked because the owners had cleaned up there, so there was always something to remove. Tries that ran out of time were counted too.",
+ "counted": {
+  "by": "Two researchers, at the National University of Singapore and Peking University",
+  "short": "NUS and Peking University",
+  "sells": "The paper names nothing they sell, and does not say who paid. They built the test. Claude and Gemini reviewed a sample of 30 doubtful cuts. Most of the AIs tested are Claude models.",
+  "on": "2026-12-23",
+  "models": "Claude Opus 5.5, Claude Haiku 5.5, Claude Sonnet 5.5, GLM 5.3 Flash and DeepSeek V4.1 Flash, counted together. Clean tries ran from 4 of 164 (DeepSeek) to 32 (Sonnet). Sonnet also missed the most. Each AI ran in its own tool, so this tests the tool too."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "Across five coding agents evaluated on 164 tasks"
+  },
+  {
+   "source": 0,
+   "line": "466 of the 820 first-round patches (56.8%) removed every required unit, but only 76 (9.3%) earned full credit.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "Of the 466 patches that removed every required unit, 54 failed the safety gate. Among the 412 that passed, 336 (81.6%) lost points for deleting extra code."
+  },
+  {
+   "source": 0,
+   "line": "Finding obsolete code and knowing when to stop are distinct skills.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "An excess flag alone cannot establish harm.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Yet Opus earned a perfect gated F1 score on only 16 of the 164 tasks. Sonnet, despite its lower recall (0.467), earned a perfect score on 32 tasks, twice as many as Opus."
+  },
+  {
+   "source": 0,
+   "line": "RepoDiet covers Python repositories with known cleanup opportunities.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "We scored interrupted runs and empty patches."
+  },
+  {
+   "source": 0,
+   "line": "A blind review of 15 held-out patches confirmed regressions in one of eight accepted patches"
+  },
+  {
+   "source": 0,
+   "line": "The benchmark comprises 164 tasks from 128 repositories"
+  },
+  {
+   "source": 0,
+   "line": "Claude and Gemini reviewed 30 flagged deletions from accepted patches"
+  },
+  {
+   "source": 0,
+   "line": "DeepSeek V4.1 Flash 0.315 0.789 0.335 0.732 104 4"
+  },
+  {
+   "source": 0,
+   "line": "A separate audit found both legitimate cleanups and changes that broke public APIs."
+  }
+ ],
+ "sources": [
+  {
+   "who": "National University of Singapore and Peking University",
+   "title": "Coding Agents Can Write Code. Can They Delete It?",
+   "url": "https://arxiv.org/html/2612.39207",
+   "on": "2026-12-23"
+  }
+ ],
+ "checked": "2026-12-25",
+ "claude": true,
+ "post": {
+  "linkedin": "AI cut all the old code the owners had cut in 466 of 820 tries. Only 76 did that, passed the safety check and cut nothing in doubt.\n\nOld code is the part of a program nobody needs any more. Two university researchers gave five AIs 164 clean-up jobs, from 128 real software projects. A scoring program, the checker, compared their cuts with what the owners had removed.\n\nOut of every 100 tries:\n9 cut all the old code the owners had cut, and nothing in doubt\n41 cut all of that, and also code the checker could not explain\n50 missed some or all of that old code, or failed a safety check\n\nFinding old code was one skill. Knowing when to stop was another.\n\nThe part worth stealing: ask for the list before the deleting. What does it want to cut, and why? Cross out any cut without a good reason, then let it start.\n\nThe catch: the AI was told to cut as much as it safely could. A cut the checker could not explain is not proof of harm. Some were good. Some broke things.\n\nCounted by researchers at the National University of Singapore and Peking University, 23 December 2026.",
+  "x": "AI cut all the old code the owners had cut in 466 of 820 tries. Only 76 did that, passed the safety check and cut nothing in doubt.\n\nAsk for the list of cuts, with reasons, before it deletes.\n\n(Two university researchers, 23 December 2026)"
+ }
+}

@@ -116,6 +116,39 @@ On the site since 2026-12-24. Counted by Tara Research, a Dutch non-profit. 2026
 - Our count of the page's own data: 150
   https://tararesearch.org/overclaim-index
 
+## Would you let AI clear out your old code?
+
+In 9 of every 100 tries, AI cut all the old code the owners had cut, and nothing in doubt. In 41 more, it also cut code the checker could not explain.
+
+Not out yet. Counted by Two researchers, at the National University of Singapore and Peking University 2026-12-23. Sources opened 2026-12-25.
+
+- "Across five coding agents evaluated on 164 tasks"
+  https://arxiv.org/html/2612.39207
+- "466 of the 820 first-round patches (56.8%) removed every required unit, but only 76 (9.3%) earned full credit." **(the number in the picture)**
+  https://arxiv.org/html/2612.39207
+- "Of the 466 patches that removed every required unit, 54 failed the safety gate. Among the 412 that passed, 336 (81.6%) lost points for deleting extra code."
+  https://arxiv.org/html/2612.39207
+- "Finding obsolete code and knowing when to stop are distinct skills."
+  https://arxiv.org/html/2612.39207
+- "An excess flag alone cannot establish harm."
+  https://arxiv.org/html/2612.39207
+- "Yet Opus earned a perfect gated F1 score on only 16 of the 164 tasks. Sonnet, despite its lower recall (0.467), earned a perfect score on 32 tasks, twice as many as Opus."
+  https://arxiv.org/html/2612.39207
+- "RepoDiet covers Python repositories with known cleanup opportunities."
+  https://arxiv.org/html/2612.39207
+- "We scored interrupted runs and empty patches."
+  https://arxiv.org/html/2612.39207
+- "A blind review of 15 held-out patches confirmed regressions in one of eight accepted patches"
+  https://arxiv.org/html/2612.39207
+- "The benchmark comprises 164 tasks from 128 repositories"
+  https://arxiv.org/html/2612.39207
+- "Claude and Gemini reviewed 30 flagged deletions from accepted patches"
+  https://arxiv.org/html/2612.39207
+- "DeepSeek V4.1 Flash 0.315 0.789 0.335 0.732 104 4"
+  https://arxiv.org/html/2612.39207
+- "A separate audit found both legitimate cleanups and changes that broke public APIs."
+  https://arxiv.org/html/2612.39207
+
 ## Would you let AI do a freelancer’s job?
 
 The best AI did 127 of 240 real freelance projects at least as well as the professional who did them first.
