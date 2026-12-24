@@ -1,8 +1,8 @@
 # The writer's run
 
 This is what a scheduled Claude session does on Monday, Wednesday and Friday
-morning, before 08:17 in Singapore. It writes one job. It holds no keys, posts
-nothing, sends nothing. At 08:17 the press (`.github/workflows/press.yml`)
+morning, before 08:17 in Singapore. It writes one job. It posts nothing, sends
+nothing and uses no connectors. At 08:17 the press (`.github/workflows/press.yml`)
 checks the job again, draws it and puts it on the site. If there is no new job,
 the press takes one from the shelf, so a missed run leaves no hole.
 
