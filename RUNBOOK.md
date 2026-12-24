@@ -82,7 +82,8 @@ the nearest one. Baking a new one is `studio/README.md`, and is never needed in 
 
 **The posts** (`post.linkedin`, `post.x`). First line: the number, in under 140
 letters. Then what happened, the part worth stealing, and the catch. No link, no
-hashtags, no question at the end. LinkedIn 250 to 1,300 letters, X at most 270.
+hashtags, no question at the end. No "this week" or "today": a post can wait for
+weeks, so give the date. LinkedIn 250 to 1,300 letters, X at most 270.
 The last line, that it was drawn with AI and approved by James, is added at the moment of approval.
 
 ## 4. Prove

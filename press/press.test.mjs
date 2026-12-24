@@ -38,6 +38,7 @@ for (const [name, change, rule] of [
   ['a date that has not come', (j) => { j.counted.on = '2027-01-05'; }, 'date'],
   ['speaking as James', (j) => { j.story = 'I let AI pack 200 orders. 46 arrived with a wrong item.'; }, 'words'],
   ['a worn-out word', (j) => { j.story = 'A shop let AI unlock 200 orders. 46 arrived with a wrong item.'; }, 'words'],
+  ['a word that is wrong by the time the post goes out', (j) => { j.story = 'A shop let AI pack 200 orders this week. 46 arrived with a wrong item.'; }, 'stale'],
   ['a long dash', (j) => { j.catch = 'One shop \u2014 one week.'; }, 'words'],
   ['a subject we leave alone', (j) => { j.story = 'A crypto shop let AI pack 200 orders. 46 arrived with a wrong item.'; }, 'fence'],
   ['a company we leave alone', (j) => { j.catch = 'One shop, one week, as at ' + ['Byte', 'Dance'].join('') + '.'; }, 'fence'],

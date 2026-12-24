@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { at, config, jobs, json, props, STATES, today } from './kit.mjs';
 import { figures, inputs, names, norm, share, sum } from './numbers.mjs';
-import { DASHES, fenced, FIRST_PERSON, TAKEN_BACK, TIRED } from './words.mjs';
+import { DASHES, fenced, FIRST_PERSON, STALE, TAKEN_BACK, TIRED } from './words.mjs';
 import { holds, open, recount } from './source.mjs';
 
 const TABLES = ['denim', 'moss', 'ochre', 'chalk'];
@@ -81,6 +81,7 @@ export function checkJob(j, { P = null, now = today() } = {}) {
     const field = fenced(t); if (field) stop('fence', `${k}: we leave ${field[0]} alone ("${field[1]}")`);
     if (TIRED.test(t)) stop('words', `${k}: "${t.match(TIRED)[0]}" is a tired word`);
     if (DASHES.test(t)) stop('words', `${k}: no long dashes`);
+    const stale = t.replace(/"[^"]*"/g, ' ').match(STALE); if (stale) stop('stale', `${k}: "${stale[0]}" is wrong by the time someone reads it. Give the date`);
     if (FIRST_PERSON.test(t.replace(/"[^"]*"/g, ' '))) stop('words', `${k}: only James says "I"`);
     if (/!|#\w|[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(t)) stop('words', `${k}: no shouting, hashtags or emoji`);
     if (!k.startsWith('post')) for (const s of t.split(/(?<=[.?])\s+(?=[A-Z0-9])/)) if (s.split(/\s+/).length > 30) stop('words', `${k}: a sentence has ${s.split(/\s+/).length} words, the most is 30`);

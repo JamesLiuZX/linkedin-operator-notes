@@ -27,4 +27,6 @@ export const FIRST_PERSON = /\b(I|I'm|I've|I'd|I'll|me|my|mine|myself)\b/;
 // A page that carries one of these may have been taken back or replaced. The job must say it has seen it.
 export const TAKEN_BACK = /\b((has|have) been (retracted|withdrawn|superseded|corrected|replaced)|(was|were|is|are) (retracted|withdrawn|superseded by)|(is|are|now) out of date|no longer (accurate|maintained|actively updated)|correction:|corrected version|erratum|this (page|post|article|note) (was|has been) (updated|corrected)|we got (this|it) wrong)\b/i;
 
+/** Words that are true on the day they are written and wrong by the time a post goes out. */
+export const STALE = /\b(this (week|month|morning)|today|yesterday|tomorrow|just (out|published|released|came out))\b/i;
 export const DASHES = /[\u2012-\u2015]/;
