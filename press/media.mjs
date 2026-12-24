@@ -30,7 +30,13 @@ export const credit = (j) => `Counted by ${j.counted.short}, ${long(j.counted.on
 
 /** Fetches finished pictures back from the live site, if they still match the job. Pictures never go into git. */
 export async function restore(j) {
-  const from = `${config.origin}/media/${j.slug}/`, get = (f) => fetch(from + f, { signal: AbortSignal.timeout(20000) }).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const from = `${config.origin}/media/${j.slug}/`, get = async (f) => {
+    for (const wait of [0, 1000, 4000]) {   // one lost download should not cost a whole new drawing
+      await new Promise((r) => setTimeout(r, wait));
+      try { const r = await fetch(from + f, { signal: AbortSignal.timeout(20000) }); if (r.ok) return await r.arrayBuffer(); if (r.status === 404) return null; } catch { /* once more */ }
+    }
+    return null;
+  };
   const p = await get('proof.json'); if (!p) return false; let proof; try { proof = JSON.parse(Buffer.from(p)); } catch { return false; } if (proof.stamp !== stamp(j) || !proof.files) return false;
   const got = await Promise.all(proof.files.map(get)); if (got.some((g) => !g)) return false;
   fs.mkdirSync(at('media', j.slug), { recursive: true }); proof.files.forEach((f, i) => fs.writeFileSync(at('media', j.slug, f), Buffer.from(got[i]))); fs.writeFileSync(at('media', j.slug, 'proof.json'), Buffer.from(p)); return true;

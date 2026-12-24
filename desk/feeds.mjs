@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Where the desk looks. role: counter (they count things), maker (they build the AI), paper, picker (people who choose links), press.
 // quiet: the site asks AI agents to stay off its pages, so only the headline in its own feed is read, and its page is never opened.
+// Substack turns GitHub's machines away, so where a writer also has a site of their own, the feed is read there.
 // kind html: a page without a feed. Any link under "at" that the desk has not seen before is new.
 const f = (role, name, url, more = {}) => ({ role, name, url, kind: 'feed', ...more });
 export const FEEDS = [
@@ -44,8 +45,8 @@ export const FEEDS = [
   f('picker', 'Hacker News', 'https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI&numericFilters=points%3E80&hitsPerPage=100', { kind: 'json', list: 'hits', title: 'title', id: 'objectID', link: 'url', date: 'created_at', votes: 'points' }),
   f('picker', 'Simon Willison', 'https://simonwillison.net/atom/everything/'),
   f('picker', 'TLDR AI', 'https://tldr.tech/api/rss/ai'),
-  f('picker', 'Import AI', 'https://importai.substack.com/feed'),
-  f('picker', 'Zvi Mowshowitz', 'https://thezvi.substack.com/feed'),
+  f('picker', 'Import AI', 'https://jack-clark.net/feed/'),
+  f('picker', 'Zvi Mowshowitz', 'https://thezvi.wordpress.com/feed/'),
   f('picker', 'Interconnects', 'https://www.interconnects.ai/feed'),
   f('picker', 'Latent Space', 'https://latent.space/feed'),
   f('picker', 'Lobsters', 'https://lobste.rs/t/ai.rss'),
