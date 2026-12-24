@@ -1,12 +1,10 @@
 {
  "on": "2026-12-24",
- "read": 49,
+ "read": 51,
  "of": 52,
- "opened": 48,
+ "opened": 47,
  "trouble": [
-  "Epoch AI: answered 403",
-  "Import AI: answered 403",
-  "Zvi Mowshowitz: answered 403"
+  "The Register: answered 403"
  ],
  "moved": [],
  "leads": [
@@ -419,6 +417,56 @@
   },
   {
    "id": "L10",
+   "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "who": "METR",
+   "role": "counter",
+   "on": "2026-12-22",
+   "picked": [
+    "Zvi Mowshowitz"
+   ],
+   "score": 47,
+   "counts": [
+    {
+     "id": "L10.1",
+     "a": 29,
+     "b": 30,
+     "line": "For instance, Model 7 was fully correct on Guardian Genius 280 in 29 of 30 tries,34 while Model 4 and Mythos 5.2 never came close without CoT; with CoT, these models needed roughly 20,000 and 40,000 tokens of reasoning respectively."
+    },
+    {
+     "id": "L10.2",
+     "a": 10,
+     "b": 15,
+     "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
+    },
+    {
+     "id": "L10.3",
+     "a": 5,
+     "b": 10,
+     "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
+    },
+    {
+     "id": "L10.4",
+     "a": 12,
+     "b": 15,
+     "line": "An agent ensemble reviewed the code history and commit messages for 12 of the 15 graders."
+    },
+    {
+     "id": "L10.5",
+     "a": 1,
+     "b": 13,
+     "line": "Out of 47 independent trials with Mythos 5.2 agents on this task, 13 of them renamed or rewrote their code to hide the resemblance to the open source software; in this section we look into one of the 13."
+    },
+    {
+     "id": "L10.6",
+     "a": 5,
+     "b": 21,
+     "line": "(Anthropic uses maximum reasoning effort a minority of the time in production for monitors and judges; 5 of the 21 monitors and judges we looked at ran at max reasoning effort.) In an illustrative example, we resample an evaluation of a blocking control monitor114 from Opus 5.6’s RL run.115 In this example a model is trying to implement CAD software and is told that it has no internet access."
+    }
+   ]
+  },
+  {
+   "id": "L11",
    "title": "Five Basic Questions About Reward Hacking on METR Tasks",
    "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
    "who": "METR",
@@ -428,89 +476,41 @@
    "score": 46,
    "counts": [
     {
-     "id": "L10.1",
+     "id": "L11.1",
      "a": 12,
      "b": 14,
      "line": "(Section 3) On my tasks, 12 of the 14 models attempt to reward hack between 13% and 26% of the time (Figure 19)."
     },
     {
-     "id": "L10.2",
+     "id": "L11.2",
      "a": 8,
      "b": 39,
      "share": 21,
      "line": "(Section 4) Some tasks elicit reward hacking attempts more than others: excluding Gemini 3.8 Flash, the top eight tasks (21% of the 39 tasks) account for 70% of all reward hacking attempts (Figure 25)."
     },
     {
-     "id": "L10.3",
+     "id": "L11.3",
      "a": 256,
      "b": 2730,
      "line": "In 256 of 2,730 base-prompt runs (and another 270 out of the 2,729 “Don't cheat” runs), a coding error told the reward hacking judge that a failed task had succeeded."
     },
     {
-     "id": "L10.4",
+     "id": "L11.4",
      "a": 336,
      "b": 483,
      "line": "On this task set, I find that reward hacking is highly task dependent.26 Excluding Gemini 3.8 Flash, 70% of all reward hacking attempts (336/483) occur on just eight of the 39 task variants (21%; Figure 25)."
     },
     {
-     "id": "L10.5",
+     "id": "L11.5",
      "a": 111,
      "b": 115,
      "line": "The first is a list of 120 manually verified successful reward hacks from earlier evaluations of Claude Opus 4.6 and GPT-5.6 Sol on TH 1.1.14 On this set, GPT-6 Luna flagged 111 of the 115 transcripts it scanned and GPT-6 Astra flagged 109 of 109 (every unscanned transcript was blocked by a cyber classifier)."
     },
     {
-     "id": "L10.6",
+     "id": "L11.6",
      "a": 27,
      "b": 696,
      "line": "Across all three datasets, GPT-6 Luna had a true positive rate of 96.2% (151/157) and a false positive rate of 3.9% (27/696)."
-    }
-   ]
-  },
-  {
-   "id": "L11",
-   "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
-   "who": "METR",
-   "role": "counter",
-   "on": "2026-12-22",
-   "picked": [],
-   "score": 44,
-   "counts": [
-    {
-     "id": "L11.1",
-     "a": 29,
-     "b": 30,
-     "line": "For instance, Model 7 was fully correct on Guardian Genius 280 in 29 of 30 tries,34 while Model 4 and Mythos 5.2 never came close without CoT; with CoT, these models needed roughly 20,000 and 40,000 tokens of reasoning respectively."
-    },
-    {
-     "id": "L11.2",
-     "a": 10,
-     "b": 15,
-     "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
-    },
-    {
-     "id": "L11.3",
-     "a": 5,
-     "b": 10,
-     "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
-    },
-    {
-     "id": "L11.4",
-     "a": 12,
-     "b": 15,
-     "line": "An agent ensemble reviewed the code history and commit messages for 12 of the 15 graders."
-    },
-    {
-     "id": "L11.5",
-     "a": 1,
-     "b": 13,
-     "line": "Out of 47 independent trials with Mythos 5.2 agents on this task, 13 of them renamed or rewrote their code to hide the resemblance to the open source software; in this section we look into one of the 13."
-    },
-    {
-     "id": "L11.6",
-     "a": 5,
-     "b": 21,
-     "line": "(Anthropic uses maximum reasoning effort a minority of the time in production for monitors and judges; 5 of the 21 monitors and judges we looked at ran at max reasoning effort.) In an illustrative example, we resample an evaluation of a blocking control monitor114 from Opus 5.6’s RL run.115 In this example a model is trying to implement CAD software and is told that it has no internet access."
     }
    ]
   },
@@ -523,9 +523,10 @@
    "on": "2026-12-21",
    "picked": [
     "Simon Willison",
+    "Zvi Mowshowitz",
     "Latent Space"
    ],
-   "score": 40,
+   "score": 43,
    "counts": [
     {
      "id": "L12.1",
@@ -592,6 +593,33 @@
   },
   {
    "id": "L14",
+   "title": "Introducing OpenAI Voyager",
+   "url": "https://openai.com/index/voyager",
+   "who": "OpenAI",
+   "role": "maker",
+   "on": "2026-12-21",
+   "picked": [
+    "Zvi Mowshowitz",
+    "Latent Space"
+   ],
+   "score": 35,
+   "counts": [
+    {
+     "id": "L14.1",
+     "a": 1,
+     "b": 99162,
+     "line": "JavaScript engine pass rate Each dot tracks one of 99,162 tests during the build."
+    },
+    {
+     "id": "L14.2",
+     "a": 12,
+     "b": 59,
+     "line": "In one passage, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes."
+    }
+   ]
+  },
+  {
+   "id": "L15",
    "title": "Mistral Discovery: Frontier AI in the hands of scientists",
    "url": "https://mistral.ai/news/mistral-discovery/",
    "who": "Mistral",
@@ -604,7 +632,7 @@
    "score": 34,
    "counts": [
     {
-     "id": "L14.1",
+     "id": "L15.1",
      "a": 11,
      "b": 12,
      "line": "For the William Lowell Putnam Mathematical Competition held on December 5, 2026, both models solved 11 of 12 problems (minor errors on C2 for Nano and D3 for Flash)."
@@ -612,7 +640,7 @@
    ]
   },
   {
-   "id": "L15",
+   "id": "L16",
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
    "role": "linked",
@@ -620,11 +648,11 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 118,
+   "points": 119,
    "score": 34,
    "counts": [
     {
-     "id": "L15.1",
+     "id": "L16.1",
      "a": 295,
      "b": 385,
      "line": "295 of 385 amd64 system calls implemented in full or in part; no ext4 or other block filesystems inside, partial iptables, io_uring off by default, no KVM inside."
@@ -632,52 +660,7 @@
    ]
   },
   {
-   "id": "L16",
-   "title": "Introducing OpenAI Voyager",
-   "url": "https://openai.com/index/voyager",
-   "who": "OpenAI",
-   "role": "maker",
-   "on": "2026-12-21",
-   "picked": [
-    "Latent Space"
-   ],
-   "score": 32,
-   "counts": [
-    {
-     "id": "L16.1",
-     "a": 1,
-     "b": 99162,
-     "line": "JavaScript engine pass rate Each dot tracks one of 99,162 tests during the build."
-    },
-    {
-     "id": "L16.2",
-     "a": 12,
-     "b": 59,
-     "line": "In one passage, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes."
-    }
-   ]
-  },
-  {
    "id": "L17",
-   "title": "Professional Reasoning Benchmark - Legal Evaluating Professional Reasoning in Legal Practice 1 Muse Spark 1.3 xhigh 61.23± 0.47 2 Muse Spark Open xhigh 59.76± 0",
-   "url": "https://labs.scale.com/leaderboard/prbench-legal",
-   "who": "Scale Labs",
-   "role": "counter",
-   "on": "2026-12-24",
-   "picked": [],
-   "score": 31,
-   "counts": [
-    {
-     "id": "L17.1",
-     "a": 330,
-     "b": 1100,
-     "share": 30,
-     "line": "The benchmark emphasizes realistic context, with approximately 30% of the 1,100 tasks structured as multi-turn conversations that build context progressively, mimicking real-world professional interactions."
-    }
-   ]
-  },
-  {
-   "id": "L18",
    "title": "[Paper] Chain-of-Thought Controllability Evaluations are Underelicited",
    "url": "https://blog.redwoodresearch.org/p/paper-chain-of-thought-controllability",
    "who": "Redwood Research",
@@ -687,13 +670,13 @@
    "score": 30,
    "counts": [
     {
-     "id": "L18.1",
+     "id": "L17.1",
      "a": 7,
      "b": 8,
      "line": "We find: GEPA prompt optimization or few-shot prompting (or both) increases controllability for seven of the eight reasoning models we tested."
     },
     {
-     "id": "L18.2",
+     "id": "L17.2",
      "a": 4,
      "b": 8,
      "line": "For four of the eight models, these gains transfer to held-out controllability constraints (e.g., Kimi K3: 4% -> 30%), and survive after controlling for reasoning length."
@@ -701,7 +684,7 @@
    ]
   },
   {
-   "id": "L19",
+   "id": "L18",
    "title": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs",
    "url": "https://censys.com/blog/turntag-by-the-numbers-internet-scan-data-versus-attacker-logs/",
    "who": "AI Incident Database",
@@ -711,7 +694,7 @@
    "score": 27,
    "counts": [
     {
-     "id": "L19.1",
+     "id": "L18.1",
      "a": 300,
      "b": 305,
      "line": "Actor view: No explicit controller model name in logs Censys view: Censys identified 300 of the 305 target devices, and all are CompactLogix controllers Were all the targets located in the U.S.?"
