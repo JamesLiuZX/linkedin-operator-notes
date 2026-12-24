@@ -6,8 +6,8 @@ import { isFresh, line, shelf } from './slot.mjs';
 import { lastPost, ready } from './bank.mjs';
 
 const day = today(), all = jobs(), L = json('press/ledger.json', []), stock = shelf(all, L), D = json('desk/leads.json', { leads: [], moved: [] }), held = json('press/held.json', []);
-/** The day the newest job file was added, from git. */
-const written = () => { try { const t = execFileSync('git', ['log', '-1', '--diff-filter=A', '--format=%cI', '--', 'jobs'], { cwd: at('.'), encoding: 'utf8' }).trim(); return t && today(new Date(t)); } catch { return ''; } };
+/** The day the newest job file was added, from git. A short clone's oldest commit seems to add every file, so it does not count. */
+const written = () => { try { const t = execFileSync('git', ['log', '-1', '--diff-filter=A', '--min-parents=1', '--format=%cI', '--', 'jobs'], { cwd: at('.'), encoding: 'utf8' }).trim(); return t && today(new Date(t)); } catch { return ''; } };
 const next = [...Array(8).keys()].map((i) => line({ now: new Date(Date.now() + i * 864e5), all, ledger: L, shelf: true })).find((l) => l.jobs.length);
 const first = L[0]?.on || day, idle = days(lastPost() || first, day);
 let go = 'WRITE', why = 'one new job, from the best lead on the desk';
