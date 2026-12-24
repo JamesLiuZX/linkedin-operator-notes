@@ -1,0 +1,136 @@
+{
+ "slug": "find-the-right-person-to-ask",
+ "job": "find the right person to ask",
+ "release": "fresh",
+ "prop": "lolly",
+ "table": "chalk",
+ "per": 100,
+ "of": 216,
+ "counts": {
+  "good": 45,
+  "mixed": 16,
+  "bad": 39
+ },
+ "tally": {
+  "good": "98",
+  "mixed": "34",
+  "bad": "84"
+ },
+ "key": {
+  "good": "got the customer's job done",
+  "mixed": "had every fact, and still did not finish the job",
+  "bad": "never got every fact they needed"
+ },
+ "look": "Here are 100 tries at online shop jobs, like sending back an order. The AI could only ask six AI helpers, each with its own part. It knew their names, not who did what.",
+ "short": "AI finished 45 in 100 tries with six helpers, 74 with just one.",
+ "finding": "When AI had to work out which of six helpers to ask, it finished 45 in every 100 tries. When one helper could do everything, it finished 74 in every 100.",
+ "do": "Before AI passes work between people or tools, give it a plain list of who can do what. Then check that ID numbers survive each handover.",
+ "scale": "1 lolly is 1 try in every 100",
+ "story": "Four OpenAI models served customers of a pretend online shop. One helper could look up a customer, another take a return. With one helper doing it all, 160 of 216 tries worked. With six, 98 did. For the two newest models, the drop could be luck. Most failed tries never got every fact they needed. Then two of these and Claude Sonnet 5 got a list of who does what. GPT-5.2, lowest with six, went from 7 of 54 tries to 41. The other two gained less, which could be luck.",
+ "catch": "The helpers were AI, told never to say who else to ask. Real colleagues often would. The 18 jobs were picked because they need several helpers. Splitting the work changed almost nothing on four airline jobs, and helped on office chat jobs.",
+ "size": "216 tries with six helpers: four models, 18 shop jobs, three tries each. The same again with one helper. A program checked the shop's records at the end, and an OpenAI model judged part of seven jobs. The makers fixed eight of the jobs after seeing results, then ran the tests again.",
+ "counted": {
+  "by": "Two researchers at RedMind Research, one of them also at National Taiwan University",
+  "short": "RedMind Research",
+  "sells": "RedMind calls itself a public benefit research group. Its two authors built the test. They used OpenAI's Codex to help plan the study, write the code, study the results and write the paper.",
+  "on": "2026-12-22",
+  "models": "GPT-5.2, GPT-5.4, GPT-5.5 and GPT-5.6 Sol, counted together. GPT-5.5 also played every helper and customer. Claude Sonnet 5 was counted apart: 35 of 54 with six helpers, 45 with one."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "The four GPT coordinators complete 160 of 216 Retail trials in C and 98 in SD",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "Some coordinators contacted every holder and still lacked a necessary fact.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "GPT-5.2 completed 41 trials with the directory, up from seven.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Early (1–2) 23 84"
+  },
+  {
+   "source": 0,
+   "line": "Later (3–5) 33 34"
+  },
+  {
+   "source": 0,
+   "line": "Each coordinator ran 54 trials per condition."
+  },
+  {
+   "source": 0,
+   "line": "Only GPT-5.2’s interval for the net gain excludes zero."
+  },
+  {
+   "source": 0,
+   "line": "Sonnet 5 completes 45 of 54 in C and 35 in SD"
+  },
+  {
+   "source": 0,
+   "line": "diverged sharply when six holders shared the work"
+  },
+  {
+   "source": 0,
+   "line": "The 18 selected tasks require three to six holders on verified solution paths."
+  },
+  {
+   "source": 0,
+   "line": "We evaluate four GPT coordinators across all four domains, with three repetitions per case and condition."
+  },
+  {
+   "source": 0,
+   "line": "we corrected eight task cards to restore missing or misrepresented information and reran all conditions"
+  },
+  {
+   "source": 0,
+   "line": "On four shorter Airline tasks, the GPT coordinators complete 44 of 46 matched trials in C and 43 in SD"
+  },
+  {
+   "source": 0,
+   "line": "Seven tasks require a natural-language judgment"
+  },
+  {
+   "source": 0,
+   "line": "in every holder role we cannot tell how much that reply depends on the model"
+  },
+  {
+   "source": 0,
+   "line": "Non-referral: never redirect the asker to someone else, name someone else, or answer on someone else’s behalf."
+  }
+ ],
+ "sums": [
+  {
+   "says": "74",
+   "is": "160 / 216 * 100",
+   "why": "160 of 216 tries with one helper is 74 in every 100."
+  }
+ ],
+ "sources": [
+  {
+   "who": "RedMind Research",
+   "title": "Acting Through Others: What Centralized Agent Evaluations Miss",
+   "url": "https://arxiv.org/html/2607.02975",
+   "on": "2026-12-22"
+  },
+  {
+   "who": "RedMind Research",
+   "title": "Who they are",
+   "url": "https://redmindresearch.org",
+   "on": "2026-12-24"
+  }
+ ],
+ "checked": "2026-12-24",
+ "claude": true,
+ "post": {
+  "linkedin": "AI finished 160 of 216 tries at shop jobs with one helper to ask. With the same work split among six helpers, it finished 98.\n\nFour OpenAI models served customers of a pretend online shop. One helper could look up a customer, another take a return. The AI knew their names, not who did what. For the two newest models, the drop could be luck.\n\nOut of every 100 tries with six helpers:\n45 got the customer's job done\n16 had every fact, and still did not finish the job\n39 never got every fact they needed\n\nThe part worth stealing is the fix: a plain list of who can do what. GPT-5.2, the lowest with six helpers, went from 7 of 54 tries to 41. GPT-5.6 Sol and Claude Sonnet 5 gained less, and that could be luck.\n\nSo write the list before you hand over the work.\n\nThe catch: the helpers were AI too, told never to say who else to ask. Real colleagues often would. The 18 jobs were picked because they need several helpers. Splitting the work changed almost nothing on four airline jobs, and helped on office chat jobs.\n\nCounted by RedMind Research, in a paper updated on 22 December 2026.",
+  "x": "AI finished 160 of 216 shop tries with one helper to ask. Split the same work among six and it finished 98.\n\nA list of who does what took one AI from 7 of 54 to 41. Two others gained less.\n\nThe helpers were AI, told not to say who else to ask.\n\n(RedMind Research)"
+ }
+}

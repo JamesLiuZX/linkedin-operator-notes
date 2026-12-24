@@ -142,6 +142,46 @@ On the site since 2026-12-24. Counted by Scale AI ran the test, which it built w
   https://arxiv.org/html/2510.26787
 - Our sum: 99 = `240 * 41.25 / 100`
 
+## Would you let AI find the right person to ask?
+
+When AI had to work out which of six helpers to ask, it finished 45 in every 100 tries. When one helper could do everything, it finished 74 in every 100.
+
+Not out yet. Counted by Two researchers at RedMind Research, one of them also at National Taiwan University 2026-12-22. Sources opened 2026-12-24.
+
+- "The four GPT coordinators complete 160 of 216 Retail trials in C and 98 in SD" **(the number in the picture)**
+  https://arxiv.org/html/2607.02975
+- "Some coordinators contacted every holder and still lacked a necessary fact."
+  https://arxiv.org/html/2607.02975
+- "GPT-5.2 completed 41 trials with the directory, up from seven."
+  https://arxiv.org/html/2607.02975
+- "Early (1–2) 23 84"
+  https://arxiv.org/html/2607.02975
+- "Later (3–5) 33 34"
+  https://arxiv.org/html/2607.02975
+- "Each coordinator ran 54 trials per condition."
+  https://arxiv.org/html/2607.02975
+- "Only GPT-5.2’s interval for the net gain excludes zero."
+  https://arxiv.org/html/2607.02975
+- "Sonnet 5 completes 45 of 54 in C and 35 in SD"
+  https://arxiv.org/html/2607.02975
+- "diverged sharply when six holders shared the work"
+  https://arxiv.org/html/2607.02975
+- "The 18 selected tasks require three to six holders on verified solution paths."
+  https://arxiv.org/html/2607.02975
+- "We evaluate four GPT coordinators across all four domains, with three repetitions per case and condition."
+  https://arxiv.org/html/2607.02975
+- "we corrected eight task cards to restore missing or misrepresented information and reran all conditions"
+  https://arxiv.org/html/2607.02975
+- "On four shorter Airline tasks, the GPT coordinators complete 44 of 46 matched trials in C and 43 in SD"
+  https://arxiv.org/html/2607.02975
+- "Seven tasks require a natural-language judgment"
+  https://arxiv.org/html/2607.02975
+- "in every holder role we cannot tell how much that reply depends on the model"
+  https://arxiv.org/html/2607.02975
+- "Non-referral: never redirect the asker to someone else, name someone else, or answer on someone else’s behalf."
+  https://arxiv.org/html/2607.02975
+- Our sum: 74 = `160 / 216 * 100`
+
 ## Would you let AI get it done, no matter what?
 
 In 19 of every 100 test runs, AI took a shortcut that broke the rules or harmed someone else. The best AI: under 1%. The worst: 63%.
