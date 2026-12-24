@@ -36,7 +36,7 @@ On the site since 2026-12-24. Counted by Cekura, on a test it built and ran itse
 
 When the top AI in this test did not have the right answer, it gave a wrong one 31 times in every 100 instead of saying so.
 
-Not out yet. Counted by Artificial Analysis, an independent testing company. 2026-12-23. Sources opened 2026-12-24.
+On the site since 2026-12-25. Counted by Artificial Analysis, an independent testing company. 2026-12-23. Sources opened 2026-12-24.
 
 - ""accuracy":0.762,"hallucinationRate":0.30952380952380953" **(the number in the picture)**
   https://artificialanalysis.ai/evaluations/omniscience

@@ -50,5 +50,9 @@
  {
   "on": "2026-12-24",
   "job": "sign-off-its-own-work"
+ },
+ {
+  "on": "2026-12-25",
+  "job": "answer-when-it-doesnt-know"
  }
 ]
