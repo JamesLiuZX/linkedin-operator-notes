@@ -89,6 +89,10 @@ test('two counts from the same day: the one checked last goes first', () => {
   const on = { counted: { ...base().counted, on: '2026-12-23' } }, all = [job('a', { ...on, checked: '2026-12-24' }), job('b', { ...on, checked: '2026-12-25' })];
   assert.deepEqual(line({ now: new Date('2026-12-24T21:49:00Z'), all, ledger: [], rule }).jobs.map((j) => j.slug), ['b', 'a']);
 });
+test('a shelf job checked again today goes out on a push, and only that one', () => {
+  const now = new Date('2026-12-27T21:49:00Z'), all = [job('a', { release: 'shelf', checked: '2026-12-24' }), job('b', { release: 'shelf', checked: '2026-12-28' })];
+  assert.deepEqual(line({ now, all, ledger: [], rule }).jobs.map((j) => j.slug), ['b']); assert.deepEqual(line({ now, all, ledger: [], rule, shelf: true }).jobs.map((j) => j.slug), ['b', 'a']);
+});
 test('before eight in Singapore the shelf waits for the writer', () => {
   assert.equal(early(new Date('2026-12-24T20:17:00Z')), true); assert.equal(early(new Date('2026-12-25T00:17:00Z')), false); assert.equal(early(new Date('2026-12-25T15:59:00Z')), false); assert.equal(early(new Date('2026-12-25T16:01:00Z')), true);
 });

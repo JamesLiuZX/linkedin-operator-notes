@@ -11,7 +11,8 @@ export const early = (now = new Date()) => +new Intl.DateTimeFormat('en-GB', { h
 
 /**
  * The jobs that may take today's place, best first. An empty list means nothing goes out today.
- * shelf: whether a job from the shelf may fill the place. Only a morning run may do that, after the writer has had its turn. Of two counts from the same day, the one checked last goes first.
+ * Of two counts from the same day, the one checked last goes first. Then the shelf: a job whose sources were opened again today, which is
+ * how the writer fills a day without news, or any of them on a morning run (shelf), after the writer has had its turn.
  */
 export function line({ now = new Date(), all = jobs(), ledger = json('press/ledger.json', []), shelf = false, rule = config } = {}) {
   const day = today(now), out = new Set(ledger.map((r) => r.job));
@@ -21,7 +22,7 @@ export function line({ now = new Date(), all = jobs(), ledger = json('press/ledg
   const left = all.filter((j) => !out.has(j.slug)), fresh = left.filter((j) => isFresh(j, day)).sort((a, b) => age(a, day) - age(b, day) || b.checked.localeCompare(a.checked));
   const last = ledger.slice(-2).map((r) => all.find((j) => j.slug === r.job)).filter(Boolean);
   const same = (j) => last.filter((l) => l.prop === j.prop).length * 2 + last.filter((l) => l.table === j.table).length;
-  const spare = shelf ? left.filter((j) => !fresh.includes(j)).sort((a, b) => same(a) - same(b) || a.slug.localeCompare(b.slug)) : [];
+  const again = (j) => j.checked === day, spare = left.filter((j) => !fresh.includes(j) && (shelf || again(j))).sort((a, b) => again(b) - again(a) || same(a) - same(b) || a.slug.localeCompare(b.slug));
   return { day, why: fresh.length ? 'a fresh one is ready' : spare.length ? 'nothing fresh, so one from the shelf' : shelf ? 'the shelf is empty' : 'nothing fresh is waiting', jobs: [...fresh, ...spare] };
 }
 export const shelf = (all = jobs(), ledger = json('press/ledger.json', [])) => { const out = new Set(ledger.map((r) => r.job)); return all.filter((j) => !out.has(j.slug)); };

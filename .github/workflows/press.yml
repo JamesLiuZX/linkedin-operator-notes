@@ -7,7 +7,7 @@ on:
     branches: [master]
     paths-ignore: ["**.md", "studio/**", "desk/leads.json", "desk/seen.json", "press/posted.json"]
   schedule:
-    # Only a safety net: the writer's push or the writer itself starts the press. In this repo GitHub started a daily job
+    # Only a safety net: the writer's push starts the press. In this repo GitHub started a daily job
     # 5 hours late on a typical day of its first 149, and 8 in the last month. Hence twice, and never relied on.
     - cron: "17 20 * * *" # 04:17 in Singapore
     - cron: "17 0 * * *" # 08:17 in Singapore

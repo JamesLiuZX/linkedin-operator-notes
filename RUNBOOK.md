@@ -4,7 +4,7 @@ This is what a scheduled Claude session does on Monday, Wednesday and Friday at
 05:43 in Singapore. It writes one job. It posts nothing, sends nothing and uses
 no connectors. Landing the job starts the press (`.github/workflows/press.yml`),
 which checks it again, draws it and puts it on the site. With no new job, the run
-starts the press itself and one goes out from the shelf (step 6), so a day
+opens the sources of one from the shelf again and lands that (step 6), so a day
 without news leaves no hole. GitHub's own clock is only a second net: here it
 starts hours late.
 
@@ -162,15 +162,14 @@ more for it. Never more than two in a run.
 
 ## 6. Something goes out
 
-On Monday, Wednesday and Friday, do not stop before something is out. If you
-landed a job, the press has already started. If you did not, start it. It then
-takes the best job from the shelf. This is the site, not a post, so the run may do it.
+On Monday, Wednesday and Friday, do not stop before something is out. A job you
+landed today goes out by itself, new or from the shelf, because its `checked` is
+today. If you wrote none, take the one that `status.mjs` names after "Next out",
+open its sources again with `node press/gate.mjs --live <slug>`, set its
+`checked` to today and land it as in step 5. If its page has changed, mend the
+job first, or take another.
 
-```bash
-gh api -X POST repos/JamesLiuZX/linkedin-operator-notes/actions/workflows/press.yml/dispatches -f ref=master -f 'inputs[morning]=true'
-```
-
-Either way, wait for it and look. It needs no build and no pictures here:
+Then wait and look. This needs no build and no pictures here:
 
 ```bash
 node press/run.mjs --live --today
