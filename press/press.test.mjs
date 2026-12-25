@@ -4,10 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkJob, copy, strangers } from './gate.mjs';
 import { figures } from './numbers.mjs';
-import { isFresh, line } from './slot.mjs';
+import { early, isFresh, line } from './slot.mjs';
 import { today } from './kit.mjs';
 import { recount, holds, text } from './source.mjs';
-import { counts } from '../desk/count.mjs';
+import { counts, remember } from '../desk/count.mjs';
 
 // A small true story, so the test does not depend on any real page.
 const line1 = 'Of the 200 orders, 46 arrived with a wrong item, or about 23%.';
@@ -84,6 +84,18 @@ test('one job on our days, fresh before shelf, never two', () => {
   assert.deepEqual(line({ now, all, ledger: [...ledger, { on: '2026-12-25', job: 'new' }], rule, shelf: true }).jobs, []);                    // today is taken
   assert.deepEqual(line({ now: new Date('2026-12-26T00:17:00Z'), all, ledger, rule, shelf: true }).jobs, []);                                 // Saturday
   assert.deepEqual(line({ now, all, ledger, rule: { ...rule, on: false }, shelf: true }).jobs, []);                                           // switched off
+});
+test('two counts from the same day: the one checked last goes first', () => {
+  const on = { counted: { ...base().counted, on: '2026-12-23' } }, all = [job('a', { ...on, checked: '2026-12-24' }), job('b', { ...on, checked: '2026-12-25' })];
+  assert.deepEqual(line({ now: new Date('2026-12-24T21:49:00Z'), all, ledger: [], rule }).jobs.map((j) => j.slug), ['b', 'a']);
+});
+test('before eight in Singapore the shelf waits for the writer', () => {
+  assert.equal(early(new Date('2026-12-24T20:17:00Z')), true); assert.equal(early(new Date('2026-12-25T00:17:00Z')), false); assert.equal(early(new Date('2026-12-25T15:59:00Z')), false); assert.equal(early(new Date('2026-12-25T16:01:00Z')), true);
+});
+test('a link on a page without dates stays a lead for days, not for one reading', () => {
+  const first = remember(undefined, ['a', 'b'], '2026-12-23'), thu = remember(first, ['a', 'b', 'c'], '2026-12-24'), fri = remember(thu, ['b', 'c', 'd'], '2026-12-25');
+  assert.deepEqual(first, { a: '', b: '' }); assert.deepEqual([fri.b, fri.c, fri.d], ['', '2026-12-24', '2026-12-25']);
+  assert.deepEqual(remember(['a'], ['a', 'b'], '2026-12-25'), { a: '', b: '2026-12-25' }, 'the old way of writing it down still reads');
 });
 test('a new version of an old paper does not make its count fresh', () => {
   const young = job('a', { counted: { ...base().counted, on: '2026-12-20' }, checked: '2026-12-24' }), old = job('b', { counted: { ...base().counted, on: '2026-08-30' }, checked: '2026-12-24' });

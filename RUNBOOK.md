@@ -1,10 +1,12 @@
 # The writer's run
 
-This is what a scheduled Claude session does on Monday, Wednesday and Friday
-morning, before 08:17 in Singapore. It writes one job. It posts nothing, sends
-nothing and uses no connectors. At 08:17 the press (`.github/workflows/press.yml`)
-checks the job again, draws it and puts it on the site. If there is no new job,
-the press takes one from the shelf, so a missed run leaves no hole.
+This is what a scheduled Claude session does on Monday, Wednesday and Friday at
+05:43 in Singapore. It writes one job. It posts nothing, sends nothing and uses
+no connectors. Landing the job starts the press (`.github/workflows/press.yml`),
+which checks it again, draws it and puts it on the site. With no new job, the run
+starts the press itself and one goes out from the shelf (step 6), so a day
+without news leaves no hole. GitHub's own clock is only a second net: here it
+starts hours late.
 
 **James is not here.** Do not ask anything. If something is unclear, choose
 the careful option, and write less.
@@ -23,7 +25,7 @@ Do what the first word says.
 |---|---|
 | `WRITE` | Go on to step 2 |
 | `MEND` | Repair first: a job the gate stopped (`press/held.json` says why), or a published number that moved (`desk/leads.json`, `moved`). Then step 2 |
-| `REST` | Stop here. If the line says to tell James, send one short message and say it was the only one |
+| `REST` | Write nothing. Go to step 6. If the line says to tell James, send one short message and say it was the only one |
 | `STOP` | Stop here. Say nothing |
 
 If `desk/leads.json` is not from today, run `node desk/read.mjs`. It takes a few seconds.
@@ -146,16 +148,37 @@ Look at `media/<slug>/card.jpg` once. Can you tell good from bad at arm's length
 ## 5. Land
 
 ```bash
+git checkout -- desk        # the press writes the leads down itself
 node press/sources.mjs && npm run check
 git add jobs research && git commit -m "job: <slug>" && git push origin HEAD:master
 ```
 
-The press starts by itself. If the push is refused because `master` moved,
-merge and push again. If today is one of our days, wait for the press and look:
-`node press/build.mjs && node press/run.mjs --live`.
+If the gate says that another job's picture is older than the job, it was left on
+this machine by an earlier run: use the command in that line and check again. If
+the push is refused because `master` moved, merge and push again.
 
 If fewer than five jobs are on the shelf (`node press/status.mjs`), write one
 more for it. Never more than two in a run.
+
+## 6. Something goes out
+
+On Monday, Wednesday and Friday, do not stop before something is out. If you
+landed a job, the press has already started. If you did not, start it. It then
+takes the best job from the shelf. This is the site, not a post, so the run may do it.
+
+```bash
+gh api -X POST repos/JamesLiuZX/linkedin-operator-notes/actions/workflows/press.yml/dispatches -f ref=master -f 'inputs[morning]=true'
+```
+
+Either way, wait for it and look. It needs no build and no pictures here:
+
+```bash
+node press/run.mjs --live --today
+```
+
+It says `LIVE` with the address, or `STOP`. The newest count goes first, and of
+two from the same day the one checked last. If an older story went out instead
+of yours, yours is next.
 
 ## What may reach James's phone
 

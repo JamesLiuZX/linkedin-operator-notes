@@ -14,6 +14,15 @@ const THING = /\b(runs?|tasks?|attempts?|trials?|tries|emails?|messages?|reviews
 export const HUMAN = /\b(customers?|emails?|inbox|shops?|stores?|people|users|developers?|workers?|employees|bugs?|security|passwords?|secrets|office|students?|jobs?|browser|phone|calendar|files|money|orders?|refunds?|delet\w+|websites?|tickets|code|commits?|pull requests?|reviews?|doctors?|lawyers?|homework|news|articles?|citations?|safety|scams?|phishing)\b/i;
 const DULL = /\b(authors?|pages?|figures?|sections?|languages?|datasets?|categor\w+|layers?|heads?|parameters?|tokens?|countries|states|members|weeks?|months?|years?|points?|steps?|epochs?|dimensions?|benchmarks?|metrics|chapters?|parts?|stars?|minutes?|seconds|gpus?|chips?)\b/i;
 
+/**
+ * A page without dates: which of its links are new? Each keeps the day it was first seen, so it stays a lead for a few
+ * days and not for one reading only. What was there on the very first look has no day. Gone links are forgotten first.
+ */
+export function remember(was, links, day) {
+  const now = new Set(links), all = Array.isArray(was) ? Object.fromEntries(was.map((k) => [k, ''])) : { ...was };
+  for (const k of now) all[k] ??= was ? day : '';
+  return Object.fromEntries(Object.entries(all).sort((a, b) => now.has(a[0]) - now.has(b[0])).slice(-1000));
+}
 export function sentences(t) { return t.split(/(?<=[.!?])\s+(?=[A-Z“"(\d])/).filter((s) => s.length > 25); }
 
 export function counts(text, most = 6) {

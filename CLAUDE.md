@@ -90,8 +90,9 @@ Rules for every session:
   James posted.
 - `desk/`: the feeds and the number finder. `desk/leads.json` is this morning's.
 - `config.mjs`: the name, the days, the switch (`on: false` stops new jobs).
-- `.github/workflows/press.yml`: runs all of it at 08:17 Singapore time and on
-  every push to `master`. It uses no AI and no keys.
+- `.github/workflows/press.yml`: runs all of it on every push to `master`, when
+  the writer starts it, and twice a day by GitHub's clock, which is hours late
+  here, so nothing relies on it. It uses no AI and no keys.
 - `DESIGN.md`: the look, and what it never does. The site is light only: James
   said version 1 "looks overly dark" (2026-11-19). Ask before adding a dark theme.
 - `AUTOPILOT.md`: in the private HQ repo `JamesLiuZX/command`, with the

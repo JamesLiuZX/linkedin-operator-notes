@@ -4,7 +4,7 @@
 //   node desk/read.mjs            writes desk/leads.json (what the writer chooses from) and desk/seen.json
 import fs from 'node:fs';
 import { FEEDS } from './feeds.mjs';
-import { counts, sentences, HUMAN } from './count.mjs';
+import { counts, remember, sentences, HUMAN } from './count.mjs';
 import { open, text } from '../press/source.mjs';
 import { checkLive } from '../press/gate.mjs';
 import { fenced } from '../press/words.mjs';
@@ -33,8 +33,8 @@ async function items(f, seen) {
       if (u.hostname !== new URL(f.url).hostname || !u.pathname.startsWith(f.at) || u.pathname.length < f.at.length + 3 || /\.(css|js|svg|png|xml|ico|webp|jpg)$/.test(u.pathname)) continue;
       const k = canon(u.href), title = strip(m[2]).trim().slice(0, 160); if (!out.has(k) || title.length > out.get(k).title.length) out.set(k, { title: title || u.pathname, url: u.href, links: [], text: '' });
     }
-    const first = !seen[f.url]; const old = new Set(seen[f.url]?.links || []); seen[f.url] = { on: today(now), links: [...new Set([...old, ...out.keys()])].slice(-400) };
-    return first ? [] : [...out].filter(([k]) => !old.has(k)).map(([, x]) => ({ ...x, date: now.toISOString(), fresh: true }));
+    const links = remember(seen[f.url]?.links, out.keys(), today(now)); seen[f.url] = { on: today(now), links };
+    return [...out].filter(([k]) => links[k]).map(([k, x]) => ({ ...x, date: links[k], fresh: true }));
   }
   return [...t.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi)].map(([s]) => {
     const body = tag(s, 'content:encoded') || tag(s, 'content') || tag(s, 'description') || tag(s, 'summary') || '';

@@ -12,7 +12,7 @@ who counted.
 
 | Part | What it does | AI? |
 |---|---|---|
-| `desk/` | Every morning it reads 52 feeds, opens the pages people point at, and lists every count it finds. It also checks if a number we published has moved | no |
+| `desk/` | Every day it reads 52 feeds, opens the pages people point at, and lists every count it finds. It also checks if a number we published has moved | no |
 | `RUNBOOK.md` | Three times a week Claude picks one count and writes one small file about it, in `jobs/` | yes |
 | `press/gate.mjs` | Stops anything it cannot prove. Every figure must be in a line that is on the source's page today, word for word | no |
 | `press/media.mjs` | Lays the table and makes the page picture, the cards for LinkedIn and X, the clip and the email. Then it counts the things in the finished picture | no |

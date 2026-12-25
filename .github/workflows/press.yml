@@ -7,6 +7,9 @@ on:
     branches: [master]
     paths-ignore: ["**.md", "studio/**", "desk/leads.json", "desk/seen.json", "press/posted.json"]
   schedule:
+    # Only a safety net: the writer's push or the writer itself starts the press. In this repo GitHub started a daily job
+    # 5 hours late on a typical day of its first 149, and 8 in the last month. Hence twice, and never relied on.
+    - cron: "17 20 * * *" # 04:17 in Singapore
     - cron: "17 0 * * *" # 08:17 in Singapore
   workflow_dispatch:
     inputs:
@@ -46,7 +49,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils > /dev/null
       - run: npm test
       - name: Read, choose, draw, check, build
-        run: node press/run.mjs ${{ (github.event_name == 'schedule' || inputs.morning) && '--morning' || '' }}
+        run: node press/run.mjs ${{ github.event_name == 'schedule' && '--clock' || inputs.morning && '--morning' || '' }}
       - name: Write down what went out
         run: |
           git config user.name "github-actions[bot]"
