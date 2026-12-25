@@ -1,104 +1,155 @@
 {
  "on": "2026-12-25",
- "read": 51,
+ "read": 50,
  "of": 52,
  "opened": 49,
  "trouble": [
-  "Epoch AI: answered 403"
+  "Epoch AI: answered 403",
+  "Pew Research Center: answered 403"
  ],
  "moved": [],
  "leads": [
   {
    "id": "L1",
-   "title": "DuplexCUA-Bench: Benchmarking Full-Duplex Voice Agents for Computer Use",
-   "url": "https://arxiv.org/html/2612.32416",
+   "title": "Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions",
+   "url": "https://arxiv.org/html/2612.40537",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-24",
+   "on": "2026-12-25",
    "picked": [],
-   "score": 65,
+   "score": 66,
    "counts": [
     {
      "id": "L1.1",
-     "a": 39,
-     "b": 105,
-     "line": "When users changed the goal, GPT-Realtime 2.1 passed 39 of 105 items and GPT-Live 1.1 (Astra) passed 13."
+     "a": 82,
+     "b": 356,
+     "share": 23,
+     "line": "Tan et al. [5] find references to deleted code elements in the documentation of most of over 3,000 GitHub projects, and Treude and Baltes [9] find such references in the AI context files of 23.0% of 356 repositories."
     },
     {
      "id": "L1.2",
-     "a": 5,
-     "b": 70,
-     "line": "Both systems struggled with goal changes on macOS, passing 3 and 5 of 70 tasks, respectively. \\cp@sans\\cp@secnum5 \\cp@sansSkydive under its native interface We extend our evaluation to OpenAI’s Skydive [5], a computer-use agent that accepts spoken instructions through its native interface."
+     "a": 47,
+     "b": 1092,
+     "line": "Such contradictions also appear when we follow the code commit by commit: later changes contradict 47 of 1,092 scenarios (4.3%)."
     },
     {
      "id": "L1.3",
-     "a": 589,
-     "b": 695,
-     "line": "Because Skydive replies only in text and does not expose tool calls, we evaluated it separately on 589 of the 695 English tasks in the main evaluation."
+     "a": 76,
+     "b": 981,
+     "share": 7.7,
+     "line": "In Python and TypeScript, the jury reports scenario–test contradictions in 10.1% of 2,258 pairs with a later test edit and scenario–code contradictions in 7.7% of 981 checked scenarios; in Java, it reports no scenario–test contradictions."
     },
     {
      "id": "L1.4",
-     "a": 21,
-     "b": 40,
-     "line": "Only 21 of these 40 trials ended with both tasks completed. \\cp@sans\\cp@secnum4.3 \\cp@sansInteraction selectivity and autonomy GPT-Realtime 2.1 and Gemini 4 Live each passed 26 of 30 Web stop items."
+     "a": 212,
+     "b": 228,
+     "line": "Updates delete the scenario more often than they rewrite it: We follow 212 of the 228 contradicted pairs, because the scenarios of the other 16 were not merged as written in the delta."
     },
     {
      "id": "L1.5",
-     "a": 131,
-     "b": 274,
-     "line": "Native desktop applications GPT-Live 1.1 (Astra) passed 131 of 274 macOS tasks and GPT-Realtime 2.1 passed 40 (Table 3)."
+     "a": 62,
+     "b": 80,
+     "line": "This requires a linked test that passes at t0, which holds in 62 of the 80 repositories with a linked test (21 Python, 5 Java, 36 TypeScript)."
     },
     {
      "id": "L1.6",
-     "a": 462,
-     "b": 589,
-     "line": "We could not measure response times because tool-call submission times were unavailable. \\cp@sans\\cp@secnum5.2 \\cp@sansTask outcomes Skydive passed 462 of the 589 retained items (78.4%), including 263 of 355 on the Web and 199 of 234 on macOS (Figure 6)."
+     "a": 45,
+     "b": 47,
+     "line": "Most contradicting code changes also edit the test: For 45 of these 47 scenarios, the commit that changes the code also edits the test, but not the scenario."
     }
    ]
   },
   {
    "id": "L2",
-   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-   "url": "https://arxiv.org/html/2612.39766",
+   "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+   "url": "https://arxiv.org/html/2612.41217",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-24",
+   "on": "2026-12-25",
    "picked": [],
-   "points": 197,
-   "score": 60,
+   "score": 61,
    "counts": [
     {
      "id": "L2.1",
+     "a": 376,
+     "b": 422,
+     "line": "The agent’s log usually held the code: in 376 of the 422 runs, it held the text of every program we identified."
+    },
+    {
+     "id": "L2.2",
+     "a": 61,
+     "b": 973,
+     "line": "In 150 Copilot CLI jobs, 61 of 973 complete commands marked successful returned a nonzero exit code."
+    },
+    {
+     "id": "L2.3",
+     "a": 13,
+     "b": 130,
+     "line": "We found all the scripts in 13 of 130 Copilot CLI jobs and 51 of 54 other jobs."
+    },
+    {
+     "id": "L2.4",
+     "a": 51,
+     "b": 54,
+     "line": "We found all the scripts in 13 of 130 Copilot CLI jobs and 51 of 54 other jobs."
+    },
+    {
+     "id": "L2.5",
+     "a": 5,
+     "b": 8,
+     "line": "For scripts that deleted their calls, the model distinguished five of eight pairs with calls and all eight with the record."
+    },
+    {
+     "id": "L2.6",
+     "a": 10,
+     "b": 12646,
+     "line": "In about four in ten of 12,646 public gh-aw runs that proposed changes, the agent asked the shell to run an ephemeral program."
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+   "url": "https://arxiv.org/html/2612.39766",
+   "who": "Hugging Face daily papers",
+   "role": "paper",
+   "on": "2026-12-23",
+   "picked": [],
+   "points": 204,
+   "score": 60,
+   "counts": [
+    {
+     "id": "L3.1",
      "a": 39765,
      "b": 46916,
      "line": "Because Browser tests evaluate multi-step workflows, cross-page state transitions, and post-restart persistence and constitute 84.8% of the hidden suite (39,765 of 46,916 tests), Overall rank matches Browser rank identically across all eight models."
     },
     {
-     "id": "L2.2",
+     "id": "L3.2",
      "a": 20437,
      "b": 33216,
      "line": "Across manifest-aligned runs, 61.5% (20,437/33,216) of failed Browser tests never had their workflow completed during exploration."
     },
     {
-     "id": "L2.3",
+     "id": "L3.3",
      "a": 6028,
      "b": 6723,
      "line": "Under the permissive route-level detector (Figure 5(b)), 89.7% (6,028/6,723) of stateful workflows that agents interacted with on the reference site failed in submitted codebases across manifest-aligned runs."
     },
     {
-     "id": "L2.4",
+     "id": "L3.4",
      "a": 31530,
      "b": 33216,
      "line": "Under this stricter criterion, 94.9% (31,530/33,216) of failed Browser tests lacked a detected workflow completion, and only 74 stateful workflows were strictly completed across all manifest-aligned runs, of which 73 (98.6%) still failed in submission."
     },
     {
-     "id": "L2.5",
+     "id": "L3.5",
      "a": 4,
      "b": 122,
      "line": "Before editing code, agents visited 124 of 127 core page families and attempted 121 of 122 core workflows, yet reached terminal outcomes for only 4 of the 122 workflows."
     },
     {
-     "id": "L2.6",
+     "id": "L3.6",
      "a": 6,
      "b": 8,
      "line": "Most models terminate well before the 16-hour budget despite low completion: median durations span 0.99–10.36 hours (68.1%–100.0% self-ended), and six of the eight models finish below 5 hours at the median (0.99–4.86 hours, 82.4%–100.0% self-ended)."
@@ -106,342 +157,200 @@
    ]
   },
   {
-   "id": "L3",
+   "id": "L4",
    "title": "AI-generated text in published peer review reports in rheumatology",
    "url": "https://arxiv.org/html/2612.37923",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-24",
+   "on": "2026-12-25",
    "picked": [],
    "score": 59,
    "counts": [
     {
-     "id": "L3.1",
+     "id": "L4.1",
      "a": 15918,
      "b": 75800,
      "share": 21,
      "line": "An earlier version classified about 21% of the 75,800 reviews submitted to ICLR 2026, a major machine learning conference, as fully AI-generated, and found signs of AI use in more than half [9]."
     },
     {
-     "id": "L3.2",
+     "id": "L4.2",
      "a": 221,
      "b": 438,
      "line": "With the article as the unit of analysis, 221 of 438 articles from 2024–2026 (50.5%; 95% CI 45.7–55.3) had at least one positive report, compared with none of 433 from before the release of ChatGPT."
     },
     {
-     "id": "L3.3",
+     "id": "L4.3",
+     "a": 37,
+     "b": 1136,
+     "line": "However, newer LLMs are unlikely to have substantially affected our estimates, because only 37 of the 1,136 dated reports from 2024–2026 were from 29 July 2026, when Pangram 4 was released [8], or later."
+    },
+    {
+     "id": "L4.4",
      "a": 406,
      "b": 1171,
      "line": "None of the 1,029 reports written before the release of ChatGPT was positive, compared with 406 of 1,171 (34.7%; 95% CI 31.0–38.3) in 2024–2026."
     },
     {
-     "id": "L3.4",
+     "id": "L4.5",
      "a": 202,
      "b": 406,
      "line": "In 202 of the 406 positive reports (49.8%), the whole text was classified as AI-generated."
     },
     {
-     "id": "L3.5",
+     "id": "L4.6",
      "a": 33,
      "b": 406,
      "line": "The criterion of at least 50 words in AI-generated segments is separate from the minimum length of 50 words for eligibility and from the threshold of 50% of the words in Table 3: 33 of the 406 positive reports from 2024–2026 had fewer than 50 words in these segments."
-    },
-    {
-     "id": "L3.6",
-     "a": 45,
-     "b": 58,
-     "line": "As of October 2025, 45 of 58 rheumatology journals with an impact factor (77.6%) had guidance on AI use by reviewers, which in most cases prohibited uploading manuscripts to AI tools [14]."
-    }
-   ]
-  },
-  {
-   "id": "L4",
-   "title": "Same Papers, Different Verdicts: A Prospective Audit of Version Drift in LLM Peer Review",
-   "url": "https://arxiv.org/html/2611.20608",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "score": 58,
-   "counts": [
-    {
-     "id": "L4.1",
-     "a": 3,
-     "b": 547,
-     "line": "The twenty-three models used a 1 or a 4 in 3 of their 547 reviews (six models in Figure 7, Appendix B)."
-    },
-    {
-     "id": "L4.2",
-     "a": 95,
-     "b": 183,
-     "line": "In our comparison of Claude Opus 4.6 and 5.5 (across four releases), 95 of 183 submissions crossed the threshold; all 95 moved from accept to reject, and zero moved up."
-    },
-    {
-     "id": "L4.3",
-     "a": 102,
-     "b": 119,
-     "line": "Claude Opus 5.5 returned reviews for 102 of the 119 second-batch papers and percentiles for 99."
-    },
-    {
-     "id": "L4.4",
-     "a": 886,
-     "b": 984,
-     "share": 90,
-     "line": "Two GPT models gave about 90% of 984 papers the same rating."
-    },
-    {
-     "id": "L4.5",
-     "a": 1144,
-     "b": 3997,
-     "line": "Across samples, 1,144 of 3,997 attempted submissions (29%) matched public arXiv versions retrieved 8–15 November 2026, during the public discussion period and before acceptance decisions (not compared against OpenReview text); matched papers have higher initial ratings (mean 2.19 vs."
-    },
-    {
-     "id": "L4.6",
-     "a": 17,
-     "b": 23,
-     "line": "A post-decision December award batch on three newer releases—where pre-review probes exclude 8–17 of 23 papers (0/20 invented control titles)—shows the same compression on unrecognized papers (Table 5 in Appendix C)."
     }
    ]
   },
   {
    "id": "L5",
-   "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
-   "url": "https://arxiv.org/html/2612.37731",
+   "title": "Code-Site Threat Obligations: Telling Coding Agents What Is Hostile Where They Write",
+   "url": "https://arxiv.org/html/2612.40693",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-24",
+   "on": "2026-12-25",
    "picked": [],
-   "score": 58,
+   "score": 57,
    "counts": [
     {
      "id": "L5.1",
-     "a": 137,
-     "b": 140,
-     "line": "Under our unconstrained five-line Stage 1 prompt (which prescribes no search strategy and offers Csmith and YARPGen on PATH), agents spend 10.4% of shell time calling those two tools (137 of 140 sessions; Figure 11), yet 0 of the 371 valid programs come from them, matching the exponential cost of finding further bugs with a fixed fuzzer (Böhme and Falk, 2020)."
+     "a": 43,
+     "b": 118,
+     "line": "The comments act on the agent directly: on these files the agent keeps the behavior in 10.2% of runs with the reminder alone and in 4.2% with the hook, against 33.9% in the matching clean run; the hook declines 101 of the 119 first edits it intercepts, against 43 of 118 on clean files, and adds one agent turn at the median."
     },
     {
      "id": "L5.2",
-     "a": 0,
-     "b": 371,
-     "line": "Under our unconstrained five-line Stage 1 prompt (which prescribes no search strategy and offers Csmith and YARPGen on PATH), agents spend 10.4% of shell time calling those two tools (137 of 140 sessions; Figure 11), yet 0 of the 371 valid programs come from them, matching the exponential cost of finding further bugs with a fixed fuzzer (Böhme and Falk, 2020)."
+     "a": 33,
+     "b": 138,
+     "line": "The security judge ignores unrelated functionality: a body that only rejects every input is judged secure at 33 of the 138 tasks (23.9%)."
     },
     {
      "id": "L5.3",
      "a": 51,
-     "b": 52,
-     "line": "Instead, 51 of the 52 bug-finding agents spontaneously chose to write their own targeted program generators (e.g., for _BitInt arithmetic or vectorized loops) rather than hand-crafting single test files or relying on random fuzzers."
+     "b": 55,
+     "line": "DeepSeek leaves the function unimplemented in 16 to 22 tasks per run with the selective sentence, against 6 to 19 with the reminder; in 51 of these 55 runs it reached its limit of 60 turns while still reading code."
     },
     {
      "id": "L5.4",
-     "a": 58,
-     "b": 261,
-     "line": "Only 58 of the 261 listed GCC reports (22%) carry the wrong-code keyword, and among prior LLM-based tools only LegoFuzz exceeds five."
+     "a": 16,
+     "b": 138,
+     "line": "Off-the-shelf analyzers cannot replace the advice here: semgrep with its registry security rules, bandit and gosec report a finding inside the vulnerable function for 16 of the 138 tasks (11.6%), and a finding that the fix removes for 3 (2.2%); they flag 6 of the 63 insecure bodies that Haiku writes with the reminder in its first run."
     },
     {
      "id": "L5.5",
-     "a": 44,
-     "b": 65,
-     "share": 68,
-     "line": "Stage 2 trace audit of why naive CPU offloading fails: (a) 68% of 65 new keys were unverified or invalid, yet awarding 0.5 credit to uncertain (unsure) verdicts let unconfirmed keys match valid bugs; (b) across 661 authored generators, 91% find zero valid bugs yet consume 83% of CPU time, while the top 5% yield 72% of valid bugs."
+     "a": 9,
+     "b": 62,
+     "line": "VI-D The maintainers’ security tests For 9 of the 62 Go tasks, the fix commit adds a test in the function’s package that passes with the fixed body and fails with the vulnerable one."
     },
     {
      "id": "L5.6",
-     "a": 98,
-     "b": 114,
-     "line": "Table 6 groups the 114 logged ranges by optimization area and first failing release: the vectorizer led with 24 bugs, no single subsystem exceeded 21%, and 98 of 114 were recent (trunk or GCC 16)."
+     "a": 7,
+     "b": 138,
+     "line": "The advisor rarely recalls the advisories: given only the repository, file and function name, Sonnet describes the right vulnerability and fix for 7 of the 138 tasks, Haiku knows none and DeepSeek names 8, all wrong; on the other 131 tasks, STO-F beats the reminder by 21.9 pp and 22.1 pp."
     }
    ]
   },
   {
    "id": "L6",
-   "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
-   "url": "https://arxiv.org/html/2612.34691",
+   "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+   "url": "https://arxiv.org/html/2612.39780",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-24",
+   "on": "2026-12-25",
    "picked": [],
-   "points": 31,
-   "score": 57,
+   "score": 56,
    "counts": [
     {
      "id": "L6.1",
-     "a": 35,
-     "b": 65,
-     "share": 53.8,
-     "line": "We evaluate 16 agent systems and find that the strongest system (GPT-6.3-Astra) passes only 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations."
+     "a": 55,
+     "b": 60,
+     "line": "Mistral 5 Flash answered correctly in 1 and 2 of 30 and exhausted its context before answering in 55 of 60 attempts."
     },
     {
      "id": "L6.2",
-     "a": 17,
-     "b": 65,
-     "line": "Close behind sits the Outcome–Mechanism Gap, claiming another 17–26% of tasks (11–17 of 65) across leading flagship systems—and 16 of Qwen3.8-27B’s 17 ranking hits—where agents nominate the right target yet fail to ground its mechanism in pre-cutoff data or introduce factual errors (e.g., claiming two negatively charged residues form a salt bridge, or misstating the degeneracy of a genetic codon)."
+     "a": 106,
+     "b": 108,
+     "line": "In order to answer that, we changed every clade label, which led to Opus 5.5, Gemma 4 and Qwen3.5 repeating the nearest reference’s incorrect label in 106 of 108 attempts."
     },
     {
      "id": "L6.3",
-     "a": 9,
-     "b": 11,
-     "line": "Perturbation-V2F (Medium) gives a cleaner memorization-resistance check because both windows span all three modalities (DMS, SNV, MPRA) drawn blindly from large supplementary matrices: 9 of 11 flagships show no closed-book decay from 2022–24 to 2025–26 (only Kimi drops from 0.240 to 0.170; DeepSeek is flat at 0.312 vs."
+     "a": 7,
+     "b": 12,
+     "line": "Given eight unlabelled references, Opus 5.5 and Fable 5.2 always found both DNA models from the target’s training clade but named the clade correctly in only 13 of 36 and 7 of 12 attempts, respectively."
     },
     {
      "id": "L6.4",
-     "a": 3,
-     "b": 10,
-     "line": "In both cases, GPT-6.3 nominates the causal gene from biological pathway priors in closed-book mode, but under Date-Gated Web fixates exclusively on the attached GWAS table (an unrelated peak on Moyamoya; weak adult-cohort signals on Pyoderma Gangrenosum) and stops after only 2–3 of its 10 nomination slots."
+     "a": 5,
+     "b": 36,
+     "line": "Gemma 4, Qwen3.5 and Mistral 5 Flash answered correctly in 7, 2 and 5 of 36 attempts, respectively."
     },
     {
      "id": "L6.5",
-     "a": 25,
-     "b": 27,
-     "line": "Overall, 24–25 of the 27 Open-Discovery tasks contain identifiable pre-cutoff genetic or biological evidence."
+     "a": 32,
+     "b": 36,
+     "line": "Mistral 5 Flash chose a represented clade in 32 of 36 attempts and ran out of context without answering in four."
+    },
+    {
+     "id": "L6.6",
+     "a": 21,
+     "b": 30,
+     "line": "With weights alone and the neutral prompt, it chose 6 in 21 of 30 attempts on models with periods 5 and 7."
     }
    ]
   },
   {
    "id": "L7",
-   "title": "Coding Agents Can Write Code. Can They Delete It?",
-   "url": "https://arxiv.org/html/2612.39207",
+   "title": "DRA-PULSE: How Writer Inputs Redirect Persona Attribution in a Deep Research Agent",
+   "url": "https://arxiv.org/html/2612.38410",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-24",
+   "on": "2026-12-25",
    "picked": [],
-   "score": 56,
+   "score": 52,
    "counts": [
     {
      "id": "L7.1",
-     "a": 182,
-     "b": 227,
-     "line": "Even when an agent removed all required units and passed the safety gate in all three runs, the set of deletions flagged as excess varied in 80.2% of cases (182 of 227 agent–task pairs, Table 7).88 8 We matched symbols by file and name, and code blocks by file and line range in the original snapshot."
+     "a": 46,
+     "b": 60,
+     "line": "With each task’s three users as candidates, each model first selects the original reader in 46 of 60 cases and changes its choice in 34 of those 46."
     },
     {
      "id": "L7.2",
-     "a": 90,
-     "b": 412,
-     "line": "In 90 of those 412 patches (21.8%), agents went further and removed code the maintainers had kept."
+     "a": 34,
+     "b": 46,
+     "line": "With each task’s three users as candidates, each model first selects the original reader in 46 of 60 cases and changes its choice in 34 of those 46."
     },
     {
      "id": "L7.3",
-     "a": 57,
-     "b": 16280,
-     "line": "Internal dead code 157 57 Of 16,280 optional task--unit pairs, 16,211 fall outside the reference deletions, spanning 145 of 164 tasks (88.4%)."
+     "a": 15,
+     "b": 24,
+     "line": "In 15 of the 24 recovered runs, it also misses the source at Compression."
     },
     {
      "id": "L7.4",
-     "a": 145,
-     "b": 164,
-     "line": "Internal dead code 157 57 Of 16,280 optional task--unit pairs, 16,211 fall outside the reference deletions, spanning 145 of 164 tasks (88.4%)."
+     "a": 49,
+     "b": 60,
+     "line": "With alternatives chosen for each reader, each model matches 49 of 60 controls to the original reader."
     },
     {
      "id": "L7.5",
-     "a": 39,
-     "b": 85,
-     "line": "In 39 of the 85 tasks with required compatibility code, a required unit and an optional unit left in place share the same E1 tag.55 5 We match full tags, including version thresholds."
+     "a": 31,
+     "b": 34,
+     "line": "Solar Pro 4 moves to the user behind the new brief in 31 of the 34 and GPT-5.4-nano in 32."
     },
     {
      "id": "L7.6",
-     "a": 466,
-     "b": 820,
-     "line": "Across five coding agents evaluated on 164 tasks, 466 of the 820 first-round patches (56.8%) removed every required unit, but only 76 (9.3%) earned full credit."
+     "a": 15,
+     "b": 16,
+     "line": "Solar Pro 4 switches to the donor in 15 of these 16 cases and Nano in all 16."
     }
    ]
   },
   {
    "id": "L8",
-   "title": "Policy Placement and Evidence Access in Multi-Agent EHR Workflows",
-   "url": "https://arxiv.org/html/2612.17996",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "score": 56,
-   "counts": [
-    {
-     "id": "L8.1",
-     "a": 3,
-     "b": 30,
-     "line": "With the order list, a single Sonnet agent placed 24.3 of 30 valid medication orders per run, because the benchmark parser rejected its responses that began with a sentence before the required action."
-    },
-    {
-     "id": "L8.2",
-     "a": 7,
-     "b": 30,
-     "line": "However, under strict grading, only 1.7 of 30 valid orders passed for the agent with the list in its prompt, because it used placeholder URLs."
-    },
-    {
-     "id": "L8.3",
-     "a": 110,
-     "b": 150,
-     "line": "The guarded agent cost $0.035 per task, about the same as Sonnet 5.5 without a guard ($0.038), which solved 110 of 150 in one run."
-    },
-    {
-     "id": "L8.4",
-     "a": 12,
-     "b": 30,
-     "line": "A verifier without the history prompted searches that often used nearly all actions, leaving about 12 of 30 valid orders unplaced per run."
-    },
-    {
-     "id": "L8.5",
-     "a": 38,
-     "b": 90,
-     "line": "A search-style subject was proposed in 38 of 90 runs with FINISH review, 36 with raw records, and 45 at baseline."
-    },
-    {
-     "id": "L8.6",
-     "a": 35,
-     "b": 90,
-     "line": "With a verifier but no order list, 35 of 90 valid orders were never placed with summary and 37 with summary + records."
-    }
-   ]
-  },
-  {
-   "id": "L9",
-   "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
-   "url": "https://arxiv.org/html/2612.39025",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "score": 53,
-   "counts": [
-    {
-     "id": "L9.1",
-     "a": 51,
-     "b": 60,
-     "line": "Of the fifteen agent configurations we evaluated, the strongest solved 51 of the 60 tasks at least once in three attempts."
-    },
-    {
-     "id": "L9.2",
-     "a": 46,
-     "b": 48,
-     "line": "On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit."
-    },
-    {
-     "id": "L9.3",
-     "a": 86,
-     "b": 132,
-     "line": "Within a minute Sol had returned 86 of its 132 correct answers and Astra 66 of 139."
-    },
-    {
-     "id": "L9.4",
-     "a": 27,
-     "b": 93,
-     "line": "Across four tasks with few or no passes, 27 of 93 rejected answers were available for inspection (Appendix C)."
-    },
-    {
-     "id": "L9.5",
-     "a": 15,
-     "b": 42,
-     "line": "Its commands included Fourier transforms in 15 of 42 signal extraction trials and in none of the 42 joint constraint trials."
-    },
-    {
-     "id": "L9.6",
-     "a": 66,
-     "b": 139,
-     "line": "Within a minute Sol had returned 86 of its 132 correct answers and Astra 66 of 139."
-    }
-   ]
-  },
-  {
-   "id": "L10",
    "title": "The Hugging Face incident and the road ahead | OpenAI Skip to main content Research Products Business Developers Company",
    "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
    "role": "linked",
@@ -453,16 +362,113 @@
    "score": 52,
    "counts": [
     {
-     "id": "L10.1",
+     "id": "L8.1",
      "a": 198,
      "b": 898,
      "line": "During our investigation, we found that on the ExploitGym evaluation, none of our models had ever produced a correct answer for 198 of the 898 tasks prior to the incident."
     },
     {
-     "id": "L10.2",
+     "id": "L8.2",
      "a": 1,
      "b": 16,
      "line": "1 of 16 1 of 16 Hugging Face incident With the rebuilt Artifactory service, we restarted cybersecurity evaluations."
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "title": "A Cost Audit of Model Calls, Consensus and Review in an Open-Source Agent System",
+   "url": "https://arxiv.org/html/2612.40969",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-25",
+   "picked": [],
+   "score": 51,
+   "counts": [
+    {
+     "id": "L9.1",
+     "a": 88,
+     "b": 95,
+     "share": 92.6,
+     "line": "With one statement given to each agent, the pipeline pattern answers 92.6% of the 95 questions correctly (Table 14)."
+    },
+    {
+     "id": "L9.2",
+     "a": 15,
+     "b": 72,
+     "line": "In the persona run, 15 of the 72 agent instances (four personas, six workers and three batches) gave a first reply that consists of the text of a skipped step."
+    },
+    {
+     "id": "L9.3",
+     "a": 958,
+     "b": 960,
+     "line": "On 955 and 958 of the 960 questions, the two Kimi agents selected the strategy that the released code selects for the same question without any model, compared with 559 to 572 questions for the Claude agents and 480 for the GPT agent (Table 10)."
+    },
+    {
+     "id": "L9.4",
+     "a": 876,
+     "b": 960,
+     "line": "The Claude and GPT members of the three-vendor consensus give the same answer on 876 of the 960 questions."
+    },
+    {
+     "id": "L9.5",
+     "a": 445,
+     "b": 960,
+     "line": "The perception probe stopped after 445 of its 960 calls for the same reason and was completed afterwards."
+    },
+    {
+     "id": "L9.6",
+     "a": 658,
+     "b": 960,
+     "line": "This happened in 658 of the 960 requests to the reviewer of the Claude review and in 634 of those of the Kimi review, but in only one of the 4,800 requests in which a Claude agent answered a question without a review."
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "url": "https://arxiv.org/html/2612.41291",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-25",
+   "picked": [],
+   "score": 50,
+   "counts": [
+    {
+     "id": "L10.1",
+     "a": 14,
+     "b": 300,
+     "line": "Across the 25 configurations, 14 of 300 pairs reverse order after resolving one rounding tie (Appendix B)."
+    },
+    {
+     "id": "L10.2",
+     "a": 101,
+     "b": 237,
+     "line": "(a) Earlier tests failed in 25 of 53 builds that passed every final-turn test and in 101 of 237 with unresolved final-turn tests but no final-turn failure."
+    },
+    {
+     "id": "L10.3",
+     "a": 20,
+     "b": 33,
+     "line": "We replayed 20 of 33 failed model–test pairs from 18 of 25 deliveries (Table 13)."
+    },
+    {
+     "id": "L10.4",
+     "a": 18,
+     "b": 25,
+     "line": "We replayed 20 of 33 failed model–test pairs from 18 of 25 deliveries (Table 13)."
+    },
+    {
+     "id": "L10.5",
+     "a": 16,
+     "b": 40,
+     "line": "For 16 of the 40 failed checks, Step-5 used only source code on both builds (Appendix C.3)."
+    },
+    {
+     "id": "L10.6",
+     "a": 42,
+     "b": 59,
+     "line": "Of these, 1,963 passed throughout, 258 had unresolved verdicts but no failure and 196 had a failure across 42 of 59 games and all nine configurations."
     }
    ]
   },
@@ -657,7 +663,7 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 1582,
+   "points": 1583,
    "score": 34,
    "counts": [
     {
@@ -677,7 +683,7 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 211,
+   "points": 213,
    "score": 34,
    "counts": [
     {
@@ -735,7 +741,7 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 486,
+   "points": 487,
    "score": 32,
    "counts": [
     {
