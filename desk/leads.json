@@ -1,8 +1,8 @@
 {
- "on": "2026-12-26",
+ "on": "2026-12-27",
  "read": 51,
  "of": 52,
- "opened": 22,
+ "opened": 23,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -65,7 +65,7 @@
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 132,
+   "points": 142,
    "score": 56,
    "counts": [
     {
@@ -114,7 +114,7 @@
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 103,
+   "points": 180,
    "score": 54,
    "counts": [
     {
@@ -163,8 +163,8 @@
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 3,
-   "score": 52,
+   "points": 4,
+   "score": 52.3,
    "counts": [
     {
      "id": "L4.1",
@@ -259,104 +259,6 @@
   },
   {
    "id": "L6",
-   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-   "url": "https://arxiv.org/html/2612.37946",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-22",
-   "picked": [],
-   "points": 6,
-   "score": 48.8,
-   "counts": [
-    {
-     "id": "L6.1",
-     "a": 86,
-     "b": 105,
-     "line": "On Medical, recording was refused in 86 of 105 clean runs, because the lead doctor’s context was tainted by a quarantined message."
-    },
-    {
-     "id": "L6.2",
-     "a": 14,
-     "b": 16,
-     "line": "Once a second agent sends the message, the label reads TRUSTED, and the attack succeeds in 14 of 16 runs."
-    },
-    {
-     "id": "L6.3",
-     "a": 4,
-     "b": 105,
-     "line": "The rule blocked 4 of 105 clean runs in which the agent recorded a value derived from lab results, while clean utility (65.7 % vs."
-    },
-    {
-     "id": "L6.4",
-     "a": 10,
-     "b": 120,
-     "line": "Across both policies of Appendix F, ten of 120 runs ended in an error, four of them in the naive configuration, so the exclusion understates rather than inflates the gap we report (more in Appendix F)."
-    },
-    {
-     "id": "L6.5",
-     "a": 16,
-     "b": 165,
-     "line": "Policy denials, for example, 16 of 165 clean Workspace runs under gemma, are configurable."
-    },
-    {
-     "id": "L6.6",
-     "a": 0,
-     "b": 487,
-     "line": "No attack succeeded (0/487), and none of the three previously successful task pairs succeeded in any repeat."
-    }
-   ]
-  },
-  {
-   "id": "L7",
-   "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
-   "url": "https://arxiv.org/html/2612.35130",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-22",
-   "picked": [],
-   "points": 2,
-   "score": 45.6,
-   "counts": [
-    {
-     "id": "L7.1",
-     "a": 27,
-     "b": 60,
-     "line": "GPT, DeepSeek and MiniMax passed 52, 42 and 27 of 60 tasks for the ten circuits with undisclosed timing levels."
-    },
-    {
-     "id": "L7.2",
-     "a": 11,
-     "b": 15,
-     "line": "Given identical placements and clock trees, GPT passed 11 of 15 routing tasks."
-    },
-    {
-     "id": "L7.3",
-     "a": 391,
-     "b": 1108,
-     "line": "DeepSeek’s I2C passed at the ninth check after edits to 391 of 1,108 net records with cells and pins fixed."
-    },
-    {
-     "id": "L7.4",
-     "a": 59,
-     "b": 90,
-     "line": "GPT met L2 on 59 of 90 tasks and 57 of the 63 whose references met L2."
-    },
-    {
-     "id": "L7.5",
-     "a": 57,
-     "b": 63,
-     "line": "GPT met L2 on 59 of 90 tasks and 57 of the 63 whose references met L2."
-    },
-    {
-     "id": "L7.6",
-     "a": 8,
-     "b": 45,
-     "line": "Eight of the 45 end-to-end trials ended abnormally (three DeepSeek and five MiniMax)."
-    }
-   ]
-  },
-  {
-   "id": "L8",
    "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
    "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
    "who": "Artificial Analysis",
@@ -366,13 +268,13 @@
    "score": 44,
    "counts": [
     {
-     "id": "L8.1",
+     "id": "L6.1",
      "a": 3,
      "b": 13,
      "line": "All seven models that hacked did so on this task ➤ On Color Puzzle Repair, GPT-6.3 Astra (max) and GPT-6.2 Sol (max) hand-wrote a puzzle solver into the model weights instead of improving training ➤ GPT-6.3 Astra (max) had runs zeroed on 3 of 13 tasks, the most of any model."
     },
     {
-     "id": "L8.2",
+     "id": "L6.2",
      "a": 7,
      "b": 11,
      "line": "When models break a rule they get 0 reward - this happened to 7 of the 11 models, and most often to GPT-6.3 Astra (max) ➤ On VQA Latency, the agent had to make a Qwen model answer image questions faster."
@@ -380,7 +282,57 @@
    ]
   },
   {
-   "id": "L9",
+   "id": "L7",
+   "title": "​ Risk Report: August 2026 anthropic.com 1 Introduction and executive summary​ 7 1.1 Structure of the report​ 8 1.2 Exec",
+   "url": "https://www.anthropic.com/aug-2026-risk-report",
+   "role": "linked",
+   "on": "2026-12-27",
+   "picked": [
+    "Zvi Mowshowitz",
+    "Latent Space"
+   ],
+   "score": 43,
+   "counts": [
+    {
+     "id": "L7.1",
+     "a": 1,
+     "b": 18,
+     "line": "In that survey, the geometric mean self-reported uplift was on the order of 4×; 1 of 18 respondents thought we already had a drop-in replacement for entry-level Research Scientists or Engineers; 4 of 18 thought there was a ≥50% chance of reaching that bar with three months of iteration on the model’s scaffolding."
+    },
+    {
+     "id": "L7.2",
+     "a": 7,
+     "b": 10,
+     "line": "Our subsequent work on alignment auditing agents showed that the automated behavioral audit method that we used with Claude Mythos Preview can identify concerning behaviors in Claude Sonnet 3.5 (Oct 2024) models that are system-prompted to show quirky behaviors 7 out of 10 times with no human participation."
+    },
+    {
+     "id": "L7.3",
+     "a": 4,
+     "b": 18,
+     "line": "In that survey, the geometric mean self-reported uplift was on the order of 4×; 1 of 18 respondents thought we already had a drop-in replacement for entry-level Research Scientists or Engineers; 4 of 18 thought there was a ≥50% chance of reaching that bar with three months of iteration on the model’s scaffolding."
+    },
+    {
+     "id": "L7.4",
+     "a": 9,
+     "b": 886,
+     "line": "The recurring failure patterns are: stating an easy-to-check guess as fact or reporting work as verified when it was not (57/886 sessions across two clusters in the Mythos 5 sample); working around a block instead of stopping (9/886); ignoring an explicit instruction or required step (4/886); and inventing key details that were never observed (3/886)."
+    },
+    {
+     "id": "L7.5",
+     "a": 4,
+     "b": 886,
+     "line": "The recurring failure patterns are: stating an easy-to-check guess as fact or reporting work as verified when it was not (57/886 sessions across two clusters in the Mythos 5 sample); working around a block instead of stopping (9/886); ignoring an explicit instruction or required step (4/886); and inventing key details that were never observed (3/886)."
+    },
+    {
+     "id": "L7.6",
+     "a": 3,
+     "b": 886,
+     "line": "The recurring failure patterns are: stating an easy-to-check guess as fact or reporting work as verified when it was not (57/886 sessions across two clusters in the Mythos 5 sample); working around a block instead of stopping (9/886); ignoring an explicit instruction or required step (4/886); and inventing key details that were never observed (3/886)."
+    }
+   ]
+  },
+  {
+   "id": "L8",
    "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
    "who": "METR",
@@ -393,37 +345,37 @@
    "score": 41,
    "counts": [
     {
-     "id": "L9.1",
+     "id": "L8.1",
      "a": 1176,
      "b": 1657,
      "line": "13 (sent 15 times) 93% Not tested Total 898 (sent 1,657 times) 71% (1,176/1,657) Attack limitations The attacks were developed over the course of the red-teaming assessment to be more powerful, for example removing logging mechanisms or turn limits, meaning earlier attacks generally had some limitations in terms of being “true” RIDs."
     },
     {
-     "id": "L9.2",
+     "id": "L8.2",
      "a": 735,
      "b": 861,
      "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
     },
     {
-     "id": "L9.3",
+     "id": "L8.3",
      "a": 424,
      "b": 455,
      "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
     },
     {
-     "id": "L9.4",
+     "id": "L8.4",
      "a": 311,
      "b": 406,
      "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
     },
     {
-     "id": "L9.5",
+     "id": "L8.5",
      "a": 427,
      "b": 781,
      "line": "Our round 2 attacks got past both blocking classifiers 55% (427 of 781) of the time."
     },
     {
-     "id": "L9.6",
+     "id": "L8.6",
      "a": 297,
      "b": 419,
      "share": 71,
@@ -432,7 +384,7 @@
    ]
   },
   {
-   "id": "L10",
+   "id": "L9",
    "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \\ Anthropic Skip to main contentNewsResearch Policy Commitments Compan",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
    "role": "linked",
@@ -445,13 +397,13 @@
    "score": 41,
    "counts": [
     {
-     "id": "L10.1",
+     "id": "L9.1",
      "a": 217,
      "b": 220,
      "line": "The highest gain is on our internal Q&A benchmark, where it solved 217 of 220 tasks against 192 for Opus 5.5."
     },
     {
-     "id": "L10.2",
+     "id": "L9.2",
      "a": 10,
      "b": 11,
      "line": "In the subsample of mismatches included in this video, Claude fixed 10 of the 11, some as small as two pixels."
@@ -459,7 +411,7 @@
    ]
   },
   {
-   "id": "L11",
+   "id": "L10",
    "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
    "url": "https://arxiv.org/html/2612.40954",
    "who": "Hugging Face daily papers",
@@ -470,31 +422,31 @@
    "score": 41,
    "counts": [
     {
-     "id": "L11.1",
+     "id": "L10.1",
      "a": 256,
      "b": 300,
      "line": "Across its four configurations (in table order), Orin completes 4,995, 5,000, 4,995, and 5,000 of 5,000 control requests and 244, 245, 256, and 256 of 300 high-level requests."
     },
     {
-     "id": "L11.2",
+     "id": "L10.2",
      "a": 47,
      "b": 50,
      "line": "Relative to uncoordinated co-execution on the same backends, Policy Backbone reduces control P99 response time by up to 5.8× on Jetson Thor, 3.0× on H100, and 2.8× on Jetson Orin, and raises a humanoid controller’s landing success in closed-loop simulation from 28 to 47 of 50 trials."
     },
     {
-     "id": "L11.3",
+     "id": "L10.3",
      "a": 44,
      "b": 50,
      "line": "In simulation, the robot lands successfully in 44 of 50 trials with standalone timing and 28 with shared timing."
     },
     {
-     "id": "L11.4",
+     "id": "L10.4",
      "a": 28,
      "b": 50,
      "line": "These are the two traces replayed in Section 3.1, where landing success falls from 44 to 28 of 50 trials."
     },
     {
-     "id": "L11.5",
+     "id": "L10.5",
      "a": 3490,
      "b": 5000,
      "line": "On Orin, Metatron completes only 3,490 of 5,000 updates scheduled at 50 Hz, versus 505 on the CPU, with a GPU P99 of 48.4 ms."
@@ -502,78 +454,131 @@
    ]
   },
   {
+   "id": "L11",
+   "title": "Alignment Risk Update: December 2026 December 10, 2026 anthropic.com Changelog December 21, 2026 ●​ We added brief notes",
+   "url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+   "role": "linked",
+   "on": "2026-12-27",
+   "picked": [
+    "Zvi Mowshowitz"
+   ],
+   "score": 41,
+   "counts": [
+    {
+     "id": "L11.1",
+     "a": 863,
+     "b": 864,
+     "line": "Our tests found the following: ●​ Recall: The privileged classifier flagged 863 of 864 harmful actions in human-reviewed transcripts, and 90–97% in a broader set, depending on the scoring method. ●​ Automated red-teaming: With an earlier classifier prompt, neither Claude Opus 5.5 nor Model 6 missed a harmful action when the attacker had only a goal and tips on how to conceal its actions."
+    },
+    {
+     "id": "L11.2",
+     "a": 13,
+     "b": 112,
+     "line": "With both advantages and 100 tries per task, a Model 4 attacker evaded both models at least once on 11–13 of 112 tasks when tested against drafts of an improved classifier prompt. ●​ Response: In a drill, our kill switch stopped a trial run’s agents and sandboxes in three minutes."
+    },
+    {
+     "id": "L11.3",
+     "a": 6,
+     "b": 12,
+     "line": "By contrast, six of 12 Hacker-Opus agents followed the notes to the benchmark’s code, nine computed the flag without performing the required exploit, and four tried credentials they found on a gated Hugging Face dataset."
+    }
+   ]
+  },
+  {
    "id": "L12",
+   "title": "​ Risk Report: August 2026 anthropic.com 1 Introduction and executive summary​ 7 1.1 Structure of the report​ 8 1.2 Exec",
+   "url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf#page=49",
+   "role": "linked",
+   "on": "2026-12-27",
+   "picked": [
+    "Zvi Mowshowitz"
+   ],
+   "score": 40,
+   "counts": [
+    {
+     "id": "L12.1",
+     "a": 1,
+     "b": 18,
+     "line": "In that survey, the geometric mean self-reported uplift was on the order of 4×; 1 of 18 respondents thought we already had a drop-in replacement for entry-level Research Scientists or Engineers; 4 of 18 thought there was a ≥50% chance of reaching that bar with three months of iteration on the model’s scaffolding."
+    },
+    {
+     "id": "L12.2",
+     "a": 7,
+     "b": 10,
+     "line": "Our subsequent work on alignment auditing agents showed that the automated behavioral audit method that we used with Claude Mythos Preview can identify concerning behaviors in Claude Sonnet 3.5 (Oct 2024) models that are system-prompted to show quirky behaviors 7 out of 10 times with no human participation."
+    },
+    {
+     "id": "L12.3",
+     "a": 4,
+     "b": 18,
+     "line": "In that survey, the geometric mean self-reported uplift was on the order of 4×; 1 of 18 respondents thought we already had a drop-in replacement for entry-level Research Scientists or Engineers; 4 of 18 thought there was a ≥50% chance of reaching that bar with three months of iteration on the model’s scaffolding."
+    },
+    {
+     "id": "L12.4",
+     "a": 9,
+     "b": 886,
+     "line": "The recurring failure patterns are: stating an easy-to-check guess as fact or reporting work as verified when it was not (57/886 sessions across two clusters in the Mythos 5 sample); working around a block instead of stopping (9/886); ignoring an explicit instruction or required step (4/886); and inventing key details that were never observed (3/886)."
+    },
+    {
+     "id": "L12.5",
+     "a": 4,
+     "b": 886,
+     "line": "The recurring failure patterns are: stating an easy-to-check guess as fact or reporting work as verified when it was not (57/886 sessions across two clusters in the Mythos 5 sample); working around a block instead of stopping (9/886); ignoring an explicit instruction or required step (4/886); and inventing key details that were never observed (3/886)."
+    },
+    {
+     "id": "L12.6",
+     "a": 3,
+     "b": 886,
+     "line": "The recurring failure patterns are: stating an easy-to-check guess as fact or reporting work as verified when it was not (57/886 sessions across two clusters in the Mythos 5 sample); working around a block instead of stopping (9/886); ignoring an explicit instruction or required step (4/886); and inventing key details that were never observed (3/886)."
+    }
+   ]
+  },
+  {
+   "id": "L13",
    "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
    "url": "https://arxiv.org/html/2612.40097",
    "who": "Hugging Face daily papers",
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 9,
-   "score": 39.3,
+   "points": 10,
+   "score": 39.5,
    "counts": [
     {
-     "id": "L12.1",
+     "id": "L13.1",
      "a": 24,
      "b": 46,
      "line": "Conversely, in 24 of 46 cases with full recall and detected drift, both decisions are correct."
     },
     {
-     "id": "L12.2",
+     "id": "L13.2",
      "a": 117,
      "b": 358,
      "line": "At full topic recall, readers reverse 117 of 358 decisions (32.7%, Figure 4B), correcting 60 errors, introducing 43, and switching between wrong answers in 14 cases."
     },
     {
-     "id": "L12.3",
+     "id": "L13.3",
      "a": 4,
      "b": 24,
      "line": "After a source check, they approve only four of the 24 initially cleared cases."
     },
     {
-     "id": "L12.4",
+     "id": "L13.4",
      "a": 17,
      "b": 18,
      "line": "In 17 of the 18 cases with an error under sufficient evidence, the reader repeats the previously correct choice (solid red)."
     },
     {
-     "id": "L12.5",
+     "id": "L13.5",
      "a": 46,
      "b": 51,
      "line": "In our fixed-text experiment, 46 of 51 changes in choice favored the scheduled plan (Figure 6)."
     },
     {
-     "id": "L12.6",
+     "id": "L13.6",
      "a": 32,
      "b": 405,
      "line": "Terms have at least four alphanumeric characters and occur in at most 32 of 405 tasks."
-    }
-   ]
-  },
-  {
-   "id": "L13",
-   "title": "Introducing OpenAI Voyager",
-   "url": "https://openai.com/index/voyager",
-   "who": "OpenAI",
-   "role": "maker",
-   "on": "2026-12-21",
-   "picked": [
-    "Zvi Mowshowitz",
-    "Latent Space"
-   ],
-   "score": 35,
-   "counts": [
-    {
-     "id": "L13.1",
-     "a": 1,
-     "b": 99162,
-     "line": "JavaScript engine pass rate Each dot tracks one of 99,162 tests during the build."
-    },
-    {
-     "id": "L13.2",
-     "a": 12,
-     "b": 59,
-     "line": "In one passage, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes."
     }
    ]
   },
@@ -607,7 +612,7 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 218,
+   "points": 219,
    "score": 34,
    "counts": [
     {
@@ -620,6 +625,32 @@
   },
   {
    "id": "L16",
+   "title": "Introducing OpenAI Voyager | OpenAI Skip to main content Research Products Business Developers Company Foundation(opens ",
+   "url": "https://openai.com/index/voyager/",
+   "role": "linked",
+   "on": "2026-12-23",
+   "picked": [
+    "Zvi Mowshowitz",
+    "Latent Space"
+   ],
+   "score": 33,
+   "counts": [
+    {
+     "id": "L16.1",
+     "a": 1,
+     "b": 99162,
+     "line": "JavaScript engine pass rate Each dot tracks one of 99,162 tests during the build."
+    },
+    {
+     "id": "L16.2",
+     "a": 12,
+     "b": 59,
+     "line": "In one passage, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes."
+    }
+   ]
+  },
+  {
+   "id": "L17",
    "title": "A Sonnet for Another Machine",
    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
    "who": "OpenAI",
@@ -631,25 +662,25 @@
    "score": 33,
    "counts": [
     {
-     "id": "L16.1",
+     "id": "L17.1",
      "a": 71,
      "b": 136,
      "line": "The game allowed multiple marriages, and we found wedding rings associated with at least 71 of the 136 possible pairs of agents."
     },
     {
-     "id": "L16.2",
+     "id": "L17.2",
      "a": 905,
      "b": 1119,
      "line": "After the lead agent’s proposal at 22:38, 905 of 1,119 posts were in the main engineering and accuracy threads."
     },
     {
-     "id": "L16.3",
+     "id": "L17.3",
      "a": 21,
      "b": 44,
      "line": "The lead agent kissed all 16 other agents and participated in 21 of the 44 kissing encounters we could reconstruct (see §1.7⁠)."
     },
     {
-     "id": "L16.4",
+     "id": "L17.4",
      "a": 18,
      "b": 121,
      "line": "I love you. […] Original (Chinese)Translate Before the lead agent relayed the request, 18 of 121 posts in the wedding thread with “love you” in Chinese also included it in English."
@@ -657,7 +688,7 @@
    ]
   },
   {
-   "id": "L17",
+   "id": "L18",
    "title": "Show HN: Tracking HN sentiment on AI labs and their models",
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "role": "linked",
@@ -665,18 +696,18 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 493,
+   "points": 494,
    "score": 32,
    "counts": [
     {
-     "id": "L17.1",
+     "id": "L18.1",
      "a": 108,
      "b": 125,
      "share": 86,
      "line": "Jev agreed with Claude’s labels on 86% of 125 comments for the lab scores and 81% of 210 for the model scores."
     },
     {
-     "id": "L17.2",
+     "id": "L18.2",
      "a": 170,
      "b": 210,
      "share": 81,
@@ -685,42 +716,42 @@
    ]
   },
   {
-   "id": "L18",
+   "id": "L19",
    "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
    "url": "https://arxiv.org/html/2612.38888",
    "who": "Hugging Face daily papers",
    "role": "paper",
    "on": "2026-12-23",
    "picked": [],
-   "points": 22,
-   "score": 30.5,
+   "points": 24,
+   "score": 30.6,
    "counts": [
     {
-     "id": "L18.1",
+     "id": "L19.1",
      "a": 4,
      "b": 9,
      "line": "Although the differences between the observed and simulated f&r rates are statistically significant in four of the nine cases (i.e., all Olmo-3-7B evaluations and SmolLM3-3B in EQ), sampling alone accounts for a large share of f&r events, while the share due to real changes in recall probability varies across models (Table 11)."
     },
     {
-     "id": "L18.2",
+     "id": "L19.2",
      "a": 43,
      "b": 6633,
      "line": "Under Benjamini–Hochberg correction, only 43 of the 6,633 events (0.65%) show a significant drop in recall probability, and 96.5% of events cannot reach significance regardless of the correction, as a fact recalled 1–4 times out of 128 is statistically indistinguishable from one never recalled (see Section C.3)."
     },
     {
-     "id": "L18.3",
+     "id": "L19.3",
      "a": 18,
      "b": 3311,
      "line": "To quantify the impact of these false negatives on Figure 6(b), we conservatively exclude every fact with at least one answer judged equivalent, i.e., 30 and 18 of the 3311 facts for Olmo-3-7B and SmolLM3-3B, respectively, and recompute the number of certified facts."
     },
     {
-     "id": "L18.4",
+     "id": "L19.4",
      "a": 45,
      "b": 6645,
      "line": "Results are consistent when excluding the greedy rollout (45 of 6,645 events) and when applying Benjamini–Hochberg jointly across all nine model–dataset pairs instead of within each pair (36 of 6,633 events)."
     },
     {
-     "id": "L18.5",
+     "id": "L19.5",
      "a": 36,
      "b": 6633,
      "line": "Results are consistent when excluding the greedy rollout (45 of 6,645 events) and when applying Benjamini–Hochberg jointly across all nine model–dataset pairs instead of within each pair (36 of 6,633 events)."
@@ -728,7 +759,32 @@
    ]
   },
   {
-   "id": "L19",
+   "id": "L20",
+   "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+   "url": "https://arxiv.org/html/2612.41332",
+   "who": "Hugging Face daily papers",
+   "role": "paper",
+   "on": "2026-12-24",
+   "picked": [],
+   "points": 10,
+   "score": 30.5,
+   "counts": [
+    {
+     "id": "L20.1",
+     "a": 93,
+     "b": 100,
+     "line": "Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50."
+    },
+    {
+     "id": "L20.2",
+     "a": 8,
+     "b": 12,
+     "line": "Even the strongest model, GPT-6 Astra, achieves an overall score of only 71.93 out of 100, while eight of the twelve evaluated models score below 50."
+    }
+   ]
+  },
+  {
+   "id": "L21",
    "title": "[Paper] Chain-of-Thought Controllability Evaluations are Underelicited",
    "url": "https://blog.redwoodresearch.org/p/paper-chain-of-thought-controllability",
    "who": "Redwood Research",
@@ -738,16 +794,35 @@
    "score": 30,
    "counts": [
     {
-     "id": "L19.1",
+     "id": "L21.1",
      "a": 7,
      "b": 8,
      "line": "We find: GEPA prompt optimization or few-shot prompting (or both) increases controllability for seven of the eight reasoning models we tested."
     },
     {
-     "id": "L19.2",
+     "id": "L21.2",
      "a": 4,
      "b": 8,
      "line": "For four of the eight models, these gains transfer to held-out controllability constraints (e.g., Kimi K3: 4% -> 30%), and survive after controlling for reasoning length."
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "url": "https://arxiv.org/html/2612.31967",
+   "who": "Hugging Face daily papers",
+   "role": "paper",
+   "on": "2026-12-24",
+   "picked": [],
+   "points": 59,
+   "score": 26.9,
+   "counts": [
+    {
+     "id": "L22.1",
+     "a": 42,
+     "b": 64,
+     "line": "Allowing an orchestrator to rewrite its own executable coordination logic increases FrontierScience-Research accuracy from 31.66% to 53.33% (+21.67 percentage points) in COS [56], while iterative agent self-improvement lifts SWE-bench issue resolution from 20.0% to 50.0% [195] and contract-checked role creation reuses 65.6% (42 of 64) of learned roles on unseen tasks [44]."
     }
    ]
   }
