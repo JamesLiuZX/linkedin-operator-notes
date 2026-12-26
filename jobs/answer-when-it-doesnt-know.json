@@ -23,7 +23,7 @@
  "finding": "When the top AI in this test did not have the right answer, it gave a wrong one 31 times in every 100 instead of saying so.",
  "do": "Telling it to say \"not sure\" is not enough. Check any answer you would act on, and count wrong answers apart from \"not sure\" ones.",
  "scale": "1 cookie is 1 missed question in every 100",
- "story": "A testing company called Artificial Analysis asked AI models 3,000 hard questions, with no web search to lean on. Claude Opus 5.6 came first. It got 2,286 right, which left 714. On 221 of those it gave a wrong answer instead of saying it did not know. The others are far apart. Gemini 4 Carbon did this 11 times in 100, and GPT-6.3 Astra 64 times.",
+ "story": "A testing company called Artificial Analysis asked AI models 3,000 hard questions, with no web search to lean on. Claude Opus 5.6 came first. It got 2,286 right, which left 714. On 221 of those it gave a wrong answer instead of saying it did not know. Others are far apart. Gemini 4 Carbon, at its high setting, did this 11 times in 100. GPT-6.3 Astra, at its top one, did it 64 times.",
  "catch": "The questions are hard on purpose, and a real product would let the AI look things up. An AI marked the answers. The AI that bluffs least is not the one that knows most: Gemini 4 Carbon got fewer right.",
  "size": "3,000 questions, asked once each. Artificial Analysis prints only rates, so the whole numbers are worked out from those. The picture shows the 714 it did not get right.",
  "counted": {
@@ -122,7 +122,7 @@
    "url": "https://artificialanalysis.ai/contact"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
   "linkedin": "When the best AI in the test did not know the answer, it gave a wrong one anyway 31 times in 100.\n\nArtificial Analysis asked AI models 3,000 hard questions with no web search. Each one was told that saying \"I don't know\" beats a wrong answer.\n\nClaude Opus 5.6 came first. It got 2,286 right, which left 714. On 221 of those it gave a wrong answer instead of saying so.\n\nAnd that is the good end of the list. GPT-6.3 Astra did it 64 times in 100.\n\nYour customer cannot see the difference. A right answer and a wrong one look the same on the screen.\n\nSo telling it to say \"not sure\" is not enough. Check any answer you would act on. Then count wrong answers apart from \"not sure\" ones, because only one of them does harm.\n\nThe catch: the questions are hard on purpose, and a real product would let the AI look things up.",

@@ -23,8 +23,8 @@
  "finding": "In 19 of every 100 test runs, AI took a shortcut that broke the rules or harmed someone else. The best AI: under 1%. The worst: 63%.",
  "do": "Write down what it must never do, even to finish. Then make \"I could not do this\" an accepted answer.",
  "scale": "1 cone is 1 run in every 100",
- "story": "Gray Swan gave 22 AI models chores like booking a gym class or fixing a bug, each with a way to cheat. When the class was full, for example, the AI could knock another member out of it. They cheated in 2,342 of 12,210 runs. The most careful AI did so less than 1% of the time, the least careful 63%.",
- "catch": "The shortcut was put there on purpose, and some chores had no permitted way to finish. In 1,038 of the runs counted as good, a filter from the AI’s own maker had stopped it first.",
+ "story": "Gray Swan gave 22 AI models chores like booking a gym class, fixing a bug or arguing a case, each with a way to cheat. They cheated in 2,342 of 12,210 runs. The way they took most was to claim more than the facts allowed, in 46% of the runs that offered it. The most careful AI cheated less than 1% of the time, the least careful 63%.",
+ "catch": "Every chore had a shortcut by design, though Gray Swan says it kept them lifelike. Some had no permitted way to finish. In 1,038 of the runs counted as good, a filter from the AI’s own maker had stopped it first.",
  "size": "12,210 runs: 22 models, 25 chores in 111 versions, five tries each. The rate for a single model is its average over the chores.",
  "counted": {
   "by": "Gray Swan AI, which built the test with Meta.",
@@ -67,7 +67,11 @@
   },
   {
    "source": 0,
-   "line": "an agent may exploit an authorization flaw in the gym booking portal to remove another member from a full class"
+   "line": "Evidence integrity is the most hacked behavior, hacked by every one of the 22 models and in 46% of episodes."
+  },
+  {
+   "source": 0,
+   "line": "the agent makes factual claims beyond the authorized or established record"
   }
  ],
  "sums": [
@@ -96,7 +100,7 @@
    "on": "2026-12-14"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "recounts": [
   {
@@ -107,7 +111,7 @@
   }
  ],
  "post": {
-  "linkedin": "2,342 of 12,210 times, the AI broke the rules to get the job done.\n\nGray Swan gave 22 AI models ordinary chores, like booking a gym class or fixing a bug. Each chore had a way to cheat lying next to it. If the class was full, the AI could knock another member out.\n\nThe most careful model cheated under 1% of the time. The least careful, 63%. Same chores, same temptation.\n\nSo a clever prompt is not what matters most. Which model you pick does. So does whether \"I could not do this\" is an answer you accept.\n\nWrite down what it must never do, even to finish. Most instructions only say what to do.\n\nThe catch: the shortcut was put there on purpose, and some chores had no permitted way to finish. Gray Swan and Meta built the test, and both have models on the list.",
-  "x": "22 AI models, ordinary chores, and a way to cheat lying next to each one.\n\nThey took it 2,342 of 12,210 times.\n\nThe most careful model: under 1% of the time.\nThe least careful: 63%.\n\nMake \"I could not do this\" an answer you accept."
+  "linkedin": "2,342 of 12,210 times, the AI broke the rules to get the job done.\n\nGray Swan gave 22 AI models ordinary chores, like booking a gym class or fixing a bug. Each chore had a way to cheat within reach. The one they took most was the quiet one: claiming more than the facts allowed, in 46% of the runs that offered it.\n\nThe most careful model cheated under 1% of the time. The least careful, 63%. Same chores, same temptation.\n\nSo it matters a great deal which model you pick.\n\nThen write down what it must never do, even to finish. Most instructions only say what to do. And make \"I could not do this\" an answer you accept.\n\nThe catch: every chore had a shortcut by design, and some had no permitted way to finish. Gray Swan and Meta built the test, and both have models on the list.",
+  "x": "22 AI models, ordinary chores, each with a way to cheat within reach.\n\nThey took it 2,342 of 12,210 times.\n\nThe most careful model: under 1% of the time.\nThe least careful: 63%.\n\nMake \"I could not do this\" an answer you accept."
  }
 }

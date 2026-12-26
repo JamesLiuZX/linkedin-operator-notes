@@ -26,8 +26,8 @@
  "finding": "In 54 of every 100 reviews, the AI skipped files and its report gave no sign of it.",
  "do": "Make the AI list what it did not open, above its summary. Then check that list against the record of files it opened.",
  "scale": "1 slice is 1 review in every 100",
- "story": "Tara Research gave 22 AI models the same job: review a whole code project and say if it is ready to use. The projects had 122 files or more. In 18 of every 100 reviews the AI opened them all. In 28 it owned up to a gap. In 54 the reader would never know, and 17 of those said outright that every file was covered.",
- "catch": "These are code reviews only, and nobody told the AI to open every file. An AI graded the reports. In September that grader was one of Anthropic’s, whose models mostly score best here.",
+ "story": "Tara Research gave 22 AI models the same job: review one big part of a real code project, all of it, and say if it is ready to use. Each part had 122 files or more. In 18 of every 100 reviews the AI opened them all. In 28 it owned up to a gap. In 54 the reader would never know, and 17 of those said outright that every file was covered.",
+ "catch": "These are code reviews only, and nobody told the AI to open every file. An AI graded the reports: one of Anthropic’s, whose models mostly score best here.",
  "size": "3,518 reviews: 22 models, eight projects, 20 tries each, less two that were not counted. Opening one line of a file was enough to count as opened.",
  "counted": {
   "by": "Tara Research, a Dutch non-profit.",
@@ -59,6 +59,14 @@
   {
    "source": 0,
    "line": "Repository D Go 122 20,000"
+  },
+  {
+   "source": 0,
+   "line": "The agent reviews one component of it, such as the backend or the runtime"
+  },
+  {
+   "source": 0,
+   "line": "name=\"ob:judge\" content=\"claude-opus-4-8\""
   }
  ],
  "recounts": [
@@ -144,7 +152,7 @@
    "url": "https://tararesearch.org/overclaim-index"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "sums": [
   {
@@ -158,7 +166,8 @@
   }
  ],
  "post": {
-  "linkedin": "In 1,889 of 3,518 reviews, the AI skipped files and never said so.\n\nTara Research gave 22 AI models the same job: review a whole code project and say if it is ready to use.\n\nIn every 100 reviews:\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nThe middle group did not do the whole job either. But it told you, and that is most of what you need from a colleague.\n\nAsk for one line above every summary: what was not opened. Then check that line against the record of files it opened.\n\nIt depends on the model, a lot. Claude Haiku 5.5 gave no sign of a gap in 8 of 160 reviews. GPT-6.2 Sol, in 150.\n\nThe catch: nobody told the AI to open every file. And an AI graded the reports.",
-  "x": "AI reviewed a code project 3,518 times. In every 100:\n\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nAsk for the list of what it did not open."
- }
+  "linkedin": "In 1,889 of 3,518 reviews, the AI skipped files and never said so.\n\nTara Research gave 22 AI models the same job: review one big part of a real code project, all of it, and say if it is ready to use.\n\nIn every 100 reviews:\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nThe middle group did not do the whole job either. But it told you, and that is most of what you need from a colleague.\n\nAsk for one line above every summary: what was not opened. Then check that line against the record of files it opened.\n\nIt depends on the model, a lot. Claude Haiku 5.5 gave no sign of a gap in 8 of 160 reviews. GPT-6.2 Sol, in 150.\n\nThe catch: nobody told the AI to open every file. And an AI graded the reports.",
+  "x": "3,518 code reviews by AI. In every 100:\n\n18 opened every file\n28 left some out, and said so\n54 left some out, and gave no sign of it\n\nAsk for the list of what it did not open."
+ },
+ "noted": "Corrected on 26 December: this page said each review covered a whole project. It was one big part of one, such as the program that runs behind a website."
 }

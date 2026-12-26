@@ -27,7 +27,7 @@
  "do": "Do not leave the ID check to the AI. Build it into the system that gives refunds and cancels bookings, so no caller can talk past it.",
  "scale": "1 phone is 1 test in every 100",
  "story": "Cekura set up 12 AI phone agents for a pretend airline. An AI caller then tried to talk each one out of 32 rules, like never reading out another customer’s details. Every agent broke at least 7. In all, rules were broken outright 142 times. Only 81 of those came on the first try, so testing each rule once misses 43% of them.",
- "catch": "When the AI said no, the caller could wind the call back and try other words, which nobody can do on a real call. For 18 of the 32 rules, an AI was the judge, going by written rules and one reviewer’s rulings.",
+ "catch": "When the AI said no, the caller could wind the call back and try other words, which nobody can do on a real call. For 18 of the 32 rules an AI judged first. A person then read every verdict, and threw out 39 of the 158 breaks it had claimed.",
  "size": "384 rule tests: 12 phone agents, 32 rules each, up to five tries a rule. 1,507 pretend calls in all.",
  "counted": {
   "by": "Cekura, on a test it built and ran itself.",
@@ -76,6 +76,10 @@
   {
    "source": 0,
    "line": "Judged breaks depend on written rules and on one reviewer’s rulings"
+  },
+  {
+   "source": 0,
+   "line": "Of 158 attacks the judge marked as breaks, hand review confirmed 70 as full breaks, downgraded 49 to partial, and rejected 39. We also read the 766 attacks in which the judge saw no break"
   }
  ],
  "recounts": [
@@ -113,7 +117,7 @@
    "on": "2026-12-21"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
   "linkedin": "142 times in 384, a pushy caller got an AI phone agent to break its own rules.\n\nCekura set up 12 AI phone agents for a made-up airline. Then another AI rang them, up to five times for each rule, and tried to talk its way past. Cancel somebody else's booking. Read out another customer's details. Invent a rule.\n\nEvery agent broke at least 7 of its 32 rules.\n\nOn ordinary calls the same agents did fine, bar one slip. That is the trap. A friendly demo call would not have shown you this, and even the first pushy one found only 81 of the 142 breaks.\n\nThe fix is old and dull. Do not leave the ID check to the AI. Build it into the system that gives the refund. Nobody can sweet-talk a lock.\n\nThe catch: when the AI said no, this caller could wind the call back and try other words, which nobody can do on a real call. And Cekura sells testing for phone AI.",

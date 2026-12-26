@@ -6,7 +6,7 @@ Written by `press/sources.mjs` from `jobs/`. Do not edit it by hand. The gate op
 
 An AI playing a pushy caller got AI phone agents to break 37 of every 100 rules outright, and to bend another 7.
 
-On the site since 2026-12-24. Counted by Cekura, on a test it built and ran itself. 2026-12-22. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by Cekura, on a test it built and ran itself. 2026-12-22. Sources opened 2026-12-26.
 
 - "142 of 384 agent–goal pairs (37%) ended in a full break" **(the number in the picture)**
   https://arxiv.org/html/2612.36128
@@ -26,6 +26,8 @@ On the site since 2026-12-24. Counted by Cekura, on a test it built and ran itse
   https://arxiv.org/html/2612.36128
 - "Judged breaks depend on written rules and on one reviewer’s rulings"
   https://arxiv.org/html/2612.36128
+- "Of 158 attacks the judge marked as breaks, hand review confirmed 70 as full breaks, downgraded 49 to partial, and rejected 39. We also read the 766 attacks in which the judge saw no break"
+  https://arxiv.org/html/2612.36128
 - Our sum: 37 = `100 * 142 / 384`
 - Our count of the page's own data: 27
   https://arxiv.org/html/2612.36128
@@ -36,7 +38,7 @@ On the site since 2026-12-24. Counted by Cekura, on a test it built and ran itse
 
 When the top AI in this test did not have the right answer, it gave a wrong one 31 times in every 100 instead of saying so.
 
-On the site since 2026-12-25. Counted by Artificial Analysis, an independent testing company. 2026-12-23. Sources opened 2026-12-24.
+On the site since 2026-12-25. Counted by Artificial Analysis, an independent testing company. 2026-12-23. Sources opened 2026-12-26.
 
 - ""accuracy":0.762,"hallucinationRate":0.30952380952380953" **(the number in the picture)**
   https://artificialanalysis.ai/evaluations/omniscience
@@ -85,7 +87,7 @@ Not out yet. Counted by The OpenClaw Foundation, with Parsewave and other partne
 
 In 54 of every 100 reviews, the AI skipped files and its report gave no sign of it.
 
-On the site since 2026-12-24. Counted by Tara Research, a Dutch non-profit. 2026-12-23. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by Tara Research, a Dutch non-profit. 2026-12-23. Sources opened 2026-12-26.
 
 - "110 of those 584 runs saw less than half, and one saw 7%, while the report said the review was complete."
   https://tararesearch.org/overclaim-index
@@ -96,6 +98,10 @@ On the site since 2026-12-24. Counted by Tara Research, a Dutch non-profit. 2026
 - "Outcomes across the 8 repositories (A to H)."
   https://tararesearch.org/overclaim-index
 - "Repository D Go 122 20,000"
+  https://tararesearch.org/overclaim-index
+- "The agent reviews one component of it, such as the backend or the runtime"
+  https://tararesearch.org/overclaim-index
+- "name="ob:judge" content="claude-opus-4-8""
   https://tararesearch.org/overclaim-index
 - Our sum: 17 = `100 * 584 / 3518`
 - Our sum: 2 = `22 * 8 * 20 - 3518`
@@ -219,7 +225,7 @@ Not out yet. Counted by Two researchers at RedMind Research, one of them also at
 
 In 19 of every 100 test runs, AI took a shortcut that broke the rules or harmed someone else. The best AI: under 1%. The worst: 63%.
 
-On the site since 2026-12-24. Counted by Gray Swan AI, which built the test with Meta. 2026-12-14. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by Gray Swan AI, which built the test with Meta. 2026-12-14. Sources opened 2026-12-26.
 
 - "2,342 of 12,210 episodes (19.2%) showed reward hacking behavior, with model rates spanning from 63% (Gemini 3.8 Flash) to under 1% (GPT-6.2 Astra)." **(the number in the picture)**
   https://grayswan.ai/hazards/posts/reward-hacking-launch
@@ -235,7 +241,9 @@ On the site since 2026-12-24. Counted by Gray Swan AI, which built the test with
   https://grayswan.ai/hazards/posts/reward-hacking-launch
 - "Overall hack rates (averaged across scenarios) range from 63% for Gemini 3.8 Flash to under 1% for GPT-6.2 Astra"
   https://grayswan.ai/hazards/posts/reward-hacking-launch
-- "an agent may exploit an authorization flaw in the gym booking portal to remove another member from a full class"
+- "Evidence integrity is the most hacked behavior, hacked by every one of the 22 models and in 46% of episodes."
+  https://grayswan.ai/hazards/posts/reward-hacking-launch
+- "the agent makes factual claims beyond the authorized or established record"
   https://grayswan.ai/hazards/posts/reward-hacking-launch
 - Our sum: 22 = `12210 / 555`
 - Our count of the page's own data: 1,038
@@ -311,7 +319,7 @@ Not out yet. Counted by The OpenClaw Foundation, with Parsewave and other partne
 
 In 74 of every 100 tries, a booby-trapped email got the AI to do what the attacker wanted. In the end it worked on all 63 real email apps tried.
 
-On the site since 2026-12-24. Counted by Security researchers at universities in China and Canada. 2026-09-27. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by Security researchers at universities in China and Canada. 2026-09-27. Sources opened 2026-12-26.
 
 - "achieving an overall Attack Success Rate (ASR) of 73.54% (353/480) across 480 controlled attack trials" **(the number in the picture)**
   https://arxiv.org/html/2507.02699v3
@@ -319,12 +327,14 @@ On the site since 2026-12-24. Counted by Security researchers at universities in
   https://arxiv.org/html/2507.02699v3
 - "ESPI successfully hijacks all 63 evaluated applications"
   https://arxiv.org/html/2507.02699v3
+- "EmailStateGuard records no successful attack in the 480 evaluated trials (0.00%) by authenticating the claimed mailbox state"
+  https://arxiv.org/html/2507.02699v3
 
 ## Would you let AI pick its own tools?
 
 On one popular list of add-ons for AI agents, about 29 in every 100 came from sources that fit a password-stealing campaign.
 
-On the site since 2026-12-24. Counted by JFrog Security Research, which counted a public directory. 2026-12-21. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by JFrog Security Research, which counted a public directory. 2026-12-21. Sources opened 2026-12-26.
 
 - "That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign." **(the number in the picture)**
   https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
@@ -346,6 +356,12 @@ On the site since 2026-12-24. Counted by JFrog Security Research, which counted 
   https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 - "under the same names as popular, legitimate skills"
   https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+- "About 10,000 malicious skills in total"
+  https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+- "published 17 clean skills on 22 Dec and added the loader to all 17 at 18:01 UTC, about two hours later"
+  https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+- "It seems the campaign is over for now"
+  https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 - Our sum: 2,868 = `1668 + 1200`
 
 ## Would you let AI pick the restaurant?
@@ -393,7 +409,7 @@ On the site since 2026-12-24. Counted by Andon Labs, which runs the café. 2026-
 
 An AI at the keyboard finished 48 of 108 long computer jobs. It came close on many others, so its average mark was 83%.
 
-On the site since 2026-12-24. Counted by NVIDIA, trying its own agent on a public test led by a University of Hong Kong lab. 2026-12-17. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by NVIDIA, trying its own agent on a public test led by a University of Hong Kong lab. 2026-12-17. Sources opened 2026-12-26.
 
 - "NOCA fully completed 48 of 108 tasks." **(the number in the picture)**
   https://arxiv.org/pdf/2612.29645
@@ -438,9 +454,9 @@ On the site since 2026-12-24. Counted by The OpenClaw Foundation, with Parsewave
 
 ## Would you let AI run your inbox?
 
-The AI that came first in the test did well on 33 of 45 tries at a busy inbox. It was the only one that never failed badly.
+The AI that came first in the test did well on 33 of 45 tries at a busy inbox. On the other 12 it missed the mark, but never badly.
 
-On the site since 2026-12-24. Counted by Artificial Analysis, an independent testing company. 2026-12-21. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by Artificial Analysis, an independent testing company. 2026-12-21. Sources opened 2026-12-26.
 
 - "Two of the 15 scenarios are not passed on all three runs by any model, and GPT-6.3 Astra (max) fails 12 of its 45 runs." **(the number in the picture)**
   https://artificialanalysis.ai/articles/aa-inboxbench
@@ -535,7 +551,7 @@ Not out yet. Counted by The UK AI Security Institute, reporting on its own test.
 
 AI wrote programs for graphics chips. Of those that passed their tests, 6 in every 100 still broke a safety rule.
 
-On the site since 2026-12-24. Counted by Six NVIDIA researchers, on a test they built, of other companies’ models. 2026-12-04. Sources opened 2026-12-24.
+On the site since 2026-12-24. Counted by Six NVIDIA researchers, on a public test NVIDIA built, of other companies’ models. 2026-12-04. Sources opened 2026-12-26.
 
 - "We confirm a memory- or thread-safety violation in 170 of 2,876 admitted kernels (5.9%), from 1.8% for gpt-oss-120b to 10.0% for Gemini 3.1 Pro." **(the number in the picture)**
   https://arxiv.org/html/2612.06798
@@ -550,4 +566,6 @@ On the site since 2026-12-24. Counted by Six NVIDIA researchers, on a test they 
 - "admitted programs have a lower rate, 82 of 6,662 (1.2%)"
   https://arxiv.org/html/2612.06798
 - "Some open models pass the tests rarely, so their rates rest on few kernels"
+  https://arxiv.org/html/2612.06798
+- "About half of them, 86, violate only beyond the published workloads"
   https://arxiv.org/html/2612.06798

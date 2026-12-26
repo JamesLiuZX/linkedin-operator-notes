@@ -23,11 +23,11 @@
  "finding": "AI wrote programs for graphics chips. Of those that passed their tests, 6 in every 100 still broke a safety rule.",
  "do": "Ask which AI-written code went live just because it passed its tests. Then try it with amounts of data the tests never used.",
  "scale": "1 padlock is 1 program in every 100",
- "story": "Eight AI models wrote small programs for graphics chips. 2,876 of them passed a public test. Then NVIDIA’s researchers looked deeper. In 170, the code used memory it had no right to, or its parts got in each other’s way. Even then, 76 of those gave the right answer, so an ordinary test would not notice.",
+ "story": "Eight AI models wrote small programs for graphics chips. 2,876 of them passed a public test. Then NVIDIA’s researchers looked deeper. In 170, the code used memory it had no right to, or its parts got in each other’s way. Even then, 76 of those gave the right answer, so an ordinary test would not notice. And 86 went wrong only with amounts of data the tests never used.",
  "catch": "This is code for graphics chips, in a paper not yet peer reviewed. On a second public test of the same eight models, only 1.2% were unsafe. The checking tool can miss things, so true numbers may be higher.",
  "size": "2,876 programs that passed, out of 6,010 that eight models wrote for 201 tasks.",
  "counted": {
-  "by": "Six NVIDIA researchers, on a test they built, of other companies’ models.",
+  "by": "Six NVIDIA researchers, on a public test NVIDIA built, of other companies’ models.",
   "short": "NVIDIA researchers",
   "sells": "NVIDIA sells the chips, and made both the public test and the checking tool.",
   "on": "2026-12-04",
@@ -64,6 +64,10 @@
   {
    "source": 0,
    "line": "Some open models pass the tests rarely, so their rates rest on few kernels"
+  },
+  {
+   "source": 0,
+   "line": "About half of them, 86, violate only beyond the published workloads"
   }
  ],
  "sources": [
@@ -74,10 +78,11 @@
    "on": "2026-12-04"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
-  "linkedin": "170 of 2,876 AI-written programs passed their tests and were still unsafe.\n\nEight AI models wrote small programs for graphics chips. These were the ones that passed. Then NVIDIA's researchers looked underneath.\n\nIn 6 of every 100, the code used memory it had no right to, or its parts got in each other's way.\n\nHere is the part worth remembering. 76 of those 170 still gave the right answer. You could run them all week and see nothing wrong.\n\nA passed test says the answer was right that time. It does not say the program is safe.\n\nAsk which AI-written code went live just because it passed its tests. Then try it with amounts of data the tests never used.\n\nThe catch: this is code for graphics chips, the paper is not yet peer reviewed, and on a second test of the same models only 1.2% were unsafe.",
+  "linkedin": "170 of 2,876 AI-written programs passed their tests and were still unsafe.\n\nEight AI models wrote small programs for graphics chips. These were the ones that passed. Then NVIDIA's researchers looked underneath.\n\nIn 6 of every 100, the code used memory it had no right to, or its parts got in each other's way.\n\nHere is the part worth remembering. 76 of those 170 still gave the right answer. And 86 went wrong only with amounts of data the tests never used.\n\nA passed test says the answer was right that time. It does not say the program is safe.\n\nAsk which AI-written code went live just because it passed its tests. Then try it with amounts of data the tests never used.\n\nThe catch: this is code for graphics chips, the paper is not yet peer reviewed, and on a second test of the same models only 1.2% were unsafe.",
   "x": "2,876 AI-written programs for graphics chips passed their tests.\n170 of them were still unsafe.\n76 of those gave the right answer anyway.\n\nA passed test says the answer was right that time. It does not say the program is safe."
- }
+ },
+ "noted": "Corrected on 26 December: this page said these six researchers built the test. It is a public test from NVIDIA."
 }

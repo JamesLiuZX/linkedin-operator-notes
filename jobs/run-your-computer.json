@@ -24,7 +24,7 @@
  "do": "Write down five checks for \"done\" before you start. Let AI work on a copy, then count the checks it missed.",
  "scale": "1 car is 1 job",
  "story": "NVIDIA gave its AI agent 108 long jobs across ordinary programs, like filling in a purchase order from chat messages and a spreadsheet. The typical one keeps a skilled person busy for about 1.6 hours. The agent got one try at each. It fully finished 48. Many of the others came close, which is why the average mark looks so good.",
- "catch": "NVIDIA tested its own agent, though on a public test it did not write. Others have since reported higher scores, also from their own tests.",
+ "catch": "NVIDIA tested its own agent, though on a public test it did not write. On 23 December one other agent on the test’s list had finished slightly more jobs, also by its maker’s own count.",
  "size": "108 jobs, one try each. A job counts only if every check passes. NVIDIA blames its agent for 35 of the 60 misses. In the rest, it says, the work was right or nearly right, or the task was unclear.",
  "counted": {
   "by": "NVIDIA, trying its own agent on a public test led by a University of Hong Kong lab.",
@@ -91,7 +91,7 @@
    "url": "https://arxiv.org/abs/2612.29645"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
   "linkedin": "48 of 108 long computer jobs got finished. The average mark was 83%.\n\nBoth numbers are true, and they are about the same AI.\n\nNVIDIA gave its agent 108 jobs in ordinary programs, like filling in a purchase order from chat messages and a spreadsheet. The typical one takes a skilled person about 1.6 hours. One try each, and a job counts only if every check passes.\n\nThe average says it nearly got there. The count says 60 of the jobs missed at least one check.\n\nBefore you start, write down five checks for \"done\". Let AI work on a copy, then count the checks it missed.\n\nThe catch: NVIDIA tested its own agent.",
