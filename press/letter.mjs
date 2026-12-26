@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // The email: one job, one picture, no columns. Tables and inline styles, because email programs need them.
 // It is also a page on the site, so there is always a link for "open this in a browser".
-import { alt, comma, config, esc, long, say, STATES } from './kit.mjs';
+import { alt, comma, config, esc, long, say, STATES, web } from './kit.mjs';
 
 const serif = "font-family:'Libre Caslon Condensed',Georgia,'Times New Roman',serif", sans = 'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif';
 const ink = '#141412', soft = '#4b4b46';
@@ -10,7 +10,7 @@ export const subject = (j) => `${config.ask} ${j.job}?`;
 export const preheader = (j) => `Here is what happened when someone counted.`;
 
 export function letter(j, P) {
-  const u = `${config.origin}/${j.slug}/`, m = `${config.origin}/media/${j.slug}`;
+  const u = web(j.slug), m = web(`media/${j.slug}`);
   const strip = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:3px solid ${ink}"><tr>${Array.from({ length: 10 }, (_, i) => `<td height="14" width="10%" bgcolor="${i % 2 ? '#ffffff' : ink}" style="font-size:0;line-height:0;height:14px">&nbsp;</td>`).join('')}</tr></table>`;
   const row = (s) => `<tr><td width="72" valign="middle" style="padding:0 14px 10px 0"><img src="${m}/${s}.jpg" width="58" height="58" alt="" style="display:block;border:0"></td><td width="70" align="right" valign="middle" style="${serif};font-size:40px;line-height:44px;font-weight:700;color:${ink};padding:0 14px 10px 0">${comma(j.counts[s])}</td><td valign="middle" style="${sans};font-size:17px;line-height:23px;color:${ink};padding:0 0 10px">${say(j.key[s])}</td></tr>`;
   return `<!doctype html>

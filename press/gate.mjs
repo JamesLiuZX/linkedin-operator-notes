@@ -151,7 +151,8 @@ export function checkSite(root) {
   for (const f of pages) {
     const h = fs.readFileSync(f, 'utf8'), rel = path.relative(root, f);
     for (const m of h.matchAll(/\b(?:href|src|srcset|url)=(?:"([^"]*)"|'([^']*)')/g)) for (const part of (m[1] ?? m[2]).split(m[0].startsWith('srcset') ? /,\s*/ : /$^/)) {
-      const u = part.trim().split(' ')[0].split('#')[0].split('?')[0]; if (!u || /^(https?:|mailto:|data:)/.test(u)) continue;
+      let u = part.trim().split(' ')[0].split('#')[0].split('?')[0]; if (u === config.origin || u.startsWith(config.origin + '/')) u = base + u.slice(config.origin.length + 1);   // our own whole addresses are looked up too
+      if (!u || /^(https?:|mailto:|data:)/.test(u)) continue;
       let t = u.startsWith('/') ? path.join(root, u.startsWith(base) ? u.slice(base.length) : u) : path.join(path.dirname(f), u); if (fs.existsSync(t) && fs.statSync(t).isDirectory()) t = path.join(t, 'index.html');
       if (!fs.existsSync(t)) stop(`${rel}: ${u} leads nowhere`);
     }

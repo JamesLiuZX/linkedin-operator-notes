@@ -1,19 +1,26 @@
 // SPDX-License-Identifier: MIT
 // The pages. One block, the job, is used everywhere: the question, the strip, the table, what happened.
-import { alt, comma, config, esc, long, say, STATES } from './kit.mjs';
+import { alt, comma, config, esc, long, say, STATES, web } from './kit.mjs';
 import { FEEDS } from '../desk/feeds.mjs';
 
 const LABEL = `Found, written and drawn by Claude, an AI. ${config.author.name} answers for it.`;
 const read = (j) => (j.read ? `Found, written and drawn by Claude, an AI. Read and approved by ${esc(config.author.name)}, ${long(j.read)}.` : `Found, written and drawn by Claude, an AI. No person read it first. ${esc(config.author.name)} answers for it.`);
 
-export function page({ title, about, at = '', body, card, type = 'website', up = '', head = '', cls = '' }) {
-  const url = `${config.origin}/${at}`, pic = `${config.origin}/${card || 'media/card.jpg'}`;
+// The web gets whole addresses: with no closing slash, "../" would count from the wrong folder.
+// LOCAL=1 builds a copy that works from any folder, for a look before it goes out.
+const local = !!process.env.LOCAL, root = (deep) => (local ? (deep ? '../' : '') : `${config.origin}/`);
+const front = (up) => (local ? up || './' : web());
+// GitHub Pages holds the files, so they can be reached there too. Whoever lands there is sent on.
+const moved = (url) => (local || /\.github\.io$/.test(new URL(config.origin).hostname) ? '' : `<script>if(/\\.github\\.io$/.test(location.hostname))location.replace('${url}'+location.search+location.hash)</script>\n`);
+
+export function page({ title, tab = title, about, at = '', body, card, type = 'website', up = root(), head = '', cls = '' }) {
+  const url = web(at), pic = web(card || 'media/card.jpg');
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${say(title)}</title>
+${at === '404.html' ? '' : moved(url)}<title>${say(tab)}</title>
 <meta name="description" content="${esc(about)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}">
@@ -45,7 +52,7 @@ ${foot(up)}
 `;
 }
 
-const top = (up, here) => `<div class="top"><a href="${up || './'}">by ${esc(config.author.name)}</a><nav aria-label="Site">${[['jobs/', 'All jobs'], ['about/', 'About']].map(([h, t]) => `<a href="${up}${h}"${here === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
+const top = (up, here) => `<div class="top"><a href="${front(up)}">by ${esc(config.author.name)}</a><nav aria-label="Site">${[['jobs', 'All jobs'], ['about', 'About']].map(([h, t]) => `<a href="${up}${h}"${here === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
 
 function foot(up) {
   const form = config.letter.form
@@ -55,8 +62,8 @@ function foot(up) {
 <div class="strip" aria-hidden="true"></div>
 <div class="footed">
 ${form}
-<div class="small"><p>${LABEL} If a number is wrong, <a href="${up}about/#wrong">tell us</a> and the fix goes on the page.</p>
-<p>${[['', 'Latest'], ['jobs/', 'All jobs'], ['about/', 'About'], ['feed.xml', 'RSS']].map(([h, t]) => `<a href="${up}${h || './'}">${t}</a>`).join(' ')} <a href="https://github.com/JamesLiuZX/linkedin-operator-notes">The code</a></p></div>
+<div class="small"><p>${LABEL} If a number is wrong, <a href="${up}about#wrong">tell us</a> and the fix goes on the page.</p>
+<p>${[['', 'Latest'], ['jobs', 'All jobs'], ['about', 'About'], ['feed.xml', 'RSS']].map(([h, t]) => `<a href="${h ? up + h : front(up)}">${t}</a>`).join(' ')} <a href="https://github.com/JamesLiuZX/linkedin-operator-notes">The code</a></p></div>
 </div>
 </footer>`;
 }
@@ -68,8 +75,8 @@ const marks = (j) => {
 };
 
 /** first: the opening block of a page. asking: hide the answer until the reader has said what they would do. */
-export function block(j, P, { first = false, asking = false, up = '', eager = false, tail = '' } = {}) {
-  const H = first ? 'h1' : 'h2', url = `${up}${j.slug}/`, m = `${up}media/${j.slug}/`, table = j.table || P.table;
+export function block(j, P, { first = false, asking = false, up = root(), eager = false, tail = '' } = {}) {
+  const H = first ? 'h1' : 'h2', url = `${up}${j.slug}`, m = `${up}media/${j.slug}/`, table = j.table || P.table;
   const q = `<span class="ask">${say(config.ask)}</span> <span class="fill">${say(j.job)}?</span>`;
   const rows = Math.ceil(j.total / (j.cols || 10)), cols = j.cols || 10;
   const data = { prop: j.prop, counts: j.counts, table, seed: j.slug, cols };
@@ -119,17 +126,17 @@ export function home(list, P) {
   const [a, ...rest] = list;
   return page({
     title: config.name, about: `${config.line} By ${config.author.name}.`, card: `media/${a.slug}/wide.jpg`,
-    head: `<script>document.documentElement.className='js'</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: config.name, url: config.origin + '/', author: { '@type': 'Person', name: config.author.name, url: config.author.site } })}</script>\n`,
-    body: block(a, P[a.prop], { first: true, asking: true, eager: true, tail: `<p class="meta more"><a href="${a.slug}/">How it was counted</a></p>` }) + '\n' + rest.slice(0, 11).map((j) => block(j, P[j.prop])).join('\n'),
+    head: `<script>document.documentElement.className='js'</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: config.name, url: web(), author: { '@type': 'Person', name: config.author.name, url: config.author.site } })}</script>\n`,
+    body: block(a, P[a.prop], { first: true, asking: true, eager: true, tail: `<p class="meta more"><a href="${root()}${a.slug}">How it was counted</a></p>` }) + '\n' + rest.slice(0, 11).map((j) => block(j, P[j.prop])).join('\n'),
   });
 }
 
 export function jobPage(j, P, list) {
-  const up = '../', i = list.findIndex((x) => x.slug === j.slug), next = list[(i + 1) % list.length];
+  const up = root(true), i = list.findIndex((x) => x.slug === j.slug), next = list[(i + 1) % list.length];
   const title = `${config.ask} ${j.job}?`;
   return page({
-    title, about: j.finding, at: `${j.slug}/`, up, type: 'article', card: `media/${j.slug}/wide.jpg`, cls: 'one',
-    head: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: title, description: j.finding, datePublished: j.out, dateModified: j.checked, image: `${config.origin}/media/${j.slug}/card.jpg`, author: { '@type': 'Person', name: config.author.name, url: config.author.site }, isBasedOn: j.sources.map((s) => s.url) })}</script>\n`,
+    title, tab: `${title} ${j.short}`, about: j.finding, at: j.slug, up, type: 'article', card: `media/${j.slug}/wide.jpg`, cls: 'one',
+    head: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: title, description: j.finding, mainEntityOfPage: web(j.slug), datePublished: j.out, dateModified: j.checked, image: web(`media/${j.slug}/card.jpg`), author: { '@type': 'Person', name: config.author.name, url: config.author.site }, isBasedOn: j.sources.map((s) => s.url) })}</script>\n`,
     body: `${block(j, P[j.prop], { first: true, up, eager: true, tail: verdict(j) + `<p class="meta more"><button type="button" data-replay>Play it again</button></p>` })}
 ${evidence(j, up)}
 ${next && next.slug !== j.slug ? `<nav class="next" aria-label="Next job">${block(next, P[next.prop], { up })}</nav>` : ''}`,
@@ -137,22 +144,22 @@ ${next && next.slug !== j.slug ? `<nav class="next" aria-label="Next job">${bloc
 }
 
 export function jobsPage(list, P) {
-  const up = '../';
+  const up = root(true);
   return page({
-    title: `All jobs. ${config.name}`, about: `${list.length} jobs you might hand to AI, each counted out on a table.`, at: 'jobs/', up, card: 'media/card.jpg',
-    body: `<div class="wall"><div class="wall-list"><div class="head">${top(up, 'jobs/')}
+    title: `All jobs. ${config.name}`, about: `${list.length} jobs you might hand to AI, each counted out on a table.`, at: 'jobs', up, card: 'media/card.jpg',
+    body: `<div class="wall"><div class="wall-list"><div class="head">${top(up, 'jobs')}
 <h1><span class="ask">${say(config.ask)}</span></h1><div class="strip blank" aria-hidden="true"></div></div>
-<ol>${list.map((j) => `<li><a href="${up}${j.slug}/" data-for="${j.slug}"><span class="fill">${say(j.job)}?</span> <span class="read">${say(j.short)}</span></a></li>`).join('')}</ol></div>
+<ol>${list.map((j) => `<li><a href="${up}${j.slug}" data-for="${j.slug}"><span class="fill">${say(j.job)}?</span> <span class="read">${say(j.short)}</span></a></li>`).join('')}</ol></div>
 <div class="strip up" aria-hidden="true"></div>
-<div class="tiles">${list.map((j) => `<a href="${up}${j.slug}/" id="t-${j.slug}" tabindex="-1" aria-hidden="true"><img src="${up}media/${j.slug}/tile.webp" width="600" height="600" alt="" loading="lazy"></a>`).join('')}<p>The next one goes here.</p></div></div>`,
+<div class="tiles">${list.map((j) => `<a href="${up}${j.slug}" id="t-${j.slug}" tabindex="-1" aria-hidden="true"><img src="${up}media/${j.slug}/tile.webp" width="600" height="600" alt="" loading="lazy"></a>`).join('')}<p>The next one goes here.</p></div></div>`,
   });
 }
 
 export function aboutPage(P) {
-  const up = '../';
+  const up = root(true);
   return page({
-    title: `About. ${config.name}`, about: config.line, at: 'about/', up, card: 'media/card.jpg',
-    body: `<div class="job first about"><div class="head">${top(up, 'about/')}
+    title: `About. ${config.name}`, about: config.line, at: 'about', up, card: 'media/card.jpg',
+    body: `<div class="job first about"><div class="head">${top(up, 'about')}
 <h1><span class="ask">Who counts,</span> <span class="fill">and how?</span></h1><div class="strip blank" aria-hidden="true"></div></div>
 <div class="tale">
 <p class="found">Every claim about AI ends at one question: would you let it do the job? This site takes one job at a time, finds whoever counted, and lays the tries out on a table.</p>
@@ -174,8 +181,8 @@ export function aboutPage(P) {
   });
 }
 
-export const lost = (up = '') => page({
-  title: `Not on the table. ${config.name}`, about: 'That page is not here.', at: '404.html', up: up || '/', cls: 'plain',
-  body: `<div class="alone"><h1><span class="ask">Would you let AI</span> <span class="fill">find this page?</span></h1><div class="strip blank" aria-hidden="true"></div><p class="found">It is not here. <a href="${up || '/'}">Here is the latest job</a>.</p></div>`,
+export const lost = () => page({
+  title: `Not on the table. ${config.name}`, about: 'That page is not here.', at: '404.html', cls: 'plain',
+  body: `<div class="alone"><h1><span class="ask">Would you let AI</span> <span class="fill">find this page?</span></h1><div class="strip blank" aria-hidden="true"></div><p class="found">It is not here. <a href="${front('')}">Here is the latest job</a>.</p></div>`,
 });
 export { LABEL };

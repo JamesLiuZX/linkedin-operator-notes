@@ -2,7 +2,7 @@
 // Builds the whole site into dist/. No framework, no bundler, under a second.
 import fs from 'node:fs';
 import path from 'node:path';
-import { at, config, esc, jobs, json, props, published, STATES } from './kit.mjs';
+import { at, config, esc, json, props, published, web } from './kit.mjs';
 import { aboutPage, home, jobPage, jobsPage, lost } from './page.mjs';
 import { letter } from './letter.mjs';
 
@@ -23,7 +23,7 @@ for (const f of ['cupboard.webp', 'card.jpg']) if (fs.existsSync(at('media', f))
 write('index.html', home(list, P));
 write('jobs/index.html', jobsPage(list, P));
 write('about/index.html', aboutPage(P));
-write('404.html', lost(new URL(config.origin + '/').pathname));
+write('404.html', lost());
 for (const j of list) { write(`${j.slug}/index.html`, jobPage(j, P, list)); write(`${j.slug}/email.html`, letter(j, P[j.prop])); }
 
 // the strip, as an icon
@@ -31,14 +31,14 @@ write('icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><
 
 const when = (d) => new Date(d + 'T00:00:00+08:00').toUTCString();
 write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(config.name)}</title><link>${config.origin}/</link><description>${esc(config.line)}</description><language>en</language><atom:link href="${config.origin}/feed.xml" rel="self" type="application/rss+xml"/>
-${list.slice(0, 30).map((j) => `<item><title>${esc(`${config.ask} ${j.job}?`)}</title><link>${config.origin}/${j.slug}/</link><guid isPermaLink="true">${config.origin}/${j.slug}/</guid><pubDate>${when(j.out)}</pubDate><description>${esc(`<p><img src="${config.origin}/media/${j.slug}/card.jpg" alt="${esc(j.short)}"></p><p>${esc(j.finding)}</p><p>${esc(j.do)}</p>`)}</description></item>`).join('\n')}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(config.name)}</title><link>${web()}</link><description>${esc(config.line)}</description><language>en</language><atom:link href="${config.origin}/feed.xml" rel="self" type="application/rss+xml"/>
+${list.slice(0, 30).map((j) => `<item><title>${esc(`${config.ask} ${j.job}?`)}</title><link>${web(j.slug)}</link><guid isPermaLink="true">${web(j.slug)}</guid><pubDate>${when(j.out)}</pubDate><description>${esc(`<p><img src="${config.origin}/media/${j.slug}/card.jpg" alt="${esc(j.short)}"></p><p>${esc(j.finding)}</p><p>${esc(j.do)}</p>`)}</description></item>`).join('\n')}
 </channel></rss>
 `);
-const pages = ['', 'jobs/', 'about/', ...list.map((j) => j.slug + '/')];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${config.origin}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+const pages = [['', list[0].out], ['jobs', list[0].out], ['about'], ...list.map((j) => [j.slug, j.checked > j.out ? j.checked : j.out])];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(([p, on]) => `<url><loc>${web(p)}</loc>${on ? `<lastmod>${on}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${config.origin}/sitemap.xml\n`);
-write('llms.txt', `# ${config.name}\n\n> ${config.line} By ${config.author.name}.\n\nEach page is one job people hand to AI, how often it went right, who counted, and what the count leaves out.\n\n${list.map((j) => `- [${config.ask} ${j.job}?](${config.origin}/${j.slug}/): ${j.finding} ${j.scale}. Counted by ${j.counted.by}, ${j.counted.on}.`).join('\n')}\n`);
+write('llms.txt', `# ${config.name}\n\n> ${config.line} By ${config.author.name}.\n\nEach page is one job people hand to AI, how often it went right, who counted, and what the count leaves out.\n\n${list.map((j) => `- [${config.ask} ${j.job}?](${web(j.slug)}): ${j.finding} ${j.scale}. Counted by ${j.counted.by}, ${j.counted.on}.`).join('\n')}\n`);
 write('latest.json', JSON.stringify({ jobs: list.length, latest: list[0].slug, on: list[0].out }) + '\n');
 if (config.domain) write('CNAME', config.domain + '\n');
 write('.nojekyll', '');
@@ -48,8 +48,8 @@ const old = json('press/redirects.json', {});
 for (const [from, to] of Object.entries(old)) {
   const f = from.endsWith('.html') || /\.\w+$/.test(from) ? from : `${from.replace(/\/$/, '')}/index.html`;
   if (fs.existsSync(path.join(out, f))) continue;
-  const up = '../'.repeat(f.split('/').length - 1) || './';
-  write(f, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${config.origin}/${to}"><meta http-equiv="refresh" content="0; url=${up}${to}"><p>This page has moved. <a href="${up}${to}">Go to the new one</a>.</p></html>\n`);
+  const go = /^https:/.test(to) ? to : process.env.LOCAL ? `${'../'.repeat(f.split('/').length - 1) || './'}${to}` : web(to);
+  write(f, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${/^https:/.test(to) ? to : web(to)}"><meta http-equiv="refresh" content="0; url=${go}"><p>This page has moved. <a href="${go}">Go to the new one</a>.</p></html>\n`);
 }
 
 const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);

@@ -5,7 +5,8 @@ export default {
   name: 'Would You Let AI ____?',
   line: 'What you can hand to AI, counted out on a table.',
   author: { name: 'James Liu', site: 'https://jamesliuzx.com', linkedin: 'https://www.linkedin.com/in/james-liu-zx/' },
-  origin: (process.env.SITE_URL || 'https://jamesliuzx.github.io/linkedin-operator-notes').replace(/\/+$/, ''),
+  // Where people find it. GitHub Pages serves the files, and James's own site passes them on (vercel.json in james-portfolio)
+  origin: (process.env.SITE_URL || 'https://jamesliuzx.com/would-you-let-ai').replace(/\/+$/, ''),
   zone: 'Asia/Singapore',
   on: true,                                      // false: nothing new goes out, the site stays up
   days: ['Mon', 'Wed', 'Fri'],                   // when a new job goes out. Add 'Tue' and 'Thu' for every weekday

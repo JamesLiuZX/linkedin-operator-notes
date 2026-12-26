@@ -12,6 +12,8 @@ export const json = (f, spare) => { try { return JSON.parse(read(f)); } catch (e
 export const STATES = ['good', 'mixed', 'bad'];
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** A page's address on the web. The host takes a closing slash away, so we never print one. */
+export const web = (p = '') => `${config.origin}/${p}`.replace(/\/+$/, '');
 /** Text for a page: safe, with curly quotes, and numbers that never break over a line. */
 export const say = (s) => esc(String(s ?? '').replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/(\w)'(\w)/g, '$1’$2').replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’'))
   .replace(/\b(GPT|Terra)-(\d)/g, '$1-&#8288;$2')

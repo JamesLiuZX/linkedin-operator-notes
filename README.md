@@ -2,7 +2,9 @@
 
 What you can hand to AI, counted out on a table. By [James Liu](https://jamesliuzx.com).
 
-**[See the tables](https://jamesliuzx.github.io/linkedin-operator-notes/)**
+**[See the tables: jamesliuzx.com/would-you-let-ai](https://jamesliuzx.com/would-you-let-ai)**
+
+[![Would you let AI ____? One of everything in the cupboard, on one table: a sock, a cup of coffee, a mousetrap, an egg.](https://jamesliuzx.com/would-you-let-ai/media/card.jpg)](https://jamesliuzx.com/would-you-let-ai)
 
 One job people hand to AI. One hundred things on a table, one for every try. You
 guess, the table answers, and every number leads back to the page of the people
@@ -28,12 +30,12 @@ publishes them. No image generator is used anywhere.
 npm install
 npm run check                                   # the tests, then every job
 node press/media.mjs run-your-errands           # needs Chrome and ffmpeg
-node press/build.mjs                            # the site, in dist/
+LOCAL=1 node press/build.mjs                    # the site, in dist/, to open anywhere
 ```
 
 ## Make your own
 
-Fork it. Change the question, the name and the days in `config.mjs`. Delete
+Fork it. Change the question, the name, the address and the days in `config.mjs`. Delete
 `jobs/*.json` and `press/ledger.json`, write your first job, and turn on GitHub
 Pages with "GitHub Actions" as the source. Please use your own question.
 

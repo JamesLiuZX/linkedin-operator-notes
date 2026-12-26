@@ -4,7 +4,7 @@
 //   node press/bank.mjs --next 10                the next ten in full, with the picture and a time for each
 //   node press/bank.mjs --posted <slug> <linkedin|x> <2026-12-28>    write down that it went out (or is queued for that day)
 import fs from 'node:fs';
-import { at, config, jobs, json, published, today, weekday, days } from './kit.mjs';
+import { at, config, jobs, json, published, today, weekday, web } from './kit.mjs';
 
 // Say which AI helped when the story is about its maker or a rival of its maker.
 const last = (j) => `Researched and drawn with ${j.claude ? 'Claude, an AI made by Anthropic' : 'AI'}. Read and approved by me.`;
@@ -24,7 +24,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     // Slots in Singapore time that also reach London and New York: Monday 21:00, Wednesday 16:00, Friday 15:00.
     const TIME = { Mon: '21:00', Wed: '16:00', Fri: '15:00' }; let d = new Date(day + 'T04:00:00Z'), used = new Set(done.map((r) => r.on));
     const next = () => { do { d = new Date(+d + 864e5); } while (!TIME[weekday(today(d))] || used.has(today(d))); used.add(today(d)); return `${today(d)} ${TIME[weekday(today(d))]} (${config.zone})`; };
-    for (const j of wait.slice(0, n)) console.log(`\n==== ${j.slug}\nwhen: ${next()}\npicture: ${config.origin}/media/${j.slug}/card.jpg\npage: ${config.origin}/${j.slug}/\n---- LinkedIn\n${text(j, 'linkedin')}${j.post.x ? `\n---- X\n${text(j, 'x')}` : ''}`);
+    for (const j of wait.slice(0, n)) console.log(`\n==== ${j.slug}\nwhen: ${next()}\npicture: ${web(`media/${j.slug}/card.jpg`)}\npage: ${web(j.slug)}\n---- LinkedIn\n${text(j, 'linkedin')}${j.post.x ? `\n---- X\n${text(j, 'x')}` : ''}`);
     if (!n) for (const j of wait) console.log(`  ${j.slug}`);
   }
 }

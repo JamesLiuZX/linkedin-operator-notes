@@ -6,7 +6,7 @@
 //   node press/run.mjs --live       after the site is up: is the newest job really there? With --today: did something go out today?
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { at, config, json, jobs, props, published, today } from './kit.mjs';
+import { at, config, json, jobs, props, published, today, web } from './kit.mjs';
 import { checkJob, checkLive, checkPictures, checkSite } from './gate.mjs';
 import { early, line, shelf } from './slot.mjs';
 import { make, restore, stamp } from './media.mjs';
@@ -19,8 +19,8 @@ if (flag('--live')) {
   const list = published(jobs(), json('press/ledger.json', [])), want = flag('--today') ? { on: today() } : { latest: list[0].slug, jobs: list.length }, end = Date.now() + 6 * 60e3;
   const there = (g) => !!g && Object.entries(want).every(([k, v]) => g[k] === v), get = (p) => fetch(`${config.origin}/${p}`); let got = null;
   for (;;) { got = await get(`latest.json?${Date.now()}`).then((r) => r.json()).catch(() => null); if (there(got) || Date.now() > end) break; await new Promise((r) => setTimeout(r, 15e3)); }
-  const ok = there(got) && (await get(`${got.latest}/`)).ok && (await get(`media/${got.latest}/card.jpg`)).ok;
-  say(ok ? `LIVE: ${config.origin}/${got.latest}/` : `STOP: the live site shows ${got ? `${got.latest}, out on ${got.on}` : 'nothing'}, it should show ${want.latest || `something from ${want.on}`}`); process.exit(ok ? 0 : 1);
+  const ok = there(got) && (await get(got.latest)).ok && (await get(`media/${got.latest}/card.jpg`)).ok;
+  say(ok ? `LIVE: ${web(got.latest)}` : `STOP: the live site shows ${got ? `${got.latest}, out on ${got.on}` : 'nothing'}, it should show ${want.latest || `something from ${want.on}`}`); process.exit(ok ? 0 : 1);
 }
 
 const morning = flag('--morning') || flag('--clock');

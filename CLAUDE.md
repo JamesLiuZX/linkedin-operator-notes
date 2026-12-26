@@ -89,7 +89,12 @@ Rules for every session:
   `press/ledger.json` is what went out and when. `press/posted.json` is what
   James posted.
 - `desk/`: the feeds and the number finder. `desk/leads.json` is this morning's.
-- `config.mjs`: the name, the days, the switch (`on: false` stops new jobs).
+- `config.mjs`: the name, the address, the days, the switch (`on: false` stops
+  new jobs).
+- The address is `jamesliuzx.com/would-you-let-ai`. GitHub Pages serves the files
+  and the portfolio passes them on, by the `rewrites` in its `vercel.json`. So do
+  not rename this repo without changing that file. To look at a build here, use
+  `LOCAL=1 node press/build.mjs`: a normal build points at the real address.
 - `.github/workflows/press.yml`: runs all of it on every push to `master`, and
   twice a day by GitHub's clock, which is hours late here, so nothing relies on
   it. It uses no AI and no keys.
