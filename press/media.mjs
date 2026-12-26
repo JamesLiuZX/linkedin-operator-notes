@@ -59,7 +59,7 @@ export async function make(todo) {
     await open();
     for (const [f, w] of [['table.webp', 1600], ['table-800.webp', 800]]) fs.writeFileSync(path.join(dir, f), await url(async ([j, w]) => { const { Table, loadProp } = await import('/press/web/table.js'); const c = document.createElement('canvas'); const T = new Table(c, { prop: await loadProp('/props/', j.prop), counts: j.counts, table: j.table, seed: j.slug, cols: j.cols || 10 }); T.size(w); T.draw('last'); return c.toDataURL('image/webp', .82); }, [job, w]));
     fs.writeFileSync(path.join(dir, 'tile.webp'), await url(async (j) => {
-      const { Table, loadProp } = await import('/press/web/table.js'); const c = document.createElement('canvas'), cols = j.cols || 10, n = 4;
+      const { Table, loadProp } = await import('/press/web/table.js'); const c = document.createElement('canvas'), cols = j.cols || 10, n = Math.min(4, Math.ceil(Object.values(j.counts).reduce((x, y) => x + y) / cols));   // a story with three rows fills its square too
       const T = new Table(c, { prop: await loadProp('/props/', j.prop), counts: j.counts, table: j.table, seed: j.slug, cols }); T.size(600 * cols / n); T.draw('last');
       const row = Math.max(0, Math.min(T.rows - n, Math.round((j.counts.good / cols) - n / 2))), d = document.createElement('canvas'); d.width = d.height = 600;
       d.getContext('2d').drawImage(c, c.width - 600, row * T.cell, 600, 600, 0, 0, 600, 600); return d.toDataURL('image/webp', .8);

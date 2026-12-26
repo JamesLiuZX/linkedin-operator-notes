@@ -4,7 +4,7 @@
  "release": "fresh",
  "prop": "egg",
  "table": "ochre",
- "cols": 11,
+ "cols": 7,
  "counts": {
   "good": 5,
   "mixed": 17,
