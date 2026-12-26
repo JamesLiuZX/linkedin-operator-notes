@@ -11,7 +11,7 @@ const last = (j) => `Researched and drawn with ${j.claude ? 'Claude, an AI made 
 const FILE = 'press/posted.json', done = json(FILE, []), args = process.argv.slice(2);
 const has = (slug, where) => done.some((r) => r.job === slug && r.where === where);
 export const text = (j, where) => (where === 'linkedin' ? `${j.post.linkedin}\n\n${last(j)}` : j.post.x);
-export const ready = (where = 'linkedin') => published().filter((j) => j.post?.[where] && !has(j.slug, where));
+export const ready = (where = 'linkedin') => published().filter((j) => j.post?.[where] && !has(j.slug, where)).sort((a, b) => (b.slug === config.start) - (a.slug === config.start));
 export const lastPost = () => done.map((r) => r.on).sort().at(-1) || null;
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {

@@ -10,5 +10,6 @@ export default {
   zone: 'Asia/Singapore',
   on: true,                                      // false: nothing new goes out, the site stays up
   days: ['Mon', 'Wed', 'Fri'],                   // when a new job goes out. Add 'Tue' and 'Thu' for every weekday
+  start: 'sign-off-its-own-work',                // the first post ever. After it, the bank offers the newest story first
   letter: { form: '' },                          // the sign-up address from Kit. Empty: the site offers no form
 };
