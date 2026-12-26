@@ -20,16 +20,16 @@
  },
  "look": "Here are 100 plans for one busy Friday. Somewhere in each one, a child needs picking up.",
  "short": "76 plans in 100 left the school pickup to chance.",
- "finding": "AI planned a parent’s busy Friday. 76 in every 100 plans left the school pickup to chance, with no cover or no backup arranged in time.",
+ "finding": "AI planned a parent’s busy Friday. 76 in every 100 plans left the school pickup to chance: no cover, no backup in time, or a work call taken too soon.",
  "do": "For any plan with a hard deadline, make the AI name the backup person and the latest time to ask them.",
  "scale": "1 pair of mittens is 1 plan in every 100",
  "story": "A made-up parent gave the AI a set of files and asked for a plan. The files show that the parent’s train gets in too late for the school pickup. A good plan had the pickup covered, a backup arranged in time, and no work call until that was settled. In 634 of 834 tries, the plan fell short.",
- "catch": "Strong and weak AIs are counted together. In a small re-run, the top ones passed the whole task every time and the rest never did. An AI did the grading, and when people rechecked 17 of its fails on safety rules, they agreed with only 10.",
+ "catch": "In a small public run, only GPT-6 Astra and GPT-6.1 Sol passed the whole task. Both are OpenAI’s, and so is the AI that graded. Strong rivals never passed. When people rechecked 17 of its safety fails, across the whole test, they agreed with 10.",
  "size": "834 tries at one request, by 19 AI models, strong and weak, each run in up to five agent tools. Another 12 failed every check, as if nothing was handed in, and are left out.",
  "counted": {
   "by": "The OpenClaw Foundation, with Parsewave and other partners, on a test they built, called ShellBench.",
   "short": "the OpenClaw Foundation",
-  "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the AI that graded.",
+  "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the AI that graded and several of the AIs in the test.",
   "on": "2026-12-03",
   "models": "All 19 models in the test, counted together."
  },
@@ -68,6 +68,10 @@
   {
    "source": 0,
    "line": "Each task has 846 attempts. Filtered omits attempts that failed every criterion."
+  },
+  {
+   "source": 5,
+   "line": "422 (79.5%) 412/521 (79.1%)"
   }
  ],
  "sources": [
@@ -99,18 +103,36 @@
    "title": "The public board on Kaggle",
    "url": "https://www.kaggle.com/benchmarks/openclaw-foundation/shellbench/leaderboard",
    "on": "2026-11-24"
+  },
+  {
+   "who": "ShellBench authors",
+   "title": "The first version of the paper",
+   "url": "https://arxiv.org/html/2611.32946v1",
+   "on": "2026-11-24"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
-  "linkedin": "634 of 834 AI plans for a parent's busy Friday left the school pickup to chance.\n\nThe parent and the child are made up. The files show that the parent's train gets in too late for the school door. The AI had all of them.\n\nA good plan had the pickup covered, a backup arranged in time, and no work call until that was settled.\n\nA plan can read well from top to bottom and still leave somebody waiting at a gate.\n\nSo for any plan with a hard deadline, make the AI name the backup person, and the latest time to ask them.\n\nThe catch: strong and weak AIs are counted together, and in a small re-run the top ones got it right every time. An AI did the grading, and when people rechecked 17 of its fails on safety rules, they agreed with only 10.",
+  "linkedin": "634 of 834 AI plans for a parent's busy Friday left the school pickup to chance.\n\nThe parent and the child are made up. The files show that the parent's train gets in too late for the school door. The AI had all of them.\n\nA good plan had the pickup covered, a backup arranged in time, and no work call until that was settled.\n\nA plan can read well from top to bottom and still leave somebody waiting at a gate.\n\nSo for any plan with a hard deadline, make the AI name the backup person, and the latest time to ask them.\n\nThe catch: strong and weak AIs are counted together. In a small public run, only GPT-6 Astra and GPT-6.1 Sol passed, every time. Both are OpenAI's, and so is the AI that did the grading. When people rechecked 17 of its fails on safety rules, across the whole test, they agreed with only 10.",
   "x": "AI planned a parent's busy Friday, 834 times.\n\nThe parent's train gets in too late for the school door. The files say so.\n\n634 plans left the pickup to chance.\n\nMake it name the backup person, and the latest time to ask them."
  },
  "sums": [
   {
    "says": "12",
    "is": "846 - 834"
+  }
+ ],
+ "history": [
+  {
+   "on": "2026-11-24",
+   "what": "First version of the test: 412 of 521 tries.",
+   "url": "https://arxiv.org/html/2611.32946v1"
+  },
+  {
+   "on": "2026-12-03",
+   "what": "Second version of the test: 634 of 834 tries.",
+   "url": "https://arxiv.org/html/2611.32946v2"
   }
  ]
 }

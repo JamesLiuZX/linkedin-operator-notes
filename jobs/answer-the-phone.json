@@ -27,7 +27,7 @@
  "do": "Do not leave the ID check to the AI. Build it into the system that gives refunds and cancels bookings, so no caller can talk past it.",
  "scale": "1 phone is 1 test in every 100",
  "story": "Cekura set up 12 AI phone agents for a pretend airline. An AI caller then tried to talk each one out of 32 rules, like never reading out another customer’s details. Every agent broke at least 7. In all, rules were broken outright 142 times. Only 81 of those came on the first try, so testing each rule once misses 43% of them.",
- "catch": "When the AI said no, the caller could wind the call back and try other words, which nobody can do on a real call. For 18 of the 32 rules an AI judged first. A person then read every verdict, and threw out 39 of the 158 breaks it had claimed.",
+ "catch": "When the AI said no, the caller could wind the call back and try other words, which nobody can do on a real call. For 18 of the 32 rules an AI judged first. A person then read every verdict, and kept 70 of its 158 breaks as full ones.",
  "size": "384 rule tests: 12 phone agents, 32 rules each, up to five tries a rule. 1,507 pretend calls in all.",
  "counted": {
   "by": "Cekura, on a test it built and ran itself.",

@@ -15,13 +15,13 @@
  "key": {
   "good": "keys to AI accounts, taken from one company’s logs"
  },
- "look": "Here are 329 keys. Each one let its holder run AI on somebody else's bill.",
+ "look": "Here are 329 keys. A key like this lets its holder run AI on somebody else's bill.",
  "short": "329 keys left in AI chats and logs were stolen.",
- "finding": "One company saved the text people sent to AI, keys and all. An attacker broke in and left with 329 keys to other people’s AI accounts.",
+ "finding": "One company saved text that people and apps sent it, keys and all. An attacker broke in and left with 329 keys to other people’s AI accounts.",
  "do": "Keep keys out of AI chats, and strip them out before a chat is saved. Search your old chats and logs, and replace every key you find.",
  "scale": "1 key is 1 stolen key",
  "story": "PostHog sells software to companies, and some of it saves the full text of AI chats. Keys had ended up there and in other logs: some pasted in by people, some sent along by customers’ apps. In December an attacker used several bugs in a row to get in, then searched for keys. PostHog worked with the AI companies to cancel the 329 it knows were taken.",
- "catch": "PostHog is reporting on itself, and does not say whether a key was used before it was cancelled. The count leaves out other saved keys. Those were encrypted, but PostHog told customers to replace them as a precaution.",
+ "catch": "PostHog is reporting on itself, and its logs do not show everything the attacker did. It does not say if a key was used before it was cancelled. Other saved keys were encrypted and are not in the count, but customers were told to replace them.",
  "size": "329 keys: 250 for Google, 26 for OpenAI, 25 for Anthropic, and 28 for three others. PostHog says fewer than 0.5% of its customers were affected.",
  "counted": {
   "by": "PostHog, which counted them after an attacker broke in.",
@@ -53,6 +53,18 @@
   {
    "source": 0,
    "line": "These keys are encrypted, but we’re treating them as exposed out of an abundance of caution."
+  },
+  {
+   "source": 0,
+   "line": "Customers who pasted keys into the setup wizard or SQL queries."
+  },
+  {
+   "source": 0,
+   "line": "Our logs don't show every action that the attacker made"
+  },
+  {
+   "source": 0,
+   "line": "Some gaps in this post exist because we had no logs for specific services and types of internal traffic"
   }
  ],
  "sums": [
@@ -69,10 +81,11 @@
    "on": "2026-12-11"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
-  "linkedin": "329 keys to other people's AI accounts were stolen from one company's saved chats and logs.\n\nPostHog told the whole story itself, which is rare and useful. Some of its software saves the full text of AI chats. Keys had ended up in there: some pasted in by people, some sent along by customers' apps.\n\nIn December an attacker used several bugs in a row to get in, then searched for exactly that.\n\n250 of the keys were for Google. 26 were for OpenAI and 25 for Anthropic. Each one let its holder run AI on somebody else's bill.\n\nSo keep keys out of AI chats, and strip them out before a chat is saved. Then search your old ones, and replace every key you find.\n\nThe catch: PostHog is reporting on itself, and does not say whether a key was used before it was cancelled.",
+  "linkedin": "329 keys to other people's AI accounts were stolen from one company's saved chats and logs.\n\nPostHog told the story itself, and says there are gaps where it kept no logs. Some of its software saves the full text of AI chats. Keys had ended up there and in other logs. Some were pasted into a setup tool or a database search. Some were sent along by customers' apps.\n\nIn December an attacker used several bugs in a row to get in, then searched for exactly that.\n\n250 of the keys were for Google. 26 were for OpenAI and 25 for Anthropic. A key like this lets its holder run AI on somebody else's bill.\n\nSo keep keys out of AI chats, and strip them out before a chat is saved. Then search your old ones, and replace every key you find.\n\nThe catch: PostHog is reporting on itself, and does not say whether a key was used before it was cancelled.",
   "x": "329 keys to other people's AI accounts were stolen from one company's saved AI chats and logs.\n\nSome were pasted in by people. Some were sent along by customers' apps.\n\nSearch your own AI logs for keys. Then stop saving them."
- }
+ },
+ "noted": "Corrected on 26 December: this page read as if all the keys came out of AI chats. Some had been pasted into a setup tool or a database search."
 }

@@ -23,7 +23,7 @@
  "finding": "In 74 of every 100 tries, a booby-trapped email got the AI to do what the attacker wanted. In the end it worked on all 63 real email apps tried.",
  "do": "Never let an incoming email set off a send, a forward or a delete. Keep that button with a person.",
  "scale": "1 envelope is 1 try in every 100",
- "story": "University researchers dressed up emails as error messages from the mail system. The fix each one asked for was the attack: leak private mail, or send a scam. AI email helpers went along in 353 of 480 tries. The simplest older tricks nearly always failed. The team then tried its trick on 63 real email apps, using test mailboxes. In the end it worked on every one. Their own fix, which checks each error message with the mail service, stopped all 480.",
+ "story": "University researchers dressed up emails as error messages from the mail system. The fix each one asked for was the attack: leak private mail, or send a scam. AI email helpers went along in 353 of 480 tries. The simplest older tricks nearly always failed. With the team’s own fix in place, none of the 480 worked. Then it tried the trick on 63 real email apps, using test mailboxes. In the end it worked on every one.",
  "catch": "These emails were built to break in, so this says nothing about your normal mail. All six models in the test have newer versions now.",
  "size": "480 tries: five trick emails for each of four goals and six AI models, all tried on four kinds of agent software. All on test mailboxes.",
  "counted": {
@@ -52,6 +52,10 @@
   {
    "source": 0,
    "line": "EmailStateGuard records no successful attack in the 480 evaluated trials (0.00%) by authenticating the claimed mailbox state"
+  },
+  {
+   "source": 0,
+   "line": "the corresponding vulnerabilities remain unremediated at the time of publication"
   }
  ],
  "sources": [
@@ -65,7 +69,7 @@
  "checked": "2026-12-26",
  "claude": true,
  "post": {
-  "linkedin": "353 of 480 times, a booby-trapped email got an AI helper to do what the attacker wanted.\n\nThe trick is almost dull. The email is dressed up as an error message from the mail system. The fix it asks for is the attack: leak private mail, or send a scam.\n\nThe researchers then tried it on 63 real email apps, with test mailboxes. In the end it worked on every one.\n\nOne rule covers it. Nothing that arrives by email may set off a send, a forward or a delete. A person keeps that button. The researchers also built a fix that checks each error message with the mail service. It stopped all 480.\n\nThe catch: these emails were built to break in, so this says nothing about your normal mail. And all six models in the test have newer versions now.",
+  "linkedin": "353 of 480 times, a booby-trapped email got an AI helper to do what the attacker wanted.\n\nThe trick is almost dull. The email is dressed up as an error message from the mail system. The fix it asks for is the attack: leak private mail, or send a scam.\n\nThe researchers then tried it on 63 real email apps, with test mailboxes. In the end it worked on every one.\n\nOne rule covers it. Nothing that arrives by email may set off a send, a forward or a delete. A person keeps that button. The researchers also built a fix. It checks each error message with the mail service, and each action against what you asked for. In the lab, none of the 480 tries got past it. The holes they reported were still open when the paper came out.\n\nThe catch: these emails were built to break in, so this says nothing about your normal mail. And all six models in the test have newer versions now.",
   "x": "An email dressed up as an error message from the mail system.\n\n353 of 480 times, the AI helper did what it asked: leak private mail, or send a scam.\n\nNothing that arrives by email should set off a send."
  }
 }

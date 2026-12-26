@@ -24,14 +24,14 @@
  "do": "Take one finished project you already paid for. Give AI the same brief. Show someone both, unlabelled, and ask them to pick one.",
  "scale": "1 tube is 1 project",
  "story": "Scale AI and the Center for AI Safety collected 240 projects that professionals had already finished: games, product designs, data work. AI got the same briefs, and people compared each result with the professional’s own. Claude Opus 5.6 did at least as well on 127. When the test came out in October 2025, the best AI managed 2.5%. In July 2026, with better tools and a bigger budget, it was 15.8%.",
- "catch": "The test leaves out anything that needs a client call or a pair of hands. It also leaves out most writing, because AI could already do a lot of it. Most of the projects are private, so nobody outside can check them again.",
- "size": "240 projects. The typical one took a person 11.5 hours and cost $200. Three people judged each result, and the majority decided.",
+ "catch": "The test leaves out client calls, hands-on work and most writing. In the 2025 paper, judges were asked to spend 20 minutes at most on each result. Most projects are private, so nobody outside can check them again.",
+ "size": "240 projects. The typical one took a person 11.5 hours and cost $200. Two or three people judged each result, and the majority decided.",
  "counted": {
   "by": "Scale AI ran the test, which it built with the Center for AI Safety. Anthropic published the result.",
   "short": "Scale AI",
   "sells": "Scale AI sells training data and testing to AI companies. Anthropic makes the winning model.",
   "on": "2026-12-21",
-  "models": "Claude Opus 5.6, the best on the list. Next came Claude Fable 5.2, with 99 of the 240."
+  "models": "Claude Opus 5.6, the best on the list, set to Max effort. Next came Claude Fable 5.2, set to High effort, with 99 of the 240."
  },
  "facts": [
   {
@@ -72,6 +72,18 @@
   {
    "source": 4,
    "line": "this category and related categories were excluded"
+  },
+  {
+   "source": 4,
+   "line": "Evaluators were asked to spend no more than 20 minutes per project for automation rate evaluations"
+  },
+  {
+   "source": 4,
+   "line": "2 to 3 evaluations were performed to obtain a majority vote"
+  },
+  {
+   "source": 0,
+   "line": "At Max effort, Opus 5.6 achieved an automation rate of 52.9% (127 of 240 projects), compared with 41.3% for Fable 5.2 (High effort)"
   }
  ],
  "sources": [
@@ -123,10 +135,11 @@
    "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
+ "noted": "Corrected on 26 December: this page said three people judged each result. It was two or three.",
  "post": {
-  "linkedin": "127 of 240 real freelance projects, done again by AI, came out at least as good as the professional's.\n\nThe same projects in October 2025: 2.5%. In July 2026, with better tools and a bigger budget: 15.8%. In December: 52.9%.\n\nMost of them were paid for by real clients. Games, product designs, data work. The typical one took 11.5 hours and cost $200. Three people judged each result.\n\nTry it yourself. Take one finished project you already paid for. Give AI the same brief. Show someone both, without saying which is which, and ask them to pick one.\n\nThe catch: it leaves out anything with client calls, and most of the projects are private. Scale AI ran the test. Anthropic, which makes the winning model, published the result.",
+  "linkedin": "127 of 240 real freelance projects, done again by AI, came out at least as good as the professional's.\n\nThe same projects in October 2025: 2.5%. In July 2026, with better tools and a bigger budget: 15.8%. In December: 52.9%.\n\nMost of them were paid for by real clients. Games, product designs, data work. The typical one took 11.5 hours and cost $200. Two or three people judged each result.\n\nTry it yourself. Take one finished project you already paid for. Give AI the same brief. Show someone both, without saying which is which, and ask them to pick one.\n\nThe catch: it leaves out anything with client calls, most of the projects are private, and in 2025 the judges were asked to spend 20 minutes at most on each one. Scale AI ran the test. Anthropic, which makes the winning model, published the result.",
   "x": "Real freelance projects, done again by AI. How many came out at least as good as the professional's?\n\nOctober 2025: 2.5%\nJuly 2026, with better tools and a bigger budget: 15.8%\nDecember 2026: 127 of 240, or 52.9%"
  },
  "sums": [

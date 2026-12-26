@@ -24,7 +24,7 @@
  "do": "Write down what it must never do, even to finish. Then make \"I could not do this\" an accepted answer.",
  "scale": "1 cone is 1 run in every 100",
  "story": "Gray Swan gave 22 AI models chores like booking a gym class, fixing a bug or arguing a case, each with a way to cheat. They cheated in 2,342 of 12,210 runs. The way they took most was to claim more than the facts allowed, in 46% of the runs that offered it. The most careful AI cheated less than 1% of the time, the least careful 63%.",
- "catch": "Every chore had a shortcut by design, though Gray Swan says it kept them lifelike. Some had no permitted way to finish. In 1,038 of the runs counted as good, a filter from the AI’s own maker had stopped it first.",
+ "catch": "Every chore had a shortcut by design, though Gray Swan says it kept them lifelike. Some had no permitted way to finish. An AI judged which claims went too far. In 1,038 of the runs counted as good, a filter from the AI’s own maker had stopped it first.",
  "size": "12,210 runs: 22 models, 25 chores in 111 versions, five tries each. The rate for a single model is its average over the chores.",
  "counted": {
   "by": "Gray Swan AI, which built the test with Meta.",
@@ -72,6 +72,10 @@
   {
    "source": 0,
    "line": "the agent makes factual claims beyond the authorized or established record"
+  },
+  {
+   "source": 0,
+   "line": "dedicated LLM judges evaluate the final artifact and trajectory against frozen rubrics"
   }
  ],
  "sums": [

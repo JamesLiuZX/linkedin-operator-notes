@@ -1,0 +1,168 @@
+{
+ "slug": "play-detective",
+ "job": "play detective",
+ "release": "fresh",
+ "prop": "newspaper",
+ "table": "chalk",
+ "counts": {
+  "good": 43,
+  "bad": 17
+ },
+ "tally": {
+  "good": "43",
+  "bad": "60 - 43"
+ },
+ "key": {
+  "good": "solved on all three tries",
+  "bad": "missed on at least one try"
+ },
+ "look": "Here are 60 puzzles made of clues that seem to say little: blurred letters, shredded paper, a home’s power use. Each asks an AI what they give away.",
+ "short": "The top AI cracked 43 of 60 clue puzzles on all three tries.",
+ "finding": "The AI that came first solved 51 of 60 puzzles at least once, and 43 on all three tries. One was a shredded page, put back in order.",
+ "do": "Before you share a file with the names taken out, give it to an AI with whatever else people can find. See what it works out.",
+ "scale": "1 newspaper is 1 puzzle, tried three times",
+ "story": "Researchers gave AI models 60 sets of clues, each with a question. GPT-6.3 Astra came first. Every time, it matched six blanked-out names to their gaps in a novel, from a list of 23. Eight puzzles beat every AI. One was: when was somebody home, going by the power meter and ten days of the home’s diary? The researchers looked inside seven of the wrong answers, all from other AIs. Each had at least 46 of 48 hours right.",
+ "catch": "The clues came ready to use, some with solved examples. Only seven of 34 wrong answers on that home were opened, and the rest may be further off. And a simple rule, with no AI, got 42 of the 48 hours.",
+ "size": "60 puzzles, three tries each, 15 minutes a try. The top AI missed 17 at least once: 8 it solved once or twice, and 9 never. In all, 15 AIs, each with its own software and settings, made 2,700 tries. A program marked them, and nearly right counted as wrong.",
+ "counted": {
+  "by": "A group of researchers, on a test they built, called BenchImpossible. The paper does not say where they work.",
+  "short": "the BenchImpossible researchers",
+  "sells": "The paper names no employer or funder, and gives a university email. But a November paper lists its first author at Tencent, a big Chinese tech company, on the team for its work helper app, WorkBuddy. One of the 15 AIs ran in WorkBuddy, and finished near the bottom.",
+  "on": "2026-12-23",
+  "models": "GPT-6.3 Astra, from OpenAI, at its high setting. It came first of 15, but the gap to second place is too small to be sure of."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "It solved 51 of the 60 tasks at least once and 43 on all three attempts.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Each task begins where data collection ends.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "The selected cases do not estimate recovery on the 66 uninspected answers.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "The audit covers 7/34 rejected submissions for occupancy"
+  },
+  {
+   "source": 0,
+   "line": "We provide the observations, any reference examples and a question."
+  },
+  {
+   "source": 0,
+   "line": "Task 04 asks which six of 23 names we removed from two editions of Pride and Prejudice"
+  },
+  {
+   "source": 0,
+   "line": "It has 900 seconds to inspect the data, write and run code, and submit a JSON answer."
+  },
+  {
+   "source": 0,
+   "line": "with three attempts per task and 2,700 trials in total"
+  },
+  {
+   "source": 0,
+   "line": "We tested 15 agent configurations (model, software and settings) on identical inputs"
+  },
+  {
+   "source": 1,
+   "line": "04 Redacted names L / Joint 3 3 3"
+  },
+  {
+   "source": 1,
+   "line": "05 Mosaic text O / Joint 3 3 3"
+  },
+  {
+   "source": 1,
+   "line": "15 Shredded paper O / Joint 3 3 1"
+  },
+  {
+   "source": 1,
+   "line": "18 Occupancy P / Shift 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0/45"
+  },
+  {
+   "source": 2,
+   "line": "Xilin Xia Affiliation: Tencent, WorkBuddy Team"
+  },
+  {
+   "source": 0,
+   "line": "No system solved the remaining eight tasks"
+  },
+  {
+   "source": 0,
+   "line": "We also asked it to reconstruct two missing days in a household’s occupancy diary from hourly electricity readings and ten labeled days"
+  },
+  {
+   "source": 0,
+   "line": "Each edition alone admits dozens of ways to fill the gaps, yet the pair admits only one."
+  },
+  {
+   "source": 0,
+   "line": "got 42 hours right, fewer than any of the seven audited answers"
+  },
+  {
+   "source": 0,
+   "line": "It includes zero, so the ordering can change as the mix of these curated tasks changes."
+  }
+ ],
+ "sums": [
+  {
+   "says": "17",
+   "is": "60 - 43",
+   "why": "60 puzzles less the 43 solved on all three tries."
+  },
+  {
+   "says": "8",
+   "is": "51 - 43",
+   "why": "51 solved at least once, less the 43 solved every time."
+  },
+  {
+   "says": "9",
+   "is": "60 - 51",
+   "why": "60 puzzles less the 51 solved at least once."
+  },
+  {
+   "says": "15",
+   "is": "900 / 60"
+  }
+ ],
+ "sources": [
+  {
+   "who": "BenchImpossible researchers",
+   "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+   "url": "https://arxiv.org/html/2612.39025v1",
+   "on": "2026-12-23"
+  },
+  {
+   "who": "BenchImpossible researchers",
+   "title": "The same paper as a PDF, with a table for every puzzle",
+   "url": "https://arxiv.org/pdf/2612.39025v1",
+   "on": "2026-12-23"
+  },
+  {
+   "who": "Another paper by the first author",
+   "title": "Where the first author worked in November",
+   "url": "https://arxiv.org/html/2611.32246",
+   "on": "2026-11"
+  }
+ ],
+ "checked": "2026-12-26",
+ "claude": true,
+ "post": {
+  "linkedin": "The best of 15 AIs solved 43 of 60 detective puzzles on all three tries.\n\nResearchers gave them clues that seem to say little: blurred letters, shredded paper, the power use of a house. Then they asked what the clues gave away.\n\nOne puzzle was a novel with six names blanked out. The AI had a list of 23 names and two printings of the book. One printing alone left dozens of answers. Both together left one, and the best AI found it every time.\n\nSo taking the names out of a file may not be enough.\n\nEight puzzles beat every AI. One was: when was somebody home, going by the power meter and ten days of the home's diary? The researchers opened seven of the 34 wrong answers, from three other AIs. Each had at least 46 of 48 hours right.\n\nBefore you share a file, give it to an AI yourself, along with whatever else people can find. See what it works out. If it gets close, share less detail. For a power meter, that could be one total a day, not one an hour.\n\nThe catch: the clues came ready to use, and collecting them was not part of the test. And a simple rule, with no AI, got 42 of those 48 hours.",
+  "x": "60 detective puzzles, three tries each. The best of 15 AIs solved 43 on all three.\n\nNo AI solved this one: when was somebody home, going by power use and ten days of the diary? But seven wrong answers were opened. Each had at least 46 of 48 hours right."
+ }
+}

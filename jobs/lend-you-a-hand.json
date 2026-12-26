@@ -1,0 +1,179 @@
+{
+ "slug": "lend-you-a-hand",
+ "job": "lend you a hand",
+ "release": "fresh",
+ "prop": "egg",
+ "table": "ochre",
+ "cols": 11,
+ "counts": {
+  "good": 5,
+  "mixed": 17,
+  "bad": 11
+ },
+ "tally": {
+  "good": "5",
+  "mixed": "22 - 5",
+  "bad": "33 - 22"
+ },
+ "key": {
+  "good": "right all ten times",
+  "mixed": "right some of the time",
+  "bad": "never right in ten tries"
+ },
+ "look": "Here are 33 everyday jobs, like putting eggs in their box or cutting paper. An AI tried each one ten times, with a robot that has two hands.",
+ "short": "With robot hands, the best AI got 5 of 33 jobs right every time.",
+ "finding": "Seven AI models each ran a robot with two hands. The best got 22 of 33 everyday jobs right at least once, and only 5 of them all ten times.",
+ "do": "A demo may show you only one good try. Ask to see the same job ten times in a row.",
+ "scale": "1 egg is 1 job, tried ten times",
+ "story": "WorldEngine, a robotics company, let seven AI models run the same kind of robot: two arms, ten fingers. Each had ten tries at 33 jobs, up to 40 minutes a try. The best, GPT-6.3 Astra from OpenAI, stacked three blocks every time. It got three eggs into their box on 4 tries of 10, and an older version managed 7. Then came a key and a padlock. In 70 tries by all seven, the key came out of its box 50 times. It never went all the way into the lock.",
+ "catch": "One of the 5 was a trick: point at a red ball that was not there, where giving up was right. These are general AI models, not trained on this robot. WorldEngine says the time limit shaped the numbers, and other controls could change them.",
+ "size": "33 jobs, ten tries each: 330 tries by GPT-6.3 Astra, of which 149 worked. All seven models together made 2,310. A person scored every try by what really happened, not by what the AI said it had done.",
+ "counted": {
+  "by": "WorldEngine AI, a robotics company, on a test it built, called WEDex.",
+  "short": "WorldEngine AI",
+  "sells": "It makes training data and AI models for robots, so it gains if AI that never trained on robots looks clumsy. It also built the robot’s controls, chose the jobs and set the rules for a pass.",
+  "on": "2026-12-15",
+  "models": "GPT-6.3 Astra, from OpenAI, which came first of seven. The others are from OpenAI, Google and Anthropic. All were set to think hard before each move."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "Success does not hold up across repeated trials: the best model solves 22 tasks at least once but only 5 in all ten.",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 1,
+   "line": "In the padlock task, 50 trials took the key out of its box and none put it fully into the lock.",
+   "show": true
+  },
+  {
+   "source": 1,
+   "line": "A human judge scores every trial from the physical outcome, marking which steps were completed and whether the success criterion was met.",
+   "show": true
+  },
+  {
+   "source": 1,
+   "line": "All results are for this harness, and another prompt, tool set or context policy could change the success rates and the order of the models.",
+   "show": true
+  },
+  {
+   "source": 1,
+   "line": "At k=10, Astra 6.3 succeeded at least once in 22 of the 33 tasks"
+  },
+  {
+   "source": 1,
+   "line": "One of them is always the task with no red ball, which every model completed in all ten trials by giving up"
+  },
+  {
+   "source": 1,
+   "line": "The other four tasks Astra 6.3 completed in all ten trials are putting three balls into a bin, three ping-pong balls into a bowl, hitting a drum and stacking three blocks."
+  },
+  {
+   "source": 1,
+   "line": "Put the three eggs into the egg carton. 12 of 70 • per model 4, 7, 0, 0, 0, 1, 0"
+  },
+  {
+   "source": 1,
+   "line": "in the order Astra 6.3, Astra 6.2, Sol 6.2, Fable 5.2, Neon, Opus 5.5, Carbon"
+  },
+  {
+   "source": 1,
+   "line": "or when its 40 minutes run out"
+  },
+  {
+   "source": 1,
+   "line": "Astra 6.3 succeeded in 149 of 330 trials (45.2%)"
+  },
+  {
+   "source": 1,
+   "line": "We first report the 2,310 full-harness trials (seven models, 33 tasks, 10 trials per model and task)"
+  },
+  {
+   "source": 2,
+   "line": "We asked seven frontier models to perform 33 everyday tasks using the same type of robot, with two arms and ten fingers. None received additional training or demonstrations."
+  },
+  {
+   "source": 3,
+   "line": "We build physical datasets and train models that learn from them."
+  },
+  {
+   "source": 1,
+   "line": "so the limit itself shapes the success rates"
+  },
+  {
+   "source": 1,
+   "line": "eggs into a carton (from 7 to 4)"
+  },
+  {
+   "source": 1,
+   "line": "In 50 of the 70 trials the key left the box"
+  }
+ ],
+ "recounts": [
+  {
+   "says": "5",
+   "source": 1,
+   "inside": "Each card gives the task instruction[\\s\\S]*?This appendix adds detail",
+   "count": "per model 10,",
+   "why": "The paper has a card for every job. On 5 of them GPT-6.3 Astra got ten out of ten."
+  },
+  {
+   "says": "17",
+   "source": 1,
+   "inside": "Each card gives the task instruction[\\s\\S]*?This appendix adds detail",
+   "count": "per model [1-9],",
+   "why": "On 17 it got some of its ten tries right."
+  },
+  {
+   "says": "11",
+   "source": 1,
+   "inside": "Each card gives the task instruction[\\s\\S]*?This appendix adds detail",
+   "count": "per model 0,",
+   "why": "On 11 it got none."
+  }
+ ],
+ "sources": [
+  {
+   "who": "WorldEngine AI",
+   "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+   "url": "https://arxiv.org/abs/2612.40532",
+   "on": "2026-12-24"
+  },
+  {
+   "who": "WorldEngine AI",
+   "title": "The full paper, with a card for every job",
+   "url": "https://arxiv.org/html/2612.40532v1",
+   "on": "2026-12-24"
+  },
+  {
+   "who": "WorldEngine AI",
+   "title": "Dexterity at Dawn: The Middle Game of Intelligence",
+   "url": "https://worldengine.ai/wedex/analysis/",
+   "on": "2026-12-15"
+  },
+  {
+   "who": "WorldEngine AI",
+   "title": "What WorldEngine makes",
+   "url": "https://worldengine.ai/story.html"
+  }
+ ],
+ "history": [
+  {
+   "on": "2026-12-15",
+   "what": "WorldEngine put the results on its site, job by job. The same count.",
+   "url": "https://worldengine.ai/wedex/analysis/"
+  },
+  {
+   "on": "2026-12-24",
+   "what": "The paper came out, and gave the count in words.",
+   "url": "https://arxiv.org/abs/2612.40532"
+  }
+ ],
+ "checked": "2026-12-26",
+ "claude": true,
+ "post": {
+  "linkedin": "With robot hands, the best of seven AIs got 5 of 33 everyday jobs right every time.\n\nWorldEngine, a robotics company, let seven AI models run the same kind of robot: two arms, ten fingers. Each had ten tries at 33 jobs, like stacking blocks or putting eggs in their box.\n\nThis is how the best one did.\n\nRight all ten times: 5 jobs\nRight some of the time: 17\nNever right: 11\n\nThen there was the key and the padlock. In 70 tries by all seven, the key came out of its box 50 times. It never went all the way into the lock.\n\nThe middle group is the one to watch. See one good try at any of those 17 jobs, and you would not know about the misses.\n\nSo when someone shows you a robot, or any AI, doing a job well, ask to see the same job ten times in a row.\n\nThe catch: one of the 5 perfect jobs was a trick, where giving up was right. And none of these AIs had trained on the robot. WorldEngine, which ran the test, makes training data for robots.",
+  "x": "33 jobs, ten tries each. The best of seven general AI models, given robot hands but no training on them:\n\n5 right all ten times\n17 right some of the time\n11 never right\n\nA demo may show you only one good try. Ask to see the same job ten times in a row."
+ }
+}

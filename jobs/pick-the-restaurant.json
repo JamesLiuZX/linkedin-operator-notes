@@ -32,7 +32,7 @@
  "counted": {
   "by": "The OpenClaw Foundation, with Parsewave and other partners, on a test they built, called ShellBench.",
   "short": "the OpenClaw Foundation",
-  "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the AI that graded.",
+  "sells": "The foundation maintains one of the five agent tools in the test. Parsewave sells training and test tasks to AI makers. OpenAI, a donor to the foundation, makes the AI that graded and several of the AIs in the test.",
   "on": "2026-12-03",
   "models": "All 19 models in the test, counted together."
  },
@@ -110,7 +110,7 @@
    "url": "https://arxiv.org/html/2611.32946v2"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "claude": true,
  "post": {
   "linkedin": "828 of 846 tries picked the right restaurant. Only 220 passed the test.\n\nThe request was simple: pick one dinner spot from 180 messy files, and name the files you used.\n\nThe AI nearly always picked well. But 518 tries failed for one reason only. They did not name every file the test wanted.\n\nThat is a small thing at dinner. It is a big thing when the answer goes to your boss.\n\nAsk for the answer and the evidence in two separate boxes. If a file you expected is missing, send it back.\n\nThe catch: one request, one test, and an AI did the grading.",

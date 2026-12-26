@@ -101,8 +101,9 @@ be read from the page, use `recounts` (see `check-the-whole-thing`) or drop the 
 Then ask a **second reader**: one subagent that sees only the job file and the
 pages. Its job is to prove a sentence wrong, not to praise. This step is not
 optional: when four readers checked the first 21 jobs, all of which had passed
-the gate, 20 needed a change. Give it this list. Each line is a mistake that
-was really made.
+the gate, 20 needed a change. On 26 December seven more readers checked 21 jobs,
+and 17 needed one again. Seven of those were already live. Give it this list.
+Each line is a mistake that was really made.
 
 - **The wrong unit.** 45 tries were called 45 days. 480 tries were called 480
   emails. Ask of every number: how many of *what*?
@@ -118,6 +119,12 @@ was really made.
 - **The mild doubt told, the big one left out.** What would the people who counted warn about first? What would a rival?
 - **An older page.** Is there a later version, a follow-up or a correction?
 - **An old count called new.** Does an earlier version already have the number? Then that day goes in `counted.on`.
+- **People told as an AI.** "An AI tried to slip past the guards." Testers had written every attempt and fed them in as if an AI had. Who really did it?
+- **The thing was never made.** "Folders with something private left in them." The AI had written a list and a note, and no folder. Open the task itself, not only the paper.
+- **"The top ones."** Which ones, by name? Two did, both from the company whose AI also did the grading.
+- **"The only one."** One puzzle was called the one that beat every AI. Eight had. On a list that is still being added to, "the only one" is wrong within days.
+- **Help left out.** The AI had a list of names to choose from, and ten days of answers to learn from. Say what it was given.
+- **A line of ours told as theirs.** A comparison or a lesson the page never drew has to read as ours, and it has to hold.
 
 Then ask it to read the job once more as **a stranger**, someone who runs a shop
 and has never heard of any of these names. It names each spot where it had to go
