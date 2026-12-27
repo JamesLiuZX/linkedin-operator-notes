@@ -1,0 +1,109 @@
+{
+ "slug": "write-the-handover-note",
+ "job": "write the handover note",
+ "release": "fresh",
+ "prop": "yarn",
+ "table": "denim",
+ "per": 100,
+ "of": 1440,
+ "counts": {
+  "good": 71,
+  "bad": 29
+ },
+ "tally": {
+  "good": "1440 - 417",
+  "bad": "417"
+ },
+ "key": {
+  "good": "led to the same pick as the full file, right or wrong",
+  "bad": "led to a different pick, for better or worse"
+ },
+ "look": "Picture 100 notes AI wrote to hand over unfinished work. A fresh copy of the AI read only the note, then picked a next step. Would the full file have led there too?",
+ "short": "29 in 100 notes led AI to a different pick than the full file.",
+ "finding": "In 29 of every 100 tries, AI that read only the handover note picked a different next step from the same AI reading the full file.",
+ "do": "Keep the full file with the note. If AI saw only a note and says wait or no, have it read the whole file before you turn anything down.",
+ "scale": "1 ball of yarn is 1 note in every 100",
+ "story": "Four AIs each got 360 unfinished jobs, such as a software fix or the reviews of a research paper. Each AI read the full file and picked one of three next steps. Asked separately, it also wrote a note of about 220 words. A fresh copy then picked from the note alone. In 417 of 1,440 tries, the pick changed. That fixed 152 wrong picks and spoiled 218 right ones. The other 47 went from one wrong pick to another. Overall, right picks fell from 77.4% to 72.8%.",
+ "catch": "Notes seemed to make AI more careful. On research papers, right picks rose 13.8 points when the answer was to hold back, and fell 33.1 when it was to go ahead. The paper does not show how often AI changes its pick on a second read of the same file.",
+ "size": "1,440 notes: four AIs, 360 jobs from six public collections, with the endings hidden. The AI writing the note was not told which step was picked. Researchers set the right step: for 120 jobs a real editor's decision, for many others a fixed rule. More than one step could be fair. They chose these four AIs after seeing results.",
+ "counted": {
+  "by": "Six researchers at Shenzhen University in China",
+  "short": "researchers at Shenzhen University",
+  "sells": "The paper names nothing they sell, and does not say who paid. They built the test, and also offer their own way of writing such notes.",
+  "on": "2026-12-24",
+  "models": "DeepSeek-V4-Flash, Qwen3.8-Flash, GLM-5.3-Flash and MiniMax-M3.1-Flash, counted together. A fifth, GPT-6-Luna, also did all 360 jobs but was counted apart. It changed its pick in 32.8% of tries, and its right picks fell from 80.8% to 61.4%. Others did fewer jobs."
+ },
+ "facts": [
+  {
+   "source": 0,
+   "line": "Across 1,440 handoffs, readers reverse 417 decisions (29.0%).",
+   "show": true,
+   "main": true
+  },
+  {
+   "source": 0,
+   "line": "They correct 152 errors, introduce 218, and switch between incorrect alternatives in 47 cases.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "Accuracy falls from 77.4% to 72.8% overall."
+  },
+  {
+   "source": 0,
+   "line": "Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions.",
+   "show": true
+  },
+  {
+   "source": 0,
+   "line": "write a handoff h with a 220-word target"
+  },
+  {
+   "source": 0,
+   "line": "Four primary model configurations cover all 360 tasks."
+  },
+  {
+   "source": 0,
+   "line": "Each task offers three actions, and more than one may be defensible"
+  },
+  {
+   "source": 0,
+   "line": "Across 360 tasks from six public corpora"
+  },
+  {
+   "source": 0,
+   "line": "We selected the four primary model configurations after seeing the results."
+  },
+  {
+   "source": 0,
+   "line": "GPT-6-Luna 360 80.8 61.4 32.8",
+   "percent": true
+  },
+  {
+   "source": 0,
+   "line": "Even within PeerSum, accuracy rises by 13.8 points on initially restricted tasks and falls by 33.1 on initially cleared tasks"
+  },
+  {
+   "source": 0,
+   "line": "with 120 each in software engineering (SWE-PRBench, SWE-bench Lite, MAST-Data), academic peer review (PeerSum)"
+  },
+  {
+   "source": 0,
+   "line": "The writer never sees the first decision."
+  }
+ ],
+ "sources": [
+  {
+   "who": "Shenzhen University",
+   "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+   "url": "https://arxiv.org/html/2612.40097",
+   "on": "2026-12-24"
+  }
+ ],
+ "checked": "2026-12-28",
+ "claude": true,
+ "post": {
+  "linkedin": "AI wrote 1,440 handover notes. In 417 cases, a fresh copy picked a different next step than the AI that read the full file.\n\nResearchers at Shenzhen University gave four AIs 360 unfinished jobs, such as a software fix or the reviews of a research paper. Each AI read the full file and picked one of three next steps. Asked separately, without being told the pick, it also wrote a note. A fresh copy then picked from the note alone.\n\nOut of every 100 notes:\n71 led to the same pick, right or wrong\n29 led to a different pick, for better or worse\n\nThat fixed 152 wrong picks and spoiled 218 right ones. Overall, right picks fell from 77.4% to 72.8%. No step was carried out.\n\nOur advice: keep the full file with the note. If AI saw only a note and says wait or no, have it read the whole file before you turn anything down.\n\nThe catch: on research papers, right picks rose when the answer was to hold back, and fell when it was to go ahead. The paper does not show how often AI changes its pick on a second read of the same file.\n\nCounted by researchers at Shenzhen University, 24 December 2026.",
+  "x": "AI wrote 1,440 handover notes. In 417 cases, a fresh copy picked a different next step than the AI that read the full file.\n\nThat fixed 152 wrong picks and spoiled 218 right ones.\n\nKeep the file with the note.\n\n(Shenzhen University, 24 December 2026)"
+ }
+}

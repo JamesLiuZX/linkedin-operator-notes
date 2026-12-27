@@ -719,3 +719,36 @@ On the site since 2026-12-24. Counted by Six NVIDIA researchers, on a public NVI
   https://arxiv.org/html/2612.06798
 - Our count of the page's own data: 3
   https://arxiv.org/html/2612.06798
+
+## Would you let AI write the handover note?
+
+In 29 of every 100 tries, AI that read only the handover note picked a different next step from the same AI reading the full file.
+
+Not out yet. Counted by Six researchers at Shenzhen University in China 2026-12-24. Sources opened 2026-12-28.
+
+- "Across 1,440 handoffs, readers reverse 417 decisions (29.0%)." **(the number in the picture)**
+  https://arxiv.org/html/2612.40097
+- "They correct 152 errors, introduce 218, and switch between incorrect alternatives in 47 cases."
+  https://arxiv.org/html/2612.40097
+- "Accuracy falls from 77.4% to 72.8% overall."
+  https://arxiv.org/html/2612.40097
+- "Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions."
+  https://arxiv.org/html/2612.40097
+- "write a handoff h with a 220-word target"
+  https://arxiv.org/html/2612.40097
+- "Four primary model configurations cover all 360 tasks."
+  https://arxiv.org/html/2612.40097
+- "Each task offers three actions, and more than one may be defensible"
+  https://arxiv.org/html/2612.40097
+- "Across 360 tasks from six public corpora"
+  https://arxiv.org/html/2612.40097
+- "We selected the four primary model configurations after seeing the results."
+  https://arxiv.org/html/2612.40097
+- "GPT-6-Luna 360 80.8 61.4 32.8"
+  https://arxiv.org/html/2612.40097
+- "Even within PeerSum, accuracy rises by 13.8 points on initially restricted tasks and falls by 33.1 on initially cleared tasks"
+  https://arxiv.org/html/2612.40097
+- "with 120 each in software engineering (SWE-PRBench, SWE-bench Lite, MAST-Data), academic peer review (PeerSum)"
+  https://arxiv.org/html/2612.40097
+- "The writer never sees the first decision."
+  https://arxiv.org/html/2612.40097
