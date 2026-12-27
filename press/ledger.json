@@ -54,5 +54,9 @@
  {
   "on": "2026-12-25",
   "job": "answer-when-it-doesnt-know"
+ },
+ {
+  "on": "2026-12-28",
+  "job": "write-the-handover-note"
  }
 ]

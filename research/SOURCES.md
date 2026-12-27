@@ -724,7 +724,7 @@ On the site since 2026-12-24. Counted by Six NVIDIA researchers, on a public NVI
 
 In 29 of every 100 tries, AI that read only the handover note picked a different next step from the same AI reading the full file.
 
-Not out yet. Counted by Six researchers at Shenzhen University in China 2026-12-24. Sources opened 2026-12-28.
+On the site since 2026-12-28. Counted by Six researchers at Shenzhen University in China 2026-12-24. Sources opened 2026-12-28.
 
 - "Across 1,440 handoffs, readers reverse 417 decisions (29.0%)." **(the number in the picture)**
   https://arxiv.org/html/2612.40097
