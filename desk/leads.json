@@ -2,7 +2,7 @@
  "on": "2026-12-28",
  "read": 51,
  "of": 52,
- "opened": 12,
+ "opened": 11,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -16,7 +16,7 @@
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 229,
+   "points": 235,
    "score": 56,
    "counts": [
     {
@@ -65,7 +65,7 @@
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 186,
+   "points": 189,
    "score": 54,
    "counts": [
     {
@@ -183,45 +183,6 @@
   },
   {
    "id": "L5",
-   "title": "A Sonnet for Another Machine",
-   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-   "who": "OpenAI",
-   "role": "maker",
-   "on": "2026-12-23",
-   "picked": [
-    "Zvi Mowshowitz",
-    "Latent Space"
-   ],
-   "score": 36,
-   "counts": [
-    {
-     "id": "L5.1",
-     "a": 71,
-     "b": 136,
-     "line": "The game allowed multiple marriages, and we found wedding rings associated with at least 71 of the 136 possible pairs of agents."
-    },
-    {
-     "id": "L5.2",
-     "a": 905,
-     "b": 1119,
-     "line": "After the lead agent’s proposal at 22:38, 905 of 1,119 posts were in the main engineering and accuracy threads."
-    },
-    {
-     "id": "L5.3",
-     "a": 21,
-     "b": 44,
-     "line": "The lead agent kissed all 16 other agents and participated in 21 of the 44 kissing encounters we could reconstruct (see §1.7⁠)."
-    },
-    {
-     "id": "L5.4",
-     "a": 18,
-     "b": 121,
-     "line": "I love you. […] Original (Chinese)Translate Before the lead agent relayed the request, 18 of 121 posts in the wedding thread with “love you” in Chinese also included it in English."
-    }
-   ]
-  },
-  {
-   "id": "L6",
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
    "role": "linked",
@@ -233,7 +194,7 @@
    "score": 34,
    "counts": [
     {
-     "id": "L6.1",
+     "id": "L5.1",
      "a": 295,
      "b": 385,
      "line": "295 of 385 amd64 system calls implemented in full or in part; no ext4 or other block filesystems inside, partial iptables, io_uring off by default, no KVM inside."
@@ -241,7 +202,7 @@
    ]
   },
   {
-   "id": "L7",
+   "id": "L6",
    "title": "Show HN: Tracking HN sentiment on AI labs and their models",
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "role": "linked",
@@ -253,14 +214,14 @@
    "score": 32,
    "counts": [
     {
-     "id": "L7.1",
+     "id": "L6.1",
      "a": 108,
      "b": 125,
      "share": 86,
      "line": "Jev agreed with Claude’s labels on 86% of 125 comments for the lab scores and 81% of 210 for the model scores."
     },
     {
-     "id": "L7.2",
+     "id": "L6.2",
      "a": 170,
      "b": 210,
      "share": 81,
@@ -269,7 +230,7 @@
    ]
   },
   {
-   "id": "L8",
+   "id": "L7",
    "title": "Ivanti ITSM cloud incident: Entra app access via shared secrets",
    "url": "https://expel.com/blog/ivanti-itsm-incident-entra-app-access/",
    "who": "AI Incident Database",
@@ -279,7 +240,7 @@
    "score": 31,
    "counts": [
     {
-     "id": "L8.1",
+     "id": "L7.1",
      "a": 11,
      "b": 24,
      "line": "What Expel has seen As of December 22, 2026, we’ve seen 11 of the 24 IP addresses Ivanti published in our customers’ environments."
@@ -287,24 +248,24 @@
    ]
   },
   {
-   "id": "L9",
+   "id": "L8",
    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
    "url": "https://arxiv.org/html/2612.41332",
    "who": "Hugging Face daily papers",
    "role": "paper",
    "on": "2026-12-24",
    "picked": [],
-   "points": 11,
-   "score": 30.6,
+   "points": 12,
+   "score": 30.7,
    "counts": [
     {
-     "id": "L9.1",
+     "id": "L8.1",
      "a": 93,
      "b": 100,
      "line": "Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50."
     },
     {
-     "id": "L9.2",
+     "id": "L8.2",
      "a": 8,
      "b": 12,
      "line": "Even the strongest model, GPT-6 Astra, achieves an overall score of only 71.93 out of 100, while eight of the twelve evaluated models score below 50."
@@ -312,7 +273,7 @@
    ]
   },
   {
-   "id": "L10",
+   "id": "L9",
    "title": "[Paper] Chain-of-Thought Controllability Evaluations are Underelicited",
    "url": "https://blog.redwoodresearch.org/p/paper-chain-of-thought-controllability",
    "who": "Redwood Research",
@@ -322,13 +283,13 @@
    "score": 30,
    "counts": [
     {
-     "id": "L10.1",
+     "id": "L9.1",
      "a": 7,
      "b": 8,
      "line": "We find: GEPA prompt optimization or few-shot prompting (or both) increases controllability for seven of the eight reasoning models we tested."
     },
     {
-     "id": "L10.2",
+     "id": "L9.2",
      "a": 4,
      "b": 8,
      "line": "For four of the eight models, these gains transfer to held-out controllability constraints (e.g., Kimi K3: 4% -> 30%), and survive after controlling for reasoning length."
@@ -336,7 +297,7 @@
    ]
   },
   {
-   "id": "L11",
+   "id": "L10",
    "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "url": "https://arxiv.org/html/2612.31967",
    "who": "Hugging Face daily papers",
@@ -347,7 +308,7 @@
    "score": 27,
    "counts": [
     {
-     "id": "L11.1",
+     "id": "L10.1",
      "a": 42,
      "b": 64,
      "line": "Allowing an orchestrator to rewrite its own executable coordination logic increases FrontierScience-Research accuracy from 31.66% to 53.33% (+21.67 percentage points) in COS [56], while iterative agent self-improvement lifts SWE-bench issue resolution from 20.0% to 50.0% [195] and contract-checked role creation reuses 65.6% (42 of 64) of learned roles on unseen tasks [44]."
@@ -355,7 +316,7 @@
    ]
   },
   {
-   "id": "L12",
+   "id": "L11",
    "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
    "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
    "who": "AI Incident Database",
@@ -365,7 +326,7 @@
    "score": 23,
    "counts": [
     {
-     "id": "L12.1",
+     "id": "L11.1",
      "a": 11,
      "b": 24,
      "line": "The firm reported seeing 11 of the 24 internet addresses Ivanti published inside customer environments."
