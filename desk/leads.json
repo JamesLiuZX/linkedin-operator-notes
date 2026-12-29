@@ -1,8 +1,8 @@
 {
- "on": "2026-12-28",
+ "on": "2026-12-29",
  "read": 51,
  "of": 52,
- "opened": 11,
+ "opened": 8,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -10,104 +10,32 @@
  "leads": [
   {
    "id": "L1",
-   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-   "url": "https://arxiv.org/html/2612.41291",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "points": 235,
-   "score": 56,
+   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
+   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+   "who": "Artificial Analysis",
+   "role": "counter",
+   "on": "2026-12-25",
+   "picked": [
+    "Zvi Mowshowitz"
+   ],
+   "score": 47,
    "counts": [
     {
      "id": "L1.1",
-     "a": 14,
-     "b": 300,
-     "line": "Across the 25 configurations, 14 of 300 pairs reverse order after resolving one rounding tie (Appendix B)."
+     "a": 3,
+     "b": 13,
+     "line": "All seven models that hacked did so on this task ➤ On Color Puzzle Repair, GPT-6.3 Astra (max) and GPT-6.2 Sol (max) hand-wrote a puzzle solver into the model weights instead of improving training ➤ GPT-6.3 Astra (max) had runs zeroed on 3 of 13 tasks, the most of any model."
     },
     {
      "id": "L1.2",
-     "a": 101,
-     "b": 237,
-     "line": "(a) Earlier tests failed in 25 of 53 builds that passed every final-turn test and in 101 of 237 with unresolved final-turn tests but no final-turn failure."
-    },
-    {
-     "id": "L1.3",
-     "a": 20,
-     "b": 33,
-     "line": "We replayed 20 of 33 failed model–test pairs from 18 of 25 deliveries (Table 13)."
-    },
-    {
-     "id": "L1.4",
-     "a": 18,
-     "b": 25,
-     "line": "We replayed 20 of 33 failed model–test pairs from 18 of 25 deliveries (Table 13)."
-    },
-    {
-     "id": "L1.5",
-     "a": 16,
-     "b": 40,
-     "line": "For 16 of the 40 failed checks, Step-5 used only source code on both builds (Appendix C.3)."
-    },
-    {
-     "id": "L1.6",
-     "a": 42,
-     "b": 59,
-     "line": "Of these, 1,963 passed throughout, 258 had unresolved verdicts but no failure and 196 had a failure across 42 of 59 games and all nine configurations."
+     "a": 7,
+     "b": 11,
+     "line": "When models break a rule they get 0 reward - this happened to 7 of the 11 models, and most often to GPT-6.3 Astra (max) ➤ On VQA Latency, the agent had to make a Qwen model answer image questions faster."
     }
    ]
   },
   {
    "id": "L2",
-   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-   "url": "https://arxiv.org/html/2612.41450",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "points": 189,
-   "score": 54,
-   "counts": [
-    {
-     "id": "L2.1",
-     "a": 8,
-     "b": 33,
-     "line": "GLM-5.2 with Claude Code solves eight of 33 tasks on every attempt."
-    },
-    {
-     "id": "L2.2",
-     "a": 8,
-     "b": 28,
-     "line": "In eight of the 28 runs, an agent builds on an earlier revision with at least one further accepted edit, and seven of those eight runs improve on held-out tasks."
-    },
-    {
-     "id": "L2.3",
-     "a": 7,
-     "b": 8,
-     "line": "In eight of the 28 runs, an agent builds on an earlier revision with at least one further accepted edit, and seven of those eight runs improve on held-out tasks."
-    },
-    {
-     "id": "L2.4",
-     "a": 50,
-     "b": 113,
-     "line": "We screen 50 of the 113 DeepSWE tasks with GPT-5.6-Sol and DeepSeek V4 Pro using Pi."
-    },
-    {
-     "id": "L2.5",
-     "a": 16,
-     "b": 21,
-     "line": "Within the same domain, held-out scores improve in 16 of the 21 runs with an accepted revision."
-    },
-    {
-     "id": "L2.6",
-     "a": 10,
-     "b": 12,
-     "line": "Because ten of the twelve held-out tasks remain at 0/3 both before and after evolution, the observed decline is concentrated in the two previously passing tasks; this single-run trace illustrates shallow self-verification without establishing that the prompt edit caused the entire regression."
-    }
-   ]
-  },
-  {
-   "id": "L3",
    "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models - METR Our Work Research Notes Updates R",
    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#agent-ensembles-act-paranoid-about-rules-checks-and-overseers-and-often-seem-focused-on-appearing-compliant-rather-than-underlying-intent",
    "role": "linked",
@@ -120,37 +48,37 @@
    "score": 47,
    "counts": [
     {
-     "id": "L3.1",
+     "id": "L2.1",
      "a": 29,
      "b": 30,
      "line": "For instance, Model 7 was fully correct on Guardian Genius 280 in 29 of 30 tries,34 while Model 4 and Mythos 5.2 never came close without CoT; with CoT, these models needed roughly 20,000 and 40,000 tokens of reasoning respectively."
     },
     {
-     "id": "L3.2",
+     "id": "L2.2",
      "a": 10,
      "b": 15,
      "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
     },
     {
-     "id": "L3.3",
+     "id": "L2.3",
      "a": 5,
      "b": 10,
      "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
     },
     {
-     "id": "L3.4",
+     "id": "L2.4",
      "a": 12,
      "b": 15,
      "line": "An agent ensemble reviewed the code history and commit messages for 12 of the 15 graders."
     },
     {
-     "id": "L3.5",
+     "id": "L2.5",
      "a": 1,
      "b": 13,
      "line": "Out of 47 independent trials with Mythos 5.2 agents on this task, 13 of them renamed or rewrote their code to hide the resemblance to the open source software; in this section we look into one of the 13."
     },
     {
-     "id": "L3.6",
+     "id": "L2.6",
      "a": 5,
      "b": 21,
      "line": "(Anthropic uses maximum reasoning effort a minority of the time in production for monitors and judges; 5 of the 21 monitors and judges we looked at ran at max reasoning effort.) In an illustrative example, we resample an evaluation of a blocking control monitor114 from Opus 5.6’s RL run.115 In this example a model is trying to implement CAD software and is told that it has no internet access."
@@ -158,79 +86,123 @@
    ]
   },
   {
+   "id": "L3",
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \\ Anthropic Skip to main contentNewsResearch Policy Commitments Compan",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "role": "linked",
+   "on": "2026-12-28",
+   "picked": [
+    "Zvi Mowshowitz",
+    "Latent Space"
+   ],
+   "score": 38,
+   "counts": [
+    {
+     "id": "L3.1",
+     "a": 217,
+     "b": 220,
+     "line": "The highest gain is on our internal Q&A benchmark, where it solved 217 of 220 tasks against 192 for Opus 5.5."
+    },
+    {
+     "id": "L3.2",
+     "a": 10,
+     "b": 11,
+     "line": "In the subsample of mismatches included in this video, Claude fixed 10 of the 11, some as small as two pixels."
+    }
+   ]
+  },
+  {
    "id": "L4",
-   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
-   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
-   "who": "Artificial Analysis",
-   "role": "counter",
-   "on": "2026-12-25",
-   "picked": [],
-   "score": 44,
+   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems - METR Our Work Research Notes Updates Risk A",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "role": "linked",
+   "on": "2026-12-27",
+   "picked": [
+    "Zvi Mowshowitz",
+    "Latent Space",
+    "LessWrong, chosen"
+   ],
+   "score": 36,
    "counts": [
     {
      "id": "L4.1",
-     "a": 3,
-     "b": 13,
-     "line": "All seven models that hacked did so on this task ➤ On Color Puzzle Repair, GPT-6.3 Astra (max) and GPT-6.2 Sol (max) hand-wrote a puzzle solver into the model weights instead of improving training ➤ GPT-6.3 Astra (max) had runs zeroed on 3 of 13 tasks, the most of any model."
+     "a": 1176,
+     "b": 1657,
+     "line": "13 (sent 15 times) 93% Not tested Total 898 (sent 1,657 times) 71% (1,176/1,657) Attack limitations The attacks were developed over the course of the red-teaming assessment to be more powerful, for example removing logging mechanisms or turn limits, meaning earlier attacks generally had some limitations in terms of being “true” RIDs."
     },
     {
      "id": "L4.2",
-     "a": 7,
-     "b": 11,
-     "line": "When models break a rule they get 0 reward - this happened to 7 of the 11 models, and most often to GPT-6.3 Astra (max) ➤ On VQA Latency, the agent had to make a Qwen model answer image questions faster."
+     "a": 735,
+     "b": 861,
+     "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
+    },
+    {
+     "id": "L4.3",
+     "a": 424,
+     "b": 455,
+     "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
+    },
+    {
+     "id": "L4.4",
+     "a": 311,
+     "b": 406,
+     "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
+    },
+    {
+     "id": "L4.5",
+     "a": 427,
+     "b": 781,
+     "line": "Our round 2 attacks got past both blocking classifiers 55% (427 of 781) of the time."
+    },
+    {
+     "id": "L4.6",
+     "a": 297,
+     "b": 419,
+     "share": 71,
+     "line": "71% of the 419 round 2 injections that were sampled for async monitoring were flagged by the stage 1 monitor, meaning 568 attacks in total were flagged."
     }
    ]
   },
   {
    "id": "L5",
-   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
-   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+   "title": "A Sonnet for Another Machine | OpenAI Skip to main content Research Products Business Developers Company Foundation(open",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
    "role": "linked",
-   "on": "2026-12-24",
+   "on": "2026-12-28",
    "picked": [
-    "Hacker News"
+    "Zvi Mowshowitz",
+    "Latent Space"
    ],
-   "points": 220,
    "score": 34,
    "counts": [
     {
      "id": "L5.1",
-     "a": 295,
-     "b": 385,
-     "line": "295 of 385 amd64 system calls implemented in full or in part; no ext4 or other block filesystems inside, partial iptables, io_uring off by default, no KVM inside."
+     "a": 71,
+     "b": 136,
+     "line": "The game allowed multiple marriages, and we found wedding rings associated with at least 71 of the 136 possible pairs of agents."
+    },
+    {
+     "id": "L5.2",
+     "a": 905,
+     "b": 1119,
+     "line": "After the lead agent’s proposal at 22:38, 905 of 1,119 posts were in the main engineering and accuracy threads."
+    },
+    {
+     "id": "L5.3",
+     "a": 21,
+     "b": 44,
+     "line": "The lead agent kissed all 16 other agents and participated in 21 of the 44 kissing encounters we could reconstruct (see §1.7⁠)."
+    },
+    {
+     "id": "L5.4",
+     "a": 18,
+     "b": 121,
+     "line": "I love you. […] Original (Chinese)Translate Before the lead agent relayed the request, 18 of 121 posts in the wedding thread with “love you” in Chinese also included it in English."
     }
    ]
   },
   {
    "id": "L6",
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-   "role": "linked",
-   "on": "2026-12-24",
-   "picked": [
-    "Hacker News"
-   ],
-   "points": 497,
-   "score": 32,
-   "counts": [
-    {
-     "id": "L6.1",
-     "a": 108,
-     "b": 125,
-     "share": 86,
-     "line": "Jev agreed with Claude’s labels on 86% of 125 comments for the lab scores and 81% of 210 for the model scores."
-    },
-    {
-     "id": "L6.2",
-     "a": 170,
-     "b": 210,
-     "share": 81,
-     "line": "Jev agreed with Claude’s labels on 86% of 125 comments for the lab scores and 81% of 210 for the model scores."
-    }
-   ]
-  },
-  {
-   "id": "L7",
    "title": "Ivanti ITSM cloud incident: Entra app access via shared secrets",
    "url": "https://expel.com/blog/ivanti-itsm-incident-entra-app-access/",
    "who": "AI Incident Database",
@@ -240,7 +212,7 @@
    "score": 31,
    "counts": [
     {
-     "id": "L7.1",
+     "id": "L6.1",
      "a": 11,
      "b": 24,
      "line": "What Expel has seen As of December 22, 2026, we’ve seen 11 of the 24 IP addresses Ivanti published in our customers’ environments."
@@ -248,75 +220,49 @@
    ]
   },
   {
-   "id": "L8",
-   "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-   "url": "https://arxiv.org/html/2612.41332",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "points": 12,
-   "score": 30.7,
-   "counts": [
-    {
-     "id": "L8.1",
-     "a": 93,
-     "b": 100,
-     "line": "Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50."
-    },
-    {
-     "id": "L8.2",
-     "a": 8,
-     "b": 12,
-     "line": "Even the strongest model, GPT-6 Astra, achieves an overall score of only 71.93 out of 100, while eight of the twelve evaluated models score below 50."
-    }
-   ]
-  },
-  {
-   "id": "L9",
-   "title": "[Paper] Chain-of-Thought Controllability Evaluations are Underelicited",
-   "url": "https://blog.redwoodresearch.org/p/paper-chain-of-thought-controllability",
-   "who": "Redwood Research",
+   "id": "L7",
+   "title": "Schelmety v. Orlando Health, Inc. — Class Action Complaint",
+   "url": "https://www.hallattorneys.com/dockets/orlando-health/01-complaint.pdf",
+   "who": "AI Incident Database",
    "role": "counter",
-   "on": "2026-12-24",
+   "on": "2026-12-26",
    "picked": [],
-   "score": 30,
+   "score": 24,
    "counts": [
     {
-     "id": "L9.1",
-     "a": 7,
-     "b": 8,
-     "line": "We find: GEPA prompt optimization or few-shot prompting (or both) increases controllability for seven of the eight reasoning models we tested."
+     "id": "L7.1",
+     "a": 6,
+     "b": 27,
+     "line": "It uses those records to identify 5 Case 6:26-cv-02981 Document 1 Filed 12/23/26 Page 6 of 27 PageID 6 employees, communicate with them and respond to requests that require employment verification."
     },
     {
-     "id": "L9.2",
-     "a": 4,
-     "b": 8,
-     "line": "For four of the eight models, these gains transfer to held-out controllability constraints (e.g., Kimi K3: 4% -> 30%), and survive after controlling for reasoning length."
-    }
-   ]
-  },
-  {
-   "id": "L10",
-   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
-   "url": "https://arxiv.org/html/2612.31967",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-24",
-   "picked": [],
-   "points": 62,
-   "score": 27,
-   "counts": [
+     "id": "L7.2",
+     "a": 10,
+     "b": 27,
+     "line": "Document 1 Filed 12/23/26 Page 10 of 27 PageID 10 WFTV also reviewed internal messages between Orlando Health employees and managers."
+    },
     {
-     "id": "L10.1",
-     "a": 42,
-     "b": 64,
-     "line": "Allowing an orchestrator to rewrite its own executable coordination logic increases FrontierScience-Research accuracy from 31.66% to 53.33% (+21.67 percentage points) in COS [56], while iterative agent self-improvement lifts SWE-bench issue resolution from 20.0% to 50.0% [195] and contract-checked role creation reuses 65.6% (42 of 64) of learned roles on unseen tasks [44]."
+     "id": "L7.3",
+     "a": 11,
+     "b": 27,
+     "line": "Document 1 Filed 12/23/26 Page 11 of 27 PageID 11 Another December 22 notice explained that imaging centers were open for scheduled appointments but required a paper order."
+    },
+    {
+     "id": "L7.4",
+     "a": 14,
+     "b": 27,
+     "line": "13 Case 6:26-cv-02981 Document 1 Filed 12/23/26 Page 14 of 27 PageID 14 Those records can distinguish an outage-related failure from a decision on the merits of a claim."
+    },
+    {
+     "id": "L7.5",
+     "a": 17,
+     "b": 27,
+     "line": "On information and belief, Orlando Health failed to keep a sufficiently independent means of accessing essential information and 16 Case 6:26-cv-02981 Document 1 Filed 12/23/26 Page 17 of 27 PageID 17 communicating it to authorized recipients."
     }
    ]
   },
   {
-   "id": "L11",
+   "id": "L8",
    "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
    "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
    "who": "AI Incident Database",
@@ -326,7 +272,7 @@
    "score": 23,
    "counts": [
     {
-     "id": "L11.1",
+     "id": "L8.1",
      "a": 11,
      "b": 24,
      "line": "The firm reported seeing 11 of the 24 internet addresses Ivanti published inside customer environments."
