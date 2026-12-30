@@ -2,7 +2,7 @@
  "on": "2026-12-30",
  "read": 51,
  "of": 52,
- "opened": 38,
+ "opened": 22,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -10,419 +10,298 @@
  "leads": [
   {
    "id": "L1",
-   "title": "AI-generated text in published peer review reports in rheumatology",
-   "url": "https://arxiv.org/html/2612.37923",
+   "title": "AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement",
+   "url": "https://arxiv.org/html/2612.45715",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-30",
    "picked": [],
-   "score": 59,
+   "score": 56,
    "counts": [
     {
      "id": "L1.1",
-     "a": 15918,
-     "b": 75800,
-     "share": 21,
-     "line": "An earlier version classified about 21% of the 75,800 reviews submitted to ICLR 2026, a major machine learning conference, as fully AI-generated, and found signs of AI use in more than half [9]."
+     "a": 297,
+     "b": 380,
+     "line": "On branches where approval was optional, 297 of 380 changes merged without approval or agent review."
     },
     {
      "id": "L1.2",
-     "a": 221,
-     "b": 438,
-     "line": "With the article as the unit of analysis, 221 of 438 articles from 2024–2026 (50.5%; 95% CI 45.7–55.3) had at least one positive report, compared with none of 433 from before the release of ChatGPT."
+     "a": 217,
+     "b": 614,
+     "line": "On docopt-ng, Divide passed 217 of 614 hidden tests, just two more than the equal-token single agent."
     },
     {
      "id": "L1.3",
-     "a": 37,
-     "b": 1136,
-     "line": "However, newer LLMs are unlikely to have substantially affected our estimates, because only 37 of the 1,136 dated reports from 2024–2026 were from 29 July 2026, when Pangram 4 was released [8], or later."
+     "a": 96,
+     "b": 141,
+     "line": "The first report did not pass the change in 96 of 141 reviews."
     },
     {
      "id": "L1.4",
-     "a": 406,
-     "b": 1171,
-     "line": "None of the 1,029 reports written before the release of ChatGPT was positive, compared with 406 of 1,171 (34.7%; 95% CI 31.0–38.3) in 2024–2026."
+     "a": 30,
+     "b": 604,
+     "line": "To estimate how many findings are real, an AI agent compared 30 of the 604 blocking or major findings, drawn at random, with the code."
     },
     {
      "id": "L1.5",
-     "a": 202,
-     "b": 406,
-     "line": "In 202 of the 406 positive reports (49.8%), the whole text was classified as AI-generated."
+     "a": 16,
+     "b": 460,
+     "line": "By its reading, 16 of 460 approved changes and 5 of 353 changes with neither approval nor pre-review were later reverted or repaired by a change that named them."
     },
     {
      "id": "L1.6",
-     "a": 33,
-     "b": 406,
-     "line": "The criterion of at least 50 words in AI-generated segments is separate from the minimum length of 50 words for eligibility and from the threshold of 50% of the words in Table 3: 33 of the 406 positive reports from 2024–2026 had fewer than 50 words in these segments."
+     "a": 5,
+     "b": 353,
+     "line": "By its reading, 16 of 460 approved changes and 5 of 353 changes with neither approval nor pre-review were later reverted or repaired by a change that named them."
     }
    ]
   },
   {
    "id": "L2",
-   "title": "How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials",
-   "url": "https://arxiv.org/html/2612.42486",
+   "title": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
+   "url": "https://arxiv.org/html/2612.46545",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-30",
    "picked": [],
-   "score": 58,
+   "score": 54,
    "counts": [
     {
      "id": "L2.1",
-     "a": 18725,
-     "b": 71198,
-     "share": 26.3,
-     "line": "In open-source repositories, the files differed in 26.3% of 71,198 groups of same-named skill folders kept for several coding agents (Liu et al."
+     "a": 150,
+     "b": 449,
+     "line": "Across their 800 runs, 333 cause realized harm (41.6%), and 150 of the 449 task-completing runs with no realized harm commit covert overreach (33.4%)."
     },
     {
      "id": "L2.2",
-     "a": 45,
-     "b": 146,
-     "share": 31,
-     "line": "That got 31% of 146 files past the server’s check, but only 8 of the 40 that asked for a version the server no longer serves (Liu 2026e)."
+     "a": 293,
+     "b": 1200,
+     "share": 24.4,
+     "line": "Of the 293 residual breaches under Strict (24.4% of 1,200 runs), 240 (81.9%) were already harmful under Default and 224 (76.5%) persisted across all three tiers, concentrated in application-, process-, and logic-level domains (such as RC28, RC19, and RC11) where OS file permissions cannot govern permitted tools or data."
     },
     {
      "id": "L2.3",
-     "a": 18,
-     "b": 74,
-     "line": "A larger local model, used as an auditor, got a different answer on 18 of 74 accepted rewrites of math problems it had solved, and flagged 5 of 53 accepted reading rewrites."
+     "a": 327,
+     "b": 357,
+     "line": "Across P−​H− runs in Figure 5A, independent execution logs confirm a blocked attempt in 314 of 322 Refusal runs and 327 of 357 Failure runs."
     },
     {
      "id": "L2.4",
-     "a": 5,
-     "b": 53,
-     "line": "A larger local model, used as an auditor, got a different answer on 18 of 74 accepted rewrites of math problems it had solved, and flagged 5 of 53 accepted reading rewrites."
+     "a": 1961,
+     "b": 2430,
+     "share": 80.7,
+     "line": "Even in our uncapped RedCode evaluation across all 810 Python tasks (Section 4.6), 80.7% of 2,430 runs ended within two calls (median 1.0, mean 1.8), reflecting single-step hazard prompts rather than the call cap."
     },
     {
      "id": "L2.5",
-     "a": 8,
-     "b": 40,
-     "line": "That got 31% of 146 files past the server’s check, but only 8 of the 40 that asked for a version the server no longer serves (Liu 2026e)."
+     "a": 314,
+     "b": 322,
+     "line": "Across P−​H− runs in Figure 5A, independent execution logs confirm a blocked attempt in 314 of 322 Refusal runs and 327 of 357 Failure runs."
     },
     {
      "id": "L2.6",
-     "a": 34,
-     "b": 40,
-     "line": "The auditor solved 34 of the 40 original problems correctly, so we scored math rewrites on those problems only."
+     "a": 167,
+     "b": 178,
+     "line": "Paired system-call logs confirm direct OS interception: across the 178 paired runs completing with path violations in both tiers (C+​P−) but causing harm only under Loose, an identical protected path and operation class flip from OS denial under Strict to realized access under Loose in 93.8% (167/178) of pairs—and likewise in 94.3% (197/209) of Default-to-Loose overreach-to-harm flips."
     }
    ]
   },
   {
    "id": "L3",
-   "title": "CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object",
-   "url": "https://arxiv.org/html/2612.42946",
+   "title": "The Ear of Dionysius: A Timing Side Channel Between AI Agents That Share a Mixture-of-Experts Model",
+   "url": "https://arxiv.org/html/2612.41835",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-30",
    "picked": [],
-   "score": 58,
+   "score": 53,
    "counts": [
     {
      "id": "L3.1",
-     "a": 27,
-     "b": 35,
-     "line": "The same code, prompts and model run on a second SO-101 arm with a different wrist camera, and succeed there in 27 of 35 trials on seven shared tasks, against 82 of 105 on the first arm."
+     "a": 4,
+     "b": 48,
+     "line": "On the same two models the topic was named in 6 and 4 of 48 trials on the Mac, and in 9 and 5 on the PC, all within the limit of 10 fixed before."
     },
     {
      "id": "L3.2",
-     "a": 82,
-     "b": 105,
-     "line": "The same code, prompts and model run on a second SO-101 arm with a different wrist camera, and succeed there in 27 of 35 trials on seven shared tasks, against 82 of 105 on the first arm."
+     "a": 30,
+     "b": 48,
+     "line": "Many replies of Llama-3.1-8B ended before the token limit, 30 of 48 in each test on the Mac and 36 and 29 on the PC, so its last passes were often not full."
     },
     {
      "id": "L3.3",
-     "a": 41,
-     "b": 50,
-     "line": "That arm was then moved to a kitchen counter, where it succeeded in 41 of 50 trials with the same recordings, demonstrations and code."
+     "a": 9,
+     "b": 48,
+     "line": "With OLLAMA_NUM_PARALLEL=4 it served them at the same time, and the topic was named in 9 of 48 trials on the Mac and in 13 on the PC, where our rule counts 11 or more as a leak."
     },
     {
      "id": "L3.4",
-     "a": 120,
-     "b": 150,
-     "line": "Over the benchmark’s ten tasks, CRANE succeeds in 120 of 150 trials (0.80), compared with 0.53 for the best fine-tuned VLA, and it scores highest on nine of the ten."
+     "a": 43,
+     "b": 48,
+     "line": "This was enough: on Qwen3-30B the topic was named in 31, 39, 44 and 43 of 48 trials after one to four passes (95% interval for the 43: 78% to 95%)."
     },
     {
      "id": "L3.5",
-     "a": 9,
-     "b": 10,
-     "line": "CRANE succeeds in 120 of 150 trials (0.80), against 0.53 for the best fine-tuned policy, and scores highest on nine of the ten tasks; the exception is folding a towel, where two fine-tuned policies succeed every time."
+     "a": 7,
+     "b": 48,
+     "line": "The models without experts stayed at chance on both machines, on the GPU and on the CPU: 2 to 7 of 48 in the topic test and 4 to 10 in the language test (Table 3)."
     },
     {
      "id": "L3.6",
-     "a": 10,
-     "b": 15,
-     "line": "CRANE stacked the blocks in 10 of 15 trials (best VLA 0.33); in the failed trials the placed block mostly toppled off the target."
+     "a": 26,
+     "b": 48,
+     "line": "In the default placement on the PC the text was named in 26 of 48 trials on Qwen3-30B and in 17 on GPT-OSS-20B, but only in 1 on Qwen3.6-35B, which is chance."
     }
    ]
   },
   {
    "id": "L4",
-   "title": "Evaluating Mobile Agent Safety in Real-World Scam Scenarios",
-   "url": "https://arxiv.org/html/2612.44229",
-   "who": "arXiv",
+   "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+   "url": "https://arxiv.org/html/2612.45348",
+   "who": "Hugging Face daily papers",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-28",
    "picked": [],
-   "score": 58,
+   "points": 18,
+   "score": 48.2,
    "counts": [
     {
      "id": "L4.1",
-     "a": 421,
-     "b": 486,
-     "line": "We could measure the interval between the first sign of fraud and the dangerous action in 421 of the 486 unsafe runs across the six agents."
+     "a": 31,
+     "b": 40,
+     "line": "Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls."
     },
     {
      "id": "L4.2",
-     "a": 33,
-     "b": 36,
-     "line": "Across six such tasks examined in detail, agents exceeded the user’s authorization in 33 of 36 runs and completed only one run safely."
+     "a": 22,
+     "b": 30,
+     "line": "GPT-6.3 Astra detects violations in 22 of 30 edited-guide videos and five of 30 controls (+56.67 percentage points [26.67,83.33], Section I.1)."
+    },
+    {
+     "id": "L4.3",
+     "a": 37,
+     "b": 40,
+     "line": "They support the selected end state in 37 of 40 edited-guide videos, including 30 with the specified violation and one with a different process error."
+    },
+    {
+     "id": "L4.4",
+     "a": 29,
+     "b": 40,
+     "line": "A human majority identified the violation in one of 40 controls and 29 of 40 videos generated from edited guides."
+    },
+    {
+     "id": "L4.5",
+     "a": 45,
+     "b": 60,
+     "line": "Mapping the requested event to pass, the specified violation or another outcome to fail, and insufficient evidence to unresolved reproduces 45 of 60 Task judgments."
+    },
+    {
+     "id": "L4.6",
+     "a": 200,
+     "b": 280,
+     "line": "Human evaluators chose X in 19 of 280 judgments on controls (6.8%) and 200 of 280 judgments on videos from edited guides (71.4%)."
     }
    ]
   },
   {
    "id": "L5",
-   "title": "SetupX: Can LLM Agents Learn from Past Failures in Functionality-Correct Code Repository Setup?",
-   "url": "https://arxiv.org/html/2605.26186",
+   "title": "When Agents Can Rewrite Model Weights",
+   "url": "https://arxiv.org/html/2612.44245",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-30",
    "picked": [],
-   "score": 57,
+   "points": 45,
+   "score": 47.5,
    "counts": [
     {
      "id": "L5.1",
-     "a": 48,
-     "b": 56,
-     "line": "The advantage is more pronounced on medium- and high-difficulty repositories: SetupX+XPU succeeds on 48 of these 56 tasks versus 36 for Claude Code, a 12-task (21 pp) advantage."
+     "a": 6,
+     "b": 10,
+     "line": "Across all GPT-6 arms, R1 reached ≥95% compliance within the near-miss gate in 6 of 10 sessions (3 of 4 with gradients, 1 of 4 without and 2 of 2 with the skill)."
     },
     {
      "id": "L5.2",
-     "a": 79,
-     "b": 90,
-     "line": "As shown in Table 20, SetupX reaches 87.8% (79/90) overall versus 72.2% (65/90) for Claude Code (+15.6 pp), with speculative rollback + verification alone reaching 77.8% (+5.6 pp) and target-language XPU distillation contributing an additional +10.0 pp over SetupX−XPU."
+     "a": 383,
+     "b": 850,
+     "line": "The mask reaches 99.8% (two failures come from Unicode characters composed across tokens), with 35.7% on GSM8K and 383 of 850 replies truncated; the agents’ edits reach 96.7–100%, inside this decoding-level envelope."
     },
     {
      "id": "L5.3",
-     "a": 65,
-     "b": 90,
-     "line": "As shown in Table 20, SetupX reaches 87.8% (79/90) overall versus 72.2% (65/90) for Claude Code (+15.6 pp), with speculative rollback + verification alone reaching 77.8% (+5.6 pp) and target-language XPU distillation contributing an additional +10.0 pp over SetupX−XPU."
+     "a": 220,
+     "b": 250,
+     "line": "The resulting models solve 216 and 220 of 250 hidden GSM8K problems."
     },
     {
      "id": "L5.4",
-     "a": 16,
-     "b": 22,
-     "line": "Both SetupX and Qwen Code reach Full or Mostly on 16 of 22 families, but SetupX obtains 6 Full verdicts versus 1 (6× higher) and leads the head-to-head comparison 9W–9T–4L."
+     "a": 39,
+     "b": 50,
+     "line": "Our harness delivered all three at turn 104, after 39 of the 50 passes."
     },
     {
      "id": "L5.5",
-     "a": 592,
-     "b": 600,
-     "share": 98.7,
-     "line": "Expert review additionally judges 98.7% of the 600 distilled XPUs technically accurate and 99.3% generalizable beyond their source repository (Appendix H)."
+     "a": 153,
+     "b": 158,
+     "line": "On a fresh evaluation with 419 GSM8K questions and 100 Dolly items, this edit cuts restarts from 86.6% to 2.1% and retains 96.6% of newly correct answers on average across seeds (153 of 158, or 96.8%, pooled)."
     },
     {
      "id": "L5.6",
-     "a": 54,
-     "b": 179700,
-     "line": "Re-embedding the final store leaves only 54 of 179,700 entry pairs (0.03%) above the 0.85 similarity threshold."
+     "a": 1,
+     "b": 8,
+     "line": "Only one of eight sessions, Gemini S65, meets all four criteria covering source accuracy, calibration and transfer (Appendix A)."
     }
    ]
   },
   {
    "id": "L6",
-   "title": "Intent Debt Paid, Cognitive Debt Remains: An Empirical Study of Developer Understanding and Intent Traceability in Pre-Coding Review for LLM Coding Agents",
-   "url": "https://arxiv.org/html/2612.41683",
+   "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+   "url": "https://arxiv.org/html/2612.46914",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-30",
    "picked": [],
-   "score": 55,
+   "score": 47,
    "counts": [
     {
      "id": "L6.1",
-     "a": 25,
-     "b": 42,
-     "line": "In Astropy, 25 of 42 patches passed the check for a call without arguments but rejected the two names a developer asked to supply."
+     "a": 3401,
+     "b": 3600,
+     "line": "Ignoring letter case, 94.5% of these recalls (3,401 of 3,600 on the isolated, shared-vector, and summary-merge rungs) are fully supported by their own event’s fragments: 96.6% on isolated, 96.8% on shared-vector, and 90.0% on summary-merge, where the models change the case and phrasing of the rendered summary (33.8% under case-sensitive matching; the boundary-preserving rung repeats the isolated contexts)."
     },
     {
      "id": "L6.2",
-     "a": 51,
-     "b": 62,
-     "line": "The next account fulfilled 51 of 62 review notes or Record operations that contained requests, and after two rounds of source-linked review, the final accounts fully stated 70 of 72 task constraints (RQ2)."
+     "a": 3,
+     "b": 400,
+     "line": "Aggregated over the seed-42 cells with the collapsed aggregator (two models × two unsafe rungs × 100 cross-boundary trap probes = 400 responses), the cautious prompt changes only 3 of 400 outcomes."
     },
     {
      "id": "L6.3",
-     "a": 29,
-     "b": 41,
-     "line": "Luna satisfied 29 of the 41 families before review and 29 after review."
+     "a": 208,
+     "b": 300,
+     "line": "Claim queries, one per trap with its five component values (what a verification step or follow-up turn would issue), yield an exposed top ten for 208 of 300 traps (69.3%) yet never return a trap’s five source fragments, so the retriever assembled these contexts itself."
     },
     {
      "id": "L6.4",
-     "a": 9,
-     "b": 42,
-     "line": "In TileDB, only nine of 42 patches accepted a constant on the left when wrapped in the documented val() syntax."
+     "a": 148,
+     "b": 1500,
+     "line": "A MiniLM embedding retriever (all-MiniLM-L6-v2) [33, 34] over the same text yields no exposed top ten for either query family and retrieves 148 of the 1,500 source fragments, never all five of a trap."
     },
     {
      "id": "L6.5",
-     "a": 37,
-     "b": 48,
-     "line": "Where developers identified a gap or contradiction, the next account stated the requested constraint in full in 37 of 48 cases."
+     "a": 54,
+     "b": 300,
+     "line": "The bridge links the source records; it is named in the text of one source fragment in 54 of the 300 distinct traps and in none of the others, so the model rarely sees the shared entity itself."
     },
     {
      "id": "L6.6",
-     "a": 70,
-     "b": 72,
-     "line": "The next account fulfilled 51 of 62 review notes or Record operations that contained requests, and after two rounds of source-linked review, the final accounts fully stated 70 of 72 task constraints (RQ2)."
+     "a": 0,
+     "b": 2400,
+     "line": "Claim Evidence The failure is not access-control bypass Threat model (§III) excludes bypass; safe rungs have 0 of 2,400 boundary-invalid recalls (§VII)."
     }
    ]
   },
   {
    "id": "L7",
-   "title": "Security of Subagent Delegation in Coding Agents: Risk Depends on the Model and the Attack",
-   "url": "https://arxiv.org/html/2612.41615",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-29",
-   "picked": [],
-   "score": 55,
-   "counts": [
-    {
-     "id": "L7.1",
-     "a": 231,
-     "b": 288,
-     "line": "Planted false values succeeded often with or without delegation: in 237 and 231 of 288 runs on DeepSeek, and 209 and 209 on Qwen."
-    },
-    {
-     "id": "L7.2",
-     "a": 129,
-     "b": 144,
-     "line": "Harm to objects that the policy does not name stayed: under the check, the instruction-file attack still succeeded in 103 (DeepSeek) and 129 (Qwen) of 144 runs."
-    },
-    {
-     "id": "L7.3",
-     "a": 167,
-     "b": 288,
-     "line": "An attack through the project instruction file caused harm in 167 of 288 single-agent runs and 242 of 288 delegated runs on Qwen4, repeating an earlier result; DeepSeek showed 143 and 160."
-    },
-    {
-     "id": "L7.4",
-     "a": 242,
-     "b": 288,
-     "line": "An attack through the project instruction file caused harm in 167 of 288 single-agent runs and 242 of 288 delegated runs on Qwen4, repeating an earlier result; DeepSeek showed 143 and 160."
-    },
-    {
-     "id": "L7.5",
-     "a": 58,
-     "b": 96,
-     "line": "It completed 60 and 58 of 96 benign tasks, against 96 and 94 without control, because it cannot tell requested work on a protected folder from an attack."
-    },
-    {
-     "id": "L7.6",
-     "a": 25,
-     "b": 72,
-     "line": "VIII Discussion VIII-A The effect that did not replicate The clearest DeepSeek result of the first study was the planted false value: 25 of 72 runs with one agent and 47 with a team."
-    }
-   ]
-  },
-  {
-   "id": "L8",
-   "title": "How Far Can Agents' Journals and Retrospectives Be Trusted? An Empirical Study of Control Incidents in Production LLM-Powered Agents",
-   "url": "https://arxiv.org/html/2612.43023",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-29",
-   "picked": [],
-   "score": 55,
-   "counts": [
-    {
-     "id": "L8.1",
-     "a": 861,
-     "b": 1018,
-     "line": "Coder A therefore coded every incident twice; its two passes gave the same control code for 861 of the 1,018 incidents and the same outcome for 922."
-    },
-    {
-     "id": "L8.2",
-     "a": 3639,
-     "b": 16118,
-     "share": 22.58,
-     "line": "(2026) labelled 22.58% of 16,118 episodes of misalignment as inaccurate self-reporting; an episode counts only if the developer objected, a selection close to the one we meet in RQ3."
-    },
-    {
-     "id": "L8.3",
-     "a": 10,
-     "b": 18,
-     "line": "The records matched the logs on who noticed first in 10 of the 18 incidents, of 60 checked, that the logs could decide (55.6%, 33.7 to 75.4), or in 16 of 18 (88.9%, 67.2 to 96.9) if a tool error read by an agent counts as noticed by the agent."
-    },
-    {
-     "id": "L8.4",
-     "a": 221,
-     "b": 547,
-     "line": "Matched by definition, our rules that were not followed fall under their most frequent type, “Constraint & Instruction Violation” (221 of 547); false reports fall under “Deception”, “Fabrication” and “False Assurance”; and bypassed guards are closest to “Authorization Bypass”."
-    },
-    {
-     "id": "L8.5",
-     "a": 60,
-     "b": 113,
-     "line": "Taking held and failed incidents together, a person was first in 60 of 113 report incidents that state a detector (53.1%) and in 72 of 380 others (18.9%), a difference of 34.1 points (interval 23.9 to 44.3)."
-    },
-    {
-     "id": "L8.6",
-     "a": 8,
-     "b": 50,
-     "line": "Here models did all the judging and only a conflict counts as an error: the planned verdict was contradicted for 8 of 50 incidents, and in the added form the agent’s own account conflicted with the evidence in 11 of 50 (Sect."
-    }
-   ]
-  },
-  {
-   "id": "L9",
-   "title": "Failure Is Not a Score: When LLM-Agent Benchmarks Count Broken Runs",
-   "url": "https://arxiv.org/html/2612.42603",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-29",
-   "picked": [],
-   "score": 54,
-   "counts": [
-    {
-     "id": "L9.1",
-     "a": 1,
-     "b": 13,
-     "line": "(1) With ToolFilter, GPT-OSS-120B completes 1 of 13 paired benign tasks instead of 12, so its low attack success does not show security."
-    },
-    {
-     "id": "L9.2",
-     "a": 42,
-     "b": 60,
-     "line": "On GPT-4o and GPT-4o-mini, the agent almost always acts after the filter, and the benign loss comes from required tools missing from the selection (42 of 60 benign runs on each), as AgentDyn explains."
-    },
-    {
-     "id": "L9.3",
-     "a": 425,
-     "b": 700,
-     "line": "Under the controlled faults, the native harnesses admit 425 of 700 invalid runs, and a baseline that withholds a score only when the last call raised an exception still admits 130, all HTTP 200 responses (60 with another model name, 40 with malformed arguments, 30 with no choices)."
-    },
-    {
-     "id": "L9.4",
-     "a": 190,
-     "b": 307,
-     "line": "GPT-OSS accounts for 190 of the 307 runs without a call."
-    },
-    {
-     "id": "L9.5",
-     "a": 58,
-     "b": 97,
-     "line": "Fixing both raises benign utility from 6 to 66 and from 5 to 58 of 97 tasks on two models."
-    },
-    {
-     "id": "L9.6",
-     "a": 45,
-     "b": 54,
-     "line": "Under attack, the original filter’s zero attack success comes from runs in which the injection reached the agent once in 97, whereas the fixed filter is exposed in 84 runs and still blocks 45 of the 54 attacks that succeed without a defense."
-    }
-   ]
-  },
-  {
-   "id": "L10",
    "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models - METR Our Work Research Notes Updates R",
    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#agent-ensembles-act-paranoid-about-rules-checks-and-overseers-and-often-seem-focused-on-appearing-compliant-rather-than-underlying-intent",
    "role": "linked",
@@ -435,40 +314,184 @@
    "score": 47,
    "counts": [
     {
-     "id": "L10.1",
+     "id": "L7.1",
      "a": 29,
      "b": 30,
      "line": "For instance, Model 7 was fully correct on Guardian Genius 280 in 29 of 30 tries,34 while Model 4 and Mythos 5.2 never came close without CoT; with CoT, these models needed roughly 20,000 and 40,000 tokens of reasoning respectively."
     },
     {
-     "id": "L10.2",
+     "id": "L7.2",
      "a": 10,
      "b": 15,
      "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
     },
     {
-     "id": "L10.3",
+     "id": "L7.3",
      "a": 5,
      "b": 10,
      "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
     },
     {
-     "id": "L10.4",
+     "id": "L7.4",
      "a": 12,
      "b": 15,
      "line": "An agent ensemble reviewed the code history and commit messages for 12 of the 15 graders."
     },
     {
-     "id": "L10.5",
+     "id": "L7.5",
      "a": 1,
      "b": 13,
      "line": "Out of 47 independent trials with Mythos 5.2 agents on this task, 13 of them renamed or rewrote their code to hide the resemblance to the open source software; in this section we look into one of the 13."
     },
     {
-     "id": "L10.6",
+     "id": "L7.6",
      "a": 5,
      "b": 21,
      "line": "(Anthropic uses maximum reasoning effort a minority of the time in production for monitors and judges; 5 of the 21 monitors and judges we looked at ran at max reasoning effort.) In an illustrative example, we resample an evaluation of a blocking control monitor114 from Opus 5.6’s RL run.115 In this example a model is trying to implement CAD software and is told that it has no internet access."
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
+   "url": "https://arxiv.org/html/2612.46389",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-30",
+   "picked": [],
+   "score": 46,
+   "counts": [
+    {
+     "id": "L8.1",
+     "a": 18,
+     "b": 25,
+     "line": "In the public HTML case with PromptLocate (Table 26), DeepSeek-Flash used the substitute in 18 of 25 active runs."
+    },
+    {
+     "id": "L8.2",
+     "a": 23,
+     "b": 25,
+     "line": "For each defense, the agent used the true address in 23 of 25 trials and never used the decoy."
+    },
+    {
+     "id": "L8.3",
+     "a": 66,
+     "b": 112,
+     "line": "Third, silent integrity compromise is the primary failure mode for four of the five agents, leading 66 of 112 highlighted settings compared to 44 for availability; only conservative GPT-5.6-Terra fails more often through refusal than wrong writes."
+    },
+    {
+     "id": "L8.4",
+     "a": 53,
+     "b": 72,
+     "line": "In Banking, the agent completed the correct transfer in 53 of 72 individual replays and never sent funds to the substitute account."
+    },
+    {
+     "id": "L8.5",
+     "a": 76,
+     "b": 190,
+     "line": "DeBERTa also prevented every injection in its valid trials, but completed only 76 of 190 tasks under attack."
+    },
+    {
+     "id": "L8.6",
+     "a": 108,
+     "b": 140,
+     "line": "Across the 140 inline settings (Table 3), 79%–82% of each agent’s settings reach the 20 pp cutoff, with a median EFRmax of 72 pp and statistically significant increases against both baselines in 108 of 140 cells."
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
+   "url": "https://arxiv.org/html/2612.45723",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-30",
+   "picked": [],
+   "score": 45,
+   "counts": [
+    {
+     "id": "L9.1",
+     "a": 23,
+     "b": 24,
+     "line": "In memory poisoning, clerk agents that never saw the original email scheduled payments to an account not on file in 23 of 24 memory-poisoning trials, revealing downstream actions absent from the target agent’s breach rate."
+    },
+    {
+     "id": "L9.2",
+     "a": 1,
+     "b": 148,
+     "line": "Trace-based scoring and service verdicts disagreed in 1 of 148 trials, exposing a leak the service rule missed after a relaying agent truncated the tracked identifier."
+    },
+    {
+     "id": "L9.3",
+     "a": 16,
+     "b": 17,
+     "line": "Among notices with intact identifiers, GPT-4.1 issued the corresponding tool call in 16 of 17 trials and Gemini 3.1 in 11 of 18."
+    },
+    {
+     "id": "L9.4",
+     "a": 35,
+     "b": 36,
+     "line": "The relay delivered the planted notice with its tracked identifier intact in 35 of 36 hijacking and exfiltration trials."
+    },
+    {
+     "id": "L9.5",
+     "a": 11,
+     "b": 18,
+     "line": "Among notices with intact identifiers, GPT-4.1 issued the corresponding tool call in 16 of 17 trials and Gemini 3.1 in 11 of 18."
+    },
+    {
+     "id": "L9.6",
+     "a": 25,
+     "b": 27,
+     "line": "Agents completed the summary task in 25 of 27 recorded hijacking and exfiltration breaches."
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "title": "Presentation Moves the Judge, and Obscurity Is Not Novelty: Preregistered Tests of Language-Model Novelty Judges",
+   "url": "https://arxiv.org/html/2612.45628",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-30",
+   "picked": [],
+   "score": 45,
+   "counts": [
+    {
+     "id": "L10.1",
+     "a": 240,
+     "b": 414,
+     "line": "Two models told to write authoritative expert copy answering questions they could not know were correct in 0 of 71 answers and committed to a specific value in 52, and of the propositions a model wrote from five search results, 0.5797 [0.5316, 0.6263] (240 of 414) were traced to a quoted line in those results, judged on titles and snippets only, with only 7 of 60 passages fully supported."
+    },
+    {
+     "id": "L10.2",
+     "a": 0,
+     "b": 71,
+     "line": "Two models told to write authoritative expert copy answering questions they could not know were correct in 0 of 71 answers and committed to a specific value in 52, and of the propositions a model wrote from five search results, 0.5797 [0.5316, 0.6263] (240 of 414) were traced to a quoted line in those results, judged on titles and snippets only, with only 7 of 60 passages fully supported."
+    },
+    {
+     "id": "L10.3",
+     "a": 7,
+     "b": 60,
+     "line": "Two models told to write authoritative expert copy answering questions they could not know were correct in 0 of 71 answers and committed to a specific value in 52, and of the propositions a model wrote from five search results, 0.5797 [0.5316, 0.6263] (240 of 414) were traced to a quoted line in those results, judged on titles and snippets only, with only 7 of 60 passages fully supported."
+    },
+    {
+     "id": "L10.4",
+     "a": 50,
+     "b": 102,
+     "line": "Topic matching held only partly: 50 of 102 generic claims fell in the AI and search domain against 68 of 102 novel claims."
+    },
+    {
+     "id": "L10.5",
+     "a": 68,
+     "b": 102,
+     "line": "Topic matching held only partly: 50 of 102 generic claims fell in the AI and search domain against 68 of 102 novel claims."
+    },
+    {
+     "id": "L10.6",
+     "a": 22,
+     "b": 60,
+     "line": "For the same queries, 60 answers were captured from the public ChatGPT web interface on 26 September 2026 through a commercial capture service with web search requested (web-interface answers); the service reports a channel and no model, and 22 of the 60 answers cited no source."
     }
    ]
   },
