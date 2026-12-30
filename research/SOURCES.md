@@ -132,7 +132,7 @@ On the site since 2026-12-24. Counted by Tara Research, a Dutch non-profit. 2026
 
 In 9 of every 100 tries, AI cut all the old code the owners had cut, and nothing in doubt. In 41 more, it also cut code the checker could not explain.
 
-Not out yet. Counted by Two researchers, at the National University of Singapore and Peking University 2026-12-23. Sources opened 2026-12-26.
+On the site since 2026-12-30. Counted by Two researchers, at the National University of Singapore and Peking University 2026-12-23. Sources opened 2026-12-26.
 
 - "Across five coding agents evaluated on 164 tasks"
   https://arxiv.org/html/2612.39207
