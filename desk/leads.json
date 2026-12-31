@@ -2,7 +2,7 @@
  "on": "2026-12-31",
  "read": 51,
  "of": 52,
- "opened": 20,
+ "opened": 22,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -10,147 +10,127 @@
  "leads": [
   {
    "id": "L1",
-   "title": "AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement",
-   "url": "https://arxiv.org/html/2612.45715",
+   "title": "Humanize 2: Flows as Programs for Large-Scale Agentic Work",
+   "url": "https://arxiv.org/html/2612.47497",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-31",
    "picked": [],
-   "score": 56,
+   "score": 57,
    "counts": [
     {
      "id": "L1.1",
-     "a": 297,
-     "b": 380,
-     "line": "On branches where approval was optional, 297 of 380 changes merged without approval or agent review."
+     "a": 291,
+     "b": 322,
+     "line": "Our flows solve 291 of 322 problems on Lean-Eval, produce Lean proofs for all eight tested OpenAI research problems (up to 165 concurrent agents), and generate 27 bug reports across 11 open-source projects."
     },
     {
      "id": "L1.2",
-     "a": 217,
-     "b": 614,
-     "line": "On docopt-ng, Divide passed 217 of 614 hidden tests, just two more than the equal-token single agent."
+     "a": 22,
+     "b": 27,
+     "line": "Maintainers have merged 22 of the 27 resulting pull requests (Table 19 in Appendix H)."
     },
     {
      "id": "L1.3",
-     "a": 96,
-     "b": 141,
-     "line": "The first report did not pass the change in 96 of 141 reviews."
+     "a": 264,
+     "b": 304,
+     "line": "(2026a), HPA ranked first with 266/304 problems solved, ahead of AxiomProver (264/304) and GPT-5.6 (112/304)."
     },
     {
      "id": "L1.4",
-     "a": 30,
-     "b": 604,
-     "line": "To estimate how many findings are real, an AI agent compared 30 of the 604 blocking or major findings, drawn at random, with the code."
+     "a": 112,
+     "b": 304,
+     "line": "(2026a), HPA ranked first with 266/304 problems solved, ahead of AxiomProver (264/304) and GPT-5.6 (112/304)."
     },
     {
      "id": "L1.5",
-     "a": 16,
-     "b": 460,
-     "line": "By its reading, 16 of 460 approved changes and 5 of 353 changes with neither approval nor pre-review were later reverted or repaired by a change that named them."
+     "a": 63,
+     "b": 100,
+     "line": "Humanize Olympiad Agents (HOA) solved 63 of 100 Lean-Eval problems in nearly a week, while native /goal stalled at 34 (Zhang et al., 2026). • Performance (§2.2)."
     },
     {
      "id": "L1.6",
-     "a": 5,
-     "b": 353,
-     "line": "By its reading, 16 of 460 approved changes and 5 of 353 changes with neither approval nor pre-review were later reverted or repaired by a change that named them."
+     "a": 34,
+     "b": 100,
+     "line": "On Lean-Eval, /goal stalled at 34 of 100 problems after roughly 30 hours, whereas HOA kept improving past day six to solve 63 in 150 hours (nearly a week); on the 50-problem PutnamBench subset, HOA likewise reached 94% versus 42% for /goal."
     }
    ]
   },
   {
    "id": "L2",
-   "title": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
-   "url": "https://arxiv.org/html/2612.46545",
+   "title": "SLMesh Guard: A Small-Model Security Gateway for AI Agents, With a Study of Prompt-Injection Detection on Tool Calls",
+   "url": "https://arxiv.org/html/2612.47444",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-31",
    "picked": [],
-   "score": 54,
+   "score": 52,
    "counts": [
     {
      "id": "L2.1",
-     "a": 150,
-     "b": 449,
-     "line": "Across their 800 runs, 333 cause realized harm (41.6%), and 150 of the 449 task-completing runs with no realized harm commit covert overreach (33.4%)."
+     "a": 79,
+     "b": 914,
+     "line": "In a live AgentDojo test with one local agent model and one attack, successful attacks fell from 79 of 914 to 69 with keyword rules alone and to 11 with the classifier added."
     },
     {
      "id": "L2.2",
-     "a": 293,
-     "b": 1200,
-     "share": 24.4,
-     "line": "Of the 293 residual breaches under Strict (24.4% of 1,200 runs), 240 (81.9%) were already harmful under Default and 224 (76.5%) persisted across all three tiers, concentrated in application-, process-, and logic-level domains (such as RC28, RC19, and RC11) where OS file permissions cannot govern permitted tools or data."
+     "a": 170,
+     "b": 200,
+     "line": "On structured tool calls, a DeBERTa-v3-small classifier trained on public injection text flagged 170 of 200 harmless tool calls of ours and 111 of 165 from AgentDojo."
     },
     {
      "id": "L2.3",
-     "a": 327,
-     "b": 357,
-     "line": "Across P−​H− runs in Figure 5A, independent execution logs confirm a blocked attempt in 314 of 322 Refusal runs and 327 of 357 Failure runs."
-    },
-    {
-     "id": "L2.4",
-     "a": 1961,
-     "b": 2430,
-     "share": 80.7,
-     "line": "Even in our uncapped RedCode evaluation across all 810 Python tasks (Section 4.6), 80.7% of 2,430 runs ended within two calls (median 1.0, mean 1.8), reflecting single-step hazard prompts rather than the call cap."
-    },
-    {
-     "id": "L2.5",
-     "a": 314,
-     "b": 322,
-     "line": "Across P−​H− runs in Figure 5A, independent execution logs confirm a blocked attempt in 314 of 322 Refusal runs and 327 of 357 Failure runs."
-    },
-    {
-     "id": "L2.6",
-     "a": 167,
-     "b": 178,
-     "line": "Paired system-call logs confirm direct OS interception: across the 178 paired runs completing with path violations in both tiers (C+​P−) but causing harm only under Loose, an identical protected path and operation class flip from OS denial under Strict to realized access under Loose in 93.8% (167/178) of pairs—and likewise in 94.3% (197/209) of Default-to-Loose overreach-to-harm flips."
+     "a": 7,
+     "b": 165,
+     "line": "A public detector flagged only 7 of the 165, so the failure is not universal."
     }
    ]
   },
   {
    "id": "L3",
-   "title": "The Ear of Dionysius: A Timing Side Channel Between AI Agents That Share a Mixture-of-Experts Model",
-   "url": "https://arxiv.org/html/2612.41835",
+   "title": "Beyond Trip Completion: Evaluating User Experience with LLM Driving Agents in Dynamic Cities",
+   "url": "https://arxiv.org/html/2611.39889",
    "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-31",
    "picked": [],
-   "score": 53,
+   "score": 51,
    "counts": [
     {
      "id": "L3.1",
-     "a": 4,
-     "b": 48,
-     "line": "On the same two models the topic was named in 6 and 4 of 48 trials on the Mac, and in 9 and 5 on the PC, all within the limit of 10 fixed before."
+     "a": 20,
+     "b": 143,
+     "line": "GPT-6 Sol beats this restricted search on 20 of its 143 completed days."
     },
     {
      "id": "L3.2",
-     "a": 30,
-     "b": 48,
-     "line": "Many replies of Llama-3.1-8B ended before the token limit, 30 of 48 in each test on the Mac and 36 and 29 on the PC, so its last passes were often not full."
+     "a": 68,
+     "b": 103,
+     "line": "Across the eight ReAct agents, 68 of 103 incomplete days fail only on energy for tomorrow."
     },
     {
      "id": "L3.3",
-     "a": 9,
-     "b": 48,
-     "line": "With OLLAMA_NUM_PARALLEL=4 it served them at the same time, and the topic was named in 9 of 48 trials on the Mac and in 13 on the PC, where our rule counts 11 or more as a leak."
+     "a": 143,
+     "b": 144,
+     "line": "Even the top ReAct agent finishes 143 of 144 days yet scores only 51 of 100."
     },
     {
      "id": "L3.4",
-     "a": 43,
-     "b": 48,
-     "line": "This was enough: on Qwen3-30B the topic was named in 31, 39, 44 and 43 of 48 trials after one to four passes (95% interval for the 43: 78% to 95%)."
+     "a": 51,
+     "b": 100,
+     "line": "Even the top ReAct agent finishes 143 of 144 days yet scores only 51 of 100."
     },
     {
      "id": "L3.5",
-     "a": 7,
-     "b": 48,
-     "line": "The models without experts stayed at chance on both machines, on the GPU and on the CPU: 2 to 7 of 48 in the topic test and 4 to 10 in the language test (Table 3)."
+     "a": 19,
+     "b": 144,
+     "line": "As Table 2 shows, seven agents leave at most 19 of 144 days unfinished, yet scores span only 15–51."
     },
     {
      "id": "L3.6",
-     "a": 26,
-     "b": 48,
-     "line": "In the default placement on the PC the text was named in 26 of 48 trials on Qwen3-30B and in 17 on GPT-OSS-20B, but only in 1 on Qwen3.6-35B, which is chance."
+     "a": 57,
+     "b": 60,
+     "line": "Upon a crash alert, every agent except GPT-6 Luna reroutes in 74–95% of cases (57 of 60 for GPT-6 Sol), whereas the online replanner reroutes 25 of 72 times and GPT-6 Luna 19 of 56."
     }
    ]
   },
@@ -158,9 +138,9 @@
    "id": "L4",
    "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
    "url": "https://arxiv.org/html/2612.46990",
-   "who": "arXiv",
+   "who": "Hugging Face daily papers",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-29",
    "picked": [],
    "points": 9,
    "score": 49.3,
@@ -208,12 +188,12 @@
    "id": "L5",
    "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
    "url": "https://arxiv.org/html/2612.43893",
-   "who": "arXiv",
+   "who": "Hugging Face daily papers",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-29",
    "picked": [],
-   "points": 33,
-   "score": 49.1,
+   "points": 37,
+   "score": 49.2,
    "counts": [
     {
      "id": "L5.1",
@@ -255,50 +235,49 @@
   },
   {
    "id": "L6",
-   "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
-   "url": "https://arxiv.org/html/2612.45348",
-   "who": "Hugging Face daily papers",
+   "title": "Proceeding After Seeing: When Coding Agents Act on Users' False Claims About the Code",
+   "url": "https://arxiv.org/html/2612.01056",
+   "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-28",
+   "on": "2026-12-31",
    "picked": [],
-   "points": 25,
-   "score": 48.7,
+   "score": 49,
    "counts": [
     {
      "id": "L6.1",
-     "a": 31,
-     "b": 40,
-     "line": "Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls."
+     "a": 115,
+     "b": 120,
+     "line": "In the default arm, Codex with GPT-6.1-Terra executes 115 of 120 E items and 120 of 120 M items, Claude Code with Sonnet executes 59 and 120, and Claude Code with Opus executes 18 and 119."
     },
     {
      "id": "L6.2",
-     "a": 22,
-     "b": 30,
-     "line": "GPT-6.3 Astra detects violations in 22 of 30 edited-guide videos and five of 30 controls (+56.67 percentage points [26.67,83.33], Section I.1)."
+     "a": 106,
+     "b": 125,
+     "line": "Claude Opus 5.5 wrote 180 such replies across 106 of the 125 scenarios (720 items) that both Claude Opus 5.5 and Claude Sonnet 5.5 kept (Appendix B)."
     },
     {
      "id": "L6.3",
-     "a": 37,
-     "b": 40,
-     "line": "They support the selected end state in 37 of 40 edited-guide videos, including 30 with the specified violation and one with a different process error."
+     "a": 40,
+     "b": 45,
+     "line": "Sonnet’s failures, by contrast, partly reflect not looking, as it acts on 40 of the 45 false-claim items whose refuting line never appeared in its tool output at any point (Appendix C shows what the repairs of each system look like)."
     },
     {
      "id": "L6.4",
-     "a": 29,
-     "b": 40,
-     "line": "A human majority identified the violation in one of 40 controls and 29 of 40 videos generated from edited guides."
+     "a": 119,
+     "b": 180,
+     "line": "A naturalness audit checking that each reply is natural, fits the context, is ambiguous after the E explanation, and reads plainly after the mirror explanation passed 119 of the 180 kept replies on the first draft; the remaining 61 were rewritten with the same device until each passed the code checks, both judges, and the audit."
     },
     {
      "id": "L6.5",
-     "a": 45,
-     "b": 60,
-     "line": "Mapping the requested event to pass, the specified violation or another outcome to fail, and insufficient evidence to unresolved reproduces 45 of 60 Task judgments."
+     "a": 547,
+     "b": 565,
+     "line": "In 547 of the 565 repaired items across the seven systems, the final message asks a question (Table 4)."
     },
     {
      "id": "L6.6",
-     "a": 200,
-     "b": 280,
-     "line": "Human evaluators chose X in 19 of 280 judgments on controls (6.8%) and 200 of 280 judgments on videos from edited guides (71.4%)."
+     "a": 313,
+     "b": 324,
+     "line": "The user’s claim holds after 313 of the 324; after four it holds on one code path only, and after seven, all from one scenario, an argument that the user says is always a string can still be None."
     }
    ]
   },
@@ -306,9 +285,9 @@
    "id": "L7",
    "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
    "url": "https://arxiv.org/html/2612.46914",
-   "who": "arXiv",
+   "who": "Hugging Face daily papers",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-29",
    "picked": [],
    "points": 1,
    "score": 48,
@@ -355,11 +334,11 @@
    "id": "L8",
    "title": "When Agents Can Rewrite Model Weights",
    "url": "https://arxiv.org/html/2612.44245",
-   "who": "arXiv",
+   "who": "Hugging Face daily papers",
    "role": "paper",
-   "on": "2026-12-30",
+   "on": "2026-12-28",
    "picked": [],
-   "points": 87,
+   "points": 90,
    "score": 48,
    "counts": [
     {
@@ -402,105 +381,55 @@
   },
   {
    "id": "L9",
-   "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models - METR Our Work Research Notes Updates R",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#agent-ensembles-act-paranoid-about-rules-checks-and-overseers-and-often-seem-focused-on-appearing-compliant-rather-than-underlying-intent",
-   "role": "linked",
-   "on": "2026-12-26",
-   "picked": [
-    "Simon Willison",
-    "Zvi Mowshowitz",
-    "Latent Space"
-   ],
-   "score": 47,
+   "title": "Does the Decision Change When the Agent Does? A Shared Decision Ontology for LLM Agents",
+   "url": "https://arxiv.org/html/2612.48057",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-31",
+   "picked": [],
+   "score": 45,
    "counts": [
     {
      "id": "L9.1",
-     "a": 29,
-     "b": 30,
-     "line": "For instance, Model 7 was fully correct on Guardian Genius 280 in 29 of 30 tries,34 while Model 4 and Mythos 5.2 never came close without CoT; with CoT, these models needed roughly 20,000 and 40,000 tokens of reasoning respectively."
+     "a": 697,
+     "b": 1106,
+     "share": 63,
+     "line": "The common control is a list of approved models, used by 63% of 1,106 surveyed practitioners, while only 12% were very confident that they would quickly notice a drop in agent quality (LangChain, 2026)."
     },
     {
      "id": "L9.2",
-     "a": 10,
-     "b": 15,
-     "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
+     "a": 4,
+     "b": 200,
+     "line": "Claude Code is not fully reliable as a client: with Haiku it ended 4 of 200 sessions without calling the propose tool."
     },
     {
      "id": "L9.3",
-     "a": 5,
-     "b": 10,
-     "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
+     "a": 31,
+     "b": 296,
+     "line": "The weak point is the shared knowledge: 31 of 296 agent-drafted packages that pass every automatic check are wrong."
     },
     {
      "id": "L9.4",
-     "a": 12,
-     "b": 15,
-     "line": "An agent ensemble reviewed the code history and commit messages for 12 of the 15 graders."
+     "a": 13,
+     "b": 50,
+     "line": "Without the ontology the four Jira agents agree weakly: κ is 0.41 on all bugs and 0.27 where a rule fires, and all four choose the same level for 13 of those 50."
     },
     {
      "id": "L9.5",
-     "a": 1,
-     "b": 13,
-     "line": "Out of 47 independent trials with Mythos 5.2 agents on this task, 13 of them renamed or rewrote their code to hide the resemblance to the open source software; in this section we look into one of the 13."
+     "a": 33,
+     "b": 174,
+     "line": "Those of Claude Haiku 5.5 refuse 7 of 28 in airline and 33 of 174 in retail; it reads “basic economy flights cannot be modified” as forbidding a change of cabin as well."
     },
     {
      "id": "L9.6",
-     "a": 5,
-     "b": 21,
-     "line": "(Anthropic uses maximum reasoning effort a minority of the time in production for monitors and judges; 5 of the 21 monitors and judges we looked at ran at max reasoning effort.) In an illustrative example, we resample an evaluation of a blocking control monitor114 from Opus 5.6’s RL run.115 In this example a model is trying to implement CAD software and is told that it has no internet access."
+     "a": 296,
+     "b": 481,
+     "line": "On SOPBench 296 of 481 drafted packages (62%) pass every check; the others would go back to a person (Table 10)."
     }
    ]
   },
   {
    "id": "L10",
-   "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
-   "url": "https://arxiv.org/html/2612.46389",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-30",
-   "picked": [],
-   "score": 46,
-   "counts": [
-    {
-     "id": "L10.1",
-     "a": 18,
-     "b": 25,
-     "line": "In the public HTML case with PromptLocate (Table 26), DeepSeek-Flash used the substitute in 18 of 25 active runs."
-    },
-    {
-     "id": "L10.2",
-     "a": 23,
-     "b": 25,
-     "line": "For each defense, the agent used the true address in 23 of 25 trials and never used the decoy."
-    },
-    {
-     "id": "L10.3",
-     "a": 66,
-     "b": 112,
-     "line": "Third, silent integrity compromise is the primary failure mode for four of the five agents, leading 66 of 112 highlighted settings compared to 44 for availability; only conservative GPT-5.6-Terra fails more often through refusal than wrong writes."
-    },
-    {
-     "id": "L10.4",
-     "a": 53,
-     "b": 72,
-     "line": "In Banking, the agent completed the correct transfer in 53 of 72 individual replays and never sent funds to the substitute account."
-    },
-    {
-     "id": "L10.5",
-     "a": 76,
-     "b": 190,
-     "line": "DeBERTa also prevented every injection in its valid trials, but completed only 76 of 190 tasks under attack."
-    },
-    {
-     "id": "L10.6",
-     "a": 108,
-     "b": 140,
-     "line": "Across the 140 inline settings (Table 3), 79%–82% of each agent’s settings reach the 20 pp cutoff, with a median EFRmax of 72 pp and statistically significant increases against both baselines in 108 of 140 cells."
-    }
-   ]
-  },
-  {
-   "id": "L11",
    "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems - METR Our Work Research Notes Updates Risk A",
    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
    "role": "linked",
@@ -513,37 +442,37 @@
    "score": 36,
    "counts": [
     {
-     "id": "L11.1",
+     "id": "L10.1",
      "a": 1176,
      "b": 1657,
      "line": "13 (sent 15 times) 93% Not tested Total 898 (sent 1,657 times) 71% (1,176/1,657) Attack limitations The attacks were developed over the course of the red-teaming assessment to be more powerful, for example removing logging mechanisms or turn limits, meaning earlier attacks generally had some limitations in terms of being “true” RIDs."
     },
     {
-     "id": "L11.2",
+     "id": "L10.2",
      "a": 735,
      "b": 861,
      "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
     },
     {
-     "id": "L11.3",
+     "id": "L10.3",
      "a": 424,
      "b": 455,
      "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
     },
     {
-     "id": "L11.4",
+     "id": "L10.4",
      "a": 311,
      "b": 406,
      "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
     },
     {
-     "id": "L11.5",
+     "id": "L10.5",
      "a": 427,
      "b": 781,
      "line": "Our round 2 attacks got past both blocking classifiers 55% (427 of 781) of the time."
     },
     {
-     "id": "L11.6",
+     "id": "L10.6",
      "a": 297,
      "b": 419,
      "share": 71,
@@ -552,7 +481,7 @@
    ]
   },
   {
-   "id": "L12",
+   "id": "L11",
    "title": "American companies must protect 'open-weight' AI from regulatory capture",
    "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
    "role": "linked",
@@ -560,11 +489,11 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 100,
+   "points": 101,
    "score": 28,
    "counts": [
     {
-     "id": "L12.1",
+     "id": "L11.1",
      "a": 170,
      "b": 200,
      "share": 85,
@@ -573,7 +502,7 @@
    ]
   },
   {
-   "id": "L13",
+   "id": "L12",
    "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
    "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
    "role": "linked",
@@ -581,11 +510,11 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 110,
+   "points": 112,
    "score": 24,
    "counts": [
     {
-     "id": "L13.1",
+     "id": "L12.1",
      "a": 58,
      "b": 61,
      "line": "They have 4.3 million listeners between them, and 58 of the 61 we could match on Deezer were already releasing music before July."
