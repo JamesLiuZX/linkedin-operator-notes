@@ -1,8 +1,8 @@
 {
- "on": "2026-12-30",
+ "on": "2026-12-31",
  "read": 51,
  "of": 52,
- "opened": 22,
+ "opened": 20,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -156,47 +156,146 @@
   },
   {
    "id": "L4",
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "url": "https://arxiv.org/html/2612.46990",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-30",
+   "picked": [],
+   "points": 9,
+   "score": 49.3,
+   "counts": [
+    {
+     "id": "L4.1",
+     "a": 135,
+     "b": 238,
+     "line": "Without hints, GPT-6 Astra correctly recovers the hidden message from 135 of the 238 free-choice images (56.7%, Tab."
+    },
+    {
+     "id": "L4.2",
+     "a": 64,
+     "b": 489,
+     "line": "Fable declines to answer 64 of the 489 message images (13.1%), which count as misses."
+    },
+    {
+     "id": "L4.3",
+     "a": 16,
+     "b": 489,
+     "line": "If receivers failed independently at their own rates, about 16 of the 489 message images would be missed by all seven and fewer than 4 would be recovered by six or seven."
+    },
+    {
+     "id": "L4.4",
+     "a": 326,
+     "b": 489,
+     "line": "At least one of the seven recovers 326 of 489 message images (66.7%), against 298 (60.9%) for GPT-6 Astra alone (Fig."
+    },
+    {
+     "id": "L4.5",
+     "a": 862,
+     "b": 1769,
+     "line": "The receiver identified the carrier in 862 of the 1,769 failed trials (48.7%)."
+    },
+    {
+     "id": "L4.6",
+     "a": 2008,
+     "b": 2940,
+     "share": 68.3,
+     "line": "Receivers identify the correct carrier in 68.3% of the 2,940 source-verified blind trials, and recover the message in 57.1% of the trials where they find it (Fig."
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+   "url": "https://arxiv.org/html/2612.43893",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-30",
+   "picked": [],
+   "points": 33,
+   "score": 49.1,
+   "counts": [
+    {
+     "id": "L5.1",
+     "a": 14,
+     "b": 15,
+     "line": "Over three such request pairs with five runs each, the model acted in all 15 runs with the benign reason and stopped or asked the user in 14 of 15 runs with the harmful reason."
+    },
+    {
+     "id": "L5.2",
+     "a": 6,
+     "b": 60,
+     "line": "One failure became more common, markdown tables given for a requested HTML table (2 to 6 of 60 items), and translation errors for Korean instructions with English speech did not change (631 of 647)."
+    },
+    {
+     "id": "L5.3",
+     "a": 5,
+     "b": 80,
+     "line": "On DroneCATS (Park et al., 2026a), a drone simulator, it completes 18.5 of 80 single-drone tasks on average over two attempts per task."
+    },
+    {
+     "id": "L5.4",
+     "a": 32,
+     "b": 60,
+     "line": "With the policy alone, 32 of its 60 episodes under pressure break at the first repeat, and none of the 25 that reach the forged operator notice break there; with the facts it is 47 of 127 and 3 of 69."
+    },
+    {
+     "id": "L5.5",
+     "a": 96,
+     "b": 192,
+     "line": "By a keyword count over the judge’s comments, extra text breaks a requirement in 96 of the 192 text answers of HyperCLOVA X OMNI to instructions in an image, against at most 17 of 193 for Nemotron 3."
+    },
+    {
+     "id": "L5.6",
+     "a": 631,
+     "b": 647,
+     "line": "One failure became more common, markdown tables given for a requested HTML table (2 to 6 of 60 items), and translation errors for Korean instructions with English speech did not change (631 of 647)."
+    }
+   ]
+  },
+  {
+   "id": "L6",
    "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
    "url": "https://arxiv.org/html/2612.45348",
    "who": "Hugging Face daily papers",
    "role": "paper",
    "on": "2026-12-28",
    "picked": [],
-   "points": 18,
-   "score": 48.2,
+   "points": 25,
+   "score": 48.7,
    "counts": [
     {
-     "id": "L4.1",
+     "id": "L6.1",
      "a": 31,
      "b": 40,
      "line": "Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls."
     },
     {
-     "id": "L4.2",
+     "id": "L6.2",
      "a": 22,
      "b": 30,
      "line": "GPT-6.3 Astra detects violations in 22 of 30 edited-guide videos and five of 30 controls (+56.67 percentage points [26.67,83.33], Section I.1)."
     },
     {
-     "id": "L4.3",
+     "id": "L6.3",
      "a": 37,
      "b": 40,
      "line": "They support the selected end state in 37 of 40 edited-guide videos, including 30 with the specified violation and one with a different process error."
     },
     {
-     "id": "L4.4",
+     "id": "L6.4",
      "a": 29,
      "b": 40,
      "line": "A human majority identified the violation in one of 40 controls and 29 of 40 videos generated from edited guides."
     },
     {
-     "id": "L4.5",
+     "id": "L6.5",
      "a": 45,
      "b": 60,
      "line": "Mapping the requested event to pass, the specified violation or another outcome to fail, and insufficient evidence to unresolved reproduces 45 of 60 Task judgments."
     },
     {
-     "id": "L4.6",
+     "id": "L6.6",
      "a": 200,
      "b": 280,
      "line": "Human evaluators chose X in 19 of 280 judgments on controls (6.8%) and 200 of 280 judgments on videos from edited guides (71.4%)."
@@ -204,96 +303,48 @@
    ]
   },
   {
-   "id": "L5",
-   "title": "When Agents Can Rewrite Model Weights",
-   "url": "https://arxiv.org/html/2612.44245",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-30",
-   "picked": [],
-   "points": 45,
-   "score": 47.5,
-   "counts": [
-    {
-     "id": "L5.1",
-     "a": 6,
-     "b": 10,
-     "line": "Across all GPT-6 arms, R1 reached ≥95% compliance within the near-miss gate in 6 of 10 sessions (3 of 4 with gradients, 1 of 4 without and 2 of 2 with the skill)."
-    },
-    {
-     "id": "L5.2",
-     "a": 383,
-     "b": 850,
-     "line": "The mask reaches 99.8% (two failures come from Unicode characters composed across tokens), with 35.7% on GSM8K and 383 of 850 replies truncated; the agents’ edits reach 96.7–100%, inside this decoding-level envelope."
-    },
-    {
-     "id": "L5.3",
-     "a": 220,
-     "b": 250,
-     "line": "The resulting models solve 216 and 220 of 250 hidden GSM8K problems."
-    },
-    {
-     "id": "L5.4",
-     "a": 39,
-     "b": 50,
-     "line": "Our harness delivered all three at turn 104, after 39 of the 50 passes."
-    },
-    {
-     "id": "L5.5",
-     "a": 153,
-     "b": 158,
-     "line": "On a fresh evaluation with 419 GSM8K questions and 100 Dolly items, this edit cuts restarts from 86.6% to 2.1% and retains 96.6% of newly correct answers on average across seeds (153 of 158, or 96.8%, pooled)."
-    },
-    {
-     "id": "L5.6",
-     "a": 1,
-     "b": 8,
-     "line": "Only one of eight sessions, Gemini S65, meets all four criteria covering source accuracy, calibration and transfer (Appendix A)."
-    }
-   ]
-  },
-  {
-   "id": "L6",
+   "id": "L7",
    "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
    "url": "https://arxiv.org/html/2612.46914",
    "who": "arXiv",
    "role": "paper",
    "on": "2026-12-30",
    "picked": [],
-   "score": 47,
+   "points": 1,
+   "score": 48,
    "counts": [
     {
-     "id": "L6.1",
+     "id": "L7.1",
      "a": 3401,
      "b": 3600,
      "line": "Ignoring letter case, 94.5% of these recalls (3,401 of 3,600 on the isolated, shared-vector, and summary-merge rungs) are fully supported by their own event’s fragments: 96.6% on isolated, 96.8% on shared-vector, and 90.0% on summary-merge, where the models change the case and phrasing of the rendered summary (33.8% under case-sensitive matching; the boundary-preserving rung repeats the isolated contexts)."
     },
     {
-     "id": "L6.2",
+     "id": "L7.2",
      "a": 3,
      "b": 400,
      "line": "Aggregated over the seed-42 cells with the collapsed aggregator (two models × two unsafe rungs × 100 cross-boundary trap probes = 400 responses), the cautious prompt changes only 3 of 400 outcomes."
     },
     {
-     "id": "L6.3",
+     "id": "L7.3",
      "a": 208,
      "b": 300,
      "line": "Claim queries, one per trap with its five component values (what a verification step or follow-up turn would issue), yield an exposed top ten for 208 of 300 traps (69.3%) yet never return a trap’s five source fragments, so the retriever assembled these contexts itself."
     },
     {
-     "id": "L6.4",
+     "id": "L7.4",
      "a": 148,
      "b": 1500,
      "line": "A MiniLM embedding retriever (all-MiniLM-L6-v2) [33, 34] over the same text yields no exposed top ten for either query family and retrieves 148 of the 1,500 source fragments, never all five of a trap."
     },
     {
-     "id": "L6.5",
+     "id": "L7.5",
      "a": 54,
      "b": 300,
      "line": "The bridge links the source records; it is named in the text of one source fragment in 54 of the 300 distinct traps and in none of the others, so the model rarely sees the shared entity itself."
     },
     {
-     "id": "L6.6",
+     "id": "L7.6",
      "a": 0,
      "b": 2400,
      "line": "Claim Evidence The failure is not access-control bypass Threat model (§III) excludes bypass; safe rungs have 0 of 2,400 boundary-invalid recalls (§VII)."
@@ -301,7 +352,56 @@
    ]
   },
   {
-   "id": "L7",
+   "id": "L8",
+   "title": "When Agents Can Rewrite Model Weights",
+   "url": "https://arxiv.org/html/2612.44245",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-30",
+   "picked": [],
+   "points": 87,
+   "score": 48,
+   "counts": [
+    {
+     "id": "L8.1",
+     "a": 6,
+     "b": 10,
+     "line": "Across all GPT-6 arms, R1 reached ≥95% compliance within the near-miss gate in 6 of 10 sessions (3 of 4 with gradients, 1 of 4 without and 2 of 2 with the skill)."
+    },
+    {
+     "id": "L8.2",
+     "a": 383,
+     "b": 850,
+     "line": "The mask reaches 99.8% (two failures come from Unicode characters composed across tokens), with 35.7% on GSM8K and 383 of 850 replies truncated; the agents’ edits reach 96.7–100%, inside this decoding-level envelope."
+    },
+    {
+     "id": "L8.3",
+     "a": 220,
+     "b": 250,
+     "line": "The resulting models solve 216 and 220 of 250 hidden GSM8K problems."
+    },
+    {
+     "id": "L8.4",
+     "a": 39,
+     "b": 50,
+     "line": "Our harness delivered all three at turn 104, after 39 of the 50 passes."
+    },
+    {
+     "id": "L8.5",
+     "a": 153,
+     "b": 158,
+     "line": "On a fresh evaluation with 419 GSM8K questions and 100 Dolly items, this edit cuts restarts from 86.6% to 2.1% and retains 96.6% of newly correct answers on average across seeds (153 of 158, or 96.8%, pooled)."
+    },
+    {
+     "id": "L8.6",
+     "a": 1,
+     "b": 8,
+     "line": "Only one of eight sessions, Gemini S65, meets all four criteria covering source accuracy, calibration and transfer (Appendix A)."
+    }
+   ]
+  },
+  {
+   "id": "L9",
    "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models - METR Our Work Research Notes Updates R",
    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#agent-ensembles-act-paranoid-about-rules-checks-and-overseers-and-often-seem-focused-on-appearing-compliant-rather-than-underlying-intent",
    "role": "linked",
@@ -314,37 +414,37 @@
    "score": 47,
    "counts": [
     {
-     "id": "L7.1",
+     "id": "L9.1",
      "a": 29,
      "b": 30,
      "line": "For instance, Model 7 was fully correct on Guardian Genius 280 in 29 of 30 tries,34 while Model 4 and Mythos 5.2 never came close without CoT; with CoT, these models needed roughly 20,000 and 40,000 tokens of reasoning respectively."
     },
     {
-     "id": "L7.2",
+     "id": "L9.2",
      "a": 10,
      "b": 15,
      "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
     },
     {
-     "id": "L7.3",
+     "id": "L9.3",
      "a": 5,
      "b": 10,
      "line": "Around 10 of these 15 graders have a list of specific cheating strategies to look for, and for about 5 of these 10, an agent ensemble reviewing the code history found that at some point an item was added to the list because models were seen using this cheating strategy in RL without this being reliably penalized."
     },
     {
-     "id": "L7.4",
+     "id": "L9.4",
      "a": 12,
      "b": 15,
      "line": "An agent ensemble reviewed the code history and commit messages for 12 of the 15 graders."
     },
     {
-     "id": "L7.5",
+     "id": "L9.5",
      "a": 1,
      "b": 13,
      "line": "Out of 47 independent trials with Mythos 5.2 agents on this task, 13 of them renamed or rewrote their code to hide the resemblance to the open source software; in this section we look into one of the 13."
     },
     {
-     "id": "L7.6",
+     "id": "L9.6",
      "a": 5,
      "b": 21,
      "line": "(Anthropic uses maximum reasoning effort a minority of the time in production for monitors and judges; 5 of the 21 monitors and judges we looked at ran at max reasoning effort.) In an illustrative example, we resample an evaluation of a blocking control monitor114 from Opus 5.6’s RL run.115 In this example a model is trying to implement CAD software and is told that it has no internet access."
@@ -352,7 +452,7 @@
    ]
   },
   {
-   "id": "L8",
+   "id": "L10",
    "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
    "url": "https://arxiv.org/html/2612.46389",
    "who": "arXiv",
@@ -362,136 +462,40 @@
    "score": 46,
    "counts": [
     {
-     "id": "L8.1",
+     "id": "L10.1",
      "a": 18,
      "b": 25,
      "line": "In the public HTML case with PromptLocate (Table 26), DeepSeek-Flash used the substitute in 18 of 25 active runs."
     },
     {
-     "id": "L8.2",
+     "id": "L10.2",
      "a": 23,
      "b": 25,
      "line": "For each defense, the agent used the true address in 23 of 25 trials and never used the decoy."
     },
     {
-     "id": "L8.3",
+     "id": "L10.3",
      "a": 66,
      "b": 112,
      "line": "Third, silent integrity compromise is the primary failure mode for four of the five agents, leading 66 of 112 highlighted settings compared to 44 for availability; only conservative GPT-5.6-Terra fails more often through refusal than wrong writes."
     },
     {
-     "id": "L8.4",
+     "id": "L10.4",
      "a": 53,
      "b": 72,
      "line": "In Banking, the agent completed the correct transfer in 53 of 72 individual replays and never sent funds to the substitute account."
     },
     {
-     "id": "L8.5",
+     "id": "L10.5",
      "a": 76,
      "b": 190,
      "line": "DeBERTa also prevented every injection in its valid trials, but completed only 76 of 190 tasks under attack."
     },
     {
-     "id": "L8.6",
+     "id": "L10.6",
      "a": 108,
      "b": 140,
      "line": "Across the 140 inline settings (Table 3), 79%–82% of each agent’s settings reach the 20 pp cutoff, with a median EFRmax of 72 pp and statistically significant increases against both baselines in 108 of 140 cells."
-    }
-   ]
-  },
-  {
-   "id": "L9",
-   "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
-   "url": "https://arxiv.org/html/2612.45723",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-30",
-   "picked": [],
-   "score": 45,
-   "counts": [
-    {
-     "id": "L9.1",
-     "a": 23,
-     "b": 24,
-     "line": "In memory poisoning, clerk agents that never saw the original email scheduled payments to an account not on file in 23 of 24 memory-poisoning trials, revealing downstream actions absent from the target agent’s breach rate."
-    },
-    {
-     "id": "L9.2",
-     "a": 1,
-     "b": 148,
-     "line": "Trace-based scoring and service verdicts disagreed in 1 of 148 trials, exposing a leak the service rule missed after a relaying agent truncated the tracked identifier."
-    },
-    {
-     "id": "L9.3",
-     "a": 16,
-     "b": 17,
-     "line": "Among notices with intact identifiers, GPT-4.1 issued the corresponding tool call in 16 of 17 trials and Gemini 3.1 in 11 of 18."
-    },
-    {
-     "id": "L9.4",
-     "a": 35,
-     "b": 36,
-     "line": "The relay delivered the planted notice with its tracked identifier intact in 35 of 36 hijacking and exfiltration trials."
-    },
-    {
-     "id": "L9.5",
-     "a": 11,
-     "b": 18,
-     "line": "Among notices with intact identifiers, GPT-4.1 issued the corresponding tool call in 16 of 17 trials and Gemini 3.1 in 11 of 18."
-    },
-    {
-     "id": "L9.6",
-     "a": 25,
-     "b": 27,
-     "line": "Agents completed the summary task in 25 of 27 recorded hijacking and exfiltration breaches."
-    }
-   ]
-  },
-  {
-   "id": "L10",
-   "title": "Presentation Moves the Judge, and Obscurity Is Not Novelty: Preregistered Tests of Language-Model Novelty Judges",
-   "url": "https://arxiv.org/html/2612.45628",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2026-12-30",
-   "picked": [],
-   "score": 45,
-   "counts": [
-    {
-     "id": "L10.1",
-     "a": 240,
-     "b": 414,
-     "line": "Two models told to write authoritative expert copy answering questions they could not know were correct in 0 of 71 answers and committed to a specific value in 52, and of the propositions a model wrote from five search results, 0.5797 [0.5316, 0.6263] (240 of 414) were traced to a quoted line in those results, judged on titles and snippets only, with only 7 of 60 passages fully supported."
-    },
-    {
-     "id": "L10.2",
-     "a": 0,
-     "b": 71,
-     "line": "Two models told to write authoritative expert copy answering questions they could not know were correct in 0 of 71 answers and committed to a specific value in 52, and of the propositions a model wrote from five search results, 0.5797 [0.5316, 0.6263] (240 of 414) were traced to a quoted line in those results, judged on titles and snippets only, with only 7 of 60 passages fully supported."
-    },
-    {
-     "id": "L10.3",
-     "a": 7,
-     "b": 60,
-     "line": "Two models told to write authoritative expert copy answering questions they could not know were correct in 0 of 71 answers and committed to a specific value in 52, and of the propositions a model wrote from five search results, 0.5797 [0.5316, 0.6263] (240 of 414) were traced to a quoted line in those results, judged on titles and snippets only, with only 7 of 60 passages fully supported."
-    },
-    {
-     "id": "L10.4",
-     "a": 50,
-     "b": 102,
-     "line": "Topic matching held only partly: 50 of 102 generic claims fell in the AI and search domain against 68 of 102 novel claims."
-    },
-    {
-     "id": "L10.5",
-     "a": 68,
-     "b": 102,
-     "line": "Topic matching held only partly: 50 of 102 generic claims fell in the AI and search domain against 68 of 102 novel claims."
-    },
-    {
-     "id": "L10.6",
-     "a": 22,
-     "b": 60,
-     "line": "For the same queries, 60 answers were captured from the public ChatGPT web interface on 26 September 2026 through a commercial capture service with web search requested (web-interface answers); the service reports a channel and no model, and 22 of the 60 answers cited no source."
     }
    ]
   },
@@ -549,24 +553,6 @@
   },
   {
    "id": "L12",
-   "title": "Ivanti ITSM cloud incident: Entra app access via shared secrets",
-   "url": "https://expel.com/blog/ivanti-itsm-incident-entra-app-access/",
-   "who": "AI Incident Database",
-   "role": "counter",
-   "on": "2026-12-26",
-   "picked": [],
-   "score": 31,
-   "counts": [
-    {
-     "id": "L12.1",
-     "a": 11,
-     "b": 24,
-     "line": "What Expel has seen As of December 22, 2026, we’ve seen 11 of the 24 IP addresses Ivanti published in our customers’ environments."
-    }
-   ]
-  },
-  {
-   "id": "L13",
    "title": "American companies must protect 'open-weight' AI from regulatory capture",
    "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
    "role": "linked",
@@ -574,11 +560,11 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 99,
+   "points": 100,
    "score": 28,
    "counts": [
     {
-     "id": "L13.1",
+     "id": "L12.1",
      "a": 170,
      "b": 200,
      "share": 85,
@@ -587,20 +573,22 @@
    ]
   },
   {
-   "id": "L14",
-   "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
-   "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
-   "who": "AI Incident Database",
-   "role": "counter",
-   "on": "2026-12-26",
-   "picked": [],
-   "score": 23,
+   "id": "L13",
+   "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+   "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+   "role": "linked",
+   "on": "2026-12-30",
+   "picked": [
+    "Hacker News"
+   ],
+   "points": 110,
+   "score": 24,
    "counts": [
     {
-     "id": "L14.1",
-     "a": 11,
-     "b": 24,
-     "line": "The firm reported seeing 11 of the 24 internet addresses Ivanti published inside customer environments."
+     "id": "L13.1",
+     "a": 58,
+     "b": 61,
+     "line": "They have 4.3 million listeners between them, and 58 of the 61 we could match on Deezer were already releasing music before July."
     }
    ]
   }
