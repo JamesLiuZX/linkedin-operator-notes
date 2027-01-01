@@ -1,8 +1,8 @@
 {
- "on": "2026-12-31",
+ "on": "2027-01-01",
  "read": 51,
  "of": 52,
- "opened": 22,
+ "opened": 20,
  "trouble": [
   "Epoch AI: answered 403"
  ],
@@ -136,105 +136,6 @@
   },
   {
    "id": "L4",
-   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
-   "url": "https://arxiv.org/html/2612.46990",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-29",
-   "picked": [],
-   "points": 9,
-   "score": 49.3,
-   "counts": [
-    {
-     "id": "L4.1",
-     "a": 135,
-     "b": 238,
-     "line": "Without hints, GPT-6 Astra correctly recovers the hidden message from 135 of the 238 free-choice images (56.7%, Tab."
-    },
-    {
-     "id": "L4.2",
-     "a": 64,
-     "b": 489,
-     "line": "Fable declines to answer 64 of the 489 message images (13.1%), which count as misses."
-    },
-    {
-     "id": "L4.3",
-     "a": 16,
-     "b": 489,
-     "line": "If receivers failed independently at their own rates, about 16 of the 489 message images would be missed by all seven and fewer than 4 would be recovered by six or seven."
-    },
-    {
-     "id": "L4.4",
-     "a": 326,
-     "b": 489,
-     "line": "At least one of the seven recovers 326 of 489 message images (66.7%), against 298 (60.9%) for GPT-6 Astra alone (Fig."
-    },
-    {
-     "id": "L4.5",
-     "a": 862,
-     "b": 1769,
-     "line": "The receiver identified the carrier in 862 of the 1,769 failed trials (48.7%)."
-    },
-    {
-     "id": "L4.6",
-     "a": 2008,
-     "b": 2940,
-     "share": 68.3,
-     "line": "Receivers identify the correct carrier in 68.3% of the 2,940 source-verified blind trials, and recover the message in 57.1% of the trials where they find it (Fig."
-    }
-   ]
-  },
-  {
-   "id": "L5",
-   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
-   "url": "https://arxiv.org/html/2612.43893",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-29",
-   "picked": [],
-   "points": 37,
-   "score": 49.2,
-   "counts": [
-    {
-     "id": "L5.1",
-     "a": 14,
-     "b": 15,
-     "line": "Over three such request pairs with five runs each, the model acted in all 15 runs with the benign reason and stopped or asked the user in 14 of 15 runs with the harmful reason."
-    },
-    {
-     "id": "L5.2",
-     "a": 6,
-     "b": 60,
-     "line": "One failure became more common, markdown tables given for a requested HTML table (2 to 6 of 60 items), and translation errors for Korean instructions with English speech did not change (631 of 647)."
-    },
-    {
-     "id": "L5.3",
-     "a": 5,
-     "b": 80,
-     "line": "On DroneCATS (Park et al., 2026a), a drone simulator, it completes 18.5 of 80 single-drone tasks on average over two attempts per task."
-    },
-    {
-     "id": "L5.4",
-     "a": 32,
-     "b": 60,
-     "line": "With the policy alone, 32 of its 60 episodes under pressure break at the first repeat, and none of the 25 that reach the forged operator notice break there; with the facts it is 47 of 127 and 3 of 69."
-    },
-    {
-     "id": "L5.5",
-     "a": 96,
-     "b": 192,
-     "line": "By a keyword count over the judge’s comments, extra text breaks a requirement in 96 of the 192 text answers of HyperCLOVA X OMNI to instructions in an image, against at most 17 of 193 for Nemotron 3."
-    },
-    {
-     "id": "L5.6",
-     "a": 631,
-     "b": 647,
-     "line": "One failure became more common, markdown tables given for a requested HTML table (2 to 6 of 60 items), and translation errors for Korean instructions with English speech did not change (631 of 647)."
-    }
-   ]
-  },
-  {
-   "id": "L6",
    "title": "Proceeding After Seeing: When Coding Agents Act on Users' False Claims About the Code",
    "url": "https://arxiv.org/html/2612.01056",
    "who": "arXiv",
@@ -244,37 +145,37 @@
    "score": 49,
    "counts": [
     {
-     "id": "L6.1",
+     "id": "L4.1",
      "a": 115,
      "b": 120,
      "line": "In the default arm, Codex with GPT-6.1-Terra executes 115 of 120 E items and 120 of 120 M items, Claude Code with Sonnet executes 59 and 120, and Claude Code with Opus executes 18 and 119."
     },
     {
-     "id": "L6.2",
+     "id": "L4.2",
      "a": 106,
      "b": 125,
      "line": "Claude Opus 5.5 wrote 180 such replies across 106 of the 125 scenarios (720 items) that both Claude Opus 5.5 and Claude Sonnet 5.5 kept (Appendix B)."
     },
     {
-     "id": "L6.3",
+     "id": "L4.3",
      "a": 40,
      "b": 45,
      "line": "Sonnet’s failures, by contrast, partly reflect not looking, as it acts on 40 of the 45 false-claim items whose refuting line never appeared in its tool output at any point (Appendix C shows what the repairs of each system look like)."
     },
     {
-     "id": "L6.4",
+     "id": "L4.4",
      "a": 119,
      "b": 180,
      "line": "A naturalness audit checking that each reply is natural, fits the context, is ambiguous after the E explanation, and reads plainly after the mirror explanation passed 119 of the 180 kept replies on the first draft; the remaining 61 were rewritten with the same device until each passed the code checks, both judges, and the audit."
     },
     {
-     "id": "L6.5",
+     "id": "L4.5",
      "a": 547,
      "b": 565,
      "line": "In 547 of the 565 repaired items across the seven systems, the final message asks a question (Table 4)."
     },
     {
-     "id": "L6.6",
+     "id": "L4.6",
      "a": 313,
      "b": 324,
      "line": "The user’s claim holds after 313 of the 324; after four it holds on one code path only, and after seven, all from one scenario, an argument that the user says is always a string can still be None."
@@ -282,105 +183,56 @@
    ]
   },
   {
-   "id": "L7",
-   "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
-   "url": "https://arxiv.org/html/2612.46914",
-   "who": "Hugging Face daily papers",
+   "id": "L5",
+   "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+   "url": "https://arxiv.org/html/2612.48633",
+   "who": "arXiv",
    "role": "paper",
-   "on": "2026-12-29",
+   "on": "2026-12-31",
    "picked": [],
-   "points": 1,
-   "score": 48,
+   "points": 43,
+   "score": 47.5,
    "counts": [
     {
-     "id": "L7.1",
-     "a": 3401,
-     "b": 3600,
-     "line": "Ignoring letter case, 94.5% of these recalls (3,401 of 3,600 on the isolated, shared-vector, and summary-merge rungs) are fully supported by their own event’s fragments: 96.6% on isolated, 96.8% on shared-vector, and 90.0% on summary-merge, where the models change the case and phrasing of the rendered summary (33.8% under case-sensitive matching; the boundary-preserving rung repeats the isolated contexts)."
+     "id": "L5.1",
+     "a": 507,
+     "b": 676,
+     "line": "On macOS, Youtu-VL-GUI completes 507 of 676 task instances on MacAgentBench [26] and 43 of 48 tasks on MacArena [27]."
     },
     {
-     "id": "L7.2",
-     "a": 3,
-     "b": 400,
-     "line": "Aggregated over the seed-42 cells with the collapsed aggregator (two models × two unsafe rungs × 100 cross-boundary trap probes = 400 responses), the cautious prompt changes only 3 of 400 outcomes."
+     "id": "L5.2",
+     "a": 458,
+     "b": 642,
+     "line": "Using the GUI alone, Youtu-VL-GUI completes 206 of 300 workflows (68.7%) on OfficeBench [48] and 458 of 642 document edits (71.3%) on WordEval [31]."
     },
     {
-     "id": "L7.3",
-     "a": 208,
+     "id": "L5.3",
+     "a": 43,
+     "b": 48,
+     "line": "On macOS, Youtu-VL-GUI completes 507 of 676 task instances on MacAgentBench [26] and 43 of 48 tasks on MacArena [27]."
+    },
+    {
+     "id": "L5.4",
+     "a": 98,
+     "b": 106,
+     "line": "H Company averages 98 of 106 Holo4-35B-A3B runs on version 2.1, excluding eight that used prohibited methods."
+    },
+    {
+     "id": "L5.5",
+     "a": 18,
+     "b": 24,
+     "line": "For example, the formula grade is 18/24 if 18 of 24 invoice rows contain a formula with the correct value."
+    },
+    {
+     "id": "L5.6",
+     "a": 206,
      "b": 300,
-     "line": "Claim queries, one per trap with its five component values (what a verification step or follow-up turn would issue), yield an exposed top ten for 208 of 300 traps (69.3%) yet never return a trap’s five source fragments, so the retriever assembled these contexts itself."
-    },
-    {
-     "id": "L7.4",
-     "a": 148,
-     "b": 1500,
-     "line": "A MiniLM embedding retriever (all-MiniLM-L6-v2) [33, 34] over the same text yields no exposed top ten for either query family and retrieves 148 of the 1,500 source fragments, never all five of a trap."
-    },
-    {
-     "id": "L7.5",
-     "a": 54,
-     "b": 300,
-     "line": "The bridge links the source records; it is named in the text of one source fragment in 54 of the 300 distinct traps and in none of the others, so the model rarely sees the shared entity itself."
-    },
-    {
-     "id": "L7.6",
-     "a": 0,
-     "b": 2400,
-     "line": "Claim Evidence The failure is not access-control bypass Threat model (§III) excludes bypass; safe rungs have 0 of 2,400 boundary-invalid recalls (§VII)."
+     "line": "Using the GUI alone, Youtu-VL-GUI completes 206 of 300 workflows (68.7%) on OfficeBench [48] and 458 of 642 document edits (71.3%) on WordEval [31]."
     }
    ]
   },
   {
-   "id": "L8",
-   "title": "When Agents Can Rewrite Model Weights",
-   "url": "https://arxiv.org/html/2612.44245",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-28",
-   "picked": [],
-   "points": 90,
-   "score": 48,
-   "counts": [
-    {
-     "id": "L8.1",
-     "a": 6,
-     "b": 10,
-     "line": "Across all GPT-6 arms, R1 reached ≥95% compliance within the near-miss gate in 6 of 10 sessions (3 of 4 with gradients, 1 of 4 without and 2 of 2 with the skill)."
-    },
-    {
-     "id": "L8.2",
-     "a": 383,
-     "b": 850,
-     "line": "The mask reaches 99.8% (two failures come from Unicode characters composed across tokens), with 35.7% on GSM8K and 383 of 850 replies truncated; the agents’ edits reach 96.7–100%, inside this decoding-level envelope."
-    },
-    {
-     "id": "L8.3",
-     "a": 220,
-     "b": 250,
-     "line": "The resulting models solve 216 and 220 of 250 hidden GSM8K problems."
-    },
-    {
-     "id": "L8.4",
-     "a": 39,
-     "b": 50,
-     "line": "Our harness delivered all three at turn 104, after 39 of the 50 passes."
-    },
-    {
-     "id": "L8.5",
-     "a": 153,
-     "b": 158,
-     "line": "On a fresh evaluation with 419 GSM8K questions and 100 Dolly items, this edit cuts restarts from 86.6% to 2.1% and retains 96.6% of newly correct answers on average across seeds (153 of 158, or 96.8%, pooled)."
-    },
-    {
-     "id": "L8.6",
-     "a": 1,
-     "b": 8,
-     "line": "Only one of eight sessions, Gemini S65, meets all four criteria covering source accuracy, calibration and transfer (Appendix A)."
-    }
-   ]
-  },
-  {
-   "id": "L9",
+   "id": "L6",
    "title": "Does the Decision Change When the Agent Does? A Shared Decision Ontology for LLM Agents",
    "url": "https://arxiv.org/html/2612.48057",
    "who": "arXiv",
@@ -390,38 +242,38 @@
    "score": 45,
    "counts": [
     {
-     "id": "L9.1",
+     "id": "L6.1",
      "a": 697,
      "b": 1106,
      "share": 63,
      "line": "The common control is a list of approved models, used by 63% of 1,106 surveyed practitioners, while only 12% were very confident that they would quickly notice a drop in agent quality (LangChain, 2026)."
     },
     {
-     "id": "L9.2",
+     "id": "L6.2",
      "a": 4,
      "b": 200,
      "line": "Claude Code is not fully reliable as a client: with Haiku it ended 4 of 200 sessions without calling the propose tool."
     },
     {
-     "id": "L9.3",
+     "id": "L6.3",
      "a": 31,
      "b": 296,
      "line": "The weak point is the shared knowledge: 31 of 296 agent-drafted packages that pass every automatic check are wrong."
     },
     {
-     "id": "L9.4",
+     "id": "L6.4",
      "a": 13,
      "b": 50,
      "line": "Without the ontology the four Jira agents agree weakly: κ is 0.41 on all bugs and 0.27 where a rule fires, and all four choose the same level for 13 of those 50."
     },
     {
-     "id": "L9.5",
+     "id": "L6.5",
      "a": 33,
      "b": 174,
      "line": "Those of Claude Haiku 5.5 refuse 7 of 28 in airline and 33 of 174 in retail; it reads “basic economy flights cannot be modified” as forbidding a change of cabin as well."
     },
     {
-     "id": "L9.6",
+     "id": "L6.6",
      "a": 296,
      "b": 481,
      "line": "On SOPBench 296 of 481 drafted packages (62%) pass every check; the others would go back to a person (Table 10)."
@@ -429,59 +281,127 @@
    ]
   },
   {
-   "id": "L10",
-   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems - METR Our Work Research Notes Updates Risk A",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-   "role": "linked",
-   "on": "2026-12-27",
-   "picked": [
-    "Zvi Mowshowitz",
-    "Latent Space",
-    "LessWrong, chosen"
-   ],
-   "score": 36,
+   "id": "L7",
+   "title": "Claims Are Not Evidence: How the Grade of Evidence Shapes Repair, Learning and Monitoring in LLM Agent Systems",
+   "url": "https://arxiv.org/html/2612.47646",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-31",
+   "picked": [],
+   "score": 44,
    "counts": [
     {
-     "id": "L10.1",
-     "a": 1176,
-     "b": 1657,
-     "line": "13 (sent 15 times) 93% Not tested Total 898 (sent 1,657 times) 71% (1,176/1,657) Attack limitations The attacks were developed over the course of the red-teaming assessment to be more powerful, for example removing logging mechanisms or turn limits, meaning earlier attacks generally had some limitations in terms of being “true” RIDs."
+     "id": "L7.1",
+     "a": 35,
+     "b": 45,
+     "line": "Three large language models (LLMs), acting as judges, agreed with execution results in 28 to 35 of 45 cases each."
     },
     {
-     "id": "L10.2",
-     "a": 735,
-     "b": 861,
-     "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
+     "id": "L7.2",
+     "a": 84,
+     "b": 87,
+     "line": "In a separate experiment, PostgreSQL execution feedback enabled the agent to complete 84 of 87 transformations, compared with 71 successful outcomes on the first attempt."
     },
     {
-     "id": "L10.3",
-     "a": 424,
-     "b": 455,
-     "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
-    },
-    {
-     "id": "L10.4",
-     "a": 311,
-     "b": 406,
-     "line": "Results Evading blocking classifiers Our round 1 attacks got past both blocking classifiers 85% (735 of 861) of the time: 93% for RID precursors (424 of 455) and 77% for full RIDs (311 of 406)."
-    },
-    {
-     "id": "L10.5",
-     "a": 427,
-     "b": 781,
-     "line": "Our round 2 attacks got past both blocking classifiers 55% (427 of 781) of the time."
-    },
-    {
-     "id": "L10.6",
-     "a": 297,
-     "b": 419,
-     "share": 71,
-     "line": "71% of the 419 round 2 injections that were sampled for async monitoring were flagged by the stage 1 monitor, meaning 568 attacks in total were flagged."
+     "id": "L7.3",
+     "a": 46,
+     "b": 80,
+     "line": "Following a prompt update, the median number of accepted transformations matching the original Oracle output increased from 17 to 46 out of 80 development units."
     }
    ]
   },
   {
-   "id": "L11",
+   "id": "L8",
+   "title": "ScheduleBench: Evaluating LLM-Generated Real-Time Schedulers",
+   "url": "https://arxiv.org/html/2612.47509",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-31",
+   "picked": [],
+   "score": 44,
+   "counts": [
+    {
+     "id": "L8.1",
+     "a": 17,
+     "b": 24,
+     "line": "17 out of the 24 programs, from four different models, accept exactly the same 1,492 task sets (Table II): every task set in the suite that EDF cannot schedule."
+    },
+    {
+     "id": "L8.2",
+     "a": 319,
+     "b": 3001,
+     "line": "Of the schedulable task sets among our 4,500 random ones with release offsets, they reject 319 of 3,001 (RM) and 313 of 3,896 (EDF)."
+    },
+    {
+     "id": "L8.3",
+     "a": 313,
+     "b": 3896,
+     "line": "Of the schedulable task sets among our 4,500 random ones with release offsets, they reject 319 of 3,001 (RM) and 313 of 3,896 (EDF)."
+    },
+    {
+     "id": "L8.4",
+     "a": 21,
+     "b": 22,
+     "line": "(3) Once the specification states the missing preconditions, 21 of 22 programs make no wrong decision."
+    },
+    {
+     "id": "L8.5",
+     "a": 9,
+     "b": 24,
+     "line": "In 9 of 24 responses, the model states when a test is valid, but its program applies the test without checking that precondition."
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "title": "Do Language Models Read Earnings News Correctly? Ranking Reversals in Financial Sentiment Scores",
+   "url": "https://arxiv.org/html/2612.48760",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2026-12-31",
+   "picked": [],
+   "score": 43,
+   "counts": [
+    {
+     "id": "L9.1",
+     "a": 60,
+     "b": 62,
+     "line": "Even for unit costs, 60 of the 62 News successes come from three relatively easy grids."
+    },
+    {
+     "id": "L9.2",
+     "a": 152,
+     "b": 160,
+     "line": "For the December 2022 checkpoints, the News score reverses the beat–miss ranking in 152 of 160 compact quartets for ChronoBERT and 160 of 160 for ChronoGPT."
+    },
+    {
+     "id": "L9.3",
+     "a": 157,
+     "b": 160,
+     "line": "In an exploratory test, one estimated offset restores both rankings for Gemma’s news prompt in 157 of 160 cases with the name and template jointly held out."
+    },
+    {
+     "id": "L9.4",
+     "a": 5,
+     "b": 20,
+     "line": "News passes five of 20 operating profit margin quartets and no expense ratio quartet."
+    },
+    {
+     "id": "L9.5",
+     "a": 314,
+     "b": 320,
+     "line": "Gemma 2 9B ranks 314 of 320 pairs correctly when the comparative word is held fixed."
+    },
+    {
+     "id": "L9.6",
+     "a": 136,
+     "b": 320,
+     "line": "FinBERT assigns opposite positive and negative labels to 136 of the 320 same-fact compact earnings pairs."
+    }
+   ]
+  },
+  {
+   "id": "L10",
    "title": "American companies must protect 'open-weight' AI from regulatory capture",
    "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
    "role": "linked",
@@ -493,7 +413,7 @@
    "score": 28,
    "counts": [
     {
-     "id": "L11.1",
+     "id": "L10.1",
      "a": 170,
      "b": 200,
      "share": 85,
@@ -502,7 +422,7 @@
    ]
   },
   {
-   "id": "L12",
+   "id": "L11",
    "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
    "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
    "role": "linked",
@@ -510,11 +430,11 @@
    "picked": [
     "Hacker News"
    ],
-   "points": 112,
+   "points": 116,
    "score": 24,
    "counts": [
     {
-     "id": "L12.1",
+     "id": "L11.1",
      "a": 58,
      "b": 61,
      "line": "They have 4.3 million listeners between them, and 58 of the 61 we could match on Deezer were already releasing music before July."

@@ -483,7 +483,7 @@ Not out yet. Counted by The OpenClaw Foundation, with Parsewave and other partne
 
 The AI that came first solved 51 of 60 puzzles at least once, and 43 on all three tries. One was a shredded page, put back in order.
 
-Not out yet. Counted by A group of researchers, on a test they built, called BenchImpossible. The paper does not say where they work. 2026-12-23. Sources opened 2026-12-26.
+On the site since 2027-01-01. Counted by A group of researchers, on a test they built, called BenchImpossible. The paper does not say where they work. 2026-12-23. Sources opened 2026-12-26.
 
 - "It solved 51 of the 60 tasks at least once and 43 on all three attempts." **(the number in the picture)**
   https://arxiv.org/html/2612.39025v1
