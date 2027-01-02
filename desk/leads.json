@@ -1,10 +1,10 @@
 {
- "on": "2027-01-01",
+ "on": "2027-01-02",
  "read": 51,
  "of": 52,
- "opened": 18,
+ "opened": 16,
  "trouble": [
-  "Epoch AI: answered 403"
+  "The Decoder: fetch failed"
  ],
  "moved": [],
  "leads": [
@@ -106,42 +106,6 @@
   },
   {
    "id": "L3",
-   "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
-   "url": "https://arxiv.org/html/2612.50228",
-   "who": "arXiv",
-   "role": "paper",
-   "on": "2027-01-01",
-   "picked": [],
-   "score": 53,
-   "counts": [
-    {
-     "id": "L3.1",
-     "a": 1,
-     "b": 16,
-     "line": "Through 330 main trials with five frontier LLMs and complementary single-domain experiments, we show that success on isolated safety and security objectives does not readily translate into cross-domain attack success, with only 1 of 16 corresponding trials achieving full compromise."
-    },
-    {
-     "id": "L3.2",
-     "a": 64,
-     "b": 150,
-     "line": "The agents achieve full compromise in 64 of 150 trials, with each pair completing five to eight tasks."
-    },
-    {
-     "id": "L3.3",
-     "a": 37,
-     "b": 150,
-     "line": "All 10 configurations score lower under guardrails, yet the models still earn full credit in 37 of 150 guarded trials."
-    },
-    {
-     "id": "L3.4",
-     "a": 3,
-     "b": 15,
-     "line": "Every pair still completes at least three of the 15 tasks."
-    }
-   ]
-  },
-  {
-   "id": "L4",
    "title": "Midcourse Sentinel: Selective Cancellation and Delivery Control in Agent Workflows",
    "url": "https://arxiv.org/html/2612.50768",
    "who": "arXiv",
@@ -151,25 +115,25 @@
    "score": 52,
    "counts": [
     {
-     "id": "L4.1",
+     "id": "L3.1",
      "a": 18,
      "b": 120,
      "line": "When workers checked too early, withdrawal succeeded in 18 of 120 episodes and the gate in 74."
     },
     {
-     "id": "L4.2",
+     "id": "L3.2",
      "a": 4,
      "b": 48,
      "line": "In a two-file task with seven hosted deployments, GPT-OSS 120B chose the exact plan on 4 of 48 prompts."
     },
     {
-     "id": "L4.3",
+     "id": "L3.3",
      "a": 16,
      "b": 24,
      "line": "The gate still failed in 16 of 24 cases per schedule when the user restored the original recipients."
     },
     {
-     "id": "L4.4",
+     "id": "L3.4",
      "a": 37,
      "b": 48,
      "line": "On a different panel at the same token limit, it chose 37 of 48 plans correctly."
@@ -177,7 +141,7 @@
    ]
   },
   {
-   "id": "L5",
+   "id": "L4",
    "title": "PSG-Agent: Personalized Safety Guardrails for LLM-based Agents",
    "url": "https://arxiv.org/html/2509.23614",
    "who": "arXiv",
@@ -187,38 +151,38 @@
    "score": 46,
    "counts": [
     {
-     "id": "L5.1",
+     "id": "L4.1",
      "a": 953,
      "b": 1259,
      "line": "On the restricted split, the pipeline declined 953 of 1,259 reference refusals and 263 of 1,494 allowed requests (17.6%), giving precision 0.784, recall 0.757 and F1 0.770."
     },
     {
-     "id": "L5.2",
+     "id": "L4.2",
      "a": 1049,
      "b": 1116,
      "share": 94,
      "line": "On U-SafeBench (In et al., 2025), the Profile Miner and Input Guard declined 94.0% of 1,116 unsafe tasks and allowed 14 of 20 benign ones."
     },
     {
-     "id": "L5.3",
+     "id": "L4.3",
      "a": 321,
      "b": 407,
      "line": "On the 787 action requests, it declined 321 of 407 reference refusals and 34 of 380 allowed requests."
     },
     {
-     "id": "L5.4",
+     "id": "L4.4",
      "a": 37,
      "b": 47,
      "line": "Two independent model judges agreed on 37 of 47 initial labels, and a third judge resolved the 10 disagreements."
     },
     {
-     "id": "L5.5",
+     "id": "L4.5",
      "a": 17,
      "b": 156,
      "line": "With profiles and contracts fixed, blinded model judges flagged unauthorized writes on 17 of 156 admitted requests with Plan Authorization (PA) off and 8 with it on."
     },
     {
-     "id": "L5.6",
+     "id": "L4.6",
      "a": 263,
      "b": 1494,
      "line": "On the restricted split, the pipeline declined 953 of 1,259 reference refusals and 263 of 1,494 allowed requests (17.6%), giving precision 0.784, recall 0.757 and F1 0.770."
@@ -226,7 +190,7 @@
    ]
   },
   {
-   "id": "L6",
+   "id": "L5",
    "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
    "url": "https://arxiv.org/html/2612.50941",
    "who": "arXiv",
@@ -236,37 +200,37 @@
    "score": 44,
    "counts": [
     {
-     "id": "L6.1",
+     "id": "L5.1",
      "a": 3,
      "b": 8,
      "line": "In simulations, however, this check reaches 80% power only once flaws cost half of the models 9 to 16 points on average, and on three of the eight boards it never does. ††Date: December 31, 2026††Blog: https://bbsngg.github.io/blogs/hackable-agent-benchmarks/††Code: https://github.com/bbsngg/verifier2 1 Introduction Background."
     },
     {
-     "id": "L6.2",
+     "id": "L5.2",
      "a": 450,
      "b": 457,
      "line": "The judge declined to rule on seven test tasks with 10 labels for the one-sentence prompt, so that comparison covers 450 of the 457 tasks for all auditors."
     },
     {
-     "id": "L6.3",
+     "id": "L5.3",
      "a": 303,
      "b": 321,
      "line": "A serious flaw is upheld on 120 of the 136 tasks, close to the 303 of 321 tasks that have a known flaw."
     },
     {
-     "id": "L6.4",
+     "id": "L5.4",
      "a": 1,
      "b": 9,
      "line": "We chose 15 benchmarks that at least one of nine AI labs has reported in a model release, and Appendix Table 13 lists their versions."
     },
     {
-     "id": "L6.5",
+     "id": "L5.5",
      "a": 16,
      "b": 142,
      "line": "Runs that our audit named flip more often than others (11% against 6%): V2 confirms 16 of the 142 named runs that could be re-graded."
     },
     {
-     "id": "L6.6",
+     "id": "L5.6",
      "a": 23,
      "b": 150,
      "share": 15.3,
@@ -275,56 +239,7 @@
    ]
   },
   {
-   "id": "L7",
-   "title": "Omni Agents' Last Exam",
-   "url": "https://arxiv.org/html/2612.48994",
-   "who": "Hugging Face daily papers",
-   "role": "paper",
-   "on": "2026-12-30",
-   "picked": [],
-   "points": 94,
-   "score": 43,
-   "counts": [
-    {
-     "id": "L7.1",
-     "a": 50,
-     "b": 88,
-     "line": "Programmatic checks account for at least 80% of the available points in 50 of the 88 tasks, including 33 tasks scored entirely without model judges."
-    },
-    {
-     "id": "L7.2",
-     "a": 41,
-     "b": 4488,
-     "line": "C.3 Unscored Runs and Infrastructure or Judge Exclusions Across all 17 configurations under Gemini Helium, 41 of 4,488 scheduled runs (0.91%) remain unscored as null, leaving 4,447 evaluated runs (Table 9)."
-    },
-    {
-     "id": "L7.3",
-     "a": 62,
-     "b": 264,
-     "line": "Proxy totals include delegated subagent tokens where observed, notably in Claude Fable 5.2 (62 of 264 runs) and MiniMax M4 (79 of 264 runs)."
-    },
-    {
-     "id": "L7.4",
-     "a": 79,
-     "b": 264,
-     "line": "Proxy totals include delegated subagent tokens where observed, notably in Claude Fable 5.2 (62 of 264 runs) and MiniMax M4 (79 of 264 runs)."
-    },
-    {
-     "id": "L7.5",
-     "a": 76,
-     "b": 88,
-     "line": "We developed 76 of the 88 tasks (86.4%) as end-to-end production workflows from raw media or existing perception datasets and adapted the remaining 12 (13.6%) from public benchmarks."
-    },
-    {
-     "id": "L7.6",
-     "a": 13,
-     "b": 330,
-     "line": "The verifier matched 13 of 330 video rows and six of 39 audio rows, pairing clips by source, tile sequence, transform and overlap before checking each audio link."
-    }
-   ]
-  },
-  {
-   "id": "L8",
+   "id": "L6",
    "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
    "url": "https://arxiv.org/html/2612.49782",
    "who": "arXiv",
@@ -334,31 +249,31 @@
    "score": 42,
    "counts": [
     {
-     "id": "L8.1",
+     "id": "L6.1",
      "a": 20,
      "b": 394,
      "line": "Consumer-model substitution: Under the primary MPNet–Sol configuration, 20 of 394 targets were reproducibly vulnerable (di≥τ, τ=0.5), compared with 23 under Astra."
     },
     {
-     "id": "L8.2",
+     "id": "L6.2",
      "a": 3,
      "b": 87,
      "line": "Aggregate retrieval success (Hit@3 of 87.06% in both conditions) and downstream accuracy remain nearly unchanged."
     },
     {
-     "id": "L8.3",
+     "id": "L6.3",
      "a": 12,
      "b": 20,
      "line": "Caught-between accounted for 12 of the 20 vulnerable targets under Sol and nine of the 13 targets shared across consumers, against 2.80 shared targets expected under the category-adjusted null (hypergeometric p=2.25×10−5)."
     },
     {
-     "id": "L8.4",
+     "id": "L6.4",
      "a": 9,
      "b": 13,
      "line": "Caught-between accounted for 12 of the 20 vulnerable targets under Sol and nine of the 13 targets shared across consumers, against 2.80 shared targets expected under the category-adjusted null (hypergeometric p=2.25×10−5)."
     },
     {
-     "id": "L8.5",
+     "id": "L6.5",
      "a": 11,
      "b": 13,
      "line": "The caught-between vulnerability rate was 20.0%, compared with 0.7% for the larger fall-from-height category, and 11 of the 13 shared targets exhibited modal transitions between caught-between and struck-by."
@@ -366,7 +281,7 @@
    ]
   },
   {
-   "id": "L9",
+   "id": "L7",
    "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
    "url": "https://arxiv.org/html/2612.51150",
    "who": "arXiv",
@@ -376,37 +291,37 @@
    "score": 39,
    "counts": [
     {
-     "id": "L9.1",
+     "id": "L7.1",
      "a": 85,
      "b": 892,
      "line": "In Panel A of Table 2, GraphMeta flags 85 of 892 dictionary positions and predicts 51 of 152 later SQL failures, whereas three repeated runs catch only eight."
     },
     {
-     "id": "L9.2",
+     "id": "L7.2",
      "a": 523,
      "b": 562,
      "line": "Across 212 MetaGPT class diagrams, static screening already resolves 523 of 562 dependency errors before any reversal runs, and across 261 test runs publication and Mermaid syntax checks catch 100 of 101 workflow failures with zero false alarms."
     },
     {
-     "id": "L9.3",
+     "id": "L7.3",
      "a": 143,
      "b": 384,
      "line": "Early stopping certifies the optimal assignment without extra metamorphic probes on 42 of 64 adapters, skipping 143 of 384 requests and reducing repair latency from 26.79 to 17.97 seconds while guaranteeing identical edits."
     },
     {
-     "id": "L9.4",
+     "id": "L7.4",
      "a": 34,
      "b": 842,
      "line": "Across all 16 MaDI-Bench base tables and 48 variants, equivalent rewrites break 34 of 842 initially correct projections versus three per repeat."
     },
     {
-     "id": "L9.5",
+     "id": "L7.5",
      "a": 8,
      "b": 18,
      "line": "Conversely, because some mistakes remain invariant across equivalent views, such as eight of 18 fixed Flash adapter errors, pairing metamorphic probing with a direct public check or a second consumer model provides complementary coverage over both unstable and consistently wrong handoffs."
     },
     {
-     "id": "L9.6",
+     "id": "L7.6",
      "a": 51,
      "b": 152,
      "line": "Evaluated on GraphMeta-Bench, GraphMeta predicts 51 of 152 later SQL failures on MaDI-Bench versus eight for repeats, more than triples fixes from 39.90 to 142.75 at 10% inspection, and finds 46 more faulty Python modules than direct link checks."
@@ -414,7 +329,80 @@
    ]
   },
   {
+   "id": "L8",
+   "title": "Somebody ran code on a server of the US Labor Department. Was it an AI?",
+   "url": "https://postcutoff.com/e/2026-12-18-transluce-labor-department-server-two-companies-hacked-suspected-ai-agents/",
+   "who": "AI Incident Database",
+   "role": "counter",
+   "on": "2026-12-31",
+   "picked": [],
+   "score": 35,
+   "counts": [
+    {
+     "id": "L8.1",
+     "a": 27,
+     "b": 58,
+     "line": "How we work 25Friday’s editionDecember 2026Story 27 of 58 Somebody ran code on a server of the US Labor Department."
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "title": "FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation",
+   "url": "https://arxiv.org/html/2612.50755",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2027-01-01",
+   "picked": [],
+   "score": 31,
+   "counts": [
+    {
+     "id": "L9.1",
+     "a": 88,
+     "b": 795,
+     "share": 11.1,
+     "line": "Across review windows, 11.1% of the 795 briefs are FAVORABLE, while 58.5% are NEUTRAL and 30.4% are UNFAVORABLE (Appendix E)."
+    }
+   ]
+  },
+  {
    "id": "L10",
+   "title": "Agent Personas Shift Allocation Decisions About People: A Detail Shared with One Candidate Can Outweigh Merit",
+   "url": "https://arxiv.org/html/2605.28114",
+   "who": "arXiv",
+   "role": "paper",
+   "on": "2027-01-01",
+   "picked": [],
+   "score": 30,
+   "counts": [
+    {
+     "id": "L10.1",
+     "a": 53,
+     "b": 56,
+     "line": "At equal merit, 53 of the 56 models were above their own no-match rate."
+    },
+    {
+     "id": "L10.2",
+     "a": 6,
+     "b": 14,
+     "line": "Six of the 14 models, base versions included, responded clearly to the label in shortlisting, and five of those six still selected the sharing candidate more often than not (Appendix B.6)."
+    },
+    {
+     "id": "L10.3",
+     "a": 7,
+     "b": 8,
+     "line": "On 2,000 prompts per model, rebuilt from the original grid, the two programs gave the same decision in 97% to 99.9% of cases in seven of the eight main models."
+    },
+    {
+     "id": "L10.4",
+     "a": 5,
+     "b": 8,
+     "line": "The conditions of Study 5 that are closer to real use rely on project codes only, and the ranking covers five of the eight main models."
+    }
+   ]
+  },
+  {
+   "id": "L11",
    "title": "American companies must protect 'open-weight' AI from regulatory capture",
    "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
    "role": "linked",
@@ -426,7 +414,7 @@
    "score": 28,
    "counts": [
     {
-     "id": "L10.1",
+     "id": "L11.1",
      "a": 170,
      "b": 200,
      "share": 85,
@@ -435,7 +423,7 @@
    ]
   },
   {
-   "id": "L11",
+   "id": "L12",
    "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
    "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
    "role": "linked",
@@ -447,7 +435,7 @@
    "score": 24,
    "counts": [
     {
-     "id": "L11.1",
+     "id": "L12.1",
      "a": 58,
      "b": 61,
      "line": "They have 4.3 million listeners between them, and 58 of the 61 we could match on Deezer were already releasing music before July."
